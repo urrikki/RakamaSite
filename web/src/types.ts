@@ -12,6 +12,8 @@ export interface Card {
   rank: number | null;
   rankSource: "drop" | "migration";
   eventId: string | null;
+  /** Cartes evenement : numero du pack dans la semaine (1 a 7) */
+  evDay?: number | null;
   origin: string;
   obtainedAt: number | null;
   favorite: boolean;
@@ -38,6 +40,48 @@ export interface Rules {
   grindEventPoints: number;
   maxPacksPerOpen: number;
   slotRates: Record<string, Record<string, number>>;
+  passwordMin?: number;
+}
+
+export type QuizStatus = "none" | "playing" | "won" | "lost";
+
+export interface QuizToday {
+  status: QuizStatus;
+  points: number;
+  streak: number;
+}
+
+export interface FeedEntryData {
+  id: number;
+  userId: string;
+  userName: string;
+  type: "pull" | "fusion" | "event" | "bulk";
+  at: number;
+  card: Card;
+  from?: string;
+  count?: number;
+  tally?: Partial<Record<Rarity, number>>;
+}
+
+/** « Depuis ta derniere visite » (renvoye seulement a l'ouverture du site) */
+export interface Recap {
+  since: number;
+  awayMs: number;
+  pointsEarned: number;
+  others: FeedEntryData[];
+  othersCount: number;
+}
+
+export interface DuelEntry {
+  id: string;
+  name: string;
+  cards: number;
+  unique: number;
+  best: { rank: number; name: string } | null;
+  top: number;
+  quizStreak: number;
+  quiz: QuizStatus;
+  week: number;
 }
 
 export interface PackResult {

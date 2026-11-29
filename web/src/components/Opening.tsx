@@ -12,11 +12,22 @@ import { eventTheme } from "../eventThemes";
 import { eventName } from "../eventNames";
 import { reloadEvents } from "../useEvents";
 import { RARITY_META, RARITY_ORDER, type Card as CardT, type OpenResult, type PackResult, type Rarity } from "../types";
+import { sfx } from "../sound";
 import "./opening.css";
 
 export type OpeningMode = { kind: "normal"; count: number } | { kind: "event"; eventId: string; count: number };
 
 const DRAMATIC: Rarity[] = ["SSR", "UR", "MYTH"];
+const LEVEL: Record<string, number> = { C: 0, R: 1, SR: 2, SSR: 4, UR: 5, MYTH: 6 };
+
+function levelOf(c: CardT) {
+  return c.kind === "event" ? 2 : (LEVEL[c.rarity ?? "C"] ?? 0);
+}
+
+/** Tri du resume : du plus rare au plus commun, puis par rang AniList */
+function byRarity(a: CardT, b: CardT) {
+  return levelOf(b) - levelOf(a) || (a.rank ?? 1e9) - (b.rank ?? 1e9);
+}
 
 function tellOf(c: CardT): string {
   if (c.kind === "event") return "event";
@@ -46,6 +57,9 @@ export default function Opening({ mode, onClose }: { mode: OpeningMode; onClose:
   const [flipped, setFlipped] = useState<boolean[]>([]);
   const [charging, setCharging] = useState<number | null>(null);
   const [tear, setTear] = useState(0);
+  // Mode rafale : dechirure et retournements automatiques, pause seulement avant les cartes rares
+  const [auto, setAuto] = useState(mode.count >= 5);
+  const [showCommons, setShowCommons] = useState(false);
 
   const backdrop = useRef<BackdropHandle>({ color: [0.55, 0.36, 1], intensity: 0.2, target: 0.6 });
   const bursts = useRef<BurstsHandle>(null);
@@ -101,6 +115,8 @@ export default function Opening({ mode, onClose }: { mode: OpeningMode; onClose:
   const doTear = useCallback(() => {
     if (!result || phase !== "intro") return;
     setPhase("tearing");
+    sfx.tear();
+    const fast = auto ? 0.55 : 1;
     const best = bestOf(pack.cards);
     const color = best ? colorOf(best) : look.glow;
     backdrop.current.color = hexToRgb(color);
@@ -115,17 +131,17 @@ export default function Opening({ mode, onClose }: { mode: OpeningMode; onClose:
       },
     });
     tl.to({}, { duration: 0.01, onStart: () => setTear(1) })
-      .to(top, { x: r.width * 0.9, y: -r.height * 0.35, rotate: 28, opacity: 0, duration: 0.6, ease: "power2.out" })
+      .to(top, { x: r.width * 0.9, y: -r.height * 0.35, rotate: 28, opacity: 0, duration: 0.6 * fast, ease: "power2.out" })
       .add(() => {
         bursts.current?.burst(r.left + r.width / 2, r.top + r.height * 0.13, [color, "#ffffff", look.b], 140, 1.1);
         backdrop.current.target = 1.6;
       }, 0.05)
       .fromTo(flashRef.current, { opacity: 0 }, { opacity: 0.85, duration: 0.12, yoyo: true, repeat: 1 }, 0.1)
-      .to(body, { y: r.height * 0.5, scale: 0.85, opacity: 0, duration: 0.55, ease: "power2.in" }, 0.35)
+      .to(body, { y: r.height * 0.5, scale: 0.85, opacity: 0, duration: 0.55 * fast, ease: "power2.in" }, 0.35 * fast)
       .add(() => {
         backdrop.current.target = 0.8;
-      }, 0.9);
-  }, [result, phase, pack, look]);
+      }, 0.9 * fast);
+  }, [result, phase, pack, look, auto]);
 
   // Glisser sur le pack pour le dechirer
   const drag = useRef<{ x: number; w: number } | null>(null);
@@ -158,9 +174,9 @@ export default function Opening({ mode, onClose }: { mode: OpeningMode; onClose:
     gsap.fromTo(
       slots,
       { y: 260, scale: 0.4, opacity: 0, rotate: (i) => (i - 2) * 8 },
-      { y: 0, scale: 1, opacity: 1, rotate: 0, duration: 0.7, stagger: 0.09, ease: "back.out(1.4)" },
+      { y: 0, scale: 1, opacity: 1, rotate: 0, duration: auto ? 0.45 : 0.7, stagger: auto ? 0.05 : 0.09, ease: "back.out(1.4)" },
     );
-  }, [phase, packIdx]);
+  }, [phase, packIdx]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── Retourner une carte
   const flip = useCallback(
@@ -171,6 +187,10 @@ export default function Opening({ mode, onClose }: { mode: OpeningMode; onClose:
       const color = colorOf(card);
       const reveal = () => {
         setFlipped((f) => f.map((v, j) => (j === i ? true : v)));
+        const lvl = levelOf(card);
+        if (lvl >= 4) sfx.reveal(lvl);
+        else sfx.flip(lvl);
+        if (!ownedBefore.has(card.charId)) setTimeout(() => sfx.pop(), 180);
         if (slot) {
           const r = slot.getBoundingClientRect();
           const big = card.kind === "normal" && card.rarity && DRAMATIC.includes(card.rarity);
@@ -190,11 +210,13 @@ export default function Opening({ mode, onClose }: { mode: OpeningMode; onClose:
       if (card.kind === "normal" && card.rarity && DRAMATIC.includes(card.rarity)) {
         setCharging(i);
         backdrop.current.target = 1.4;
+        const wait = card.rarity === "SSR" ? 650 : 1100;
+        sfx.charge(wait / 1000);
         setTimeout(() => {
           setCharging(null);
           reveal();
           backdrop.current.target = 0.9;
-        }, card.rarity === "SSR" ? 650 : 1100);
+        }, wait);
       } else {
         reveal();
       }
@@ -210,7 +232,7 @@ export default function Opening({ mode, onClose }: { mode: OpeningMode; onClose:
       const c = pack.cards[i];
       const dramatic = c.kind === "normal" && c.rarity && DRAMATIC.includes(c.rarity);
       setTimeout(() => flipBypass(i), delay);
-      delay += dramatic ? 1400 : 260;
+      delay += dramatic ? 1400 : auto ? 130 : 260;
     }
   };
   // flip sans le verrou "charging" pour l'enchainement automatique
@@ -232,6 +254,38 @@ export default function Opening({ mode, onClose }: { mode: OpeningMode; onClose:
       backdrop.current.target = 0.5;
     }
   };
+
+  // ── Rafale : dechire, retourne et passe au pack suivant tout seul
+  useEffect(() => {
+    if (!auto || !result) return;
+    if (phase === "intro") {
+      const t = setTimeout(() => doTear(), 280);
+      return () => clearTimeout(t);
+    }
+    if (phase === "reveal" && pack) {
+      if (!flipped.length || charging !== null) return;
+      if (!allFlipped) {
+        if (flipped.every((f) => !f)) {
+          const t = setTimeout(flipAll, 420);
+          return () => clearTimeout(t);
+        }
+        return;
+      }
+      // Toutes retournees : on laisse admirer plus longtemps les packs avec une carte rare
+      const rare = pack.cards.some((c) => levelOf(c) >= 4);
+      const t = setTimeout(nextPack, rare ? 1500 : 650);
+      return () => clearTimeout(t);
+    }
+  }); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Mouvement reduit : les animations GSAP vont 6 fois plus vite
+  useEffect(() => {
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    gsap.globalTimeline.timeScale(6);
+    return () => {
+      gsap.globalTimeline.timeScale(1);
+    };
+  }, []);
 
   // Clavier : espace / entree pour avancer
   useEffect(() => {
@@ -264,10 +318,20 @@ export default function Opening({ mode, onClose }: { mode: OpeningMode; onClose:
     if (best && best.kind === "normal" && (best.rarity === "UR" || best.rarity === "MYTH")) {
       bursts.current?.rain([colorOf(best), "#fff", "#ffe08a"], 200);
     }
-    gsap.fromTo(".summary-card", { y: 40, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, stagger: 0.03, duration: 0.45, ease: "power3.out" });
+    // Duree totale plafonnee : meme 250 cartes arrivent en moins d'une seconde
+    gsap.fromTo(".summary-card", { y: 40, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, stagger: { amount: 0.8 }, duration: 0.45, ease: "power3.out" });
   }, [phase]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const allCards = packs.flatMap((p) => p.cards);
+  // Resume : la meilleure carte en vedette, les communes repliees
+  const sorted = [...allCards, ...(result?.fusions.map((f) => f.card) ?? [])].sort(byRarity);
+  const hero = sorted[0];
+  const rest = sorted.slice(1);
+  const notCommon = rest.filter((c) => c.kind !== "normal" || c.rarity !== "C");
+  const commons = rest.filter((c) => c.kind === "normal" && c.rarity === "C");
+  const tally = RARITY_ORDER.map((r) => ({ r, n: allCards.filter((c) => c.kind === "normal" && c.rarity === r).length })).filter(
+    (t) => t.n > 0,
+  );
 
   return createPortal(
     <div className="opening" ref={stageRef}>
@@ -285,9 +349,16 @@ export default function Opening({ mode, onClose }: { mode: OpeningMode; onClose:
           </div>
         )}
         {phase !== "summary" && result && (
-          <button className="btn ghost sm" onClick={() => setPhase("summary")}>
-            Passer tout ⏭
-          </button>
+          <div className="opening-controls">
+            {packs.length > 1 && (
+              <button className={`btn ghost sm ${auto ? "is-on" : ""}`} onClick={() => setAuto((a) => !a)} aria-pressed={auto}>
+                {auto ? "Rafale : activée" : "Rafale : désactivée"}
+              </button>
+            )}
+            <button className="btn ghost sm" onClick={() => setPhase("summary")}>
+              Aller au résumé
+            </button>
+          </div>
         )}
       </div>
 
@@ -371,14 +442,50 @@ export default function Opening({ mode, onClose }: { mode: OpeningMode; onClose:
               ))}
             </div>
           )}
-          <div className="summary-grid">
-            {[...allCards, ...result.fusions.map((f) => f.card)].map((c) => (
-              <div key={c.uid} className="summary-card">
-                <Card card={c} width={170} lite />
-                {!ownedBefore.has(c.charId) && <div className="new-badge sm">NOUVEAU</div>}
+          {tally.length > 1 && (
+            <div className="summary-tally">
+              {tally.map((t) => (
+                <span key={t.r} style={{ color: RARITY_META[t.r].color }}>
+                  <b>{t.n}</b> {t.r}
+                </span>
+              ))}
+            </div>
+          )}
+          {hero && (
+            <div className="summary-hero">
+              <div className="summary-card summary-best" style={{ "--tell": colorOf(hero) } as React.CSSProperties}>
+                <Card card={hero} width={sorted.length > 1 ? 250 : 300} />
+                {!ownedBefore.has(hero.charId) && <div className="new-badge">NOUVEAU</div>}
               </div>
-            ))}
-          </div>
+            </div>
+          )}
+          {notCommon.length > 0 && (
+            <div className="summary-grid">
+              {notCommon.map((c) => (
+                <div key={c.uid} className="summary-card">
+                  <Card card={c} width={150} lite />
+                  {!ownedBefore.has(c.charId) && <div className="new-badge sm">NOUVEAU</div>}
+                </div>
+              ))}
+            </div>
+          )}
+          {commons.length > 0 && (
+            <div className="summary-commons">
+              <button className="btn ghost sm" onClick={() => setShowCommons((v) => !v)} aria-expanded={showCommons}>
+                {showCommons ? "Masquer" : "Voir"} les {commons.length} commune{commons.length > 1 ? "s" : ""}
+              </button>
+              {showCommons && (
+                <div className="summary-grid compact">
+                  {commons.map((c) => (
+                    <div key={c.uid} className="summary-card">
+                      <Card card={c} width={110} lite interactive={false} />
+                      {!ownedBefore.has(c.charId) && <div className="new-badge sm">NOUVEAU</div>}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          )}
           <button className="btn gold" onClick={finish}>
             Terminer
           </button>

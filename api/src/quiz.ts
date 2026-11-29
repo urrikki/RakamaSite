@@ -1,5 +1,5 @@
 import { db, tx } from "./db.ts";
-import { randomPopularAnime, quizExtra, type AniAnime, type QuizExtra } from "./anilist.ts";
+import { anilist, randomPopularAnime, quizExtra, type AniAnime, type QuizExtra } from "./anilist.ts";
 import { parisDay } from "./events.ts";
 import { QUIZ_POINTS, QUIZ_TRIES_PER_STAGE } from "./config.ts";
 import { addPoints } from "./points.ts";
@@ -16,6 +16,8 @@ const STAGES = 4;
 export type QuizAnime = AniAnime & { extra?: QuizExtra };
 
 const dayLocks = new Map<string, Promise<QuizAnime>>();
+// Si AniList ne repond pas, on attend 1 min avant de retenter (pas de rafale d'appels)
+let failUntil = 0;
 const extraLocks = new Map<string, Promise<QuizAnime>>();
 
 /** Ajoute (une seule fois) le synopsis long et les noms des persos a l'anime du jour. */
@@ -45,6 +47,7 @@ export async function animeOfDay(day = parisDay()): Promise<QuizAnime> {
   const row = db.prepare("SELECT data FROM quiz_days WHERE day = ?").get(day) as { data: string } | undefined;
   if (row) return withExtra(day, JSON.parse(row.data));
   if (!dayLocks.has(day)) {
+    if (Date.now() < failUntil) throw new GameError("Le quiz du jour se prépare encore. Réessaie dans une minute.", 503);
     dayLocks.set(
       day,
       (async () => {
@@ -59,6 +62,9 @@ export async function animeOfDay(day = parisDay()): Promise<QuizAnime> {
             JSON.stringify(anime),
           );
           return await withExtra(day, anime);
+        } catch (e) {
+          failUntil = Date.now() + 60_000;
+          throw e;
         } finally {
           dayLocks.delete(day);
         }
@@ -195,16 +201,94 @@ export function baseTitle(s: string | null | undefined): string {
     .trim();
 }
 
-function isCorrect(a: AniAnime, guess: { id?: number; titles: string[] }): boolean {
-  if (guess.id && guess.id === a.id) return true;
+function matchesTitles(a: AniAnime, titles: string[]): boolean {
   const targets = new Set(
     [a.title.romaji, a.title.english, a.title.native, ...a.synonyms].map(baseTitle).filter((t) => t.length >= 2),
   );
-  return guess.titles.map(baseTitle).some((g) => g.length >= 2 && targets.has(g));
+  return titles.map(baseTitle).some((g) => g.length >= 2 && targets.has(g));
+}
+
+// Titres d'un anime choisi dans l'autocompletion : relus chez AniList par le serveur,
+// jamais envoyes par le client (sinon on pourrait proposer mille titres d'un coup).
+const titleCache = new Map<number, string[]>();
+async function mediaTitles(id: number): Promise<string[]> {
+  const hit = titleCache.get(id);
+  if (hit) return hit;
+  try {
+    const d = await anilist<{
+      Media: { title: { romaji: string | null; english: string | null; native: string | null }; synonyms: string[] } | null;
+    }>("query($id:Int){Media(id:$id,type:ANIME){title{romaji english native} synonyms}}", { id });
+    const m = d.Media;
+    const titles = m ? ([m.title.romaji, m.title.english, m.title.native, ...m.synonyms].filter(Boolean) as string[]) : [];
+    if (titleCache.size > 500) titleCache.clear();
+    titleCache.set(id, titles);
+    return titles;
+  } catch {
+    return [];
+  }
+}
+
+/** Couverture de l'indice flou, servie par l'API : son URL ne contient plus l'id AniList. */
+export function quizCoverSource(day: string): string | null {
+  const row = db.prepare("SELECT data FROM quiz_days WHERE day = ?").get(day) as { data: string } | undefined;
+  if (!row) return null;
+  const a = JSON.parse(row.data) as QuizAnime;
+  return a.coverImage.large ?? a.coverImage.extraLarge ?? null;
+}
+
+// ── Serie de quiz gagnes (jours consecutifs) et resultat du jour des autres joueurs
+function prevDay(d: string): string {
+  return new Date(Date.parse(d + "T12:00:00Z") - 86_400_000).toISOString().slice(0, 10);
+}
+
+export function quizStreak(userId: string, today = parisDay()): number {
+  const rows = db.prepare("SELECT day, status FROM quiz_progress WHERE user_id = ?").all(userId) as {
+    day: string;
+    status: string;
+  }[];
+  const won = new Set(rows.filter((r) => r.status === "won").map((r) => r.day));
+  if (rows.find((r) => r.day === today)?.status === "lost") return 0;
+  // Quiz du jour pas encore fini : la serie court toujours depuis hier
+  let d = won.has(today) ? today : prevDay(today);
+  let n = 0;
+  while (won.has(d)) {
+    n++;
+    d = prevDay(d);
+  }
+  return n;
+}
+
+export function quizToday(userId: string, day = parisDay()): { status: "none" | Progress["status"]; points: number } {
+  const row = db.prepare("SELECT status, points FROM quiz_progress WHERE user_id = ? AND day = ?").get(userId, day) as
+    | { status: Progress["status"]; points: number }
+    | undefined;
+  return { status: row?.status ?? "none", points: row?.points ?? 0 };
+}
+
+function othersToday(userId: string, day: string, iAmDone: boolean) {
+  const rows = db
+    .prepare(
+      "SELECT u.id, u.display_name AS name, q.status, q.points, q.stage FROM users u " +
+        "LEFT JOIN quiz_progress q ON q.user_id = u.id AND q.day = ? WHERE u.id != ?",
+    )
+    .all(day, userId) as { id: string; name: string; status: Progress["status"] | null; points: number | null; stage: number | null }[];
+  // Le score des autres n'est montre qu'une fois son propre quiz termine (pas d'indice gratuit)
+  return rows.map((r) => ({
+    id: r.id,
+    name: r.name,
+    status: r.status ?? "none",
+    points: iAmDone ? (r.points ?? 0) : null,
+    stage: iAmDone ? r.stage : null,
+    streak: quizStreak(r.id, day),
+  }));
+}
+
+function fullState(userId: string, day: string, a: QuizAnime, p: Progress) {
+  return { day, ...view(a, p, day), streak: quizStreak(userId, day), others: othersToday(userId, day, p.status !== "playing") };
 }
 
 // ── Etat envoye au client : on ne revele que les indices debloques
-function view(a: QuizAnime, p: Progress) {
+function view(a: QuizAnime, p: Progress, day: string) {
   const finished = p.status !== "playing";
   const stage = finished ? STAGES : p.stage;
   const studios = a.studios.nodes.filter((s) => s.isAnimationStudio).map((s) => s.name);
@@ -235,7 +319,7 @@ function view(a: QuizAnime, p: Progress) {
         score: a.averageScore,
       },
       synopsis: stage >= 2 ? cleanSynopsis(a) : null,
-      coverBlurred: stage === 3 && !finished ? a.coverImage.extraLarge ?? a.coverImage.large : null,
+      coverBlurred: stage === 3 && !finished ? `/api/quiz-cover/${day}` : null,
       cover: stage >= 4 ? a.coverImage.extraLarge ?? a.coverImage.large : null,
       firstLetter: stage >= 4 ? (a.title.english ?? a.title.romaji).trim()[0]?.toUpperCase() ?? null : null,
       color: a.coverImage.color,
@@ -258,18 +342,22 @@ function view(a: QuizAnime, p: Progress) {
 export async function quizState(userId: string) {
   const day = parisDay();
   const a = await animeOfDay(day);
-  return { day, ...view(a, getProgress(userId, day)) };
+  return fullState(userId, day, a, getProgress(userId, day));
 }
 
-export async function quizGuess(userId: string, guess: { id?: number; titles: string[]; text: string }) {
+export async function quizGuess(userId: string, guess: { id?: number; text: string }) {
   const day = parisDay();
   const a = await animeOfDay(day);
+  const text = guess.text.trim().slice(0, 120);
+  if (!text) throw new GameError("Réponse vide.");
+  if (getProgress(userId, day).status !== "playing") throw new GameError("Le quiz du jour est déjà terminé.");
+  // Un seul titre tapé, ou l'anime choisi dans la liste (ses titres sont relus chez AniList)
+  let ok = guess.id === a.id;
+  if (!ok) ok = matchesTitles(a, guess.id ? [text, ...(await mediaTitles(guess.id))] : [text]);
   return tx(() => {
     const p = getProgress(userId, day);
     if (p.status !== "playing") throw new GameError("Le quiz du jour est déjà terminé.");
-    if (!guess.text?.trim()) throw new GameError("Réponse vide.");
-    const ok = isCorrect(a, guess);
-    p.guesses.push({ text: guess.text.trim().slice(0, 120), stage: p.stage, ok });
+    p.guesses.push({ text, stage: p.stage, ok });
     if (ok) {
       p.status = "won";
       p.points = QUIZ_POINTS[p.stage - 1];
@@ -279,7 +367,7 @@ export async function quizGuess(userId: string, guess: { id?: number; titles: st
       if (p.wrong >= QUIZ_TRIES_PER_STAGE) advance(p);
     }
     saveProgress(userId, day, p);
-    return { correct: ok, day, ...view(a, p) };
+    return { correct: ok, ...fullState(userId, day, a, p) };
   });
 }
 
@@ -291,7 +379,7 @@ export async function quizSkip(userId: string) {
     if (p.status !== "playing") throw new GameError("Le quiz du jour est déjà terminé.");
     advance(p);
     saveProgress(userId, day, p);
-    return { day, ...view(a, p) };
+    return fullState(userId, day, a, p);
   });
 }
 

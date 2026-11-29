@@ -417,3 +417,15 @@
 .rates-table td.zero {
   color: rgba(240, 234, 224, 0.18);
 }
+
+/* Tuile quiz : etat du jour */
+.quiz-tile.is-todo .tile-title::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-left: 10px;
+  vertical-align: middle;
+  border-radius: 50%;
+  background: var(--accent);
+}

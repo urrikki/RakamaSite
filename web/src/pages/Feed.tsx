@@ -3,19 +3,18 @@ import { api } from "../api";
 import { Card } from "../components/Card";
 import CardModal from "../components/CardModal";
 import { eventName } from "../eventNames";
-import { RARITY_META, type Card as CardT } from "../types";
+import { RARITY_META, RARITY_ORDER, type Card as CardT, type FeedEntryData } from "../types";
 import { PageHead } from "../components/PageHead";
 import "./feed.css";
 
-export interface FeedEntry {
-  id: number;
-  userId: string;
-  userName: string;
-  type: "pull" | "fusion" | "event";
-  at: number;
-  card: CardT;
-  from?: string;
-  count?: number;
+export type FeedEntry = FeedEntryData;
+
+/** Decompte d'une grosse ouverture, du plus rare au plus commun : « 2 UR, 6 SSR, 30 SR » */
+export function tallyText(e: FeedEntry): string {
+  if (!e.tally) return "";
+  return RARITY_ORDER.filter((r) => e.tally?.[r])
+    .map((r) => `${e.tally![r]} ${r}`)
+    .join(", ");
 }
 
 export function useFeed(limit = 60) {
@@ -45,6 +44,7 @@ export function timeAgo(at: number) {
 }
 
 export function feedText(e: FeedEntry) {
+  if (e.type === "bulk") return `a ouvert ${e.count} packs, meilleure carte :`;
   if (e.type === "fusion") return `a fusionné ${e.count}× ${e.from} en`;
   if (e.type === "event") return `a ouvert un pack ${eventName(e.card.eventId)} :`;
   return e.card.origin === "pity" ? "a déclenché le pity :" : e.card.origin === "recycle" ? "a eu dans un pack bonus :" : "a tiré";
@@ -102,6 +102,7 @@ export default function Feed() {
                       </div>
                       <div className="feed-name">{e.card.name}</div>
                       <div className="feed-anime muted">{e.card.anime}</div>
+                      {e.type === "bulk" && <div className="feed-tally">{tallyText(e)}</div>}
                       <div className="feed-meta">
                         <span className="feed-tag">{l.text}</span>
                         {e.card.rank && <span className="mono">#{e.card.rank}</span>}

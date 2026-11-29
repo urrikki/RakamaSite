@@ -34,8 +34,8 @@ export const FUSION_RULES: Partial<Record<Rarity, { count: number; result: Rarit
 
 // ── Economie de points
 export const PACK_COST = 100; // 1 pack normal
-export const POINTS_PER_DAY_PASSIVE = 200; // 2 packs / jour
-export const MS_PER_POINT = Math.round((24 * 3600 * 1000) / POINTS_PER_DAY_PASSIVE); // 432 000 ms
+export const POINTS_PER_DAY_PASSIVE = 300; // 1 pack toutes les 8 h
+export const MS_PER_POINT = Math.round((24 * 3600 * 1000) / POINTS_PER_DAY_PASSIVE); // 288 000 ms
 export const QUIZ_POINTS = [100, 60, 30, 10]; // trouve a l'indice 1, 2, 3, 4
 export const QUIZ_TRIES_PER_STAGE = 3;
 export const GRIND_EVENT_POINTS = 25;
@@ -59,6 +59,7 @@ export const PAGE_BANDS_EVENT = [
   { upTo: 1, from: 31, to: 80 },
 ];
 
-export const CHAR_PAGE_TTL_MS = 7 * 24 * 3600 * 1000;
+// Les rangs suivent AniList : on rafraichit chaque page au plus tard apres 24 h
+export const CHAR_PAGE_TTL_MS = 24 * 3600 * 1000;
 
 export const TIMEZONE = "Europe/Paris";

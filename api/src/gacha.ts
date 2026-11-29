@@ -217,6 +217,14 @@ export interface OpenResult {
 
 const openingLocks = new Set<string>();
 
+// A partir de 10 packs d'un coup, le fil ne garde que les UR/MYTH une par une,
+// plus un resume de l'ouverture (sinon 200 packs noieraient le fil).
+const BULK_FEED_FROM = 10;
+
+function feedFilter(bulk: boolean) {
+  return (c: CardRow) => isFeedWorthy(c) && (!bulk || c.rarity === "UR" || c.rarity === "MYTH");
+}
+
 export async function openPacks(userId: string, count: number): Promise<OpenResult> {
   if (openingLocks.has(userId)) throw new GameError("Une ouverture est déjà en cours.", 409);
   openingLocks.add(userId);
@@ -232,6 +240,8 @@ export async function openPacks(userId: string, count: number): Promise<OpenResu
     const result: OpenResult = { packs: [], fusions: [], recycled: [], pityAfter: 0 };
     let pity = getUser(userId)!.pity;
     let opened = 0;
+    const bulk = count >= BULK_FEED_FROM;
+    const toFeed = feedFilter(bulk);
     try {
       for (let i = 0; i < count; i++) {
         const { cards, pitySlot } = await rollPack(userId, pity);
@@ -240,7 +250,7 @@ export async function openPacks(userId: string, count: number): Promise<OpenResu
         tx(() => {
           for (const c of cards) {
             insertCard(c);
-            if (isFeedWorthy(c)) logActivity(userId, "pull", c);
+            if (toFeed(c)) logActivity(userId, "pull", c);
           }
           db.prepare(
             "UPDATE users SET pity = ?, packs_opened = packs_opened + 1, cards_pulled = cards_pulled + ? WHERE id = ?",
@@ -248,7 +258,7 @@ export async function openPacks(userId: string, count: number): Promise<OpenResu
         });
         opened++;
         result.packs.push({ type: "pack", pity: pitySlot !== null, cards });
-        await resolveRecycleAndFusion(userId, result);
+        await resolveRecycleAndFusion(userId, result, toFeed);
       }
     } catch (e) {
       // Rembourse les packs non ouverts
@@ -257,13 +267,28 @@ export async function openPacks(userId: string, count: number): Promise<OpenResu
       if (opened === 0) throw e;
     }
     result.pityAfter = pity;
+    if (bulk && opened > 0) logBulkOpening(userId, opened, result);
     return result;
   } finally {
     openingLocks.delete(userId);
   }
 }
 
-async function resolveRecycleAndFusion(userId: string, result: OpenResult) {
+const RARITY_POWER: Record<string, number> = { MYTH: 6, UR: 5, SSR: 4, SR: 3, R: 2, C: 1 };
+
+/** Une seule entree de fil pour une grosse ouverture : decompte par rarete + meilleure carte. */
+function logBulkOpening(userId: string, packs: number, result: OpenResult) {
+  const all = result.packs.flatMap((p) => p.cards);
+  if (!all.length) return;
+  const tally: Record<string, number> = {};
+  for (const c of all) tally[c.rarity ?? "C"] = (tally[c.rarity ?? "C"] ?? 0) + 1;
+  const best = [...all].sort(
+    (a, b) => (RARITY_POWER[b.rarity ?? "C"] ?? 0) - (RARITY_POWER[a.rarity ?? "C"] ?? 0) || (a.fav_rank ?? 1e9) - (b.fav_rank ?? 1e9),
+  )[0];
+  logActivity(userId, "bulk", { ...best, obtained_at: Date.now() }, { count: packs, tally });
+}
+
+async function resolveRecycleAndFusion(userId: string, result: OpenResult, toFeed: (c: CardRow) => boolean = isFeedWorthy) {
   // Les packs bonus peuvent eux-memes declencher recyclage / fusion : on boucle (borne)
   for (let guard = 0; guard < 20; guard++) {
     const recycled = tx(() => processRecycling(userId));
@@ -277,7 +302,7 @@ async function resolveRecycleAndFusion(userId: string, result: OpenResult) {
       tx(() => {
         for (const c of cards) {
           insertCard(c);
-          if (isFeedWorthy(c)) logActivity(userId, "pull", c);
+          if (toFeed(c)) logActivity(userId, "pull", c);
         }
         db.prepare("UPDATE users SET cards_pulled = cards_pulled + ? WHERE id = ?").run(cards.length, userId);
       });
@@ -309,7 +334,15 @@ export async function openEventPacks(userId: string, eventId: string, count: num
     const n = Math.min(count, available);
     if (n <= 0) throw new GameError("Aucun pack de cet événement à ouvrir.", 402);
     const picks = await Promise.all(Array.from({ length: n }, () => pickCharacter(PAGE_BANDS_EVENT)));
-    const cards = picks.map((p) => makeCard(userId, p, { kind: "event", event_id: eventId, origin: "event" }));
+    // Chaque pack de la semaine porte son numero (J1 a J7) : la serie se collectionne
+    const before = (
+      db.prepare("SELECT opened FROM event_claims WHERE user_id = ? AND event_id = ?").get(userId, eventId) as
+        | { opened: number }
+        | undefined
+    )?.opened ?? 0;
+    const cards = picks.map((p, i) =>
+      makeCard(userId, p, { kind: "event", event_id: eventId, origin: "event", ev_day: Math.min(7, before + i + 1) }),
+    );
     tx(() => {
       for (const c of cards) {
         insertCard(c);

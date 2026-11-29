@@ -113,3 +113,8 @@
 .luck-item b {
   font-size: 13px;
 }
+.feed-tally {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+}

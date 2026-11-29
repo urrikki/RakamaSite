@@ -1,9 +1,12 @@
-import { useState } from "react";
+import { lazy, Suspense, useState } from "react";
 import { Link } from "react-router-dom";
-import { useStore } from "../store";
+import { useLiveMe, useStore } from "../store";
 import { useEvents } from "../useEvents";
 import { Pack, NORMAL_PACK } from "../components/Pack";
-import Opening, { type OpeningMode } from "../components/Opening";
+import type { OpeningMode } from "../components/Opening";
+import { AnimatedNumber } from "../components/AnimatedNumber";
+import { Recap } from "../components/Recap";
+import { Duel } from "../components/Duel";
 import { eventTheme } from "../eventThemes";
 import { Motif } from "../components/motifs";
 import { RARITY_META } from "../types";
@@ -22,8 +25,12 @@ function fmt(ms: number) {
 
 const RATE_COLS = ["UR", "SSR", "SR", "R", "C"] as const;
 
+// L'ecran d'ouverture (GSAP, WebGL) n'est charge qu'au premier pack ouvert
+const Opening = lazy(() => import("../components/Opening"));
+
 export default function Shop() {
-  const { me, rules } = useStore();
+  const { rules, quizToday } = useStore();
+  const me = useLiveMe();
   const { data: ev } = useEvents();
   const [opening, setOpening] = useState<OpeningMode | null>(null);
   const feed = useFeed(8);
@@ -41,10 +48,11 @@ export default function Shop() {
 
   return (
     <div className="page shop">
+      <Recap eventPacks={ev?.events.reduce((n, e) => n + e.available, 0) ?? 0} />
       <section className="shop-hero">
         <div className="shop-pack-stage">
           <div className="shop-pack-halo" />
-                    <Pack look={NORMAL_PACK} width={270} className="shop-pack" />
+          <Pack look={NORMAL_PACK} width={270} className="shop-pack" />
           <div className="shop-pack-shadow" />
         </div>
 
@@ -53,7 +61,7 @@ export default function Shop() {
             <div className="kicker">Tes points</div>
             <div className="shop-points-value">
               <span className="coin big">✦</span>
-              {me.points.toLocaleString("fr-FR")}
+              <AnimatedNumber value={me.points} />
               <span className="shop-points-packs">
                 soit {canOpen} pack{canOpen > 1 ? "s" : ""}
               </span>
@@ -113,12 +121,7 @@ export default function Shop() {
             onOpen={(n) => setOpening({ kind: "event", eventId: current.id, count: n })}
           />
         )}
-        <Link to="/quiz" className="shop-tile quiz-tile panel">
-          <div className="kicker">Quiz du jour</div>
-          <div className="tile-title">Devine l'anime</div>
-          <p className="muted">Trouve-le dès le 1er indice pour gagner jusqu'à 100 points, soit 1 pack.</p>
-          <span className="tile-link">Jouer au quiz</span>
-        </Link>
+        <QuizTile status={quizToday?.status ?? "none"} points={quizToday?.points ?? 0} streak={quizToday?.streak ?? 0} />
         <div className="shop-tile panel rules-tile">
           <div className="kicker">Mécaniques</div>
           <dl className="rules-list">
@@ -209,8 +212,40 @@ export default function Shop() {
         </section>
       )}
 
-      {opening && <Opening mode={opening} onClose={() => setOpening(null)} />}
+      <Duel />
+
+      {opening && (
+        <Suspense fallback={null}>
+          <Opening mode={opening} onClose={() => setOpening(null)} />
+        </Suspense>
+      )}
     </div>
+  );
+}
+
+function QuizTile({ status, points, streak }: { status: string; points: number; streak: number }) {
+  const done = status === "won" || status === "lost";
+  return (
+    <Link to="/quiz" className={`shop-tile quiz-tile panel ${done ? "is-done" : "is-todo"}`}>
+      <div className="kicker">
+        Quiz du jour
+        {streak > 0 && <span className="quiz-streak">série de {streak} jour{streak > 1 ? "s" : ""}</span>}
+      </div>
+      <div className="tile-title">Devine l'anime</div>
+      {status === "won" ? (
+        <p>
+          Trouvé aujourd'hui : <b className="gold">+{points} points</b>. Nouvel anime demain à minuit.
+        </p>
+      ) : status === "lost" ? (
+        <p className="muted">Raté aujourd'hui. Nouvel anime demain à minuit, ta série repart de zéro.</p>
+      ) : (
+        <p className="muted">
+          {status === "playing" ? "Partie en cours. " : "Pas encore joué. "}
+          Trouve-le dès le 1er indice pour gagner 100 points, soit 1 pack.
+        </p>
+      )}
+      <span className="tile-link">{done ? "Voir la réponse" : status === "playing" ? "Reprendre le quiz" : "Jouer au quiz"}</span>
+    </Link>
   );
 }
 

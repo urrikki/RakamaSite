@@ -255,3 +255,71 @@
 .summary-card {
   position: relative;
 }
+
+/* ── Controles : rafale et resume ── */
+.opening-controls {
+  display: flex;
+  gap: 8px;
+}
+.btn.ghost.is-on {
+  color: var(--accent-ink);
+  background: var(--accent);
+  box-shadow: none;
+}
+
+/* ── Resume : decompte, carte vedette, communes repliees ── */
+.summary-tally {
+  display: flex;
+  gap: 18px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.summary-tally b {
+  font-size: 20px;
+}
+.summary-hero {
+  display: grid;
+  place-items: center;
+  padding: 10px 0 6px;
+}
+.summary-best::before {
+  /* halo de la meilleure carte, a la couleur de sa rarete */
+  content: "";
+  position: absolute;
+  inset: -18% -22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--tell) 55%, transparent), transparent);
+  filter: blur(8px);
+  animation: best-pulse 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes best-pulse {
+  50% {
+    opacity: 0.55;
+    transform: scale(0.94);
+  }
+}
+.summary-commons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.summary-grid.compact {
+  gap: 10px;
+}
+
+/* « NOUVEAU » : petit rebond a l'apparition (scale 0.6 > 1.1 > 1) */
+@keyframes badge-pop {
+  0% {
+    transform: translateX(-50%) scale(0.6);
+    opacity: 0;
+  }
+  60% {
+    transform: translateX(-50%) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+}

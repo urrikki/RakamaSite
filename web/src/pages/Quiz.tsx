@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { api, searchAnime, type AnimeSuggestion } from "../api";
+import { Link } from "react-router-dom";
+import { API_URL, api, searchAnime, type AnimeSuggestion } from "../api";
+import { sfx } from "../sound";
+import type { QuizStatus } from "../types";
 import { useStore } from "../store";
 import { toast } from "../toast";
 import { Bursts, type BurstsHandle } from "../components/Bursts";
@@ -45,13 +48,33 @@ interface QuizState {
     url: string;
     trailer: string | null;
   };
+  streak: number;
+  others: { id: string; name: string; status: QuizStatus; points: number | null; stage: number | null; streak: number }[];
+}
+
+/** Lien externe venu d'AniList : uniquement en https (defense en profondeur) */
+function safeUrl(u: string | null | undefined): string | null {
+  return u && /^https:\/\//.test(u) ? u : null;
+}
+
+/** L'API renvoie certaines images en chemin relatif (/api/...) : on le prefixe */
+function apiImage(u: string | null): string {
+  if (!u) return "";
+  return u.startsWith("/") ? API_URL + u : u;
+}
+
+function otherLine(o: QuizState["others"][number]): string {
+  if (o.status === "won") return o.stage ? `trouvé à l'indice ${o.stage} (+${o.points ?? 0} pts)` : "a trouvé";
+  if (o.status === "lost") return "n'a pas trouvé";
+  if (o.status === "playing") return "partie en cours";
+  return "pas encore joué";
 }
 
 const STAGE_NAMES = ["Infos", "Synopsis", "Image floutée", "Image"];
 const SEASONS: Record<string, string> = { WINTER: "Hiver", SPRING: "Printemps", SUMMER: "Été", FALL: "Automne" };
 
 export default function Quiz() {
-  const { setMe } = useStore();
+  const { setMe, setQuizToday } = useStore();
   const [s, setS] = useState<QuizState | null>(null);
   const [err, setErr] = useState("");
   const [text, setText] = useState("");
@@ -100,22 +123,24 @@ export default function Quiz() {
     if (!s || s.status !== "playing" || busy || !text.trim()) return;
     setBusy(true);
     try {
-      const body = picked
-        ? { id: picked.id, titles: [picked.title.romaji, picked.title.english ?? "", ...picked.synonyms], text: titleOf(picked) }
-        : { titles: [text], text };
+      // Le serveur relit lui-meme les titres de l'anime choisi : on n'envoie que son id et le texte
+      const body = picked ? { id: picked.id, text: titleOf(picked) } : { text };
       const r = await api<QuizState & { correct: boolean; user: Parameters<typeof setMe>[0] }>("/game/quiz/guess", { body });
       setS(r);
       setMe(r.user);
+      setQuizToday({ status: r.status, points: r.points, streak: r.streak });
       setText("");
       setPicked(null);
       setSugg([]);
       if (r.correct) {
+        sfx.coin();
         const rect = inputRef.current?.getBoundingClientRect();
         bursts.current?.burst(rect ? rect.left + rect.width / 2 : innerWidth / 2, rect?.top ?? innerHeight / 2, ["#ffd36b", "#3ee08f", "#fff"], 220, 1.3);
         bursts.current?.rain(["#ffd36b", "#8b5cff", "#ff4fa3", "#3ee08f"], 160);
       } else {
+        sfx.wrong();
         setShake(true);
-        setTimeout(() => setShake(false), 500);
+        setTimeout(() => setShake(false), 350);
       }
     } catch (e) {
       toast((e as Error).message, true);
@@ -128,7 +153,9 @@ export default function Quiz() {
     if (!s || busy) return;
     setBusy(true);
     try {
-      setS(await api<QuizState>("/game/quiz/skip", { body: {} }));
+      const r = await api<QuizState>("/game/quiz/skip", { body: {} });
+      setS(r);
+      setQuizToday({ status: r.status, points: r.points, streak: r.streak });
     } catch (e) {
       toast((e as Error).message, true);
     } finally {
@@ -153,7 +180,12 @@ export default function Quiz() {
   return (
     <div className="page quiz" style={{ "--qa": accent } as React.CSSProperties}>
       <PageHead
-        kicker={`Quiz du ${new Date(s.day + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}`}
+        kicker={
+          <>
+            Quiz du {new Date(s.day + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}
+            {s.streak > 0 && <span className="quiz-streak">série de {s.streak} jour{s.streak > 1 ? "s" : ""}</span>}
+          </>
+        }
         title="Devine l'anime"
         jp="クイズ"
       >
@@ -180,15 +212,33 @@ export default function Quiz() {
               {s.answer.native && ` · ${s.answer.native}`}
             </div>
             <div className="qr-links">
-              <a className="btn sm" href={s.answer.url} target="_blank" rel="noreferrer">
-                AniList ↗
-              </a>
-              {s.answer.trailer && (
-                <a className="btn ghost sm" href={s.answer.trailer} target="_blank" rel="noreferrer">
+              <Link className="btn sm" to="/">
+                Ouvrir des packs
+              </Link>
+              <Link className="btn ghost sm" to="/fil">
+                Voir le fil
+              </Link>
+              {safeUrl(s.answer.url) && (
+                <a className="btn ghost sm" href={safeUrl(s.answer.url)!} target="_blank" rel="noreferrer">
+                  AniList ↗
+                </a>
+              )}
+              {safeUrl(s.answer.trailer) && (
+                <a className="btn ghost sm" href={safeUrl(s.answer.trailer)!} target="_blank" rel="noreferrer">
                   Bande-annonce ↗
                 </a>
               )}
             </div>
+            {s.others.length > 0 && (
+              <ul className="qr-others">
+                {s.others.map((o) => (
+                  <li key={o.id}>
+                    <b>{o.name}</b> {otherLine(o)}
+                    {o.streak > 1 && <span className="muted">, série de {o.streak} jours</span>}
+                  </li>
+                ))}
+              </ul>
+            )}
             <p className="muted small">Nouveau quiz demain à minuit.</p>
           </div>
         </section>
@@ -266,7 +316,7 @@ export default function Quiz() {
             </div>
             {stage >= 3 ? (
               <div className="cover-wrap">
-                <img src={s.hints.cover ?? s.hints.coverBlurred ?? ""} alt="" className={stage >= 4 ? "clear" : "blur"} draggable={false} />
+                <img src={apiImage(s.hints.cover ?? s.hints.coverBlurred)} alt="" className={stage >= 4 ? "clear" : "blur"} draggable={false} />
               </div>
             ) : (
               <Locked />

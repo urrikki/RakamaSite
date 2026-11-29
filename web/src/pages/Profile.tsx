@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { api } from "../api";
+import { api, setToken } from "../api";
 import { useStore } from "../store";
 import { toast } from "../toast";
 import { Card } from "../components/Card";
@@ -26,7 +26,8 @@ function ago(ts: number) {
 
 export default function Profile() {
   const { playerId } = useParams();
-  const { me, cards: myCards, setMe, logout } = useStore();
+  const { me, cards: myCards, setMe, logout, rules } = useStore();
+  const pwMin = rules?.passwordMin ?? 8;
   const isMine = !playerId || playerId === me?.id;
   const [other, setOther] = useState<{ name: string; showcase: string[]; packsOpened: number; cards: CardT[] } | null>(null);
   const [players, setPlayers] = useState<{ id: string; name: string }[]>([]);
@@ -34,6 +35,7 @@ export default function Profile() {
   const [editName, setEditName] = useState(false);
   const [name, setName] = useState(me?.name ?? "");
   const [pw, setPw] = useState("");
+  const [currentPw, setCurrentPw] = useState("");
 
   useEffect(() => {
     api<{ id: string; name: string }[]>("/game/players").then(setPlayers).catch(() => {});
@@ -86,9 +88,12 @@ export default function Profile() {
   };
   const savePw = async () => {
     try {
-      await api("/me", { method: "PATCH", body: { password: pw } });
+      // Changer de mot de passe deconnecte les autres sessions : le serveur renvoie un nouveau jeton pour celle-ci
+      const r = await api<{ token?: string }>("/me", { method: "PATCH", body: { password: pw, currentPassword: currentPw } });
+      if (r.token) setToken(r.token);
       setPw("");
-      toast("Mot de passe changé");
+      setCurrentPw("");
+      toast("Mot de passe changé. Les autres appareils sont déconnectés.");
     } catch (e) {
       toast((e as Error).message, true);
     }
@@ -257,11 +262,26 @@ export default function Profile() {
             className="pf-row"
             onSubmit={(e) => {
               e.preventDefault();
-              if (pw.length >= 4) savePw();
+              if (pw.length >= pwMin && currentPw) savePw();
             }}
           >
-            <input className="input" type="password" placeholder="Nouveau mot de passe" value={pw} onChange={(e) => setPw(e.target.value)} />
-            <button className="btn ghost" disabled={pw.length < 4}>
+            <input
+              className="input"
+              type="password"
+              autoComplete="current-password"
+              placeholder="Mot de passe actuel"
+              value={currentPw}
+              onChange={(e) => setCurrentPw(e.target.value)}
+            />
+            <input
+              className="input"
+              type="password"
+              autoComplete="new-password"
+              placeholder={`Nouveau (${pwMin} caractères min.)`}
+              value={pw}
+              onChange={(e) => setPw(e.target.value)}
+            />
+            <button className="btn ghost" disabled={pw.length < pwMin || !currentPw}>
               Changer le mot de passe
             </button>
             <div style={{ flex: 1 }} />

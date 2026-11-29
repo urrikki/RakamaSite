@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useStore } from "../store";
 import { useEvents } from "../useEvents";
@@ -6,9 +6,12 @@ import { eventTheme } from "../eventThemes";
 import { Motif } from "../components/motifs";
 import { Card } from "../components/Card";
 import CardModal from "../components/CardModal";
-import Opening, { type OpeningMode } from "../components/Opening";
+import type { OpeningMode } from "../components/Opening";
 import type { Card as CardT } from "../types";
 import "./events.css";
+
+// L'ecran d'ouverture n'est charge qu'au premier pack ouvert
+const Opening = lazy(() => import("../components/Opening"));
 
 function fmtDay(d: string) {
   return new Date(d + "T12:00:00").toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
@@ -33,6 +36,13 @@ export default function Events() {
   const sel = data.events.find((e) => e.id === (selected ?? data.current)) ?? current;
   const selCards = sel ? byEvent.get(sel.id) ?? [] : [];
   const t = sel ? eventTheme(sel.id) : null;
+  // Serie J1-J7 : la premiere carte de chaque jour ; les autres (doublons, anciennes cartes sans jour) a part
+  const series: (CardT | null)[] = Array.from({ length: 7 }, (_, i) => selCards.find((c) => c.evDay === i + 1) ?? null);
+  // Cartes ouvertes avant la numerotation des jours : elles occupent les premiers jours libres
+  const opened = sel ? sel.unlocked - sel.available : 0;
+  const undated = selCards.filter((c) => !c.evDay);
+  for (let i = 0; i < Math.min(7, opened) && undated.length; i++) if (!series[i]) series[i] = undated.shift()!;
+  const extras = selCards.filter((c) => !series.includes(c));
   const modalIdx = open ? selCards.findIndex((c) => c.uid === open) : -1;
 
   // Apercu : une carte de l'event si on en a une, sinon une carte d'exemple
@@ -42,7 +52,7 @@ export default function Events() {
         charId: 0,
         name: "???",
         anime: "Carte événement",
-        image: "https://s4.anilist.co/file/anilistcdn/character/large/default.jpg",
+        image: cards.find((c) => c.kind === "normal")?.image ?? "https://s4.anilist.co/file/anilistcdn/character/large/default.jpg",
         kind: "event",
         rarity: null,
         rank: null,
@@ -65,7 +75,8 @@ export default function Events() {
           </div>
           <div className="ev-hero-text">
             <div className="tile-kicker">
-              {sel.id === data.current ? "Événement en cours" : sel.unlocked >= 7 ? "Événement passé" : sel.unlocked > 0 ? "En cours" : "À venir"} · {fmtDay(sel.start)} → {fmtDay(sel.end)}
+              {sel.id === data.current ? "Cette semaine" : sel.unlocked >= 7 ? "Semaine passée" : sel.unlocked > 0 ? "En cours" : "À venir"}, du{" "}
+              {fmtDay(sel.start)} au {fmtDay(sel.end)}
             </div>
             <h1 className="ev-title">{sel.name}</h1>
             <p className="ev-blurb">{sel.blurb}</p>
@@ -102,26 +113,52 @@ export default function Events() {
         </section>
       )}
 
-      {sel && selCards.length > 0 && (
-        <section className="ev-owned">
-          <h3 className="section-title">
-            Tes cartes {sel.name} <span className="muted mono">({selCards.length})</span>
-          </h3>
-          <div className="ev-owned-row">
-            {selCards.map((c) => (
-              <Card key={c.uid} card={c} width={170} lite onClick={() => setOpen(c.uid)} />
-            ))}
+      {sel && (
+        <section className="ev-series">
+          <div className="ev-series-head">
+            <h3 className="section-title">Ta série de la semaine</h3>
+            <span className="muted">
+              {series.filter(Boolean).length}/7 jours, un pack par jour : chaque carte porte le numéro de son jour
+            </span>
           </div>
+          <div className="ev-series-row">
+            {series.map((c, i) => {
+              const day = i + 1;
+              if (c)
+                return (
+                  <div key={c.uid} className="ev-slot has-card">
+                    <Card card={c} width={150} lite onClick={() => setOpen(c.uid)} />
+                    <span className="ev-slot-day">J{day}</span>
+                  </div>
+                );
+              const ready = day > opened && day <= sel.unlocked;
+              return (
+                <div key={day} className={`ev-slot ${ready ? "ready" : ""}`}>
+                  <div className="ev-ghost">
+                    <b>J{day}</b>
+                    <span>{day <= opened ? "déjà ouvert" : ready ? "à ouvrir" : day === sel.unlocked + 1 ? "demain" : "bientôt"}</span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          {extras.length > 0 && (
+            <div className="ev-owned-row">
+              {extras.map((c) => (
+                <Card key={c.uid} card={c} width={130} lite onClick={() => setOpen(c.uid)} />
+              ))}
+            </div>
+          )}
         </section>
       )}
 
       <section className="ev-calendar">
-        <h3 className="section-title">
-          Calendrier · 52 semaines{" "}
-          <Link to="/styles" className="muted" style={{ fontSize: 14, fontFamily: "Sora" }}>
-            · voir toutes les bordures →
+        <div className="ev-series-head">
+          <h3 className="section-title">Calendrier de l'année</h3>
+          <Link to="/styles" className="pf-inline-link">
+            Voir tous les skins
           </Link>
-        </h3>
+        </div>
         <div className="ev-grid">
           {data.events.map((e) => {
             const th = eventTheme(e.id);
@@ -148,7 +185,11 @@ export default function Events() {
         </div>
       </section>
 
-      {opening && <Opening mode={opening} onClose={() => setOpening(null)} />}
+      {opening && (
+        <Suspense fallback={null}>
+          <Opening mode={opening} onClose={() => setOpening(null)} />
+        </Suspense>
+      )}
       {open && modalIdx >= 0 && (
         <CardModal
           card={selCards[modalIdx]}

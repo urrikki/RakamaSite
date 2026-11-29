@@ -67,30 +67,43 @@ query ($page: Int) {
 }`;
 
 const inflight = new Map<number, Promise<AniChar[]>>();
+// Pages deja lues, gardees en memoire : un tirage ne relit pas SQLite ni ne re-parse le JSON
+const memo = new Map<number, { at: number; chars: AniChar[] }>();
 
 export async function getCharPage(page: number): Promise<AniChar[]> {
-  const row = db.prepare("SELECT fetched_at, data FROM char_pages WHERE page = ?").get(page) as
-    | { fetched_at: number; data: string }
-    | undefined;
-  const fresh = row && Date.now() - row.fetched_at < CHAR_PAGE_TTL_MS;
-  if (row && fresh) return JSON.parse(row.data);
+  let entry = memo.get(page);
+  if (!entry) {
+    const row = db.prepare("SELECT fetched_at, data FROM char_pages WHERE page = ?").get(page) as
+      | { fetched_at: number; data: string }
+      | undefined;
+    if (row) {
+      entry = { at: row.fetched_at, chars: JSON.parse(row.data) as AniChar[] };
+      memo.set(page, entry);
+    }
+  }
+  if (!entry) return refreshCharPage(page);
+  // Page perimee : on la sert tout de suite et on la rafraichit en fond,
+  // pour qu'une ouverture de packs n'attende jamais la file AniList.
+  if (Date.now() - entry.at >= CHAR_PAGE_TTL_MS) refreshCharPage(page).catch(() => {});
+  return entry.chars;
+}
 
+function refreshCharPage(page: number): Promise<AniChar[]> {
   if (!inflight.has(page)) {
     const p = (async () => {
       try {
         const data = await anilist<{ Page: { characters: AniChar[] } }>(PAGE_QUERY, { page });
         const chars = data.Page.characters ?? [];
         if (chars.length) {
-          db.prepare("INSERT OR REPLACE INTO char_pages (page, fetched_at, data) VALUES (?, ?, ?)").run(
-            page,
-            Date.now(),
-            JSON.stringify(chars),
-          );
+          const at = Date.now();
+          db.prepare("INSERT OR REPLACE INTO char_pages (page, fetched_at, data) VALUES (?, ?, ?)").run(page, at, JSON.stringify(chars));
+          memo.set(page, { at, chars });
         }
         return chars;
       } catch (e) {
         // AniList indisponible : on se rabat sur le cache perime s'il existe
-        if (row) return JSON.parse(row.data) as AniChar[];
+        const old = memo.get(page);
+        if (old) return old.chars;
         throw e;
       } finally {
         inflight.delete(page);

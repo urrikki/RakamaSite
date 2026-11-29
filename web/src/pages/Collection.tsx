@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { api } from "../api";
 import { useStore } from "../store";
@@ -8,7 +8,7 @@ import { RARITY_META, rarityRank, type Card as CardT } from "../types";
 import { PageHead } from "../components/PageHead";
 import "./collection.css";
 
-type Filter = "all" | "MYTH" | "UR" | "SSR" | "SR" | "R" | "C" | "event" | "legacy" | "fav";
+type Filter = "all" | "MYTH" | "UR" | "SSR" | "SR" | "R" | "C" | "event" | "legacy" | "fav" | "fuse";
 type Sort = "rarity" | "rank" | "recent" | "name" | "anime";
 
 const FILTERS: { id: Filter; label: string; color?: string }[] = [
@@ -22,10 +22,19 @@ const FILTERS: { id: Filter; label: string; color?: string }[] = [
   { id: "event", label: "Événements", color: "#ff7ad9" },
   { id: "legacy", label: "Archives", color: "#c9b89a" },
   { id: "fav", label: "★ Favoris", color: "#ffd36b" },
+  { id: "fuse", label: "Presque fusion", color: RARITY_META.UR.color },
 ];
 
-function matches(c: CardT, f: Filter) {
+/** Nombre d'exemplaires SSR de chaque perso (3 SSR identiques fusionnent en UR) */
+function ssrCopies(cards: CardT[]): Map<number, number> {
+  const m = new Map<number, number>();
+  for (const c of cards) if (c.kind === "normal" && c.rarity === "SSR") m.set(c.charId, (m.get(c.charId) ?? 0) + 1);
+  return m;
+}
+
+function matches(c: CardT, f: Filter, copies: Map<number, number>) {
   if (f === "all") return true;
+  if (f === "fuse") return c.kind === "normal" && c.rarity === "SSR" && (copies.get(c.charId) ?? 0) >= 2;
   if (f === "event") return c.kind === "event";
   if (f === "legacy") return c.kind === "legacy";
   if (f === "fav") return c.favorite;
@@ -53,13 +62,19 @@ export default function Collection() {
   const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("rarity");
   const [q, setQ] = useState("");
+  // La recherche filtre en differe : la saisie reste fluide meme avec 1 000 cartes
+  const deferredQ = useDeferredValue(q);
   const [open, setOpen] = useState<string | null>(null);
 
-  const counts = useMemo(() => Object.fromEntries(FILTERS.map((f) => [f.id, cards.filter((c) => matches(c, f.id)).length])), [cards]);
+  const copies = useMemo(() => ssrCopies(cards), [cards]);
+  const counts = useMemo(
+    () => Object.fromEntries(FILTERS.map((f) => [f.id, cards.filter((c) => matches(c, f.id, copies)).length])),
+    [cards, copies],
+  );
 
   const list = useMemo(() => {
-    const needle = q.trim().toLowerCase();
-    const l = cards.filter((c) => matches(c, filter) && (!needle || c.name.toLowerCase().includes(needle) || c.anime.toLowerCase().includes(needle)));
+    const needle = deferredQ.trim().toLowerCase();
+    const l = cards.filter((c) => matches(c, filter, copies) && (!needle || c.name.toLowerCase().includes(needle) || c.anime.toLowerCase().includes(needle)));
     const byRank = (a: CardT, b: CardT) => (a.rank ?? 99999) - (b.rank ?? 99999);
     switch (sort) {
       case "rarity":
@@ -73,7 +88,7 @@ export default function Collection() {
       case "anime":
         return l.sort((a, b) => a.anime.localeCompare(b.anime) || a.name.localeCompare(b.name));
     }
-  }, [cards, filter, sort, q]);
+  }, [cards, filter, sort, deferredQ, copies]);
 
   const uniqueChars = useMemo(() => new Set(cards.map((c) => c.charId)).size, [cards]);
   const idx = open ? list.findIndex((c) => c.uid === open) : -1;
@@ -124,13 +139,28 @@ export default function Collection() {
       {list.length === 0 ? (
         <div className="col-empty muted">Aucune carte ici.</div>
       ) : (
-        <div className="col-grid">
-          {list.map((c) => (
-            <div key={c.uid} className="col-cell">
-              <Card card={c} width={196} lite onClick={() => setOpen(c.uid)} />
-              {c.favorite && <span className="col-fav">★</span>}
-            </div>
-          ))}
+        <div
+          className="col-grid"
+          onClick={(e) => {
+            // Un seul gestionnaire pour toute la grille : les cartes memoisees ne se re-rendent pas
+            const cell = (e.target as HTMLElement).closest<HTMLElement>("[data-uid]");
+            if (cell?.dataset.uid) setOpen(cell.dataset.uid);
+          }}
+        >
+          {list.map((c, i) => {
+            const n = c.kind === "normal" && c.rarity === "SSR" ? (copies.get(c.charId) ?? 0) : 0;
+            return (
+              <div key={c.uid} className={`col-cell ${i < 30 ? "anim" : ""}`} data-uid={c.uid}>
+                <Card card={c} width={196} lite />
+                {c.favorite && <span className="col-fav">★</span>}
+                {n >= 2 && (
+                  <span className="col-fuse" title={`${n} exemplaires sur 3 : le 3e fusionne en UR`}>
+                    {n}/3
+                  </span>
+                )}
+              </div>
+            );
+          })}
         </div>
       )}
 

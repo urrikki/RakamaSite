@@ -6,6 +6,7 @@ import { toast } from "../toast";
 import { Card } from "./Card";
 import { eventName } from "../eventNames";
 import { RARITY_META, type Card as CardT } from "../types";
+import { sfx } from "../sound";
 import "./modal.css";
 
 const ORIGIN: Record<string, string> = {
@@ -32,7 +33,7 @@ export default function CardModal({
   onNext?: () => void;
   position?: string;
 }) {
-  const { me, setCards, setMe, rules } = useStore();
+  const { me, cards: myCards, setCards, setMe, rules } = useStore();
   const [flipped, setFlipped] = useState(false);
   const [confirmGrind, setConfirmGrind] = useState(false);
   const inShowcase = me?.showcase.includes(card.uid) ?? false;
@@ -58,6 +59,7 @@ export default function CardModal({
 
   const toggleFav = async () => {
     const on = !card.favorite;
+    if (on) sfx.pop();
     setCards((cs) => cs.map((c) => (c.uid === card.uid ? { ...c, favorite: on } : c)));
     try {
       await api(`/game/cards/${card.uid}/favorite`, { body: { on } });
@@ -74,6 +76,7 @@ export default function CardModal({
     try {
       const r = await api<{ user: typeof me }>("/me", { method: "PATCH", body: { showcase: next } });
       setMe(r.user);
+      if (!inShowcase) sfx.pop();
       toast(inShowcase ? "Retirée du top 4" : "Ajoutée au top 4");
     } catch (e) {
       toast((e as Error).message, true);
@@ -86,6 +89,7 @@ export default function CardModal({
       const r = await api<{ gained: number; user: NonNullable<typeof me> }>("/game/cards/grind", { body: { uids: [card.uid] } });
       setMe(r.user);
       setCards((cs) => cs.filter((c) => c.uid !== card.uid));
+      sfx.coin();
       toast(`Carte broyée : +${r.gained} points`);
       if (onNext) onNext();
       else if (onPrev) onPrev();
@@ -98,6 +102,11 @@ export default function CardModal({
   const rarity = card.kind === "normal" && card.rarity ? RARITY_META[card.rarity] : null;
   const kindLabel = card.kind === "event" ? "Carte événement" : card.kind === "legacy" ? "Carte Archives" : rarity?.label;
   const accent = card.kind === "event" ? "#ff7ad9" : card.kind === "legacy" ? "#c9b89a" : rarity?.color;
+  // Fusion : 3 SSR du meme perso donnent une UR. On montre ou on en est.
+  const ssrCopies =
+    !readOnly && card.kind === "normal" && card.rarity === "SSR"
+      ? myCards.filter((c) => c.kind === "normal" && c.rarity === "SSR" && c.charId === card.charId).length
+      : 0;
 
   return createPortal(
     <div className="modal" onClick={onClose}>
@@ -136,7 +145,24 @@ export default function CardModal({
             {card.kind === "event" && (
               <div>
                 <dt>Événement</dt>
-                <dd>{eventName(card.eventId)}</dd>
+                <dd>
+                  {eventName(card.eventId)}
+                  {card.evDay ? <small>pack n° {card.evDay} sur 7 de la semaine</small> : null}
+                </dd>
+              </div>
+            )}
+            {ssrCopies > 0 && (
+              <div className="wide">
+                <dt>Fusion</dt>
+                <dd>
+                  {ssrCopies}/3 exemplaires SSR de ce perso
+                  <small>
+                    {ssrCopies >= 2 ? "Encore une SSR de ce perso et elles fusionnent en UR." : "3 SSR identiques fusionnent en UR."}
+                  </small>
+                  <span className="fuse-bar">
+                    <i style={{ width: `${Math.min(100, (ssrCopies / 3) * 100)}%` }} />
+                  </span>
+                </dd>
               </div>
             )}
             {card.kind === "legacy" && (

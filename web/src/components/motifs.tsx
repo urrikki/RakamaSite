@@ -11,6 +11,53 @@ const r = (n: number, child: ReactElement) =>
   ));
 
 export const MOTIFS: Record<string, ReactElement> = {
+  // ── Icones des semaines a concept (packs, tuiles)
+  camera: <path fillRule="evenodd" d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zm8 3a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" />,
+  film: <path fillRule="evenodd" d="M5 3h14v18H5zM6.5 5v2h2V5zm0 4v2h2V9zm0 4v2h2v-2zm0 4v2h2v-2zM15.5 5v2h2V5zm0 4v2h2V9zm0 4v2h2v-2zm0 4v2h2v-2z" />,
+  ticket: <path d="M2 6h20v4a2 2 0 0 0 0 4v4H2v-4a2 2 0 0 0 0-4z" />,
+  gamepad: (
+    <path
+      fillRule="evenodd"
+      d="M7 8h10a5 5 0 0 1 4.8 6.4l-.9 3a2.3 2.3 0 0 1-4 .6L15 16H9l-1.9 2a2.3 2.3 0 0 1-4-.6l-.9-3A5 5 0 0 1 7 8zm0 3v1.5H5.5V14H7v1.5h1.5V14H10v-1.5H8.5V11zm9 .5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm2.5 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"
+    />
+  ),
+  wave: <path d="M2 14c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3v6H2zm0-5c2.5 0 2.5-3 5-3s2.5 3 5 3 2.5-3 5-3 2.5 3 5 3v1.5c-2.5 0-2.5-3-5-3s-2.5 3-5 3-2.5-3-5-3-2.5 3-5 3z" />,
+  bolt: <path d="M13 2 4 14h6l-1 8 9-12h-6z" />,
+  compass: <path fillRule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm4 6-2.5 5.5L8 16l2.5-5.5z" />,
+  brush: <path d="M20.7 3.3a1 1 0 0 0-1.4 0L10 12.6l1.4 1.4 9.3-9.3a1 1 0 0 0 0-1.4zM8.5 14.2c-2 0-3.5 1.6-3.5 3.6 0 1-.6 2-2 2.2 1 1 2.3 1.5 3.6 1.5a4 4 0 0 0 4-4z" />,
+  stamp: <path fillRule="evenodd" d="M4 3h16v18H4zm3 3v12h10V6z" />,
+  eye: <path fillRule="evenodd" d="M12 5C6 5 2 12 2 12s4 7 10 7 10-7 10-7-4-7-10-7zm0 3.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z" />,
+  paper: <path fillRule="evenodd" d="M3 4h15v15a2 2 0 0 0 2 2H5a2 2 0 0 1-2-2zm3 3v4h6V7zm0 6v1.5h9V13zm0 3v1.5h9V16zM19 8h2v11a1 1 0 0 1-2 0z" />,
+  window: <path fillRule="evenodd" d="M2 4h20v16H2zm2 4v10h16V8z" />,
+  disc: <path fillRule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 7a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm0 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z" />,
+  pencil: <path d="M3 17.3V21h3.7L18 9.7 14.3 6zM20.7 7a1 1 0 0 0 0-1.4l-2.3-2.3a1 1 0 0 0-1.4 0L15.2 5 19 8.8z" />,
+  sun: (
+    <g>
+      {r(8, <rect x="11" y="1" width="2" height="4" rx="1" />)}
+      <circle cx="12" cy="12" r="5" />
+    </g>
+  ),
+  plane: <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" />,
+  spade: <path d="M12 2C9 6 4 9 4 13a4 4 0 0 0 7 2.6V18l-2 4h6l-2-4v-2.4A4 4 0 0 0 20 13c0-4-5-7-8-11z" />,
+  bone: <path d="M7.5 4a2.5 2.5 0 0 0-2.4 3.2A2.5 2.5 0 1 0 7.3 11L13 16.7a2.5 2.5 0 1 0 3.8 2.2 2.5 2.5 0 1 0 2.1-4.6A2.5 2.5 0 1 0 16.6 11L11 5.3A2.5 2.5 0 0 0 7.5 4z" />,
+  spray: <path fillRule="evenodd" d="M8 8h6v13H8zm1-5h4v4H9zm6 0h1.5v1.5H15zm2.5 1.5H19V6h-1.5zM15 6.5h1.5V8H15zm3 1H19.5V9H18z" />,
+  sword: <path d="M20 2l-9 9-2-1-1 1 2 2-5 5-1-1-2 2 2 2 2-2-1-1 5-5 2 2 1-1-1-2 9-9z" />,
+  tape: <path fillRule="evenodd" d="M2 5h20v14H2zm5 4a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM6 17l2-2h8l2 2z" />,
+  train: (
+    <path
+      fillRule="evenodd"
+      d="M6 3h12a2 2 0 0 1 2 2v10a3 3 0 0 1-2.4 3l1.9 3h-2.2l-1.8-3H8.5l-1.8 3H4.5l1.9-3A3 3 0 0 1 4 15V5a2 2 0 0 1 2-2zm0 3v5h12V6zm1.5 7.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4zm9 0a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"
+    />
+  ),
+  book: <path d="M4 5a3 3 0 0 1 3-3h13v16H7a1 1 0 0 0 0 2h13v2H7a3 3 0 0 1-3-3z" />,
+  coin: <path fillRule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 4a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" />,
+  anchor: (
+    <path
+      fillRule="evenodd"
+      d="M12 2a3 3 0 0 0-1 5.8V10H7v2h4v7.9A7 7 0 0 1 5.1 14H7l-3-4-3 4h2.1A9 9 0 0 0 21 14h2.1l-3-4-3 4H19a7 7 0 0 1-6 5.9V12h4v-2h-4V7.8A3 3 0 0 0 12 2zm0 2a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"
+    />
+  ),
+  crane: <path d="M2 13l7-1 3-8 2 6 8-3-5 7 2 4-6-2-4 4 1-5z" />,
   leaf: <path d="M20 3C9.5 3.5 4 9.5 4 17c0 1.3.3 2.6.8 3.6C12.3 20 19.6 14.6 20 3zM5.5 19.5c3-4.5 6.5-8 11-11" stroke="rgba(0,0,0,.35)" strokeWidth="1" />,
   maple: <path d="M12 2l1.6 4.2 3-1.6-.8 4.6 4-1-2.2 3.6 3 1.4-4.4 2 .8 2.8-4.2-1.2V22h-1.6v-5.2L7 18l.8-2.8-4.4-2 3-1.4-2.2-3.6 4 1-.8-4.6 3 1.6z" />,
   star: <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z" />,

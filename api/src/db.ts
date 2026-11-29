@@ -85,6 +85,20 @@ CREATE TABLE IF NOT EXISTS quiz_progress (
 );
 `);
 
+// ── Migrations legeres : colonnes ajoutees apres la creation des tables
+function addColumn(table: string, column: string, definition: string) {
+  const cols = db.prepare(`PRAGMA table_info(${table})`).all() as { name: string }[];
+  if (!cols.some((c) => c.name === column)) db.exec(`ALTER TABLE ${table} ADD COLUMN ${column} ${definition}`);
+}
+// Incremente a chaque changement de mot de passe : invalide les anciens jetons
+addColumn("users", "token_version", "INTEGER NOT NULL DEFAULT 0");
+// Debut de la visite precedente (recapitulatif « depuis ta derniere visite »)
+addColumn("users", "last_seen", "INTEGER");
+// Cartes evenement : numero du pack dans la semaine (1 a 7), pour la serie J1-J7
+addColumn("cards", "ev_day", "INTEGER");
+db.exec("CREATE INDEX IF NOT EXISTS cards_user_kind ON cards(user_id, kind, rarity)");
+db.exec("CREATE INDEX IF NOT EXISTS quiz_progress_day ON quiz_progress(day)");
+
 export interface UserRow {
   id: string;
   discord_id: string | null;
@@ -97,6 +111,8 @@ export interface UserRow {
   cards_pulled: number;
   showcase: string;
   created_at: number;
+  token_version: number;
+  last_seen: number | null;
 }
 
 export interface CardRow {
@@ -115,6 +131,7 @@ export interface CardRow {
   obtained_at: number | null;
   favorite: number;
   legacy_rarity: string | null;
+  ev_day?: number | null;
 }
 
 export function tx<T>(fn: () => T): T {
@@ -143,13 +160,13 @@ export function getCards(userId: string): CardRow[] {
 
 const insertCardStmt = db.prepare(`
   INSERT INTO cards (uid, user_id, char_id, name, anime, image_url, kind, rarity, fav_rank, rank_source,
-                     event_id, origin, obtained_at, favorite, legacy_rarity)
+                     event_id, origin, obtained_at, favorite, legacy_rarity, ev_day)
   VALUES (:uid, :user_id, :char_id, :name, :anime, :image_url, :kind, :rarity, :fav_rank, :rank_source,
-          :event_id, :origin, :obtained_at, :favorite, :legacy_rarity)
+          :event_id, :origin, :obtained_at, :favorite, :legacy_rarity, :ev_day)
 `);
 
 export function insertCard(c: CardRow) {
-  insertCardStmt.run({ ...c } as never);
+  insertCardStmt.run({ ev_day: null, ...c } as never);
 }
 
 export function deleteCards(uids: string[]) {
@@ -161,7 +178,7 @@ export function deleteCards(uids: string[]) {
 export const FEED_RARITIES = new Set(["SSR", "UR", "MYTH"]);
 export const FEED_EVENT_MAX_RANK = 500;
 
-export function logActivity(userId: string, type: "pull" | "fusion" | "event", card: CardRow, extra: Record<string, unknown> = {}) {
+export function logActivity(userId: string, type: "pull" | "fusion" | "event" | "bulk", card: CardRow, extra: Record<string, unknown> = {}) {
   db.prepare("INSERT INTO activity (user_id, type, data, at) VALUES (?, ?, ?, ?)").run(
     userId,
     type,

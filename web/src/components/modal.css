@@ -153,3 +153,17 @@
   font-size: 22px;
   color: var(--muted);
 }
+.fuse-bar {
+  display: block;
+  width: 160px;
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 2px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.fuse-bar i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+}

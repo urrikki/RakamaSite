@@ -403,3 +403,14 @@
   font-size: 15.5px;
   max-width: 72ch;
 }
+
+/* Resultat de l'autre joueur, une fois son propre quiz termine */
+.qr-others {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+}
+.qr-links {
+  flex-wrap: wrap;
+}

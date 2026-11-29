@@ -75,7 +75,7 @@ export default function Login() {
         </div>
         {user && (
           <>
-            {!acc?.hasPassword && <p className="login-hint">Première connexion : choisis ton mot de passe.</p>}
+            {!acc?.hasPassword && <p className="login-hint">Première connexion : choisis ton mot de passe (8 caractères minimum).</p>}
             <input className="input" type="password" placeholder="Mot de passe" value={password} onChange={(e) => setPassword(e.target.value)} autoFocus />
             {!acc?.hasPassword && (
               <input className="input" placeholder="Code d'installation" value={setupCode} onChange={(e) => setSetupCode(e.target.value)} />

@@ -4,6 +4,7 @@ import { RARITY_META } from "../types";
 import { eventTheme, eventYear } from "../eventThemes";
 import { eventName } from "../eventNames";
 import { Motif } from "./motifs";
+import { SKINS } from "./skins/skins";
 import "./card.css";
 
 interface Props {
@@ -59,6 +60,8 @@ function CardImpl({ card, width = 240, interactive = true, flipped = false, lite
 
   const variant = card.kind === "normal" ? (card.rarity ?? "C") : card.kind;
   const theme = card.kind === "event" ? eventTheme(card.eventId) : null;
+  // Semaines a concept : skin structurellement different (voir components/skins)
+  const Skin = theme?.skin ? SKINS[theme.skin] : undefined;
 
   const vars = {
     "--w": `${width}px`,
@@ -71,6 +74,8 @@ function CardImpl({ card, width = 240, interactive = true, flipped = false, lite
       ref={ref}
       className={`tcg ${className} ${onClick ? "is-clickable" : ""}`}
       data-variant={variant}
+      data-skin={Skin ? theme?.skin : undefined}
+      data-lite={lite ? "" : undefined}
       style={vars}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
@@ -80,6 +85,8 @@ function CardImpl({ card, width = 240, interactive = true, flipped = false, lite
         <div className="tcg-face tcg-front">
           {card.kind === "legacy" ? (
             <LegacyFace card={card} />
+          ) : Skin ? (
+            <Skin card={card} day={Math.min(7, Math.max(1, card.evDay ?? 1))} seed={hash(card.uid)} />
           ) : card.kind === "event" ? (
             <EventFace card={card} lite={lite} />
           ) : (
@@ -126,7 +133,7 @@ function Stars({ n }: { n: number }) {
 function Art({ card }: { card: CardT }) {
   return (
     <div className="tcg-art">
-      <img src={card.image} alt={card.name} loading="lazy" draggable={false} />
+      <img src={card.image} alt={card.name} loading="lazy" decoding="async" draggable={false} />
     </div>
   );
 }
@@ -271,7 +278,7 @@ function LegacyFace({ card }: { card: CardT }) {
       <div className="crt-body">
         <div className="crt-screen">
           <div className="crt-picture">
-            <img src={card.image} alt={card.name} loading="lazy" draggable={false} />
+            <img src={card.image} alt={card.name} loading="lazy" decoding="async" draggable={false} />
           </div>
           <div className="crt-scan" />
           <div className="crt-roll" />

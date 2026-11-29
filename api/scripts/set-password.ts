@@ -10,5 +10,6 @@ if (!userId || !password || !getUser(userId)) {
   console.error("Usage : node scripts/set-password.ts <urrikki|frere> <motdepasse>");
   process.exit(1);
 }
-db.prepare("UPDATE users SET password_hash = ? WHERE id = ?").run(hashPassword(password), userId);
+// Nouveau hash + version de jeton incrementee : les anciennes sessions sont deconnectees
+db.prepare("UPDATE users SET password_hash = ?, token_version = token_version + 1 WHERE id = ?").run(await hashPassword(password), userId);
 console.log(`Mot de passe de ${userId} mis à jour.`);

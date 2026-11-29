@@ -48,7 +48,29 @@
 }
 .col-cell {
   position: relative;
+  /* Les cartes hors de l'ecran ne sont ni mises en page ni peintes */
+  content-visibility: auto;
+  /* content-visibility coupe ce qui deborde : on garde 12 px de marge pour le survol et les pastilles */
+  padding: 12px;
+  margin: -12px;
+  contain-intrinsic-size: 220px 298px;
+  cursor: pointer;
+}
+.col-cell.anim {
   animation: cell-in 0.4s ease-out both;
+}
+.col-fuse {
+  position: absolute;
+  top: 4px;
+  left: 6px;
+  z-index: 5;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--accent-ink);
+  background: var(--gold);
+  box-shadow: 0 0 0 3px var(--bg);
 }
 .col-cell .tcg {
   transition:
@@ -67,8 +89,8 @@
 }
 .col-fav {
   position: absolute;
-  top: -8px;
-  right: -6px;
+  top: 4px;
+  right: 6px;
   z-index: 5;
   width: 26px;
   height: 26px;
