@@ -10,12 +10,12 @@ Site privé pour 2 joueurs : gacha de cartes anime (packs, fusion, recyclage, pi
 | | |
 |---|---|
 | Pack normal | 5 cartes, coûte 100 points |
-| Points passifs | +200 / jour (1 point toutes les 7 min 12 s), sans plafond |
+| Points passifs | +300 / jour (1 pack toutes les 8 h, 1 point toutes les 4 min 48 s), sans plafond |
 | Quiz du jour | 100 / 60 / 30 / 10 points selon l'indice où l'anime est trouvé, 3 essais par indice |
 | Pity | UR garantie après 13 packs sans UR |
 | Recyclage | 100 C, 50 R ou 25 SR → 1 pack bonus (les favoris et la vitrine ne sont jamais recyclés) |
 | Fusion | 3× la même SSR → UR, 2× la même UR → MYTH |
-| Événements | 1 par semaine (52 / an), 1 pack gratuit par jour (7 max), cumulables, 1 carte sans rareté, persos connus plus rares |
+| Événements | 1 par semaine (52 / an) : fêtes populaires ou skin à concept, 1 pack gratuit par jour (7 max, numérotés J1 à J7), cumulables, 1 carte sans rareté, persos connus plus rares |
 | Broyer | Une carte événement → +25 points |
 | Archives | Cartes Discord sans rang : style télé cathodique, rang relevé à la migration, hors rareté, fusion et recyclage |
 
