@@ -1,6 +1,6 @@
 import { memo, useMemo, useRef, type CSSProperties } from "react";
 import type { Card as CardT } from "../types";
-import { RARITY_META } from "../types";
+import { RARITY_META, isIconCard } from "../types";
 import { eventTheme, eventYear } from "../eventThemes";
 import { eventName } from "../eventNames";
 import { Motif } from "./motifs";
@@ -72,7 +72,7 @@ function CardImpl({ card, width = 240, interactive = true, flipped = false, lite
   return (
     <div
       ref={ref}
-      className={`tcg ${className} ${onClick ? "is-clickable" : ""}`}
+      className={`tcg ${className} ${onClick ? "is-clickable" : ""} ${isIconCard(card) ? "is-icon" : ""}`}
       data-variant={variant}
       data-skin={Skin ? theme?.skin : undefined}
       data-lite={lite ? "" : undefined}
@@ -138,19 +138,61 @@ function Art({ card }: { card: CardT }) {
   );
 }
 
+/** Couronne de laurier des UR / MYTH du top 100 (remplace le medaillon de rang) */
+function IconLaurel({ rank }: { rank: number }) {
+  const leaves = Array.from({ length: 7 }, (_, i) => i);
+  return (
+    <div className="ic-laurel" title="Top 100 AniList">
+      <svg viewBox="0 0 100 100" aria-hidden>
+        {[-1, 1].map((side) => (
+          <g key={side} transform={side === 1 ? "translate(100 0) scale(-1 1)" : undefined}>
+            <path d="M50 92 C 26 88, 12 66, 16 34" fill="none" stroke="currentColor" strokeWidth="2.4" />
+            {leaves.map((i) => {
+              const t = i / 6;
+              const x = 50 - 34 * Math.sin(t * 1.9) - 2;
+              const y = 90 - t * 58;
+              return <ellipse key={i} cx={x} cy={y} rx="5.5" ry="2.6" transform={`rotate(${-40 - t * 60} ${x} ${y})`} />;
+            })}
+          </g>
+        ))}
+      </svg>
+      <b>#{rank}</b>
+      <span>TOP 100</span>
+    </div>
+  );
+}
+
+function IconLayer() {
+  return (
+    <>
+      <div className="ic-ring" />
+      <div className="ic-stars">
+        {Array.from({ length: 10 }, (_, i) => (
+          <span key={i} className={`s${i}`}>
+            <Motif name={i % 3 === 0 ? "crown" : "sparkle"} size={14} />
+          </span>
+        ))}
+      </div>
+    </>
+  );
+}
+
 function NormalFace({ card }: { card: CardT }) {
   const r = card.rarity ?? "C";
   const meta = RARITY_META[r];
+  const icon = isIconCard(card);
   return (
     <div className="tcg-normal">
       <div className="tcg-frame" />
       <div className="tcg-window">
         <Art card={card} />
+        {icon && <div className="ic-rays" />}
         <div className="tcg-holo" />
         <div className="tcg-glitter" />
         <div className="tcg-shade" />
       </div>
-      <RankMedal card={card} />
+      {icon ? <IconLaurel rank={card.rank!} /> : <RankMedal card={card} />}
+      {icon && <IconLayer />}
       <div className="tcg-gem" title={meta.label}>
         <span>{r}</span>
       </div>

@@ -11,7 +11,7 @@ import { Bursts, type BurstsHandle } from "./Bursts";
 import { eventTheme } from "../eventThemes";
 import { eventName } from "../eventNames";
 import { reloadEvents } from "../useEvents";
-import { RARITY_META, RARITY_ORDER, type Card as CardT, type OpenResult, type PackResult, type Rarity } from "../types";
+import { RARITY_META, RARITY_ORDER, isIconCard, type Card as CardT, type OpenResult, type PackResult, type Rarity } from "../types";
 import { sfx } from "../sound";
 import "./opening.css";
 
@@ -60,6 +60,8 @@ export default function Opening({ mode, onClose }: { mode: OpeningMode; onClose:
   // Mode rafale : dechirure et retournements automatiques, pause seulement avant les cartes rares
   const [auto, setAuto] = useState(mode.count >= 5);
   const [showCommons, setShowCommons] = useState(false);
+  // Icone (UR / MYTH du top 100) qui vient d'etre revelee : bandeau « TOP 100 »
+  const [iconHit, setIconHit] = useState<string | null>(null);
 
   const backdrop = useRef<BackdropHandle>({ color: [0.55, 0.36, 1], intensity: 0.2, target: 0.6 });
   const bursts = useRef<BurstsHandle>(null);
@@ -188,7 +190,13 @@ export default function Opening({ mode, onClose }: { mode: OpeningMode; onClose:
       const reveal = () => {
         setFlipped((f) => f.map((v, j) => (j === i ? true : v)));
         const lvl = levelOf(card);
-        if (lvl >= 4) sfx.reveal(lvl);
+        const icon = isIconCard(card);
+        if (icon) {
+          setIconHit(card.uid);
+          setTimeout(() => setIconHit((u) => (u === card.uid ? null : u)), 2200);
+          setTimeout(() => bursts.current?.rain(["#fff6c8", "#ffd36b", "#ff8fd8", "#8fe3ff"], 260), 250);
+        }
+        if (lvl >= 4) sfx.reveal(icon ? 6 : lvl);
         else sfx.flip(lvl);
         if (!ownedBefore.has(card.charId)) setTimeout(() => sfx.pop(), 180);
         if (slot) {
@@ -404,6 +412,12 @@ export default function Opening({ mode, onClose }: { mode: OpeningMode; onClose:
               >
                 <Card card={c} width={pack.cards.length === 1 ? 330 : 210} flipped={!flipped[i]} interactive={!!flipped[i]} />
                 {flipped[i] && !ownedBefore.has(c.charId) && <div className="new-badge">NOUVEAU</div>}
+                {iconHit === c.uid && (
+                  <div className="icon-flash">
+                    <span>TOP 100</span>
+                    <b>#{c.rank}</b>
+                  </div>
+                )}
               </div>
             ))}
           </div>

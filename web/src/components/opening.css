@@ -323,3 +323,52 @@
     transform: translateX(-50%) scale(1);
   }
 }
+
+/* Icone revelee : bandeau dore « TOP 100 » */
+.icon-flash {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 26px;
+  pointer-events: none;
+  color: #2b1800;
+  background: linear-gradient(90deg, #fff3b0, #ffc93c, #fff3b0);
+  border-radius: 6px;
+  box-shadow: 0 0 40px rgba(255, 201, 60, 0.9);
+  transform: translate(-50%, -50%) rotate(-6deg);
+  animation: icon-flash 2.2s cubic-bezier(0.2, 1.4, 0.4, 1) forwards;
+}
+.icon-flash span {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+}
+.icon-flash b {
+  font-family: "Cinzel", serif;
+  font-size: 34px;
+  line-height: 1;
+}
+@keyframes icon-flash {
+  0% {
+    transform: translate(-50%, -50%) rotate(-6deg) scale(0.2);
+    opacity: 0;
+  }
+  15% {
+    transform: translate(-50%, -50%) rotate(-6deg) scale(1.15);
+    opacity: 1;
+  }
+  25% {
+    transform: translate(-50%, -50%) rotate(-6deg) scale(1);
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(-6deg) scale(1);
+    opacity: 0;
+  }
+}

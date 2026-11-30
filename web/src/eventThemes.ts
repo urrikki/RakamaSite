@@ -17,16 +17,16 @@ export interface EventTheme {
 }
 
 const T: Record<string, EventTheme> = {
-  thanksgiving: { deep: "#2b1206", a: "#e0702a", b: "#c9421c", glow: "#ffb15e", motifs: ["maple", "leaf", "apple"], fx: "fall" },
-  noel: { deep: "#07200f", a: "#d6283a", b: "#1f8a4c", glow: "#fff2c2", motifs: ["snow", "pine", "gift", "bell"], fx: "fall" },
-  "nouvel-an": { deep: "#05041a", a: "#ffd36b", b: "#ff5ec8", glow: "#9ae6ff", motifs: ["firework", "sparkle", "star"], fx: "burst", showYear: true },
-  epiphanie: { deep: "#1d1406", a: "#e7b440", b: "#8a5a19", glow: "#ffe08a", motifs: ["crown", "star", "sparkle"], fx: "twinkle" },
-  chandeleur: { deep: "#211405", a: "#f0b75a", b: "#fff1cf", glow: "#ffd98a", motifs: ["candle", "moon", "sparkle"], fx: "rise" },
-  "saint-valentin": { deep: "#2a0614", a: "#ff3d7f", b: "#ffc2d6", glow: "#ff8fb4", motifs: ["heart", "sparkle", "ribbon"], fx: "rise" },
-  paques: { deep: "#161a2a", a: "#ffb3d1", b: "#9be7c4", glow: "#fff3b0", motifs: ["egg", "flower", "bell"], fx: "float" },
-  "fete-de-la-musique": { deep: "#120820", a: "#ff5ce1", b: "#39e6ff", glow: "#f8a6ff", motifs: ["note", "star"], fx: "rise" },
-  "14-juillet": { deep: "#060b24", a: "#2b54d6", b: "#e8333b", glow: "#ffffff", motifs: ["firework", "star", "sparkle"], fx: "burst" },
-  halloween: { deep: "#140620", a: "#ff7a1a", b: "#8b3dff", glow: "#ffa24d", motifs: ["pumpkin", "ghost", "bat"], fx: "float" },
+  thanksgiving: { skin: "thanksgiving", deep: "#2b1206", a: "#e0702a", b: "#c9421c", glow: "#ffb15e", motifs: ["maple", "leaf", "apple"], fx: "fall" },
+  noel: { skin: "noel", deep: "#07200f", a: "#d6283a", b: "#1f8a4c", glow: "#fff2c2", motifs: ["snow", "pine", "gift", "bell"], fx: "fall" },
+  "nouvel-an": { skin: "nouvel-an", deep: "#05041a", a: "#ffd36b", b: "#ff5ec8", glow: "#9ae6ff", motifs: ["firework", "sparkle", "star"], fx: "burst", showYear: true },
+  epiphanie: { skin: "epiphanie", deep: "#1d1406", a: "#e7b440", b: "#8a5a19", glow: "#ffe08a", motifs: ["crown", "star", "sparkle"], fx: "twinkle" },
+  chandeleur: { skin: "chandeleur", deep: "#211405", a: "#f0b75a", b: "#fff1cf", glow: "#ffd98a", motifs: ["candle", "moon", "sparkle"], fx: "rise" },
+  "saint-valentin": { skin: "saint-valentin", deep: "#2a0614", a: "#ff3d7f", b: "#ffc2d6", glow: "#ff8fb4", motifs: ["heart", "sparkle", "ribbon"], fx: "rise" },
+  paques: { skin: "paques", deep: "#161a2a", a: "#ffb3d1", b: "#9be7c4", glow: "#fff3b0", motifs: ["egg", "flower", "bell"], fx: "float" },
+  "fete-de-la-musique": { skin: "fete-de-la-musique", deep: "#120820", a: "#ff5ce1", b: "#39e6ff", glow: "#f8a6ff", motifs: ["note", "star"], fx: "rise" },
+  "14-juillet": { skin: "14-juillet", deep: "#060b24", a: "#2b54d6", b: "#e8333b", glow: "#ffffff", motifs: ["firework", "star", "sparkle"], fx: "burst" },
+  halloween: { skin: "halloween", deep: "#140620", a: "#ff7a1a", b: "#8b3dff", glow: "#ffa24d", motifs: ["pumpkin", "ghost", "bat"], fx: "float" },
 
   // ── Semaines a concept (id de l'evenement = nom du skin)
   "polaroid": { skin: "polaroid", deep: "#2a2018", a: "#f2ead8", b: "#e86f4a", glow: "#ffd6a8", motifs: ["camera", "star"], fx: "twinkle" },

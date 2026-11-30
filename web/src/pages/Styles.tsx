@@ -41,6 +41,8 @@ export default function Styles() {
           <Card key={r} card={base(i, { rarity: r, name: r })} width={210} />
         ))}
         <Card card={base(9, { kind: "legacy", rarity: null, name: "Archives", rankSource: "migration" })} width={210} />
+        <Card card={base(10, { rarity: "UR", rank: 7, name: "Icône UR" })} width={210} />
+        <Card card={base(11, { rarity: "MYTH", rank: 3, name: "Icône MYTH" })} width={210} />
       </div>
 
       <h3 className="section-title" style={{ marginTop: 40 }}>

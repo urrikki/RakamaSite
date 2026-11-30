@@ -173,8 +173,15 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
-  -webkit-mask-image: radial-gradient(circle 7.5em at var(--mx) var(--my), transparent 45%, #000 88%);
-  mask-image: radial-gradient(circle 7.5em at var(--mx) var(--my), transparent 45%, #000 88%);
+  /* Deux zones degagees : le visage (fixe) et la trace de la souris */
+  -webkit-mask-image:
+    radial-gradient(circle 7.5em at var(--mx) var(--my), transparent 45%, #000 88%),
+    radial-gradient(ellipse 8.5em 7em at 50% 30%, transparent 40%, #000 90%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    radial-gradient(circle 7.5em at var(--mx) var(--my), transparent 45%, #000 88%),
+    radial-gradient(ellipse 8.5em 7em at 50% 30%, transparent 40%, #000 90%);
+  mask-composite: intersect;
 }
 .sk-givre .gv-blur {
   position: absolute;

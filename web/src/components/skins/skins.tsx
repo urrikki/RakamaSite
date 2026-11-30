@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../types";
+import { HOLIDAY_SKINS } from "./holidays";
 import "./skins.css";
 
 // ─────────────────────────────────────────────────────────────
@@ -1094,6 +1095,8 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   billet: Billet,
   broderie: Broderie,
   "annees-folles": AnneesFolles,
+  // Fetes populaires (voir holidays.tsx)
+  ...HOLIDAY_SKINS,
 };
 
 /** Skins dont la silhouette n'est pas un rectangle arrondi (masque sur la face) */

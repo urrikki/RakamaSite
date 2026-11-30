@@ -119,6 +119,11 @@ export const RARITY_META: Record<Rarity, { label: string; stars: number; color: 
   C: { label: "Commune", stars: 1, color: "#9aa3ad", material: "Ardoise" },
 };
 
+/** UR ou MYTH d'un perso du top 100 AniList : traitement « icone » special */
+export function isIconCard(c: Card): boolean {
+  return c.kind === "normal" && (c.rarity === "UR" || c.rarity === "MYTH") && !!c.rank && c.rank <= 100;
+}
+
 export function rarityRank(c: Card): number {
   if (c.kind === "normal" && c.rarity) return RARITY_ORDER.indexOf(c.rarity);
   return c.kind === "event" ? 6 : 7;
