@@ -1,1111 +1,817 @@
 /* ═══════════════════════════════════════════════════════════
-   Skins des fetes populaires. 1em = largeur de la carte / 22.
+   Skins des fetes : objets imprimes ou artisanaux, dessines a plat.
+   1em = largeur de la carte / 22. La carte fait 22em x 30.7em.
+   Texte jamais sous 0.8em, toujours sur un fond plein.
    ═══════════════════════════════════════════════════════════ */
 
-.tg-label b, .tg-label span, .sg-plaque b, .sg-plaque span, .ny-name, .ny-anime, .ga-crown b, .ga-anime,
-.cr-name, .cr-anime, .lv-address b, .lv-address span, .eg-name, .eg-anime, .st-marquee b, .st-anime,
-.cc-banner b, .cc-anime, .hn-plaque b, .hn-plaque span {
+/* Couches communes : dessins plein cadre et textes sur une ligne */
+:is(.no-garland, .no-layer, .ny-deco, .ny-frame, .ga-pastry, .ga-crown, .qp-paint, .fl-ink, .py-art, .py-rim, .sc-ink, .bl-art, .oj-print, .hv-art) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+:is(.no-name, .no-anime, .ny-name, .ny-anime, .ny-meta, .ga-name, .ga-anime, .ga-title, .ga-part, .qp-name, .qp-anime, .qp-label, .qp-rank, .fl-name, .fl-anime, .fl-num span, .py-band b, .py-anime, .py-meta, .sc-name, .sc-anime, .sc-opus, .bl-banner b, .bl-anime, .bl-meta, .oj-name, .oj-anime, .hv-row b, .hv-row span) {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-/* ─────────────── Thanksgiving : bocal de recolte ─────────────── */
-.sk-thanks {
-  background:
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.18) 0 0.08em, transparent 0.08em 3.6em),
-    linear-gradient(170deg, #5a3519, #3a200e);
-}
-.tg-leaf {
-  position: absolute;
-  width: 3.4em;
-  height: 3.4em;
-  filter: drop-shadow(0 0.15em 0.2em rgba(0, 0, 0, 0.45));
-  animation: tg-sway 5s ease-in-out infinite alternate;
-}
-.tg-leaf.l0 {
-  left: 2%;
-  top: 3%;
-  color: #e0702a;
-  transform: rotate(-25deg);
-}
-.tg-leaf.l1 {
-  right: 3%;
-  top: 22%;
-  color: #c9421c;
-  transform: rotate(30deg);
-  animation-delay: -1.5s;
-}
-.tg-leaf.l2 {
-  left: 4%;
-  bottom: 18%;
-  color: #e8a33a;
-  transform: rotate(15deg);
-  animation-delay: -3s;
-}
-.tg-leaf.l3 {
-  right: 5%;
-  bottom: 4%;
-  color: #b8321a;
-  transform: rotate(-40deg);
-  animation-delay: -2s;
-}
-@keyframes tg-sway {
-  to {
-    translate: 0.2em 0.3em;
-    rotate: 12deg;
-  }
-}
-.tg-jar {
-  position: absolute;
-  left: 13%;
-  right: 13%;
-  top: 4%;
-  bottom: 4%;
-}
-.tg-lid {
-  position: absolute;
-  left: 4%;
-  right: 4%;
-  top: 0;
-  height: 12%;
-  border-radius: 0.6em 0.6em 0.3em 0.3em;
-  background:
-    repeating-linear-gradient(0deg, rgba(190, 30, 30, 0.75) 0 0.55em, transparent 0.55em 1.1em),
-    repeating-linear-gradient(90deg, rgba(190, 30, 30, 0.75) 0 0.55em, transparent 0.55em 1.1em),
-    #f6efe2;
-  box-shadow: 0 0.25em 0.4em rgba(0, 0, 0, 0.35);
-  -webkit-mask: radial-gradient(circle 0.45em at 50% 100%, transparent 98%, #000) 0 0 / 1.1em 100%;
-  mask: radial-gradient(circle 0.45em at 50% 100%, transparent 98%, #000) 0 0 / 1.1em 100%;
-}
-.tg-lid::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 22%;
-  height: 0.35em;
-  background: #b98a4a;
-}
-.tg-glass {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 9%;
-  bottom: 0;
-  overflow: hidden;
-  border-radius: 24% 24% 14% 14% / 9% 9% 7% 7%;
-  background: #6b3a12;
-  box-shadow:
-    inset 0 0 0 0.18em rgba(255, 230, 190, 0.35),
-    inset 0 0 1.6em rgba(60, 20, 0, 0.7),
-    0 0.4em 1em rgba(0, 0, 0, 0.5);
-}
-.tg-glass img {
-  filter: sepia(0.25) saturate(1.2) contrast(1.05);
-}
-.tg-glass::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(255, 170, 60, 0.18), rgba(140, 60, 0, 0.35));
-  mix-blend-mode: multiply;
-}
-.tg-shine {
-  position: absolute;
-  left: 10%;
-  top: 6%;
-  bottom: 30%;
-  width: 0.9em;
-  z-index: 1;
-  border-radius: 1em;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.05));
-}
-.tg-label {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: 7%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15em;
-  padding: 0.6em 0.8em;
-  text-align: center;
-  color: #3a240f;
-  background:
-    var(--glitter) 0 0 / 6em 6em,
-    #d6b27a;
-  background-blend-mode: multiply;
-  border-radius: 0.3em;
-  box-shadow:
-    inset 0 0 0 0.12em rgba(90, 50, 15, 0.45),
-    0 0.2em 0.4em rgba(0, 0, 0, 0.35);
-  transform: rotate(-2deg);
-}
-.tg-label b {
-  font-family: "Caveat", cursive;
-  font-weight: 700;
-  font-size: 1.6em;
-  line-height: 1;
-}
-.tg-label span {
-  font-family: "Caveat", cursive;
-  font-size: 0.95em;
-}
-.tg-label em {
-  font-style: normal;
-  font-family: "Caveat", cursive;
-  font-size: 0.95em;
-  color: #9a2a12;
-}
-
-/* ─────────────── Noel : boule a neige ─────────────── */
+/* ═════════ Noel : papier decoupe en couches ═════════ */
 .sk-noel {
-  background:
-    radial-gradient(circle at 15% 20%, rgba(255, 210, 120, 0.35) 0 0.4em, transparent 0.6em),
-    radial-gradient(circle at 85% 30%, rgba(255, 90, 90, 0.3) 0 0.5em, transparent 0.7em),
-    radial-gradient(circle at 75% 85%, rgba(140, 230, 160, 0.25) 0 0.6em, transparent 0.8em),
-    radial-gradient(ellipse at 50% 30%, #1b4a33, #0b1f16 70%);
-  color: #f6efe0;
+  background: radial-gradient(120% 80% at 50% 20%, #143728, #0e2a20 60%, #0a2018);
 }
-.sg-globe {
+.sk-noel .no-img {
   position: absolute;
-  left: 50%;
-  top: 4%;
-  width: 18.5em;
-  height: 18.5em;
-  overflow: hidden;
-  border-radius: 50%;
-  transform: translateX(-50%);
-  box-shadow:
-    inset 0 0 0 0.15em rgba(255, 255, 255, 0.45),
-    inset -1em -1em 2em rgba(0, 30, 50, 0.45),
-    0 0.6em 1.4em rgba(0, 0, 0, 0.55);
+  left: 7%;
+  top: 5%;
+  width: 86%;
+  height: 65%;
+  /* bord du haut feston : demi-cercles de 0.6em */
+  -webkit-mask:
+    radial-gradient(circle 0.6em at 50% 0.6em, #000 96%, transparent 100%) 0 0 / 1.2em 1.2em round no-repeat,
+    linear-gradient(#000, #000) 0 0.6em / 100% 100% no-repeat;
+  mask:
+    radial-gradient(circle 0.6em at 50% 0.6em, #000 96%, transparent 100%) 0 0 / 1.2em 1.2em round no-repeat,
+    linear-gradient(#000, #000) 0 0.6em / 100% 100% no-repeat;
 }
-.sg-globe img {
-  filter: saturate(1.1) brightness(1.04);
+.sk-noel .no-layer {
+  transition: transform 0.5s ease-out;
 }
-.sg-snow {
-  position: absolute;
-  inset: -100% 0 0;
-  background:
-    radial-gradient(circle, #fff 0.12em, transparent 0.16em) 0 0 / 2.3em 2.1em,
-    radial-gradient(circle, rgba(255, 255, 255, 0.85) 0.08em, transparent 0.12em) 1.1em 0.9em / 1.7em 1.9em;
-  animation: sg-fall 9s linear infinite;
+.tcg.is-active .sk-noel .no-layer {
+  transition: transform 0.08s linear;
 }
-.sg-snow.s2 {
-  opacity: 0.7;
-  background-size: 3.1em 2.7em, 2.2em 2.4em;
-  animation-duration: 14s;
+/* Parallaxe des couches au survol (+-0.15em pour la plus proche) */
+.sk-noel .l1 {
+  transform: translateX(calc((var(--mx) - 50%) * 0.0045));
 }
-.tcg.is-active .sg-snow {
-  animation-duration: 2.2s;
+.sk-noel .l2 {
+  transform: translateX(calc((var(--mx) - 50%) * 0.009));
 }
-@keyframes sg-fall {
-  to {
-    transform: translateY(50%) translateX(0.6em);
-  }
+.sk-noel .l3 {
+  transform: translateX(calc((var(--mx) - 50%) * 0.0136));
 }
-.sg-shine {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse 35% 22% at 32% 22%, rgba(255, 255, 255, 0.55), transparent 70%),
-    radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.18), transparent 40%);
-}
-.sg-base {
-  position: absolute;
-  left: 14%;
-  right: 14%;
-  top: 60%;
-  height: 26%;
-  display: grid;
-  place-items: end center;
-  padding-bottom: 1.2em;
-  background:
-    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.12) 0 0.1em, transparent 0.1em 0.9em),
-    linear-gradient(180deg, #7a4a24, #4b2a12);
-  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
-  box-shadow: inset 0 0.3em 0.5em rgba(0, 0, 0, 0.4);
-}
-.sg-plaque {
-  max-width: 88%;
-  padding: 0.35em 0.9em;
-  text-align: center;
-  color: #3b2508;
-  background: linear-gradient(180deg, #f3d488, #c6943a);
-  border-radius: 0.2em;
-  box-shadow: inset 0 0 0 0.08em rgba(255, 255, 255, 0.5);
-}
-.sg-plaque b {
-  display: block;
-  font-family: "Playfair Display", serif;
-  font-weight: 900;
-  font-size: 0.9em;
-}
-.sg-plaque span {
-  display: block;
-  font-size: 0.5em;
-  letter-spacing: 0.08em;
-}
-.sg-rank {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 3.5%;
-  text-align: center;
-  font-family: "Playfair Display", serif;
-  font-style: italic;
-  font-size: 0.8em;
-  color: #f3d488;
-}
-
-/* ─────────────── Nouvel An : flute de champagne et annee au cierge ─────────────── */
-.sk-nye {
-  background: radial-gradient(ellipse at 50% 100%, #2a1a4a, #07051a 70%);
-  color: #fff;
-}
-.ny-burst {
-  position: absolute;
-  width: 9em;
-  height: 9em;
-  border-radius: 50%;
-  background: repeating-conic-gradient(currentColor 0 2deg, transparent 2deg 15deg);
-  -webkit-mask: radial-gradient(circle, transparent 18%, #000 22%, #000 46%, transparent 50%);
-  mask: radial-gradient(circle, transparent 18%, #000 22%, #000 46%, transparent 50%);
-  animation: ny-pop 3.2s ease-out infinite;
-  opacity: 0;
-}
-.ny-burst.b1 {
-  left: -6%;
-  top: 6%;
-  color: #ffd36b;
-}
-.ny-burst.b2 {
-  right: -8%;
-  top: 24%;
-  color: #ff5ec8;
-  animation-delay: -1.1s;
-}
-.ny-burst.b3 {
-  left: 20%;
-  top: 44%;
-  color: #6fe3ff;
-  width: 6em;
-  height: 6em;
-  animation-delay: -2.2s;
-}
-@keyframes ny-pop {
-  0% {
-    transform: scale(0.3);
-    opacity: 0;
-  }
-  15% {
-    opacity: 1;
-  }
-  100% {
-    transform: scale(1.25);
-    opacity: 0;
-  }
-}
-.ny-year {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 2%;
-  text-align: center;
-  font-family: "Playfair Display", serif;
-  font-weight: 900;
-  font-style: italic;
-  font-size: 4.2em;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 0.035em #ffe9a8;
-  text-shadow:
-    0 0 0.12em #ffd36b,
-    0 0 0.4em rgba(255, 180, 60, 0.8);
-  animation: ny-sparkle 1.6s ease-in-out infinite alternate;
-}
-@keyframes ny-sparkle {
-  to {
-    text-shadow:
-      0 0 0.2em #fff3c4,
-      0 0 0.6em rgba(255, 200, 90, 1);
-  }
-}
-.ny-flute {
-  position: absolute;
-  left: 50%;
-  top: 20%;
-  width: 10.5em;
-  height: 15.5em;
-  overflow: hidden;
-  transform: translateX(-50%);
-  clip-path: polygon(2% 0, 98% 0, 90% 78%, 62% 100%, 38% 100%, 10% 78%);
-  background: #c9a24a;
-}
-.ny-flute img {
-  filter: sepia(0.35) saturate(1.3) brightness(1.05);
-  mix-blend-mode: luminosity;
-}
-.ny-flute::before {
-  /* reflet du verre */
-  content: "";
-  position: absolute;
-  left: 14%;
-  top: 4%;
-  bottom: 30%;
-  width: 0.5em;
-  z-index: 1;
-  border-radius: 1em;
-  background: rgba(255, 255, 255, 0.45);
-}
-.ny-bubbles {
-  position: absolute;
-  inset: 0 0 -100%;
-  background:
-    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0.08em, transparent 0.12em) 0 0 / 1.3em 1.7em,
-    radial-gradient(circle, rgba(255, 255, 255, 0.7) 0.06em, transparent 0.1em) 0.6em 0.8em / 1.9em 2.3em;
-  animation: ny-rise 5s linear infinite;
-}
-@keyframes ny-rise {
-  to {
-    transform: translateY(-50%);
-  }
-}
-.ny-stem {
-  position: absolute;
-  left: 50%;
-  top: 70%;
-  width: 0.45em;
-  height: 9%;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.15));
-}
-.ny-stem::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -0.3em;
-  width: 5em;
-  height: 0.6em;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.35);
-}
-.ny-name {
+.sk-noel .no-name {
   position: absolute;
   left: 6%;
   right: 6%;
-  top: 82%;
   text-align: center;
-  font-family: var(--f-display);
-  font-weight: 800;
-  font-size: 1.25em;
-  color: #ffe9a8;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 900;
+  font-size: 1.5em;
+  line-height: 1.12;
+  color: #8c1c24;
+  top: 79%;
 }
-.ny-anime {
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 90.5%;
-  text-align: center;
-  font-size: 0.55em;
-  letter-spacing: 0.1em;
-  color: #c7b8ff;
-}
-
-/* ─────────────── Epiphanie : la feve sur la galette ─────────────── */
-.sk-galette {
-  color: #4a2a08;
-  background:
-    repeating-conic-gradient(from 0deg at 50% 58%, rgba(110, 55, 10, 0.25) 0 1.2deg, transparent 1.2deg 15deg),
-    repeating-radial-gradient(circle at 50% 58%, transparent 0 1.6em, rgba(110, 55, 10, 0.12) 1.6em 1.75em),
-    radial-gradient(circle at 50% 58%, #f2c46c, #dc9a3c 55%, #a8641c 90%);
-}
-.ga-crown {
+.sk-noel .no-anime {
   position: absolute;
   left: 8%;
   right: 8%;
-  top: 2.5%;
-  height: 17%;
-  display: grid;
-  place-items: end center;
-  padding: 0 1em 0.7em;
-  background: linear-gradient(180deg, #fff1b0, #e7b440 45%, #b8821f);
-  clip-path: polygon(0 100%, 0 30%, 12% 55%, 25% 0, 38% 50%, 50% 5%, 62% 50%, 75% 0, 88% 55%, 100% 30%, 100% 100%);
-  filter: drop-shadow(0 0.2em 0.2em rgba(0, 0, 0, 0.3));
-}
-.ga-crown b {
-  max-width: 100%;
+  text-align: center;
   font-family: "Cinzel", serif;
-  font-weight: 900;
-  font-size: 1em;
-  letter-spacing: 0.04em;
-  color: #5a3606;
+  font-weight: 700;
+  font-size: 0.82em;
+  letter-spacing: 0.05em;
+  color: #3c5a48;
+  top: 86%;
 }
-.ga-feve {
+.sk-noel .no-tag {
   position: absolute;
-  left: 50%;
-  top: 23%;
-  width: 14em;
-  height: 17.5em;
-  overflow: hidden;
-  border-radius: 50%;
-  transform: translateX(-50%);
-  box-shadow:
-    0 0 0 0.35em #fbf8f1,
-    0 0 0 0.55em #2f5fb5,
-    0 0 0 0.75em #fbf8f1,
-    0 0.6em 1em rgba(70, 30, 0, 0.5);
+  left: 61%;
+  width: 6.6em;
+  transform: rotate(-7deg);
+  filter: drop-shadow(0 0.12em 0.18em rgba(40, 28, 10, 0.4));
+  top: 89.6%;
+  height: 2.5em;
 }
-.ga-feve img {
-  filter: saturate(1.05) brightness(1.03);
-}
-.ga-glaze {
+.sk-noel .no-tag-card {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse 30% 20% at 30% 20%, rgba(255, 255, 255, 0.6), transparent 70%),
-    radial-gradient(circle at var(--mx) var(--my), rgba(255, 255, 255, 0.2), transparent 45%);
-}
-.ga-anime {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: 4%;
-  padding: 0.35em 0.6em;
-  text-align: center;
-  font-size: 0.6em;
-  font-weight: 700;
-  color: #fff6dc;
-  background: rgba(90, 45, 5, 0.75);
-  border-radius: 1em;
-}
-
-/* ─────────────── Chandeleur : la crepe dans la poele ─────────────── */
-.sk-crepe {
-  background:
-    linear-gradient(90deg, rgba(40, 80, 160, 0.16) 50%, transparent 50%) 0 0 / 2.4em 2.4em,
-    linear-gradient(rgba(40, 80, 160, 0.16) 50%, transparent 50%) 0 0 / 2.4em 2.4em,
-    #f3eee4;
-  color: #4a240c;
-}
-.cr-handle {
-  position: absolute;
-  left: 58%;
-  top: 60%;
-  width: 3em;
-  height: 12em;
-  border-radius: 1.4em;
-  background: linear-gradient(90deg, #2a2a2e, #4a4a52 50%, #2a2a2e);
-  transform: rotate(-30deg);
-  transform-origin: top center;
-}
-.cr-pan {
-  position: absolute;
-  left: 50%;
-  top: 4%;
-  width: 19.5em;
-  height: 19.5em;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  transform: translateX(-50%);
-  background: radial-gradient(circle, #1c1c20 62%, #3a3a42 66%, #16161a 72%);
-  box-shadow: 0 0.6em 1.2em rgba(0, 0, 0, 0.45);
-}
-.cr-crepe {
-  position: relative;
-  width: 16em;
-  height: 16em;
-  overflow: hidden;
-  border-radius: 50%;
-  background: #f0c879;
-}
-.cr-crepe img {
-  filter: sepia(1) saturate(0.7) contrast(1.25) brightness(0.95);
-  mix-blend-mode: multiply;
-  opacity: 0.85;
-}
-.cr-lace {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 20% 30%, rgba(150, 80, 20, 0.45) 0 0.3em, transparent 0.5em) 0 0 / 2.6em 2.3em,
-    radial-gradient(circle at 60% 70%, rgba(170, 95, 30, 0.35) 0 0.25em, transparent 0.45em) 0.8em 0.6em / 1.9em 2.1em,
-    radial-gradient(circle, transparent 60%, rgba(160, 90, 25, 0.55) 100%);
-  mix-blend-mode: multiply;
-}
-.cr-candle {
-  position: absolute;
-  right: 6%;
-  top: 4%;
-  width: 1em;
-  height: 3.4em;
-  border-radius: 0.2em;
-  background: linear-gradient(90deg, #f6efe0, #e2d8c4);
-}
-.cr-candle i {
-  position: absolute;
-  left: 50%;
-  top: -1.4em;
-  width: 0.8em;
-  height: 1.3em;
-  transform: translateX(-50%);
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  background: radial-gradient(circle at 50% 70%, #fff6c8, #ffb02e 60%, rgba(255, 120, 0, 0));
-  animation: cr-flame 0.9s ease-in-out infinite alternate;
-}
-@keyframes cr-flame {
-  to {
-    transform: translateX(-50%) scale(0.9, 1.1) rotate(4deg);
-  }
-}
-.cr-name {
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 74%;
-  font-family: "Caveat", cursive;
-  font-weight: 700;
-  font-size: 2.1em;
-  line-height: 1;
-  color: #4a240c;
-  text-shadow: 0 0.04em 0 rgba(255, 255, 255, 0.5);
-}
-.cr-anime {
-  position: absolute;
-  left: 6%;
-  right: 30%;
-  top: 87%;
-  font-family: "Caveat", cursive;
-  font-size: 1.05em;
-  color: #7a4a24;
-}
-
-/* ─────────────── Saint-Valentin : lettre scellee ─────────────── */
-.sk-letter {
-  background:
-    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.12) 0.25em, transparent 0.3em) 0 0 / 2em 2em,
-    linear-gradient(160deg, #b0163f, #6a0a26);
-}
-.lv-back {
-  position: absolute;
-  left: 7%;
-  right: 7%;
-  top: 36%;
-  bottom: 4%;
-  border-radius: 0.4em;
-  background: #e8aebb;
-}
-.lv-letter {
-  position: absolute;
-  left: 13%;
-  right: 13%;
-  top: 6%;
-  height: 62%;
-  padding: 0.6em;
-  background: #fffaf3;
-  box-shadow: 0 0.2em 0.5em rgba(0, 0, 0, 0.3);
-  transition: transform 0.6s cubic-bezier(0.2, 0.9, 0.3, 1);
-}
-.tcg.is-active .lv-letter {
-  transform: translateY(-4%);
-}
-.lv-letter img {
-  height: 100%;
-}
-.lv-front {
-  position: absolute;
-  left: 7%;
-  right: 7%;
-  top: 36%;
-  bottom: 4%;
-  border-radius: 0.4em;
-  background: linear-gradient(180deg, #f7c9d3, #efb3c1);
-  clip-path: polygon(0 0, 50% 42%, 100% 0, 100% 100%, 0 100%);
-  box-shadow: inset 0 -0.4em 0.8em rgba(150, 40, 70, 0.15);
-}
-.lv-address {
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  bottom: 9%;
+  padding-left: 1em;
   display: flex;
   flex-direction: column;
   align-items: center;
-  color: #6a0a26;
+  justify-content: center;
+  background: linear-gradient(160deg, #d6b98f, #c8a57a 55%, #b8935f);
+  clip-path: polygon(1em 0, 100% 0, 100% 100%, 1em 100%, 0 50%);
+  color: #4a2e14;
+  font-family: "Cinzel", serif;
+  line-height: 1.05;
 }
-.lv-address span {
-  max-width: 100%;
-  font-family: "Caveat", cursive;
-  font-size: 0.95em;
+.sk-noel .no-tag-card::before {
+  content: "";
+  position: absolute;
+  left: 0.72em;
+  top: 50%;
+  width: 0.46em;
+  height: 0.46em;
+  margin-top: -0.23em;
+  border-radius: 50%;
+  background: #f3ead7;
+  box-shadow: inset 0 0 0 0.08em #8a6a40;
 }
-.lv-address b {
-  max-width: 100%;
-  font-family: "Caveat", cursive;
+.sk-noel .no-tag b {
+  font-weight: 900;
+  font-size: 1.05em;
+}
+.sk-noel .no-tag span {
   font-weight: 700;
-  font-size: 1.85em;
-  line-height: 1;
-}
-.lv-seal {
-  position: absolute;
-  left: 50%;
-  top: 57%;
-  width: 3.4em;
-  height: 3.4em;
-  display: grid;
-  place-items: center;
-  transform: translate(-50%, -50%);
-  border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%;
-  font-size: 1em;
-  color: #ffd1dc;
-  background: radial-gradient(circle at 40% 35%, #e0304f, #9a0f2c 70%);
-  box-shadow:
-    0 0.15em 0.3em rgba(0, 0, 0, 0.4),
-    inset 0 0 0 0.25em rgba(0, 0, 0, 0.12);
-}
-.lv-stamp {
-  position: absolute;
-  right: 10%;
-  top: 70%;
-  padding: 0.35em 0.45em;
-  font-family: "Playfair Display", serif;
-  font-weight: 900;
-  font-size: 0.65em;
-  color: #9a0f2c;
-  background: #fff6f0;
-  outline: 0.15em dotted #fff6f0;
-  outline-offset: 0.15em;
-  transform: rotate(6deg);
+  font-size: 0.8em;
 }
 
-/* ─────────────── Paques : oeuf peint ─────────────── */
-.sk-egg {
-  background: linear-gradient(180deg, #e9f6ff, #fdf2f8 60%, #e8f7e4);
-  color: #3a2a4a;
+/* ═════════ Nouvel An : carton du Reveillon, Art deco ═════════ */
+.sk-nye {
+  background: radial-gradient(120% 80% at 50% 0%, #18181e, #0d0d10 62%);
 }
-.eg-egg {
+.sk-nye .ny-img {
   position: absolute;
-  left: 50%;
-  top: 3%;
-  width: 16.5em;
-  height: 21.5em;
-  overflow: hidden;
-  transform: translateX(-50%);
-  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-  box-shadow:
-    inset 0 0 0 0.25em #fff,
-    0 0.6em 1em rgba(80, 60, 120, 0.25);
-}
-.eg-egg img {
-  filter: saturate(1.1) brightness(1.04);
-}
-.eg-band {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1.8em;
-  background:
-    linear-gradient(135deg, #f7a8c8 25%, transparent 25%) -0.9em 0 / 1.8em 1.8em,
-    linear-gradient(225deg, #f7a8c8 25%, transparent 25%) -0.9em 0 / 1.8em 1.8em,
-    linear-gradient(315deg, #9be7c4 25%, transparent 25%) 0 0 / 1.8em 1.8em,
-    linear-gradient(45deg, #9be7c4 25%, transparent 25%) 0 0 / 1.8em 1.8em,
-    #fff3b0;
-  box-shadow:
-    0 -0.18em 0 #8a6fd6,
-    0 0.18em 0 #8a6fd6;
-}
-.eg-band.top {
-  top: 14%;
-}
-.eg-band.bot {
-  bottom: 14%;
-}
-.eg-shine {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(ellipse 30% 20% at 32% 20%, rgba(255, 255, 255, 0.55), transparent 70%);
-}
-.eg-grass {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 30%;
-  background:
-    repeating-linear-gradient(80deg, transparent 0 0.5em, rgba(70, 150, 70, 0.6) 0.5em 0.62em),
-    repeating-linear-gradient(100deg, transparent 0 0.7em, rgba(90, 170, 80, 0.55) 0.7em 0.8em),
-    linear-gradient(180deg, transparent, #bfe6b0 40%);
-  -webkit-mask: linear-gradient(180deg, transparent, #000 30%);
-  mask: linear-gradient(180deg, transparent, #000 30%);
-}
-.eg-name {
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 78%;
-  text-align: center;
-  font-family: "Playfair Display", serif;
-  font-weight: 900;
-  font-size: 1.3em;
-  color: #5a3fa8;
-}
-.eg-anime {
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 88%;
-  text-align: center;
-  font-size: 0.58em;
-  color: #4a6a3a;
-}
-
-/* ─────────────── Fete de la musique : sur scene ─────────────── */
-.sk-stage {
-  background: radial-gradient(ellipse at 50% 30%, #2a1040, #08040f 70%);
-}
-.st-img {
-  position: absolute;
-  left: 4%;
-  right: 4%;
-  top: 14%;
+  left: 9%;
+  top: 18%;
+  width: 82%;
   height: 58%;
-  -webkit-mask: radial-gradient(ellipse 55% 60% at 50% 45%, #000 55%, transparent 85%);
-  mask: radial-gradient(ellipse 55% 60% at 50% 45%, #000 55%, transparent 85%);
 }
-.st-img img {
-  filter: saturate(1.25) contrast(1.1);
-}
-.st-beam {
+.sk-nye .ny-year {
   position: absolute;
-  top: 10%;
-  width: 7em;
-  height: 70%;
-  transform-origin: top center;
-  mix-blend-mode: screen;
-  clip-path: polygon(45% 0, 55% 0, 100% 100%, 0 100%);
-  opacity: 0.4;
-  animation: st-sweep 4s ease-in-out infinite alternate;
+  left: 0;
+  right: 0;
+  top: 4.4%;
+  text-align: center;
+  font-family: "Limelight", serif;
+  font-size: 3em;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  background: linear-gradient(180deg, #fff6d6 0%, #f6dc8a 20%, #c9952f 42%, #fff0bf 50%, #e8c063 62%, #a8761f 78%, #f6dc8a 90%, #7a5212 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0.05em 0 #5a3500);
 }
-.st-beam.b1 {
-  left: 4%;
-  background: linear-gradient(180deg, #ff4fd8, transparent);
-  transform: rotate(-18deg);
-}
-.st-beam.b2 {
-  left: 34%;
-  background: linear-gradient(180deg, #4fe6ff, transparent);
-  animation-delay: -1.3s;
-}
-.st-beam.b3 {
-  right: 4%;
-  background: linear-gradient(180deg, #ffd34f, transparent);
-  transform: rotate(18deg);
-  animation-delay: -2.6s;
-}
-@keyframes st-sweep {
-  to {
-    rotate: 14deg;
-  }
-}
-.st-eq {
+.sk-nye .ny-name {
   position: absolute;
   left: 8%;
   right: 8%;
-  top: 66%;
-  height: 9%;
-  display: flex;
-  align-items: flex-end;
-  gap: 0.25em;
-}
-.st-eq i {
-  flex: 1;
-  height: 40%;
-  border-radius: 0.1em 0.1em 0 0;
-  background: linear-gradient(180deg, #ff4fd8, #ffd34f);
-  animation: st-eq calc(0.45s + var(--i) * 0.04s) ease-in-out infinite alternate;
-  animation-delay: calc(var(--i) * -0.13s);
-}
-@keyframes st-eq {
-  to {
-    height: 100%;
-  }
-}
-.st-crowd {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 72%;
-  height: 12%;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath fill='%2305020a' d='M0 20V12c2-3 5-3 6 0 1-6 3-10 4-12 1 2 1 6 1 10 2-3 5-3 7 0 2-4 4-6 6-3 1-5 2-7 3-7s1 4 1 9c2-3 5-3 7 0 1-3 4-4 6-1 1-6 3-9 4-9 1 3 0 7 0 10 2-2 5-2 7 1 2-4 5-4 7-1 1-5 2-8 3-8s1 5 1 9c2-3 5-3 7 0 2-3 5-3 7 0V20z'/%3E%3C/svg%3E")
-    center / 100% 100% no-repeat;
-}
-.st-marquee {
-  position: absolute;
-  left: 7%;
-  right: 7%;
-  top: 2.5%;
-  padding: 0.45em 0.6em;
+  top: 78.4%;
   text-align: center;
-  background: #1a0a22;
-  border-radius: 0.3em;
+  font-family: "Marcellus SC", serif;
+  font-size: 1.35em;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: #f3e5ab;
+}
+.sk-nye .ny-anime {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 85.2%;
+  text-align: center;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.82em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #c9b47a;
+}
+.sk-nye .ny-meta {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 90.4%;
+  text-align: center;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.8em;
+  letter-spacing: 0.1em;
+  color: #e8c063;
+}
+/* Gerbes au trait : se dessinent au survol */
+.sk-nye .ny-spark line {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.7s ease-out;
+}
+.tcg.is-active .sk-nye .ny-spark line {
+  stroke-dashoffset: 0;
+}
+
+/* ═════════ Epiphanie : la couronne des rois ═════════ */
+.sk-galette {
+  background: radial-gradient(60% 40% at 28% 16%, rgba(255, 236, 180, 0.4), transparent 70%),
+    repeating-linear-gradient(56deg, transparent 0 2.4em, rgba(120, 66, 14, 0.42) 2.4em 2.52em),
+    repeating-linear-gradient(-56deg, transparent 0 2.4em, rgba(120, 66, 14, 0.42) 2.4em 2.52em),
+    radial-gradient(130% 100% at 50% 40%, #f2c46a 0%, #d18a2c 58%, #8f5418 100%);
+}
+.sk-galette .ga-img {
+  position: absolute;
+  left: 9%;
+  top: 13%;
+  width: 82%;
   box-shadow:
-    0 0 0 0.12em #ffd34f,
-    0 0 0.8em rgba(255, 211, 79, 0.5);
-  outline: 0.3em dotted #fff2b0;
-  outline-offset: 0.08em;
+    0 0 0 0.3em #fff4dc,
+    0 0.35em 0.9em rgba(70, 35, 0, 0.45);
+  height: 64%;
 }
-.st-marquee span {
-  display: block;
-  font-size: 0.45em;
-  letter-spacing: 0.4em;
-  color: #ffd34f;
+.sk-galette .ga-name {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 15%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 1.1em;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: #6b3f0a;
+  text-shadow: 0 0.05em 0 rgba(255, 246, 214, 0.6);
 }
-.st-marquee b {
-  display: block;
-  font-family: var(--f-display);
-  font-weight: 800;
+.sk-galette .ga-anime {
+  position: absolute;
+  left: 9%;
+  right: 34%;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 0.82em;
+  letter-spacing: 0.04em;
+  top: 79.6%;
+  color: #4a2604;
+}
+.sk-galette .ga-title {
+  position: absolute;
+  left: 9%;
+  right: 30%;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 1.25em;
+  line-height: 1.1;
+  color: #4a2604;
+  top: 84.4%;
+}
+.sk-galette .ga-part {
+  position: absolute;
+  left: 9%;
+  right: 30%;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 0.85em;
+  top: 91.2%;
+  color: #4a2604;
+}
+.sk-galette .ga-feve {
+  position: absolute;
+  left: 80%;
+  width: 4.4em;
+  height: 3.1em;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  display: grid;
+  place-items: center;
+  top: 89%;
+}
+.sk-galette .ga-feve svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sk-galette .ga-feve b {
+  position: relative;
+  margin-top: 0.7em;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 0.9em;
+  color: #1e4fa8;
+}
+
+/* ═════════ Chandeleur : plat de Quimper ═════════ */
+.sk-quimper {
+  background:
+    radial-gradient(80% 55% at 28% 20%, rgba(255, 255, 255, 0.6), transparent 65%),
+    radial-gradient(120% 100% at 50% 50%, #f6efdc, #ece0c2);
+}
+.sk-quimper .qp-img {
+  position: absolute;
+  left: 11%;
+  top: 8%;
+  width: 78%;
+  height: 62%;
+  border-radius: 0.8em;
+  overflow: hidden;
+}
+.sk-quimper .qp-name {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 72.8%;
+  text-align: center;
+  font-family: "Caveat Brush", cursive;
+  font-size: 1.5em;
+  line-height: 1.15;
+  color: #23408e;
+}
+.sk-quimper .qp-anime {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 80.6%;
+  text-align: center;
+  font-family: "Kalam", cursive;
+  font-weight: 700;
+  font-size: 0.85em;
+  color: #2e6a37;
+}
+.sk-quimper .qp-label {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 85.8%;
+  text-align: center;
+  font-family: "Kalam", cursive;
+  font-size: 0.85em;
+  color: #c0392b;
+}
+.sk-quimper .qp-rank {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 90.8%;
+  text-align: center;
+  font-family: "Kalam", cursive;
+  font-weight: 700;
+  font-size: 0.85em;
+  color: #23408e;
+}
+/* Reflet de glacure au survol */
+.sk-quimper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%);
+  background-size: 260% 100%;
+  background-position: calc(100% - var(--mx)) 0;
+  mix-blend-mode: soft-light;
+  opacity: calc(0.25 + var(--hyp) * 0.6);
+}
+
+/* ═════════ Saint-Valentin : flash de tatoueur ═════════ */
+.sk-flash {
+  background:
+    radial-gradient(ellipse 24% 15% at 2% 99%, rgba(150, 100, 40, 0.05) 0 80%, rgba(150, 100, 40, 0.16) 88%, transparent 96%),
+    radial-gradient(ellipse 30% 22% at 104% 50%, rgba(150, 100, 40, 0.06), transparent 70%),
+    radial-gradient(120% 90% at 50% 40%, #f3e9d3, #e4d5b2);
+}
+.sk-flash .fl-img {
+  position: absolute;
+  left: 9%;
+  top: 8%;
+  width: 82%;
+  height: 71%;
+}
+.sk-flash .fl-name {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Grenze Gotisch", serif;
+  font-weight: 700;
+  font-size: 1.4em;
+  line-height: 1.05;
+  color: #141414;
+  top: 82.1%;
+}
+.sk-flash .fl-anime {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 0.82em;
+  letter-spacing: 0.04em;
+  color: #3a2a20;
+  top: 88%;
+}
+.sk-flash .fl-num {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  display: flex;
+  text-align: center;
+  top: 92.2%;
+  flex-direction: row;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.45em;
+}
+.sk-flash .fl-num b {
+  font-family: "Grenze Gotisch", serif;
+  font-weight: 700;
+  line-height: 1;
+  color: #c8102e;
   font-size: 1.05em;
-  color: #fff;
-  text-shadow: 0 0 0.3em #ff4fd8;
+  flex: none;
 }
-.st-anime {
+.sk-flash .fl-num span {
+  max-width: 100%;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  color: #3a2a20;
+  min-width: 0;
+}
+
+/* ═════════ Paques : pysanka ═════════ */
+.sk-pysanka {
+  background: radial-gradient(120% 90% at 50% 40%, #6a1818, #5a1414 60%, #4a1010);
+}
+.sk-pysanka .py-img {
+  position: absolute;
+  left: 12%;
+  top: 6%;
+  width: 76%;
+  height: 67%;
+}
+.sk-pysanka .py-band {
+  position: absolute;
+  left: 6.4%;
+  right: 6.4%;
+  top: 76%;
+  height: 7.4%;
+  display: grid;
+  place-items: center;
+  background: #1a1110;
+  border-top: 0.12em solid #f2a516;
+  border-bottom: 0.12em solid #f2a516;
+}
+.sk-pysanka .py-band b {
+  max-width: 94%;
+  font-family: "Alegreya SC", serif;
+  font-weight: 800;
+  font-size: 1.3em;
+  line-height: 1.1;
+  color: #f2a516;
+}
+.sk-pysanka .py-anime {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 85.6%;
+  text-align: center;
+  font-family: "Alegreya SC", serif;
+  font-weight: 800;
+  font-size: 0.85em;
+  color: #f7efe1;
+}
+.sk-pysanka .py-meta {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 90.4%;
+  text-align: center;
+  font-family: "Alegreya SC", serif;
+  font-weight: 800;
+  font-size: 0.8em;
+  color: #f2a516;
+}
+
+/* ═════════ Fete de la musique : partition ancienne ═════════ */
+.sk-score {
+  background:
+    radial-gradient(circle at 12% 70%, rgba(140, 90, 30, 0.14) 0 2.4%, transparent 3%),
+    radial-gradient(circle at 82% 86%, rgba(140, 90, 30, 0.12) 0 1.6%, transparent 2.1%),
+    radial-gradient(circle at 64% 4%, rgba(140, 90, 30, 0.12) 0 1.3%, transparent 1.8%),
+    radial-gradient(circle at 30% 95%, rgba(140, 90, 30, 0.1) 0 1.1%, transparent 1.5%),
+    radial-gradient(130% 100% at 50% 40%, #f6efdd, #e7dabd);
+}
+.sk-score .sc-img {
+  position: absolute;
+  left: 9%;
+  top: 13%;
+  width: 82%;
+  height: 59%;
+}
+.sk-score .sc-clef {
+  position: absolute;
+  left: 1.2%;
+  top: -1.6%;
+  font-family: "Noto Music", "Segoe UI Symbol", serif;
+  font-size: 4em;
+  line-height: 1;
+  color: #2a2420;
+}
+.sk-score .sc-opus {
+  position: absolute;
+  right: 5%;
+  top: 1%;
+  max-width: 60%;
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-size: 0.8em;
+  color: #2a2420;
+}
+.sk-score .sc-name {
   position: absolute;
   left: 6%;
   right: 6%;
-  bottom: 4%;
+  top: 73.4%;
   text-align: center;
-  font-size: 0.58em;
-  letter-spacing: 0.1em;
-  color: #e6d6ff;
+  font-family: "Bodoni Moda", serif;
+  font-weight: 900;
+  font-size: 1.45em;
+  line-height: 1.12;
+  color: #1e1814;
+}
+.sk-score .sc-tempo {
+  position: absolute;
+  left: 6%;
+  top: 80.6%;
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.82em;
+  color: #9c1c1c;
+}
+.sk-score .sc-anime {
+  position: absolute;
+  left: 40%;
+  right: 6%;
+  top: 80.6%;
+  text-align: right;
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-size: 0.82em;
+  color: #3a302a;
+}
+.sk-score .sc-note {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.tcg.is-active .sk-score .sc-note {
+  animation: sc-hop 0.5s ease-out both;
+  animation-delay: calc(var(--i) * 80ms);
+}
+/* px = unite du viewBox de la carte (transform sur un <g> SVG) */
+@keyframes sc-hop {
+  35% {
+    transform: translateY(-2.6px);
+  }
+  70% {
+    transform: translateY(0);
+  }
 }
 
-/* ─────────────── 14 juillet : cocarde tricolore ─────────────── */
-.sk-cocarde {
+/* ═════════ 14 juillet : bal populaire ═════════ */
+.sk-bal {
   background:
-    radial-gradient(circle, rgba(255, 255, 255, 0.55) 0.03em, transparent 0.05em) 0 0 / 1.9em 2.1em,
-    linear-gradient(180deg, #0a1440, #1a2a6a);
-  color: #fff;
+    radial-gradient(circle, #1b2a6b 0 0.09em, transparent 0.11em) 0 0 / 0.5em 0.5em,
+    radial-gradient(120% 90% at 50% 30%, #0e1c52, #0b1640 60%, #08102e);
 }
-.cc-ribbon {
+.sk-bal .bl-img {
   position: absolute;
-  top: 40%;
-  width: 4em;
-  height: 42%;
-  background: linear-gradient(90deg, #0055a4 33.3%, #fff 33.3% 66.6%, #ef4135 66.6%);
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 88%, 0 100%);
-  box-shadow: 0 0.3em 0.6em rgba(0, 0, 0, 0.4);
-}
-.cc-ribbon.l {
-  left: 26%;
-  transform: rotate(14deg);
-}
-.cc-ribbon.r {
-  right: 26%;
-  transform: rotate(-14deg);
-}
-.cc-rosette {
-  position: absolute;
-  left: 50%;
-  top: 4%;
-  width: 18.5em;
-  height: 18.5em;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  transform: translateX(-50%);
-  background:
-    repeating-conic-gradient(rgba(0, 0, 0, 0.16) 0 2.5deg, rgba(255, 255, 255, 0.08) 2.5deg 5deg),
-    radial-gradient(circle, #0055a4 0 50%, #fff 50% 70%, #ef4135 70% 100%);
-  box-shadow: 0 0.5em 1.2em rgba(0, 0, 0, 0.5);
-}
-.cc-center {
-  width: 9.3em;
-  height: 9.3em;
-  overflow: hidden;
-  border-radius: 50%;
+  left: 7%;
+  top: 9%;
+  width: 86%;
+  height: 61%;
   box-shadow:
-    0 0 0 0.25em #f3d488,
-    0 0 0 0.4em #0a1440;
+    0 0 0 0.25em #f4f1ea,
+    0 0.4em 1em rgba(0, 0, 0, 0.5);
 }
-.cc-banner {
+.sk-bal .bl-art {
+  mix-blend-mode: normal;
+}
+.sk-bal .bl-banner {
   position: absolute;
   left: 4%;
   right: 4%;
-  top: 74%;
-  padding: 0.5em 1.4em;
-  text-align: center;
-  background: #fff;
-  clip-path: polygon(0 0, 100% 0, 94% 50%, 100% 100%, 0 100%, 6% 50%);
-  box-shadow: inset 0 -0.2em 0 rgba(0, 0, 0, 0.08);
+  top: 72.4%;
+  height: 12.4%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.12em;
+  background: #f4f1ea;
+  box-shadow: 0 0.3em 0.6em rgba(0, 0, 0, 0.4);
 }
-.cc-banner b {
-  display: block;
-  font-family: "Playfair Display", serif;
-  font-weight: 900;
-  font-size: 1.05em;
-  color: #0a1440;
-}
-.cc-anime {
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  bottom: 4%;
-  text-align: center;
-  font-size: 0.58em;
+.sk-bal .bl-banner span {
+  font-family: "Abril Fatface", serif;
+  font-size: 0.85em;
   letter-spacing: 0.08em;
-  color: #c9d4ff;
+  color: #e1262d;
+}
+.sk-bal .bl-banner b {
+  max-width: 94%;
+  font-family: "Abril Fatface", serif;
+  font-weight: 400;
+  font-size: 1.5em;
+  line-height: 1.05;
+  color: #0b1640;
+}
+.sk-bal .bl-anime {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 87.4%;
+  text-align: center;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.82em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #e8ecff;
+}
+.sk-bal .bl-meta {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 92.2%;
+  text-align: center;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.8em;
+  letter-spacing: 0.06em;
+  color: #f4f1ea;
+}
+.sk-bal .bl-meta em {
+  font-style: normal;
+  font-weight: 700;
+  color: #ff7a7e;
 }
 
-/* ─────────────── Halloween : portrait hante ─────────────── */
-.sk-haunt {
+/* ═════════ Halloween : planche Ouija ═════════ */
+.sk-ouija {
   background:
-    radial-gradient(ellipse 0.7em 1.1em at 50% 50%, rgba(140, 90, 200, 0.16) 60%, transparent 62%) 0 0 / 2.6em 2.6em,
-    radial-gradient(circle at 50% 0, #2a1438, #0c0612 75%);
-  color: #f2e6c8;
+    radial-gradient(130% 100% at 50% 45%, transparent 55%, rgba(58, 36, 18, 0.78) 100%),
+    repeating-linear-gradient(
+      92deg,
+      rgba(90, 50, 20, 0.06) 0 0.35em,
+      transparent 0.35em 1.1em,
+      rgba(90, 50, 20, 0.05) 1.1em 1.3em,
+      transparent 1.3em 2.4em
+    ),
+    linear-gradient(160deg, #c9a46a, #a87a42);
 }
-.hn-web {
+.sk-ouija .oj-img {
   position: absolute;
-  top: 0;
-  width: 6em;
-  height: 6em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23cfc6e8' stroke-opacity='.45' stroke-width='.8'%3E%3Cpath d='M0 0L60 60M0 0L60 25M0 0L25 60M0 0L60 0M0 0L0 60'/%3E%3Cpath d='M12 0Q10 10 0 12M26 0Q22 20 0 26M42 0Q35 32 0 42M58 0Q48 46 0 58'/%3E%3C/g%3E%3C/svg%3E")
-    0 0 / 100% 100% no-repeat;
+  left: 9%;
+  top: 16%;
+  width: 82%;
+  height: 56.7%;
 }
-.hn-web.tl {
-  left: 0;
-}
-.hn-web.tr {
-  right: 0;
-  transform: scaleX(-1);
-}
-.hn-bat {
+.sk-ouija .oj-digits {
   position: absolute;
-  color: #1a0d22;
-  filter: drop-shadow(0 0 0.2em rgba(200, 150, 255, 0.4));
-  animation: hn-fly 6s ease-in-out infinite alternate;
+  left: 8%;
+  right: 8%;
+  display: flex;
+  justify-content: space-between;
+  font-family: "IM Fell English SC", serif;
+  font-size: 0.95em;
+  line-height: 1.3;
+  color: #1e120a;
+  top: 74%;
 }
-.hn-bat.b0 {
-  left: 14%;
-  top: 2%;
-}
-.hn-bat.b1 {
-  right: 16%;
-  top: 6%;
-  animation-delay: -2s;
-}
-.hn-bat.b2 {
-  right: 6%;
-  top: 62%;
-  animation-delay: -4s;
-}
-@keyframes hn-fly {
-  to {
-    translate: 0.8em -0.5em;
-    rotate: -8deg;
-  }
-}
-.hn-frame {
-  position: absolute;
-  left: 50%;
-  top: 7%;
-  width: 16em;
-  height: 20em;
-  padding: 1.1em;
-  transform: translateX(-50%);
+.sk-ouija .oj-digits span {
+  width: 1.25em;
+  text-align: center;
   border-radius: 50%;
-  background:
-    repeating-conic-gradient(from 0deg, #f3d488 0 4deg, #a8741c 4deg 8deg),
-    #c99a3a;
-  box-shadow:
-    inset 0 0 0 0.3em #6a4410,
-    inset 0 0 0 0.5em #f3d488,
-    0 0.6em 1.2em rgba(0, 0, 0, 0.6);
 }
-.hn-canvas {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  border-radius: 50%;
-  box-shadow: inset 0 0 1.2em rgba(0, 0, 0, 0.8);
+.sk-ouija .oj-digits .is-day {
+  color: #fff3d6;
+  background: #4a1a0a;
+  box-shadow: 0 0 0.5em 0.1em rgba(255, 179, 71, 0.55);
 }
-.hn-canvas img {
-  filter: grayscale(0.55) sepia(0.35) hue-rotate(60deg) saturate(1.3) contrast(1.15) brightness(0.85);
-  transition: filter 0.8s ease;
+.sk-ouija .oj-name {
+  position: absolute;
+  left: 8%;
+  right: 36%;
+  font-family: "IM Fell English SC", serif;
+  font-size: 1.4em;
+  line-height: 1.1;
+  color: #1e120a;
+  top: 79.4%;
 }
-/* Au survol, le portrait s'anime en fantome */
-.tcg.is-active .hn-canvas img {
-  filter: invert(0.85) hue-rotate(140deg) saturate(1.6) contrast(1.2);
+.sk-ouija .oj-anime {
+  position: absolute;
+  left: 8%;
+  right: 36%;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 0.85em;
+  color: #3a2412;
+  top: 86.2%;
 }
-.hn-glow {
+.sk-ouija .oj-bye {
+  position: absolute;
+  left: 8%;
+  padding: 0.12em 0.8em;
+  border: 0.1em solid #1e120a;
+  border-radius: 0.5em;
+  font-family: "IM Fell English SC", serif;
+  font-size: 0.85em;
+  letter-spacing: 0.08em;
+  color: #1e120a;
+  top: 92%;
+}
+.sk-ouija .oj-planchette {
+  position: absolute;
+  left: 79%;
+  width: 5em;
+  height: 5.4em;
+  transform: translate(-50%, -50%) rotate(14deg);
+  filter: drop-shadow(0 0.25em 0.4em rgba(40, 20, 5, 0.5));
+  animation: oj-drift 4s ease-in-out infinite alternate;
+  top: 86.4%;
+}
+.tcg.is-active .sk-ouija .oj-planchette {
+  filter: drop-shadow(0 0.25em 0.4em rgba(40, 20, 5, 0.5)) drop-shadow(0 0 0.7em rgba(255, 179, 71, 0.35));
+}
+.sk-ouija .oj-planchette svg {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 110%, rgba(120, 255, 140, 0.25), transparent 60%);
-  mix-blend-mode: screen;
-  animation: hn-candle 2.4s ease-in-out infinite alternate;
+  width: 100%;
+  height: 100%;
 }
-@keyframes hn-candle {
+.sk-ouija .oj-planchette b {
+  position: absolute;
+  left: 50%;
+  top: 40.7%;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  font-family: "IM Fell English SC", serif;
+  font-weight: 400;
+  white-space: nowrap;
+  color: #1e120a;
+}
+@keyframes oj-drift {
   to {
-    opacity: 0.5;
+    transform: translate(calc(-50% - 0.3em), calc(-50% + 0.15em)) rotate(8deg);
   }
 }
-.hn-plaque {
-  position: absolute;
-  left: 16%;
-  right: 16%;
-  top: 76%;
-  padding: 0.35em 0.7em;
-  text-align: center;
-  color: #2a1608;
-  background: linear-gradient(180deg, #f3d488, #b98a2c);
-  border-radius: 0.2em;
+
+/* ═════════ Thanksgiving : herbier d'automne ═════════ */
+.sk-herbier {
+  background:
+    repeating-linear-gradient(35deg, rgba(90, 60, 30, 0.06) 0 0.1em, transparent 0.1em 0.5em),
+    linear-gradient(160deg, #d2b088, #c8a57a 50%, #b8935f);
 }
-.hn-plaque b {
-  display: block;
-  font-family: "Playfair Display", serif;
-  font-weight: 900;
+.sk-herbier .hv-board {
+  position: absolute;
+  inset: 0.8em;
+  background: radial-gradient(120% 90% at 40% 20%, #f8f2e4, #f3ead8 60%, #e8dcc2);
+  box-shadow: 0 0.15em 0.4em rgba(60, 35, 10, 0.35);
+}
+.sk-herbier .hv-img {
+  position: absolute;
+  left: 11%;
+  top: 8%;
+  width: 78%;
+  height: 59%;
+  box-shadow: 0 0.1em 0.3em rgba(60, 35, 10, 0.35);
+}
+.sk-herbier .hv-label {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 70.8%;
+  bottom: 6.4%;
+  box-sizing: border-box;
+  padding: 0.45em 0.8em;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.16em;
+  background: #fbf6ea;
+  border: 0.1em solid #5a3a1a;
+  outline: 0.06em solid #5a3a1a;
+  outline-offset: -0.32em;
+  font-family: "Special Elite", monospace;
+  color: #2a1a0a;
+}
+.sk-herbier .hv-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+  min-width: 0;
+  font-size: 0.85em;
+}
+.sk-herbier .hv-row i {
+  flex: none;
+  width: 4.6em;
+  font-style: normal;
   font-size: 0.95em;
+  color: #8a5a2a;
 }
-.hn-plaque span {
-  display: block;
-  font-size: 0.48em;
+.sk-herbier .hv-row b,
+.sk-herbier .hv-row span {
+  flex: 1;
+  min-width: 0;
+  font-weight: 400;
+  border-bottom: 0.07em dotted #8a5a2a;
 }
-.hn-pumpkin {
-  position: absolute;
-  left: 4%;
-  bottom: 3%;
-  width: 4.4em;
-  height: 3.6em;
-  border-radius: 48% 48% 44% 44% / 55% 55% 45% 45%;
-  background:
-    linear-gradient(90deg, transparent 30%, rgba(150, 60, 0, 0.45) 31% 33%, transparent 34% 66%, rgba(150, 60, 0, 0.45) 67% 69%, transparent 70%),
-    radial-gradient(circle at 40% 35%, #ffb04a, #e8651a 60%, #a8400a);
-  box-shadow: 0 0 1.2em rgba(255, 140, 40, 0.5);
-}
-.hn-pumpkin::before {
-  /* yeux et bouche qui brillent */
-  content: "";
-  position: absolute;
-  inset: 22% 18% 20%;
-  background:
-    linear-gradient(135deg, transparent 45%, #ffe27a 46%) 8% 10% / 30% 32% no-repeat,
-    linear-gradient(225deg, transparent 45%, #ffe27a 46%) 92% 10% / 30% 32% no-repeat,
-    linear-gradient(#ffe27a, #ffe27a) 50% 88% / 70% 22% no-repeat;
-  clip-path: polygon(0 0, 40% 0, 40% 45%, 60% 45%, 60% 0, 100% 0, 100% 100%, 0 100%);
-  animation: hn-candle 1.6s ease-in-out infinite alternate;
-}
-.hn-pumpkin::after {
-  content: "";
-  position: absolute;
-  left: 44%;
-  top: -0.6em;
-  width: 0.6em;
-  height: 0.9em;
-  border-radius: 0.2em;
-  background: #4a6a2a;
+.sk-herbier .hv-big b {
+  font-size: 1.2em;
+  line-height: 1.15;
 }

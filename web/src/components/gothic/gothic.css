@@ -1,0 +1,404 @@
+/* ═══════════════ Cartes normales : niche gothique ═══════════════
+   Le cadre est un <symbol> SVG (GothicDefs.tsx), l'image passe dessous.
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07.
+   1em = largeur de la carte / 22 (10 unites du repere). */
+
+.tcg.is-gothic .tcg-face {
+  border-radius: 0.55em;
+}
+
+.gth {
+  position: absolute;
+  inset: 0;
+  --gth-name: #ece6d8;
+  --gth-anime: #b5ad9c;
+  --gth-ink: #dfe3e8;
+  --gth-metal: #a9b0b8;
+  /* Cadre moins fenetre : l'holo et les reflets ne touchent jamais l'image */
+  --gth-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 307' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M0 0H220V307H0Z M16 230V128A113.7 113.7 0 0 1 110 16.02A113.7 113.7 0 0 1 204 128V230Z'/%3E%3C/svg%3E");
+}
+.gth[data-tier="R"] {
+  --gth-name: #eef5ec;
+  --gth-anime: #b9c9bd;
+  --gth-ink: #e2f5e8;
+  --gth-metal: #9cc5a4;
+}
+.gth[data-tier="SR"] {
+  --gth-name: #f2f6ff;
+  --gth-anime: #b8c4d8;
+  --gth-ink: #eef3ff;
+  --gth-metal: #d5dde8;
+}
+.gth[data-tier="SSR"] {
+  --gth-name: #f6eefc;
+  --gth-anime: #c8b6d6;
+  --gth-ink: #f4ebff;
+  --gth-metal: #d9cfe6;
+}
+.gth[data-tier="UR"] {
+  --gth-name: #fff1c7;
+  --gth-anime: #d9c08a;
+  --gth-ink: #ffe9a8;
+  --gth-metal: #e8c063;
+}
+.gth[data-tier="MYTH"] {
+  --gth-name: #ffe9ee;
+  --gth-anime: #e0a9b5;
+  --gth-ink: #ffdbe2;
+  --gth-metal: #e8c063;
+}
+
+/* ── Fenetre : rectangle englobant l'arc (x 16-204, y 16-240), le cadre recouvre le reste */
+.gth-window {
+  position: absolute;
+  left: 7.27%;
+  top: 5.21%;
+  width: 85.46%;
+  height: 72.96%;
+  overflow: hidden;
+  background: #0b0a0f;
+}
+.gth-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, transparent 16%);
+}
+/* Paillettes discretes sur l'image (SR et plus) */
+.gth-glitter {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+  opacity: 0.12;
+  background-image: var(--glitter);
+  background-size: 9em 9em;
+  background-position: var(--bgx) var(--bgy);
+  mix-blend-mode: color-dodge;
+  mask-image: radial-gradient(circle at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.15) 100%);
+}
+.gth:is([data-tier="SR"], [data-tier="SSR"], [data-tier="UR"], [data-tier="MYTH"]) .gth-glitter {
+  display: block;
+}
+/* Rai de lumiere (UR, MYTH) qui suit la souris */
+.gth-ray {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+  background: linear-gradient(
+    115deg,
+    transparent 38%,
+    rgba(255, 244, 214, 0.14) 46%,
+    rgba(255, 244, 214, 0.22) 50%,
+    rgba(255, 244, 214, 0.14) 54%,
+    transparent 62%
+  );
+  background-size: 260% 100%;
+  background-position: calc(100% - var(--mx)) 0;
+  mix-blend-mode: soft-light;
+}
+.gth:is([data-tier="UR"], [data-tier="MYTH"]) .gth-ray {
+  display: block;
+}
+
+.gth-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ── Holo : seulement sur la matiere du cadre */
+.gth-foil,
+.gth-shine {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  -webkit-mask: var(--gth-mask) 0 0 / 100% 100% no-repeat;
+  mask: var(--gth-mask) 0 0 / 100% 100% no-repeat;
+}
+.gth-foil {
+  display: none;
+}
+.gth[data-tier="R"] .gth-foil {
+  display: block;
+  opacity: calc(0.12 + var(--hyp) * 0.4);
+  background: linear-gradient(110deg, transparent 35%, rgba(222, 176, 112, 0.75) 48%, transparent 60%);
+  background-size: 300% 300%;
+  background-position: var(--mx) var(--my);
+  mix-blend-mode: overlay;
+}
+.gth[data-tier="SR"] .gth-foil {
+  display: block;
+  opacity: calc(0.12 + var(--hyp) * 0.35);
+  background: repeating-linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(236, 243, 255, 0.6) 4em,
+    rgba(255, 255, 255, 0) 8em
+  );
+  background-size: 200% 200%;
+  background-position: var(--mx) var(--my);
+  mix-blend-mode: color-dodge;
+}
+/* SSR : arc-en-ciel sur le verre des deux rosaces seulement */
+.gth[data-tier="SSR"] .gth-foil {
+  display: block;
+  -webkit-mask: radial-gradient(circle 2.05em at 14.09% 10.1%, #000 96%, transparent),
+    radial-gradient(circle 2.05em at 85.91% 10.1%, #000 96%, transparent);
+  mask: radial-gradient(circle 2.05em at 14.09% 10.1%, #000 96%, transparent),
+    radial-gradient(circle 2.05em at 85.91% 10.1%, #000 96%, transparent);
+}
+.gth:is([data-tier="SSR"], [data-tier="UR"]) .gth-foil {
+  display: block;
+  opacity: calc(0.1 + var(--hyp) * 0.5);
+  background-image: repeating-linear-gradient(
+    110deg,
+    hsl(0, 100%, 65%) 0%,
+    hsl(50, 100%, 60%) 7%,
+    hsl(120, 100%, 60%) 14%,
+    hsl(190, 100%, 60%) 21%,
+    hsl(260, 100%, 70%) 28%,
+    hsl(330, 100%, 65%) 35%,
+    hsl(0, 100%, 65%) 42%
+  );
+  background-size: 300% 300%;
+  background-position: var(--mx) var(--my);
+  mix-blend-mode: color-dodge;
+  filter: brightness(0.7) contrast(1.4);
+}
+.gth[data-tier="UR"] .gth-foil {
+  filter: brightness(0.75) contrast(1.4) sepia(0.35) saturate(1.3);
+}
+/* MYTH : cramoisi et or, teinte limitee a +-20 degres */
+.gth[data-tier="MYTH"] .gth-foil {
+  display: block;
+  opacity: calc(0.1 + var(--hyp) * 0.45);
+  background-image: repeating-linear-gradient(
+    110deg,
+    #ff2d55 0%,
+    #ffd36b 7%,
+    #ff5c7a 14%,
+    #e8c063 21%,
+    #ff2d55 28%
+  );
+  background-size: 300% 300%;
+  background-position: var(--mx) var(--my);
+  mix-blend-mode: color-dodge;
+  animation: gth-hue 6s ease-in-out infinite alternate;
+}
+@keyframes gth-hue {
+  from {
+    filter: brightness(0.75) contrast(1.3) hue-rotate(-20deg);
+  }
+  to {
+    filter: brightness(0.75) contrast(1.3) hue-rotate(20deg);
+  }
+}
+/* Reflet global, lui aussi limite au cadre */
+.gth-shine {
+  z-index: 7;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0) 40%,
+    rgba(255, 255, 255, 0.35) 48%,
+    rgba(255, 255, 255, 0) 56%,
+    transparent 70%
+  );
+  background-size: 250% 250%;
+  background-position: calc(100% - var(--mx)) calc(100% - var(--my));
+  mix-blend-mode: soft-light;
+  opacity: 0.8;
+}
+
+/* ── Lueur pulsee des rosaces et cierges (MYTH) */
+.gth-pulse {
+  position: absolute;
+  z-index: 5;
+  top: calc(10.1% - 2.8em);
+  width: 5.6em;
+  height: 5.6em;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 45, 85, 0.5), transparent 66%);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  animation: gth-pulse 2.6s ease-in-out infinite alternate;
+}
+.gth-pulse.l {
+  left: calc(14.09% - 2.8em);
+}
+.gth-pulse.r {
+  left: calc(85.91% - 2.8em);
+}
+@keyframes gth-pulse {
+  to {
+    opacity: 0.9;
+  }
+}
+.gth-flame {
+  position: absolute;
+  z-index: 6;
+  top: 68.6%;
+  width: 0.5em;
+  height: 0.9em;
+  pointer-events: none;
+  border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 50% 72%, #fffbe6 0%, #ffd36b 35%, #ff7a1a 70%, transparent 72%);
+  box-shadow: 0 0 0.5em 0.15em rgba(255, 179, 71, 0.25);
+  transform-origin: 50% 100%;
+  transform: translate(-50%, -100%);
+  animation: gth-flame 1.3s ease-in-out infinite alternate;
+}
+.gth-flame.l {
+  left: 10.91%;
+}
+.gth-flame.r {
+  left: 89.09%;
+}
+@keyframes gth-flame {
+  from {
+    transform: translate(calc(-50% - 0.03em), -100%) scaleY(0.94);
+  }
+  to {
+    transform: translate(calc(-50% + 0.03em), -100%) scaleY(1.06);
+  }
+}
+
+/* ── Textes */
+/* Rang dans l'oculus (centre 31, 31 ; disque de 2.6em) */
+.gth-rank {
+  position: absolute;
+  z-index: 6;
+  left: 14.09%;
+  top: 10.1%;
+  width: 2.6em;
+  height: 2.6em;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  border-radius: 50%;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--gth-ink);
+  text-shadow: 0 0.08em 0.1em rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+}
+.gth-rank.is-migration {
+  border: 0.1em dashed color-mix(in srgb, var(--gth-ink) 65%, transparent);
+}
+/* Lettres de rarete sur la gemme du sceau (centre 189, 31) */
+.gth-tier {
+  position: absolute;
+  z-index: 6;
+  left: 85.91%;
+  top: 10.1%;
+  transform: translate(-50%, -50%);
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 0.8em;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #120d08;
+  text-shadow: 0 0.04em 0.06em rgba(255, 255, 255, 0.35);
+  white-space: nowrap;
+}
+.gth[data-tier="MYTH"] .gth-tier {
+  letter-spacing: -0.04em;
+  transform: translate(-50%, -50%) scaleX(0.87);
+}
+/* Rang des icones dans la cle de voute (centre 110, 31) */
+.gth-icon-rank {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 9.2%;
+  transform: translate(-50%, -50%);
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: #fff1c7;
+  text-shadow: 0 0.07em 0.08em rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+}
+/* Nom sur la plaque (y 230-264) */
+.gth-name {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 80.46%;
+  width: 16em;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.gth-name span {
+  display: block;
+  font-family: "Grenze Gotisch", "Cinzel", serif;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: var(--gth-name);
+  text-shadow: 0 0.07em 0 rgba(0, 0, 0, 0.75);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gth-anime {
+  position: absolute;
+  z-index: 6;
+  left: 50%;
+  top: 88.6%;
+  width: 18em;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.gth-anime span {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 0.82em;
+  line-height: 1.15;
+  letter-spacing: 0.05em;
+  color: var(--gth-anime);
+  text-shadow: 0 0.06em 0.08em rgba(0, 0, 0, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Fleurons de rarete (y 287) */
+.gth-fleurs {
+  position: absolute;
+  z-index: 6;
+  left: 0;
+  right: 0;
+  top: 93.5%;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: center;
+  gap: 0.3em;
+}
+.gth-fleurs svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: var(--gth-metal);
+  filter: drop-shadow(0 0.05em 0.06em rgba(0, 0, 0, 0.85));
+}
+
+/* ── Grilles (mode leger) : pas d'holo ni d'animation tant que la carte n'est pas survolee */
+.tcg[data-lite]:not(.is-active) :is(.gth-foil, .gth-glitter, .gth-ray, .gth-shine) {
+  display: none;
+}
+.tcg[data-lite] :is(.gth-pulse, .gth-flame, .gth-foil) {
+  animation: none;
+}

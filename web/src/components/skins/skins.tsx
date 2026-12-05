@@ -358,6 +358,7 @@ function Thermique({ card }: SkinProps) {
   const temp = (41.5 - Math.log10(rankOf(card) + 1) * 1.6).toFixed(1);
   return (
     <div className="sk sk-thermique">
+      <Img card={card} className="th-base" />
       <Img card={card} className="th-img" />
       <div className="th-scan" />
       <div className="th-hud">
@@ -407,31 +408,74 @@ function Journal({ card, day }: SkinProps) {
 }
 
 // ── 16. Kintsugi : fêlures reparees a l'or, uniques pour chaque carte
+/** Image du Kintsugi dans le repere de la carte (220 x 307) : x 17.6-202.4, y 18.4-227.2 */
+const KI_BOX = { x0: 17.6, x1: 202.4, y0: 18.4, y1: 227.2 };
+
+/** Glacure raku craquelee : reseau irregulier de fines fissures, calcule une seule fois */
+const KI_RAKU = (() => {
+  const r = rng(7);
+  const cols = 9;
+  const rows = 12;
+  const pts = Array.from({ length: rows + 1 }, (_, j) =>
+    Array.from({ length: cols + 1 }, (_, i) => [
+      (i / cols) * 220 + (i > 0 && i < cols ? (r() - 0.5) * 18 : 0),
+      (j / rows) * 307 + (j > 0 && j < rows ? (r() - 0.5) * 18 : 0),
+    ]),
+  );
+  const seg = (a: number[], b: number[]) => `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+  let d = "";
+  for (let j = 0; j <= rows; j++) {
+    for (let i = 0; i <= cols; i++) {
+      if (i < cols) d += seg(pts[j][i], pts[j][i + 1]);
+      if (j < rows) d += seg(pts[j][i], pts[j + 1][i]);
+      // une diagonale sur une cellule sur deux casse la regularite de la grille
+      if (i < cols && j < rows && r() < 0.5) d += r() < 0.5 ? seg(pts[j][i], pts[j + 1][i + 1]) : seg(pts[j][i + 1], pts[j + 1][i]);
+    }
+  }
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 307' preserveAspectRatio='none'><path d='${d}' fill='none' stroke='#6b5b4b' stroke-width='0.7'/></svg>`;
+  return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+})();
+
 function Kintsugi({ card, seed }: SkinProps) {
   const rand = rng(seed);
-  const cracks: string[] = [];
-  for (let k = 0; k < 3; k++) {
-    // une fêlure part d'un bord et serpente vers l'interieur
-    let x = k === 0 ? 0 : k === 1 ? 100 : 20 + rand() * 60;
-    let y = k === 2 ? 0 : 20 + rand() * 80;
-    let d = `M${x.toFixed(1)} ${y.toFixed(1)}`;
-    for (let i = 0; i < 6; i++) {
-      x += (k === 0 ? 1 : k === 1 ? -1 : rand() - 0.5) * (8 + rand() * 10);
-      y += (rand() - 0.35) * 18;
-      d += ` L${Math.max(0, Math.min(100, x)).toFixed(1)} ${Math.max(0, Math.min(140, y)).toFixed(1)}`;
+  // Chaque fissure part d'un bord de la carte, traverse le cadre et entre d'au plus 18 u dans l'image
+  const starts = [
+    { x: 0, y: 70 + rand() * 120, dx: 1, dy: 0, stop: (x: number) => x > KI_BOX.x0 + 18 },
+    { x: 220, y: 60 + rand() * 130, dx: -1, dy: 0, stop: (x: number) => x < KI_BOX.x1 - 18 },
+    { x: 46 + rand() * 128, y: 307, dx: 0, dy: -1, stop: (_: number, y: number) => y < KI_BOX.y1 - 20 },
+    { x: 150 + rand() * 40, y: 0, dx: 0, dy: 1, stop: (_: number, y: number) => y > KI_BOX.y0 + 12 },
+  ];
+  const cracks = starts.map((s) => {
+    const pts: [number, number][] = [[s.x, s.y]];
+    let x = s.x;
+    let y = s.y;
+    for (let i = 0; i < 14 && !s.stop(x, y); i++) {
+      const step = 6 + rand() * 7;
+      x += s.dx * step + (s.dx ? 0 : (rand() - 0.5) * 9);
+      y += s.dy * step + (s.dy ? 0 : (rand() - 0.5) * 9);
+      pts.push([x, y]);
     }
-    cracks.push(d);
-  }
+    return pts;
+  });
   return (
-    <div className="sk sk-kintsugi">
+    <div className="sk sk-kintsugi" style={{ "--ki-raku": KI_RAKU } as CSSProperties}>
       <div className="ki-img">
         <Img card={card} />
-        <svg className="ki-cracks" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden>
-          {cracks.map((d, i) => (
-            <path key={i} d={d} />
-          ))}
-        </svg>
       </div>
+      <svg className="ki-cracks" viewBox="0 0 220 307" preserveAspectRatio="none" aria-hidden>
+        {cracks.map((pts, k) =>
+          pts.slice(1).map(([x, y], i) => {
+            const [px, py] = pts[i];
+            const w = Math.max(1, 3.2 - (2.2 * i) / Math.max(1, pts.length - 2));
+            return (
+              <g key={`${k}-${i}`}>
+                <line x1={px} y1={py} x2={x} y2={y} stroke="#3a2a10" strokeWidth={w + 0.8} strokeLinecap="round" />
+                <line x1={px} y1={py} x2={x} y2={y} stroke="url(#sk-kin-gold)" strokeWidth={w} strokeLinecap="round" />
+              </g>
+            );
+          }),
+        )}
+      </svg>
       <div className="ki-name">{card.name}</div>
       <div className="ki-anime">
         {card.anime} · {rankTxt(card)}
@@ -619,11 +663,15 @@ function Cahier({ card }: SkinProps) {
 function Synthwave({ card }: SkinProps) {
   return (
     <div className="sk sk-synth">
-      <div className="sy-sun">
+      <i className="sy-sunbg" />
+      <svg className="sy-mtn" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden>
+        <polygon points="0,30 0,16.5 12,9 22,15.6 35,5.4 47,14.4 58,7.8 70,16.5 82,6.6 92,13.5 100,9 100,30" />
+        <polyline points="12,9 16,30 M35,5.4 31,30 M35,5.4 40,30 M58,7.8 55,30 M82,6.6 79,30 M82,6.6 87,30" />
+      </svg>
+      <i className="sy-grid" />
+      <div className="sy-img">
         <Img card={card} />
       </div>
-      <i className="sy-mountains" />
-      <i className="sy-grid" />
       <div className="sy-name">{card.name}</div>
       <div className="sy-anime">
         {card.anime} · {rankTxt(card)}
@@ -814,7 +862,6 @@ function Cassette({ card }: SkinProps) {
     <div className="sk sk-cassette">
       <div className="cs-cover">
         <Img card={card} />
-        <span className="cs-cover-title">Mixtape</span>
       </div>
       <div className="cs-shell">
         <div className="cs-label">
@@ -836,9 +883,12 @@ function Cassette({ card }: SkinProps) {
 function Tableau({ card, day }: SkinProps) {
   return (
     <div className="sk sk-tableau">
+      <i className="tn-chalk" />
       <div className="tn-img">
         <Img card={card} />
       </div>
+      <i className="tn-magnet l" />
+      <i className="tn-magnet r" />
       <div className="tn-name">{card.name}</div>
       <div className="tn-anime">{card.anime}</div>
       <div className="tn-math">
@@ -950,6 +1000,9 @@ function Vitrail({ card }: SkinProps) {
             <polygon key={i} points={p} className={`c${i % 6}`} />
           ))}
         </svg>
+        <svg className="vt-oval" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden>
+          <ellipse cx="50" cy="52" rx="38" ry="38" />
+        </svg>
         <i className="vt-light" />
       </div>
       <div className="vt-name">{card.name}</div>
@@ -981,12 +1034,28 @@ function Azulejo({ card }: SkinProps) {
 function Origami({ card, day }: SkinProps) {
   return (
     <div className="sk sk-origami" style={{ "--hue": `${day * 51}deg` } as CSSProperties}>
+      <svg className="or-facets" viewBox="0 0 220 307" preserveAspectRatio="none" aria-hidden>
+        <polygon points="0,0 110,0 17.6,18.4" fill="#f2efe0" />
+        <polygon points="110,0 220,0 202.4,18.4 17.6,18.4" fill="#e3dfcb" />
+        <polygon points="220,0 220,150 202.4,214.9 202.4,18.4" fill="#d4cfb6" />
+        <polygon points="0,0 17.6,18.4 17.6,214.9 0,150" fill="#ebe7d5" />
+        <polygon points="0,150 17.6,214.9 110,214.9 0,307" fill="#e3dfcb" />
+        <polygon points="110,214.9 202.4,214.9 220,150 220,307" fill="#d9d4bd" />
+        <polygon points="0,307 110,214.9 220,307" fill="#efebdb" />
+        <g fill="none" stroke="#b9b39a" strokeWidth="0.6">
+          <path d="M0 0 L17.6 18.4 M220 0 L202.4 18.4 M0 307 L110 214.9 L220 307 M0 150 L17.6 214.9 M220 150 L202.4 214.9 M110 0 L17.6 18.4" />
+        </g>
+      </svg>
       <div className="or-paper">
         <Img card={card} />
-        <i className="or-folds" />
       </div>
-      <svg className="or-crane" viewBox="0 0 24 24" aria-hidden>
-        <path d="M2 13l7-1 3-8 2 6 8-3-5 7 2 4-6-2-4 4 1-5z" />
+      <svg className="or-crane" viewBox="0 0 24 20" aria-hidden>
+        <polygon points="12,11 3.5,1 10,10.4" className="f1" />
+        <polygon points="12,11 21,2 13.4,10.6" className="f2" />
+        <polygon points="6,12 12,11 18,12 12,15.6" className="f3" />
+        <polygon points="6,12 2.4,5 7.2,11.6" className="f2" />
+        <polygon points="2.4,5 1,7.6 3.4,6.6" className="f3" />
+        <polygon points="18,12 23.2,6.4 17,11.2" className="f1" />
       </svg>
       <div className="or-name">{card.name}</div>
       <div className="or-anime">

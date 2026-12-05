@@ -19,7 +19,7 @@ export default function Styles() {
     image: img(i * 7),
     kind: "normal",
     rarity: "C",
-    rank: 100 + i,
+    rank: 101 + i,
     rankSource: "drop",
     eventId: null,
     origin: "pack",
@@ -43,6 +43,16 @@ export default function Styles() {
         <Card card={base(9, { kind: "legacy", rarity: null, name: "Archives", rankSource: "migration" })} width={210} />
         <Card card={base(10, { rarity: "UR", rank: 7, name: "Icône UR" })} width={210} />
         <Card card={base(11, { rarity: "MYTH", rank: 3, name: "Icône MYTH" })} width={210} />
+        <Card
+          card={base(12, {
+            rarity: "SSR",
+            rank: 1234,
+            name: "Sakurajima Mai la Bunny Girl",
+            anime: "Seishun Buta Yarou wa Bunny Girl Senpai no Yume wo Minai",
+          })}
+          width={210}
+        />
+        <Card card={base(13, { rarity: "R", rank: null, rankSource: "migration", name: "Sans rang" })} width={210} />
       </div>
 
       <h3 className="section-title" style={{ marginTop: 40 }}>

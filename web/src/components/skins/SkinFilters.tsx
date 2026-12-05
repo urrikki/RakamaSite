@@ -16,6 +16,39 @@ export function SkinFilters() {
           <feMorphology operator="dilate" radius="3" result="px" />
           <feColorMatrix in="px" type="matrix" values={GRAY} />
           <feComponentTransfer>
+            <feFuncR type="gamma" amplitude="1" exponent="1.6" offset="0" />
+            <feFuncG type="gamma" amplitude="1" exponent="1.6" offset="0" />
+            <feFuncB type="gamma" amplitude="1" exponent="1.6" offset="0" />
+          </feComponentTransfer>
+          <feComponentTransfer>
+            <feFuncR type="discrete" tableValues="0.06 0.19 0.55 0.61" />
+            <feFuncG type="discrete" tableValues="0.22 0.38 0.67 0.74" />
+            <feFuncB type="discrete" tableValues="0.06 0.19 0.06 0.06" />
+          </feComponentTransfer>
+        </filter>
+
+        {/* Kintsugi : or a 4 arrets des fissures */}
+        <linearGradient id="sk-kin-gold" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#8a6114" />
+          <stop offset="0.35" stopColor="#f6d77a" />
+          <stop offset="0.6" stopColor="#fff3c4" />
+          <stop offset="1" stopColor="#b8862a" />
+        </linearGradient>
+
+        {/* Console de poche, petites cartes : pixels de 3 px */}
+        <filter id="sk-pixel-s" x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+          <feFlood x="1" y="1" width="1" height="1" />
+          <feComposite width="3" height="3" />
+          <feTile result="tiles" />
+          <feComposite in="SourceGraphic" in2="tiles" operator="in" />
+          <feMorphology operator="dilate" radius="1" result="px" />
+          <feColorMatrix in="px" type="matrix" values={GRAY} />
+          <feComponentTransfer>
+            <feFuncR type="gamma" amplitude="1" exponent="1.6" offset="0" />
+            <feFuncG type="gamma" amplitude="1" exponent="1.6" offset="0" />
+            <feFuncB type="gamma" amplitude="1" exponent="1.6" offset="0" />
+          </feComponentTransfer>
+          <feComponentTransfer>
             <feFuncR type="discrete" tableValues="0.06 0.19 0.55 0.61" />
             <feFuncG type="discrete" tableValues="0.22 0.38 0.67 0.74" />
             <feFuncB type="discrete" tableValues="0.06 0.19 0.06 0.06" />

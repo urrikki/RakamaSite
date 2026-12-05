@@ -5,7 +5,9 @@ import { eventTheme, eventYear } from "../eventThemes";
 import { eventName } from "../eventNames";
 import { Motif } from "./motifs";
 import { SKINS } from "./skins/skins";
+import { Fleuron, type Tier } from "./gothic/GothicDefs";
 import "./card.css";
+import "./gothic/gothic.css";
 
 interface Props {
   card: CardT;
@@ -17,6 +19,9 @@ interface Props {
   className?: string;
   style?: CSSProperties;
 }
+
+/** Mouvement reduit demande par le systeme : pas d'inclinaison 3D des cartes */
+const REDUCED_MOTION = typeof window !== "undefined" && !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 function hash(s: string) {
   let h = 2166136261;
@@ -38,8 +43,10 @@ function CardImpl({ card, width = 240, interactive = true, flipped = false, lite
     raf.current = requestAnimationFrame(() => {
       el.style.setProperty("--mx", `${px * 100}%`);
       el.style.setProperty("--my", `${py * 100}%`);
-      el.style.setProperty("--rx", `${(0.5 - py) * 22}deg`);
-      el.style.setProperty("--ry", `${(px - 0.5) * 26}deg`);
+      if (!REDUCED_MOTION) {
+        el.style.setProperty("--rx", `${(0.5 - py) * 22}deg`);
+        el.style.setProperty("--ry", `${(px - 0.5) * 26}deg`);
+      }
       el.style.setProperty("--hyp", `${Math.min(1, Math.hypot(px - 0.5, py - 0.5) * 2)}`);
       el.style.setProperty("--bgx", `${40 + px * 20}%`);
       el.style.setProperty("--bgy", `${40 + py * 20}%`);
@@ -72,7 +79,7 @@ function CardImpl({ card, width = 240, interactive = true, flipped = false, lite
   return (
     <div
       ref={ref}
-      className={`tcg ${className} ${onClick ? "is-clickable" : ""} ${isIconCard(card) ? "is-icon" : ""}`}
+      className={`tcg ${className} ${onClick ? "is-clickable" : ""} ${card.kind === "normal" ? "is-gothic" : ""} ${isIconCard(card) ? "is-icon" : ""}`}
       data-variant={variant}
       data-skin={Skin ? theme?.skin : undefined}
       data-lite={lite ? "" : undefined}
@@ -118,18 +125,6 @@ function RankMedal({ card }: { card: CardT }) {
   );
 }
 
-function Stars({ n }: { n: number }) {
-  return (
-    <div className="tcg-stars">
-      {Array.from({ length: n }, (_, i) => (
-        <svg key={i} viewBox="0 0 24 24">
-          <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z" />
-        </svg>
-      ))}
-    </div>
-  );
-}
-
 function Art({ card }: { card: CardT }) {
   return (
     <div className="tcg-art">
@@ -138,70 +133,71 @@ function Art({ card }: { card: CardT }) {
   );
 }
 
-/** Couronne de laurier des UR / MYTH du top 100 (remplace le medaillon de rang) */
-function IconLaurel({ rank }: { rank: number }) {
-  const leaves = Array.from({ length: 7 }, (_, i) => i);
-  return (
-    <div className="ic-laurel" title="Top 100 AniList">
-      <svg viewBox="0 0 100 100" aria-hidden>
-        {[-1, 1].map((side) => (
-          <g key={side} transform={side === 1 ? "translate(100 0) scale(-1 1)" : undefined}>
-            <path d="M50 92 C 26 88, 12 66, 16 34" fill="none" stroke="currentColor" strokeWidth="2.4" />
-            {leaves.map((i) => {
-              const t = i / 6;
-              const x = 50 - 34 * Math.sin(t * 1.9) - 2;
-              const y = 90 - t * 58;
-              return <ellipse key={i} cx={x} cy={y} rx="5.5" ry="2.6" transform={`rotate(${-40 - t * 60} ${x} ${y})`} />;
-            })}
-          </g>
-        ))}
-      </svg>
-      <b>#{rank}</b>
-      <span>TOP 100</span>
-    </div>
-  );
+/** Rang dans l'oculus : « # » jusqu'a 3 chiffres, sans « # » a 4 chiffres, « 5k+ » sans rang */
+function oculusRank(rank: number | null | undefined): { text: string; size: string } {
+  if (!rank) return { text: "5k+", size: "0.9em" };
+  if (rank < 100) return { text: `#${rank}`, size: "1.15em" };
+  if (rank < 1000) return { text: `#${rank}`, size: "0.9em" };
+  return { text: String(rank), size: "0.85em" };
 }
 
-function IconLayer() {
-  return (
-    <>
-      <div className="ic-ring" />
-      <div className="ic-stars">
-        {Array.from({ length: 10 }, (_, i) => (
-          <span key={i} className={`s${i}`}>
-            <Motif name={i % 3 === 0 ? "crown" : "sparkle"} size={14} />
-          </span>
-        ))}
-      </div>
-    </>
-  );
-}
+/** Nom en lettres gothiques : jamais sous 1.1em, points de suspension au-dela */
+const gothicNameSize = (name: string) => (name.length <= 14 ? "1.45em" : name.length <= 19 ? "1.25em" : "1.1em");
 
 function NormalFace({ card }: { card: CardT }) {
-  const r = card.rarity ?? "C";
+  const r = (card.rarity ?? "C") as Tier;
   const meta = RARITY_META[r];
   const icon = isIconCard(card);
+  const rank = oculusRank(card.rank);
+  const migration = card.rankSource === "migration";
   return (
-    <div className="tcg-normal">
-      <div className="tcg-frame" />
-      <div className="tcg-window">
+    <div className="gth" data-tier={r}>
+      {/* L'illustration passe sous le cadre, perce d'un arc brise */}
+      <div className="gth-window">
         <Art card={card} />
-        {icon && <div className="ic-rays" />}
-        <div className="tcg-holo" />
-        <div className="tcg-glitter" />
-        <div className="tcg-shade" />
+        <div className="gth-glitter" />
+        <div className="gth-ray" />
+        <div className="gth-shade" />
       </div>
-      {icon ? <IconLaurel rank={card.rank!} /> : <RankMedal card={card} />}
-      {icon && <IconLayer />}
-      <div className="tcg-gem" title={meta.label}>
-        <span>{r}</span>
+      <svg className="gth-frame" viewBox="0 0 220 307" preserveAspectRatio="none" aria-hidden>
+        <use href={`#gth-${r}${icon ? "-icon" : ""}`} />
+      </svg>
+      <div className="gth-foil" />
+      {r === "MYTH" && (
+        <>
+          <i className="gth-pulse l" />
+          <i className="gth-pulse r" />
+          <i className="gth-flame l" />
+          <i className="gth-flame r" />
+        </>
+      )}
+      {icon ? (
+        <div className="gth-icon-rank" title="Top 100 AniList" style={{ fontSize: card.rank! < 100 ? "1.15em" : "0.92em" }}>
+          #{card.rank}
+        </div>
+      ) : (
+        <div
+          className={`gth-rank ${migration ? "is-migration" : ""}`}
+          title={migration ? "Rang relevé lors de la migration" : "Rang de favori AniList au moment du drop"}
+        >
+          <span style={{ fontSize: rank.size }}>{rank.text}</span>
+        </div>
+      )}
+      <div className="gth-tier" title={meta.label}>
+        {r}
       </div>
-      <div className="tcg-plate">
-        <div className="tcg-name">{card.name}</div>
-        <div className="tcg-anime">{card.anime || "—"}</div>
-        <Stars n={meta.stars} />
+      <div className="gth-name">
+        <span style={{ fontSize: gothicNameSize(card.name) }}>{card.name}</span>
       </div>
-      <div className="tcg-frame-shine" />
+      <div className="gth-anime">
+        <span>{card.anime || "—"}</span>
+      </div>
+      <div className="gth-fleurs" aria-label={`${meta.stars} sur 6`}>
+        {Array.from({ length: meta.stars }, (_, i) => (
+          <Fleuron key={i} t={r} />
+        ))}
+      </div>
+      <div className="gth-shine" />
     </div>
   );
 }
@@ -358,16 +354,9 @@ export function CardBack() {
       <div className="tcg-back-pattern" />
       <div className="tcg-back-emblem">
         <svg viewBox="0 0 100 100">
-          <defs>
-            <linearGradient id="emb" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stopColor="#ffe9a8" />
-              <stop offset=".5" stopColor="#c8912b" />
-              <stop offset="1" stopColor="#fff3c4" />
-            </linearGradient>
-          </defs>
-          <circle cx="50" cy="50" r="44" fill="none" stroke="url(#emb)" strokeWidth="2.5" />
-          <circle cx="50" cy="50" r="36" fill="none" stroke="url(#emb)" strokeWidth="1" strokeDasharray="2 3" />
-          <path d="M50 14l9 27h28L64 57l9 28-23-17-23 17 9-28-23-16h28z" fill="url(#emb)" opacity=".9" />
+          <circle cx="50" cy="50" r="44" fill="none" stroke="url(#card-back-emb)" strokeWidth="2.5" />
+          <circle cx="50" cy="50" r="36" fill="none" stroke="url(#card-back-emb)" strokeWidth="1" strokeDasharray="2 3" />
+          <path d="M50 14l9 27h28L64 57l9 28-23-17-23 17 9-28-23-16h28z" fill="url(#card-back-emb)" opacity=".9" />
         </svg>
         <span>RAKAMA</span>
       </div>
