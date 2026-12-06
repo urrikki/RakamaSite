@@ -1,0 +1,80 @@
+/* ═══════════════ Jukebox (semaine « comics ») ═══════════════ */
+.sk-jukebox {
+  background: #3a1a0a;
+}
+/* Tube lumineux : s'allume puis la couleur defile */
+.sk-jukebox .ju-tube {
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px #ff3a8a);
+  animation: ju-on 1.2s steps(4) both, ju-hue 6s linear 1.2s infinite;
+}
+@keyframes ju-on {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.3;
+  }
+}
+@keyframes ju-hue {
+  to {
+    filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px #ff3a8a) hue-rotate(360deg);
+  }
+}
+.sk-jukebox .ju-disc {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ju-spin 1.8s linear infinite;
+}
+@keyframes ju-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Etiquette du selecteur (x 40-180, y 240-270) */
+.sk-jukebox .ju-name {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  top: 83%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Bangers", "Abril Fatface", sans-serif;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: #c8121a;
+}
+.sk-jukebox .ju-meta {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 95.4%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.8em;
+  color: #ffe6c8;
+}
+/* Bulles : montent dans la partie droite des tubes (228 -> 116 = 36.5% de la hauteur) */
+.sk-jukebox .ju-bubble {
+  opacity: 0;
+  animation: ju-bubble 2.6s linear infinite;
+  animation-delay: calc(var(--i) * 0.52s);
+}
+@keyframes ju-bubble {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  12%,
+  80% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-112px);
+  }
+}

@@ -1,0 +1,51 @@
+/* ═══════════════ Joaillerie (semaine « kintsugi ») ═══════════════ */
+.sk-joaillerie {
+  background: #120e16;
+}
+/* Les pierres s'allument une a une puis scintillent */
+.sk-joaillerie .jo-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  filter: drop-shadow(0 0 1.6px #dff2ff);
+  animation: jo-spark 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.2s);
+}
+@keyframes jo-spark {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+  22% {
+    opacity: 0;
+    transform: scale(0.3) rotate(90deg);
+  }
+}
+.sk-joaillerie .jo-name {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 86.6%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  color: #fff3c0;
+}
+.sk-joaillerie .jo-meta {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 95.4%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.8em;
+  color: #e8c063;
+}

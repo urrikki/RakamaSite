@@ -2,6 +2,9 @@ import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../types";
 import { HOLIDAY_SKINS } from "./holidays";
 import { Arcade } from "./frames/arcade";
+import { Jukebox } from "./frames/jukebox";
+import { Joaillerie } from "./frames/joaillerie";
+import { Enluminure } from "./frames/enluminure";
 import { Volcan } from "./frames/volcan";
 import { TresorMap } from "./frames/tresormap";
 import { Arene } from "./frames/arene";
@@ -66,124 +69,9 @@ function Img({ card, className, style }: { card: CardT; className?: string; styl
 // ── 12. Arene : voir frames/arene.tsx
 // ── 13. TresorMap : voir frames/tresormap.tsx
 // ── 14. Volcan : voir frames/volcan.tsx
-// ── 15. Edition speciale : le perso fait la une
-function Journal({ card, day }: SkinProps) {
-  return (
-    <div className="sk sk-journal">
-      <div className="jn-mast">Le Rakama Quotidien</div>
-      <div className="jn-meta">
-        <span>{when(card).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" })}</span>
-        <span>Édition n° {day}</span>
-        <span>{rankTxt(card)}</span>
-      </div>
-      <div className="jn-headline">{card.name} fait la une</div>
-      <div className="jn-photo">
-        <Img card={card} />
-        <i className="jn-dots" />
-      </div>
-      <div className="jn-caption">{card.anime}</div>
-      <div className="jn-cols">
-        <i />
-        <i />
-        <i />
-      </div>
-    </div>
-  );
-}
-
-// ── 16. Kintsugi : fêlures reparees a l'or, uniques pour chaque carte
-/** Image du Kintsugi dans le repere de la carte (220 x 307) : x 17.6-202.4, y 18.4-227.2 */
-const KI_BOX = { x0: 17.6, x1: 202.4, y0: 18.4, y1: 227.2 };
-
-/** Glacure raku craquelee : reseau irregulier de fines fissures, calcule une seule fois */
-const KI_RAKU = (() => {
-  const r = rng(7);
-  const cols = 9;
-  const rows = 12;
-  const pts = Array.from({ length: rows + 1 }, (_, j) =>
-    Array.from({ length: cols + 1 }, (_, i) => [
-      (i / cols) * 220 + (i > 0 && i < cols ? (r() - 0.5) * 18 : 0),
-      (j / rows) * 307 + (j > 0 && j < rows ? (r() - 0.5) * 18 : 0),
-    ]),
-  );
-  const seg = (a: number[], b: number[]) => `M${a[0].toFixed(1)} ${a[1].toFixed(1)}L${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
-  let d = "";
-  for (let j = 0; j <= rows; j++) {
-    for (let i = 0; i <= cols; i++) {
-      if (i < cols) d += seg(pts[j][i], pts[j][i + 1]);
-      if (j < rows) d += seg(pts[j][i], pts[j + 1][i]);
-      // une diagonale sur une cellule sur deux casse la regularite de la grille
-      if (i < cols && j < rows && r() < 0.5) d += r() < 0.5 ? seg(pts[j][i], pts[j + 1][i + 1]) : seg(pts[j][i + 1], pts[j + 1][i]);
-    }
-  }
-  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 307' preserveAspectRatio='none'><path d='${d}' fill='none' stroke='#6b5b4b' stroke-width='0.7'/></svg>`;
-  return `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
-})();
-
-function Kintsugi({ card, seed }: SkinProps) {
-  const rand = rng(seed);
-  // Chaque fissure part d'un bord de la carte, traverse le cadre et entre d'au plus 18 u dans l'image
-  const starts = [
-    { x: 0, y: 70 + rand() * 120, dx: 1, dy: 0, stop: (x: number) => x > KI_BOX.x0 + 18 },
-    { x: 220, y: 60 + rand() * 130, dx: -1, dy: 0, stop: (x: number) => x < KI_BOX.x1 - 18 },
-    { x: 46 + rand() * 128, y: 307, dx: 0, dy: -1, stop: (_: number, y: number) => y < KI_BOX.y1 - 20 },
-    { x: 150 + rand() * 40, y: 0, dx: 0, dy: 1, stop: (_: number, y: number) => y > KI_BOX.y0 + 12 },
-  ];
-  const cracks = starts.map((s) => {
-    const pts: [number, number][] = [[s.x, s.y]];
-    let x = s.x;
-    let y = s.y;
-    for (let i = 0; i < 14 && !s.stop(x, y); i++) {
-      const step = 6 + rand() * 7;
-      x += s.dx * step + (s.dx ? 0 : (rand() - 0.5) * 9);
-      y += s.dy * step + (s.dy ? 0 : (rand() - 0.5) * 9);
-      pts.push([x, y]);
-    }
-    return pts;
-  });
-  return (
-    <div className="sk sk-kintsugi" style={{ "--ki-raku": KI_RAKU } as CSSProperties}>
-      <div className="ki-img">
-        <Img card={card} />
-      </div>
-      <svg className="ki-cracks" viewBox="0 0 220 307" preserveAspectRatio="none" aria-hidden>
-        {cracks.map((pts, k) =>
-          pts.slice(1).map(([x, y], i) => {
-            const [px, py] = pts[i];
-            const w = Math.max(1, 3.2 - (2.2 * i) / Math.max(1, pts.length - 2));
-            return (
-              <g key={`${k}-${i}`}>
-                <line x1={px} y1={py} x2={x} y2={y} stroke="#3a2a10" strokeWidth={w + 0.8} strokeLinecap="round" />
-                <line x1={px} y1={py} x2={x} y2={y} stroke="url(#sk-kin-gold)" strokeWidth={w} strokeLinecap="round" />
-              </g>
-            );
-          }),
-        )}
-      </svg>
-      <div className="ki-name">{card.name}</div>
-      <div className="ki-anime">
-        {card.anime} · {rankTxt(card)}
-      </div>
-    </div>
-  );
-}
-
-// ── 17. Pop art : trames de points et onomatopees
-function Comics({ card }: SkinProps) {
-  return (
-    <div className="sk sk-comics">
-      <div className="co-panel">
-        <Img card={card} />
-        <i className="co-dots" />
-      </div>
-      <div className="co-caption">Pendant ce temps…</div>
-      <div className="co-burst">{rankTxt(card)} !</div>
-      <div className="co-name">{card.name}</div>
-      <div className="co-anime">{card.anime}</div>
-    </div>
-  );
-}
-
+// ── 15. Enluminure : voir frames/enluminure.tsx
+// ── 16. Joaillerie : voir frames/joaillerie.tsx
+// ── 17. Jukebox : voir frames/jukebox.tsx
 // ── 18. Abysses : vu par le hublot d'un sous-marin
 function Hublot({ card }: SkinProps) {
   return (
@@ -820,9 +708,9 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   versus: Arene,
   timbre: TresorMap,
   thermique: Volcan,
-  journal: Journal,
-  kintsugi: Kintsugi,
-  comics: Comics,
+  journal: Enluminure,
+  kintsugi: Joaillerie,
+  comics: Jukebox,
   hublot: Hublot,
   bureau: Bureau,
   wanted: Wanted,

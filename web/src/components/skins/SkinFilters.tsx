@@ -1,3 +1,6 @@
+import { JukeboxDefs } from "./frames/jukebox";
+import { JoaillerieDefs } from "./frames/joaillerie";
+import { EnluminureDefs } from "./frames/enluminure";
 import { VolcanDefs } from "./frames/volcan";
 import { TresorMapDefs } from "./frames/tresormap";
 import { AreneDefs } from "./frames/arene";
@@ -24,6 +27,9 @@ export function SkinFilters() {
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
       <defs>
         <ArcadeDefs />
+        <JukeboxDefs />
+        <JoaillerieDefs />
+        <EnluminureDefs />
         <VolcanDefs />
         <TresorMapDefs />
         <AreneDefs />
