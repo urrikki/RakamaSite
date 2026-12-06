@@ -1,0 +1,85 @@
+/* ═══════════════ Aurore boreale (semaine « azulejo ») ═══════════════ */
+.sk-aurore {
+  background: #0a1a3a;
+}
+/* Voiles de l'aurore : seulement sur le ciel du cadre, jamais sur l'image */
+.sk-aurore .ao-sky {
+  mix-blend-mode: screen;
+  -webkit-mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+  mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+}
+.sk-aurore .ao-veil {
+  filter: blur(2px);
+  transform-box: view-box;
+  transform-origin: 50% 0;
+  animation: ao-wave 7s ease-in-out infinite alternate;
+}
+.sk-aurore .ao-veil2 {
+  animation-duration: 9s;
+  animation-direction: alternate-reverse;
+}
+@keyframes ao-wave {
+  0% {
+    transform: translateX(-10px) skewX(-6deg) scaleY(0.9);
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateX(12px) skewX(6deg) scaleY(1.1);
+    opacity: 0.45;
+  }
+}
+.sk-aurore .ao-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: ao-star 3.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.5s);
+}
+@keyframes ao-star {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.sk-aurore .ao-lamp {
+  filter: drop-shadow(0 0 2px #ffb030);
+  animation: ao-lamp 1.3s ease-in-out infinite alternate;
+}
+@keyframes ao-lamp {
+  from {
+    opacity: 0.6;
+  }
+}
+.sk-aurore .ao-name {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  top: 81.4%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  color: #f6f2ea;
+}
+.sk-aurore .ao-meta {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 96%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.8em;
+  color: #1a2a3a;
+}

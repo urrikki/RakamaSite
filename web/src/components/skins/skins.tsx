@@ -2,6 +2,9 @@ import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../types";
 import { HOLIDAY_SKINS } from "./holidays";
 import { Arcade } from "./frames/arcade";
+import { Aurore } from "./frames/aurore";
+import { Temple } from "./frames/temple";
+import { Alchimie } from "./frames/alchimie";
 import { Chine } from "./frames/chine";
 import { Arabesque } from "./frames/arabesque";
 import { Ruche } from "./frames/ruche";
@@ -50,12 +53,6 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 const rankOf = (c: CardT) => c.rank ?? 5000;
 const rankTxt = (c: CardT) => (c.rank ? `#${c.rank}` : "#5000+");
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"];
-const when = (c: CardT) => new Date(c.obtainedAt ?? Date.now());
-const pad = (n: number) => String(n).padStart(2, "0");
-const dmy = (c: CardT) => {
-  const d = when(c);
-  return `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${String(d.getFullYear()).slice(2)}`;
-};
 const fr = (n: number) => n.toLocaleString("fr-FR");
 
 function Img({ card, className, style }: { card: CardT; className?: string; style?: CSSProperties }) {
@@ -98,92 +95,9 @@ function Img({ card, className, style }: { card: CardT; className?: string; styl
 // ── 33. Ruche : voir frames/ruche.tsx
 // ── 34. Arabesque : voir frames/arabesque.tsx
 // ── 35. Chine : voir frames/chine.tsx
-// ── 36. Fiche de bibliotheque : tapee, tamponnee
-function Fiche({ card, seed }: SkinProps) {
-  const cote = `${String.fromCharCode(65 + (seed % 26))}${seed % 900 + 100}.${rankOf(card)}`;
-  return (
-    <div className="sk sk-fiche">
-      <div className="fi-head">
-        <span>FICHE N° {rankOf(card)}</span>
-        <span>{dmy(card)}</span>
-      </div>
-      <div className="fi-photo">
-        <Img card={card} />
-        <i className="fi-clip" />
-      </div>
-      <dl className="fi-fields">
-        <dt>Titre</dt>
-        <dd>{card.name}</dd>
-        <dt>Œuvre</dt>
-        <dd>{card.anime}</dd>
-        <dt>Cote</dt>
-        <dd>{cote}</dd>
-      </dl>
-      <div className="fi-stamps">
-        <i>RENDU</i>
-        <i>{dmy(card)}</i>
-      </div>
-    </div>
-  );
-}
-
-// ── 37. Vitrail : verre teinte et plombs
-const VT_CELLS = [
-  "0,0 38,0 30,26 0,20",
-  "38,0 70,0 62,22 30,26",
-  "70,0 100,0 100,24 62,22",
-  "0,20 30,26 24,52 0,50",
-  "30,26 62,22 70,48 24,52",
-  "62,22 100,24 100,52 70,48",
-  "0,50 24,52 32,80 0,84",
-  "24,52 70,48 64,82 32,80",
-  "70,48 100,52 100,86 64,82",
-  "0,84 32,80 40,112 0,116",
-  "32,80 64,82 70,110 40,112",
-  "64,82 100,86 100,118 70,110",
-  "0,116 40,112 50,140 0,140",
-  "40,112 70,110 100,118 100,140 50,140",
-];
-function Vitrail({ card }: SkinProps) {
-  return (
-    <div className="sk sk-vitrail">
-      <div className="vt-window">
-        <Img card={card} />
-        <svg className="vt-lead" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden>
-          {VT_CELLS.map((p, i) => (
-            <polygon key={i} points={p} className={`c${i % 6}`} />
-          ))}
-        </svg>
-        <svg className="vt-oval" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden>
-          <ellipse cx="50" cy="52" rx="38" ry="38" />
-        </svg>
-        <i className="vt-light" />
-      </div>
-      <div className="vt-name">{card.name}</div>
-      <div className="vt-anime">
-        {card.anime} · {rankTxt(card)}
-      </div>
-    </div>
-  );
-}
-
-// ── 38. Azulejos : carreaux de faience bleu et blanc
-function Azulejo({ card }: SkinProps) {
-  return (
-    <div className="sk sk-azulejo">
-      <div className="az-frame">
-        <Img card={card} />
-      </div>
-      <div className="az-banner">
-        <b>{card.name}</b>
-        <span>
-          {card.anime} · {rankTxt(card)}
-        </span>
-      </div>
-    </div>
-  );
-}
-
+// ── 36. Alchimie : voir frames/alchimie.tsx
+// ── 37. Temple : voir frames/temple.tsx
+// ── 38. Aurore : voir frames/aurore.tsx
 // ── 39. Pliage : papier plie et grue en origami
 function Origami({ card, day }: SkinProps) {
   return (
@@ -311,9 +225,9 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   tableau: Ruche,
   metro: Arabesque,
   encre: Chine,
-  fiche: Fiche,
-  vitrail: Vitrail,
-  azulejo: Azulejo,
+  fiche: Alchimie,
+  vitrail: Temple,
+  azulejo: Aurore,
   origami: Origami,
   billet: Billet,
   broderie: Broderie,

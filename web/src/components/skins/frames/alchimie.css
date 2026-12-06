@@ -1,0 +1,76 @@
+/* ═══════════════ Alchimie (semaine « fiche ») ═══════════════ */
+.sk-alchimie {
+  background: #161c1c;
+}
+/* Le trace lumineux ne passe que sur le cadre, pas sur l'image */
+.sk-alchimie .al-trace {
+  -webkit-mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+  mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+}
+/* Repos : traits caches ; la lumiere fait le tour puis s'eteint */
+.sk-alchimie .al-ring {
+  stroke-dasharray: 0.18 0.82;
+  stroke-dashoffset: 0;
+  opacity: 0;
+  filter: drop-shadow(0 0 2px #3aff7a);
+  animation: al-trace 5s linear infinite;
+}
+.sk-alchimie .al-ring2 {
+  animation-delay: 2.5s;
+}
+@keyframes al-trace {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+  10%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: -1;
+  }
+}
+.sk-alchimie .al-bubble {
+  opacity: 0;
+  animation: al-bubble 1.6s ease-in infinite;
+  animation-delay: calc(var(--i) * 0.4s);
+}
+@keyframes al-bubble {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-26px);
+  }
+}
+.sk-alchimie .al-name {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 84.2%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "IM Fell English SC", serif;
+  font-size: 1.15em;
+  line-height: 1.1;
+  color: #3a1a04;
+}
+.sk-alchimie .al-meta {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 90.6%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 0.8em;
+  color: #3a2208;
+}
