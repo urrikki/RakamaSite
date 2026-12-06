@@ -1,3 +1,6 @@
+import { VikingDefs } from "./frames/viking";
+import { EchiquierDefs } from "./frames/echiquier";
+import { ByzanceDefs } from "./frames/byzance";
 import { MiroirDefs } from "./frames/miroir";
 import { ForgeDefs } from "./frames/forge";
 import { HorlogerieDefs } from "./frames/horlogerie";
@@ -39,6 +42,9 @@ export function SkinFilters() {
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
       <defs>
         <ArcadeDefs />
+        <VikingDefs />
+        <EchiquierDefs />
+        <ByzanceDefs />
         <MiroirDefs />
         <ForgeDefs />
         <HorlogerieDefs />

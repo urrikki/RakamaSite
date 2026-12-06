@@ -2,6 +2,9 @@ import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../types";
 import { HOLIDAY_SKINS } from "./holidays";
 import { Arcade } from "./frames/arcade";
+import { Viking } from "./frames/viking";
+import { Echiquier } from "./frames/echiquier";
+import { Byzance } from "./frames/byzance";
 import { Miroir } from "./frames/miroir";
 import { Forge } from "./frames/forge";
 import { Horlogerie } from "./frames/horlogerie";
@@ -86,73 +89,9 @@ function Img({ card, className, style }: { card: CardT; className?: string; styl
 // ── 27. Horlogerie : voir frames/horlogerie.tsx
 // ── 28. Forge : voir frames/forge.tsx
 // ── 29. Miroir : voir frames/miroir.tsx
-// ── 30. Risographie : deux encres decalees
-function Riso({ card }: SkinProps) {
-  return (
-    <div className="sk sk-riso">
-      <div className="ri-img">
-        <div className="ri-layer pink">
-          <Img card={card} />
-        </div>
-        <div className="ri-layer blue">
-          <Img card={card} />
-        </div>
-      </div>
-      <div className="ri-title">{card.name}</div>
-      <div className="ri-meta">
-        {card.anime} — n° {rankOf(card)}
-      </div>
-      <i className="ri-grain" />
-    </div>
-  );
-}
-
-// ── 31. Boite de dialogue : le perso rejoint l'equipe
-function Rpg({ card }: SkinProps) {
-  const lvl = Math.max(1, 100 - Math.round(Math.log10(rankOf(card) + 1) * 25));
-  return (
-    <div className="sk sk-rpg">
-      <Img card={card} className="rp-img" />
-      <div className="rp-stats">
-        <b>NIV. {lvl}</b>
-        <span className="rp-hp">
-          PV <i style={{ width: `${Math.min(100, lvl + 10)}%` }} />
-        </span>
-      </div>
-      <div className="rp-box">
-        <div className="rp-tab">{card.name}</div>
-        <p>
-          {card.name} rejoint l'équipe !<span>{card.anime}</span>
-        </p>
-        <i className="rp-arrow">▼</i>
-      </div>
-    </div>
-  );
-}
-
-// ── 32. Mixtape : jaquette et cassette audio
-function Cassette({ card }: SkinProps) {
-  return (
-    <div className="sk sk-cassette">
-      <div className="cs-cover">
-        <Img card={card} />
-      </div>
-      <div className="cs-shell">
-        <div className="cs-label">
-          <b>{card.name}</b>
-          <span>{card.anime}</span>
-          <i className="cs-side">A</i>
-        </div>
-        <div className="cs-window">
-          <i className="cs-reel" />
-          <i className="cs-reel" />
-        </div>
-        <span className="cs-len">C-{rankOf(card) % 90 + 30}</span>
-      </div>
-    </div>
-  );
-}
-
+// ── 30. Byzance : voir frames/byzance.tsx
+// ── 31. Echiquier : voir frames/echiquier.tsx
+// ── 32. Viking : voir frames/viking.tsx
 // ── 33. Tableau noir : la rentree, dessin a la craie
 function Tableau({ card, day }: SkinProps) {
   return (
@@ -425,9 +364,9 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   radio: Horlogerie,
   graffiti: Forge,
   photomaton: Miroir,
-  riso: Riso,
-  rpg: Rpg,
-  cassette: Cassette,
+  riso: Byzance,
+  rpg: Echiquier,
+  cassette: Viking,
   tableau: Tableau,
   metro: Metro,
   encre: Encre,
