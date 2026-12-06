@@ -1,0 +1,72 @@
+/* ═══════════════ Cirque (semaine « pellicule ») ═══════════════ */
+.sk-cirque {
+  background: #3a0004;
+}
+/* Fanions qui flottent */
+.sk-cirque .ci-flag {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: ci-flag 2.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.18s);
+}
+@keyframes ci-flag {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+/* Apparition : pluie de confettis */
+.sk-cirque .ci-confetti {
+  position: absolute;
+  top: -3%;
+  width: 0.45em;
+  height: 0.26em;
+  pointer-events: none;
+  opacity: 0;
+  animation: ci-confetti 2.6s cubic-bezier(0.3, 0.6, 0.6, 1) both;
+}
+@keyframes ci-confetti {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(1.2em, 28em) rotate(720deg);
+  }
+}
+/* Nom sur la banniere (y 248-272) */
+.sk-cirque .ci-name {
+  position: absolute;
+  left: 17%;
+  right: 17%;
+  top: 83.4%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Abril Fatface", serif;
+  line-height: 1.1;
+  color: #fff3c4;
+  text-shadow: 0 0.07em 0 #3a0004;
+}
+.sk-cirque .ci-meta {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 93.6%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.8em;
+  letter-spacing: 0.05em;
+  color: #2a0004;
+  background: rgba(255, 243, 196, 0.85);
+  border-radius: 0.3em;
+  padding: 0.1em 0.4em;
+}

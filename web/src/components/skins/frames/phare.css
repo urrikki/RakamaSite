@@ -1,0 +1,83 @@
+/* ═══════════════ Phare (semaine « chandeleur ») ═══════════════ */
+.sk-phare {
+  background: #03081a;
+}
+/* Faisceau du phare qui tourne dans la nuit (hors de la vitre) */
+.sk-phare .ph-beam {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  -webkit-mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+  mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+}
+.sk-phare .ph-beam::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 18%;
+  width: 60em;
+  height: 60em;
+  margin: -30em 0 0 -30em;
+  background: conic-gradient(from 0deg, transparent 0deg, rgba(255, 236, 170, 0.55) 8deg, rgba(255, 236, 170, 0.08) 22deg, transparent 30deg, transparent 180deg, rgba(255, 236, 170, 0.45) 188deg, rgba(255, 236, 170, 0.06) 202deg, transparent 210deg);
+  animation: ph-turn 7s linear infinite;
+}
+@keyframes ph-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Lampe qui s'allume (eclair) puis brille sous la coupole */
+.sk-phare .ph-lamp {
+  position: absolute;
+  left: 30%;
+  right: 30%;
+  top: 8%;
+  height: 16%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 251, 230, 0.8), rgba(255, 217, 138, 0.25) 55%, transparent);
+  mix-blend-mode: screen;
+  animation: ph-ignite 1.4s ease-out both, ph-glow 3s ease-in-out 1.4s infinite;
+}
+@keyframes ph-ignite {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.6);
+  }
+}
+@keyframes ph-glow {
+  50% {
+    opacity: 0.6;
+  }
+}
+/* Plaque du nom (y 254-282) */
+.sk-phare .ph-name {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 85.7%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #2a1806;
+  text-shadow: 0 0.06em 0 rgba(255, 246, 214, 0.65);
+}
+.sk-phare .ph-meta {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 93.4%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  color: #dfe8ff;
+}

@@ -2,6 +2,8 @@ import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../types";
 import { HOLIDAY_SKINS } from "./holidays";
 import { Arcade } from "./frames/arcade";
+import { Cirque } from "./frames/cirque";
+import { Samourai } from "./frames/samourai";
 import { Mecha } from "./frames/mecha";
 import { Theatre } from "./frames/theatre";
 import { Grimoire } from "./frames/grimoire";
@@ -50,51 +52,8 @@ function Img({ card, className, style }: { card: CardT; className?: string; styl
 // ── 4. Laque japonaise : voir frames/laque.tsx
 // ── 5. Theatre : voir frames/theatre.tsx
 // ── 6. Mecha : voir frames/mecha.tsx
-// ── 7. Planche de manga : trames, cases, bulle et onomatopee
-function Manga({ card }: SkinProps) {
-  return (
-    <div className="sk sk-manga">
-      <div className="mg-panel mg-big">
-        <Img card={card} className="mg-img" />
-        <div className="mg-tone" />
-        <div className="mg-speed" />
-      </div>
-      <div className="mg-panel mg-zoom">
-        <Img card={card} className="mg-img" />
-        <div className="mg-tone" />
-      </div>
-      <div className="mg-caption">
-        <b>{card.anime}</b>
-        <span>{rankTxt(card)}</span>
-      </div>
-      <div className="mg-bubble">{card.name}</div>
-      <div className="mg-sfx">ドン</div>
-    </div>
-  );
-}
-
-// ── 8. Pellicule 35 mm : negatif qui se developpe au survol
-function Pellicule({ card, day }: SkinProps) {
-  return (
-    <div className="sk sk-pellicule">
-      <div className="pe-strip">
-        <i className="pe-holes l" />
-        <i className="pe-holes r" />
-        <div className="pe-edge">RAKAMA 400 · {day * 2 + 10}A ▸</div>
-        <div className="pe-frame">
-          <Img card={card} className="pe-img" />
-          <i className="pe-mask" />
-        </div>
-        <div className="pe-edge">◂ {day * 2 + 11} · {rankTxt(card)}</div>
-      </div>
-      <div className="pe-label">
-        <b>{card.name}</b>
-        <span>{card.anime}</span>
-      </div>
-    </div>
-  );
-}
-
+// ── 7. Samourai : voir frames/samourai.tsx
+// ── 8. Cirque : voir frames/cirque.tsx
 // ── 9. Arcanes : carte de tarot ornee d'or, arcane = jour de la semaine
 function Tarot({ card, day }: SkinProps) {
   return (
@@ -996,8 +955,8 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   estampe: Laque,
   ticket: Theatre,
   neon: Mecha,
-  manga: Manga,
-  pellicule: Pellicule,
+  manga: Samourai,
+  pellicule: Cirque,
   tarot: Tarot,
   blueprint: Blueprint,
   aquarelle: Aquarelle,

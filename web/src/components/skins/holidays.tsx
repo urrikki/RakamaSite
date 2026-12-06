@@ -2,6 +2,7 @@ import type { CSSProperties, ReactElement, ReactNode } from "react";
 import type { Card as CardT } from "../../types";
 import "./holidays.css";
 import { Tresor } from "./frames/tresor";
+import { Phare } from "./frames/phare";
 
 // ─────────────────────────────────────────────────────────────
 // Skins des fetes : chacune imite un objet IMPRIME ou artisanal, dessine
@@ -258,86 +259,6 @@ function NouvelAn({ card, day }: P) {
 }
 
 // Epiphanie : voir frames/tresor.tsx (Tresor des rois)
-
-// ═════════════════════════════ CHANDELEUR : plat de Quimper
-
-/** Motifs peints au pinceau sur l'aile du plat */
-function QuimperFlower({ x, y }: { x: number; y: number }) {
-  return (
-    <g transform={`translate(${x} ${y})`}>
-      <path d="M-1 3 C-4 5 -6 5 -8 4 M1 3 C4 5 6 5 8 4" stroke="#3a7d44" strokeWidth="1.3" strokeLinecap="round" fill="none" />
-      {[0, 90, 180, 270].map((a) => (
-        <circle key={a} cx={2.6 * Math.cos((a * Math.PI) / 180)} cy={2.6 * Math.sin((a * Math.PI) / 180) - 1} r="1.7" fill="#23408e" />
-      ))}
-      <circle cx="0" cy="-1" r="1.3" fill="#e8b923" />
-    </g>
-  );
-}
-function QuimperSprig({ x, y, r = 0 }: { x: number; y: number; r?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${r})`}>
-      <path d="M-7 3 C-3 1 2 -1 7 -4" stroke="#3a7d44" strokeWidth="1.2" strokeLinecap="round" fill="none" />
-      {[-4, 0, 4].map((t, i) => (
-        <ellipse key={i} cx={t} cy={-t * 0.4 - 1.6} rx="1.9" ry="0.9" transform={`rotate(-35 ${t} ${-t * 0.4 - 1.6})`} fill="#3a7d44" />
-      ))}
-      <circle cx="7.6" cy="-4.6" r="1.4" fill="#c0392b" />
-    </g>
-  );
-}
-/** Moucheture d'hermine */
-function Ermine({ x, y }: { x: number; y: number }) {
-  return (
-    <g transform={`translate(${x} ${y})`} fill="#23408e">
-      <circle cx="0" cy="-4" r="1.1" />
-      <circle cx="-2.4" cy="-2.6" r="1.1" />
-      <circle cx="2.4" cy="-2.6" r="1.1" />
-      <path d="M0 -2.4 C1.6 0 2.6 3 1.6 6 L0 4 L-1.6 6 C-2.6 3 -1.6 0 0 -2.4 Z" />
-    </g>
-  );
-}
-
-function Chandeleur({ card, day }: P) {
-  const motifs: ReactElement[] = [];
-  const top = [44, 82, 138, 176];
-  top.forEach((x, i) => motifs.push(i % 2 ? <Ermine key={`t${i}`} x={x} y={13} /> : <QuimperFlower key={`t${i}`} x={x} y={13} />));
-  [56, 104, 152, 200].forEach((y, i) => {
-    motifs.push(i % 2 ? <Ermine key={`l${i}`} x={11.5} y={y} /> : <QuimperSprig key={`l${i}`} x={11.5} y={y} r={-70} />);
-    motifs.push(i % 2 ? <QuimperSprig key={`r${i}`} x={208.5} y={y} r={110} /> : <Ermine key={`r${i}`} x={208.5} y={y} />);
-  });
-  motifs.push(<QuimperFlower key="b0" x={18} y={296} />, <QuimperFlower key="b1" x={202} y={296} />);
-  return (
-    <div className="sk sk-quimper">
-      <Art className="qp-paint">
-        <rect x="3" y="3" width="214" height="301" rx="9" fill="none" stroke="#e8b923" strokeWidth="2.2" />
-        <rect x="6.6" y="6.6" width="206.8" height="293.8" rx="7" fill="none" stroke="#23408e" strokeWidth="1.2" />
-        {motifs}
-        {/* Filets doubles autour du medaillon */}
-        <rect x="20.2" y="20.6" width="179.6" height="198.3" rx="10.5" fill="none" stroke="#23408e" strokeWidth="1.4" />
-        <rect x="17.4" y="17.8" width="185.2" height="203.9" rx="12" fill="none" stroke="#23408e" strokeWidth="0.6" />
-        {/* Crepe pliee et chandelle, peintes en deux aplats */}
-        <g transform="translate(24 262)">
-          <path d="M-10 6 L10 6 A20 20 0 0 0 -10 -14 Z" fill="#e9c46a" stroke="#b07a2a" strokeWidth="1" strokeLinejoin="round" />
-          <path d="M-6 2 q3 -2 5 0 M0 -4 q3 -1 4 2 M-7 -6 q2 -1 3 1" stroke="#b07a2a" strokeWidth="0.9" fill="none" strokeLinecap="round" />
-        </g>
-        <g transform="translate(196 258)">
-          <rect x="-2.6" y="-6" width="5.2" height="20" fill="#23408e" />
-          <path d="M-6 14 H6" stroke="#23408e" strokeWidth="1.8" strokeLinecap="round" />
-          <path d="M0 -15 C3 -11 3 -8 0 -7 C-3 -8 -3 -11 0 -15 Z" fill="#e8b923" />
-          <path d="M0 -12 C1.2 -10 1.2 -8.8 0 -8.2 C-1.2 -8.8 -1.2 -10 0 -12 Z" fill="#c0392b" />
-        </g>
-      </Art>
-      <div className="qp-img">
-        <Img card={card} />
-      </div>
-      <div className="qp-name" style={{ fontSize: fit(card.name, 1.5, 16) }}>{card.name}</div>
-      <div className="qp-anime">{card.anime}</div>
-      <div className="qp-label">Chandeleur · 2 février</div>
-      <div className="qp-rank">
-        {rankTxt(card)} · crêpe n° {day}
-      </div>
-    </div>
-  );
-}
 
 // ═════════════════════════════ SAINT-VALENTIN : flash de tatoueur
 
@@ -861,7 +782,7 @@ export const HOLIDAY_SKINS: Record<string, (p: P) => ReactElement> = {
   noel: Noel,
   "nouvel-an": NouvelAn,
   epiphanie: Tresor,
-  chandeleur: Chandeleur,
+  chandeleur: Phare,
   "saint-valentin": Valentin,
   paques: Paques,
   "fete-de-la-musique": Musique,
