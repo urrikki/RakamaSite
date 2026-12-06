@@ -14,6 +14,11 @@ export function HolidayDefs(): ReactElement {
           <stop offset="0.7" stopColor="#d9a12e" />
           <stop offset="1" stopColor="#6b4300" />
         </linearGradient>
+        <radialGradient id="no-glow">
+          <stop offset="0" stopColor="#fff3c4" stopOpacity="0.9" />
+          <stop offset="0.4" stopColor="#ffd36b" stopOpacity="0.35" />
+          <stop offset="1" stopColor="#ffd36b" stopOpacity="0" />
+        </radialGradient>
         {/* Nouvel An : filets d'or */}
         <linearGradient id="ny-gold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="220" y2="307">
           <stop offset="0" stopColor="#7a5212" />

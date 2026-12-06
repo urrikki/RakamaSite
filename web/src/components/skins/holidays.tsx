@@ -120,10 +120,11 @@ function Noel({ card, day }: P) {
       <div className="no-img">
         <Img card={card} />
       </div>
+      <i className="no-snow s1" />
       <Art className="no-garland">
         <path d="M15 22 Q110 46 205 22" fill="none" stroke="#f3ead7" strokeWidth="0.6" opacity="0.9" />
         {hang.map((p, i) => (
-          <g key={i}>
+          <g key={i} className="no-orn" style={{ "--i": i } as CSSProperties}>
             <line x1={p.x} y1={p.y} x2={p.x} y2={p.y + 4.6} stroke="#f3ead7" strokeWidth="0.5" />
             {i % 2 === 0 ? (
               <polygon points={star(p.x, p.y + 11, 5, 6.6, 2.9)} fill="#f3ead7" stroke="#b9a684" strokeWidth="0.6" strokeLinejoin="round" />
@@ -133,14 +134,18 @@ function Noel({ card, day }: P) {
           </g>
         ))}
         {/* Etoile d'or a 8 branches */}
-        <polygon points={star(110, 15, 8, 12, 5)} fill="url(#no-gold)" stroke="#7a4e00" strokeWidth="0.8" strokeLinejoin="round" />
-        <polygon points={star(110, 15, 8, 5.4, 2.4, -Math.PI / 2 + Math.PI / 8)} fill="#fff6d0" opacity="0.65" />
+        <circle className="no-halo" cx="110" cy="15" r="20" fill="url(#no-glow)" />
+        <g className="no-star">
+          <polygon points={star(110, 15, 8, 12, 5)} fill="url(#no-gold)" stroke="#7a4e00" strokeWidth="0.8" strokeLinejoin="round" />
+          <polygon points={star(110, 15, 8, 5.4, 2.4, -Math.PI / 2 + Math.PI / 8)} fill="#fff6d0" opacity="0.65" />
+        </g>
       </Art>
       {/* Trois couches de papier, ombres portees dessinees (pas de filtre) */}
       <Art className="no-layer l1">
         <path d={FIRS_BACK} transform="translate(0 2.4)" fill="#000" opacity="0.35" />
         <path d={FIRS_BACK} fill="#1f4d3a" />
       </Art>
+      <i className="no-snow s2" />
       <Art className="no-layer l2">
         <path d={FIRS_MID} transform="translate(0 2.4)" fill="#000" opacity="0.38" />
         <path d={FIRS_MID} fill="#2f6b4f" />
@@ -149,6 +154,7 @@ function Noel({ card, day }: P) {
         <path d={SNOW_FRONT} transform="translate(0 2.6)" fill="#000" opacity="0.4" />
         <path d={SNOW_FRONT} fill="#f3ead7" />
       </Art>
+      <i className="no-snow s3" />
       <div className="no-name" style={{ fontSize: fit(card.name, 1.5, 15) }}>{card.name}</div>
       <div className="no-anime">{card.anime}</div>
       <div className="no-tag">
@@ -173,6 +179,14 @@ const NYE_OUTLINE = (() => {
   ];
   return "M" + pts.map(([px, py]) => `${(NYE_BOX.x + (px / 100) * NYE_BOX.w).toFixed(1)} ${(NYE_BOX.y + (py / 100) * NYE_BOX.h).toFixed(1)}`).join(" L") + " Z";
 })();
+
+/** Gerbes du Nouvel An : hors de l'image (coins du haut, coins du bas) */
+const FIREWORKS = [
+  { x: 34, y: 32, r: 13, c: "#fff0bf" },
+  { x: 188, y: 34, r: 11, c: "#ffd36b" },
+  { x: 22, y: 262, r: 9, c: "#ffe6a8" },
+  { x: 198, y: 268, r: 10, c: "#fff0bf" },
+];
 
 function Serpentin({ d }: { d: string }) {
   return <path d={d} fill="none" stroke="url(#ny-gold)" strokeWidth="1.3" strokeLinecap="round" strokeDasharray="0.1 2.6" />;
@@ -212,15 +226,16 @@ function NouvelAn({ card, day }: P) {
         <Serpentin d="M205 46 C206 30 194 18 180 20 C170 22 170 33 179 33 C186 33 184 25 177 26" />
         <Serpentin d="M16 252 C18 268 30 282 46 284 C56 285 58 276 50 274 C43 272 42 280 48 282" />
         <Serpentin d="M204 252 C202 268 190 282 174 284 C164 285 162 276 170 274 C177 272 178 280 172 282" />
-        {/* Gerbes au trait, hors image (se dessinent au survol) */}
-        {[
-          [32, 30],
-          [188, 30],
-        ].map(([x, y], k) => (
-          <g key={k} className="ny-spark" stroke="#fff0bf" strokeWidth="0.7" strokeLinecap="round">
-            {Array.from({ length: 12 }, (_, i) => {
-              const a = (i / 12) * Math.PI * 2;
-              return <line key={i} x1={x + Math.cos(a) * 3} y1={y + Math.sin(a) * 3} x2={x + Math.cos(a) * 11} y2={y + Math.sin(a) * 11} pathLength={1} />;
+        {/* Feux d'artifice au trait : chaque gerbe se trace, eclate puis s'eteint, en boucle */}
+        {FIREWORKS.map((f, k) => (
+          <g key={k} className="ny-fw" style={{ "--k": k } as CSSProperties} stroke={f.c} strokeWidth="0.8" strokeLinecap="round">
+            {Array.from({ length: 16 }, (_, i) => {
+              const a = (i / 16) * Math.PI * 2 + k;
+              return <line key={i} x1={f.x + Math.cos(a) * 2} y1={f.y + Math.sin(a) * 2} x2={f.x + Math.cos(a) * f.r} y2={f.y + Math.sin(a) * f.r} pathLength={1} />;
+            })}
+            {Array.from({ length: 16 }, (_, i) => {
+              const a = (i / 16) * Math.PI * 2 + k;
+              return <circle key={`d${i}`} className="ny-ember" cx={f.x + Math.cos(a) * (f.r + 2.4)} cy={f.y + Math.sin(a) * (f.r + 2.4)} r="0.9" fill={f.c} stroke="none" />;
             })}
           </g>
         ))}
@@ -392,8 +407,10 @@ function Swallow({ x, y, flip = false }: { x: number; y: number; flip?: boolean 
       <path d="M10.4 1.8 C12 2.6 13.6 2.6 14.8 1.8 C13.8 3.8 11.6 4.2 10 3.4 Z" fill="#c8102e" />
       <path d="M14.6 -1 L18.4 -0.2 L14.6 0.8 Z" fill="#141414" />
       <circle cx="12.4" cy="-1.2" r="0.6" fill="#fff" stroke="none" />
-      <path d="M-1 -1 C-3 -8 -8 -13 -17 -15 C-11 -10 -8 -6 -7 -1.6 Z" fill="#1b2a4a" />
-      <path d="M-4 -3.8 C-7 -7 -10 -9 -13 -10" fill="none" stroke="#f7f0dc" strokeWidth="0.8" />
+      <g className="fl-wing">
+        <path d="M-1 -1 C-3 -8 -8 -13 -17 -15 C-11 -10 -8 -6 -7 -1.6 Z" fill="#1b2a4a" />
+        <path d="M-4 -3.8 C-7 -7 -10 -9 -13 -10" fill="none" stroke="#f7f0dc" strokeWidth="0.8" />
+      </g>
     </g>
   );
 }
@@ -420,14 +437,17 @@ function Valentin({ card, day }: P) {
         <Img card={card} />
       </div>
       <Art className="fl-ink">
-        {/* Coeur : contour noir, bande rouge, reflet */}
-        <path d={HEART_CARD} fill="none" stroke="#141414" strokeWidth="12" strokeLinejoin="round" />
-        <path d={HEART_CARD} fill="none" stroke="#c8102e" strokeWidth="5" strokeLinejoin="round" />
+        {/* Coeur : halo qui bat, contour noir et bande rouge traces a l'encre, reflet */}
+        <path className="fl-beat" d={HEART_CARD} fill="none" stroke="#ff3d6a" strokeWidth="20" strokeLinejoin="round" />
+        <path className="fl-trace" d={HEART_CARD} pathLength={1} fill="none" stroke="#141414" strokeWidth="12" strokeLinejoin="round" />
+        <path className="fl-trace t2" d={HEART_CARD} pathLength={1} fill="none" stroke="#c8102e" strokeWidth="5" strokeLinejoin="round" />
         <path d={HEART_CARD} fill="none" stroke="#fff" strokeWidth="1.2" strokeDasharray="26 300" strokeDashoffset="-16" strokeLinecap="round" opacity="0.9" />
-        <Swallow x={24} y={20} />
-        <Swallow x={196} y={20} flip />
-        <TattooRose x={38} y={226} s={1.05} r={-14} />
-        <TattooRose x={182} y={226} s={1.05} r={14} />
+        <g className="fl-pop">
+          <Swallow x={24} y={20} />
+          <Swallow x={196} y={20} flip />
+          <TattooRose x={38} y={226} s={1.05} r={-14} />
+          <TattooRose x={182} y={226} s={1.05} r={14} />
+        </g>
         {/* Banderole a queues fourchues */}
         <g stroke="#141414" strokeWidth="2" strokeLinejoin="round" transform="translate(0 88)">
           <path d="M26 160 L6 163 L14 171.5 L5 181 L26 180 Z" fill="#e3d9bd" />
@@ -511,11 +531,15 @@ function Paques({ card, day }: P) {
           </g>
         ))}
         {/* Etoiles d'Alatyr et vagues a spirales autour de l'oeuf */}
-        <polygon points={star(38, 40, 8, 10, 4.2)} fill="#f2a516" stroke="#1a1110" strokeWidth="0.8" />
-        <circle cx="38" cy="40" r="2.6" fill="#c62828" />
-        <polygon points={star(182, 40, 8, 10, 4.2)} fill="#f2a516" stroke="#1a1110" strokeWidth="0.8" />
-        <circle cx="182" cy="40" r="2.6" fill="#c62828" />
-        <g fill="none" stroke="#f2a516" strokeWidth="1.4" strokeLinecap="round">
+        <g className="py-star">
+          <polygon points={star(38, 40, 8, 10, 4.2)} fill="#f2a516" stroke="#1a1110" strokeWidth="0.8" />
+          <circle cx="38" cy="40" r="2.6" fill="#c62828" />
+        </g>
+        <g className="py-star r">
+          <polygon points={star(182, 40, 8, 10, 4.2)} fill="#f2a516" stroke="#1a1110" strokeWidth="0.8" />
+          <circle cx="182" cy="40" r="2.6" fill="#c62828" />
+        </g>
+        <g className="py-flow" fill="none" stroke="#f2a516" strokeWidth="1.4" strokeLinecap="round">
           <path d={runningSpiral(19.5, 70, 210, 1)} />
           <path d={runningSpiral(200.5, 70, 210, -1)} />
         </g>
@@ -745,6 +769,8 @@ function Ouija({ card, day }: P) {
       <div className="oj-img" style={OJ_MASK}>
         <Img card={card} />
       </div>
+      <i className="oj-candle l" />
+      <i className="oj-candle r" />
       <div className="oj-digits">
         {"1234567890".split("").map((d) => (
           <span key={d} className={+d === day ? "is-day" : undefined}>
@@ -755,7 +781,7 @@ function Ouija({ card, day }: P) {
       <div className="oj-name" style={{ fontSize: fit(card.name, 1.4, 14) }}>{card.name}</div>
       <div className="oj-anime">{card.anime}</div>
       <div className="oj-bye">AU REVOIR</div>
-      <div className="oj-planchette">
+      <div className="oj-planchette" style={{ "--dx": (10.84 + ((day + 9) % 10) * 8.7).toFixed(2) } as CSSProperties}>
         <svg viewBox="0 0 50 54" aria-hidden>
           <path d="M25 52 C14 44 2 34 2 18 C2 8 10 2 18 2 C22 2 24 4 25 6 C26 4 28 2 32 2 C40 2 48 8 48 18 C48 34 36 44 25 52 Z" fill="#f3e7cf" stroke="#1e120a" strokeWidth="1.4" />
           <circle cx="25" cy="22" r="10.5" fill="#2a1a0f" opacity="0.18" />
