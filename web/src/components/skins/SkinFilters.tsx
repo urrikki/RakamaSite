@@ -1,3 +1,6 @@
+import { ChineDefs } from "./frames/chine";
+import { ArabesqueDefs } from "./frames/arabesque";
+import { RucheDefs } from "./frames/ruche";
 import { VikingDefs } from "./frames/viking";
 import { EchiquierDefs } from "./frames/echiquier";
 import { ByzanceDefs } from "./frames/byzance";
@@ -42,6 +45,9 @@ export function SkinFilters() {
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
       <defs>
         <ArcadeDefs />
+        <ChineDefs />
+        <ArabesqueDefs />
+        <RucheDefs />
         <VikingDefs />
         <EchiquierDefs />
         <ByzanceDefs />

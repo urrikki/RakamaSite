@@ -2,6 +2,9 @@ import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../types";
 import { HOLIDAY_SKINS } from "./holidays";
 import { Arcade } from "./frames/arcade";
+import { Chine } from "./frames/chine";
+import { Arabesque } from "./frames/arabesque";
+import { Ruche } from "./frames/ruche";
 import { Viking } from "./frames/viking";
 import { Echiquier } from "./frames/echiquier";
 import { Byzance } from "./frames/byzance";
@@ -92,71 +95,9 @@ function Img({ card, className, style }: { card: CardT; className?: string; styl
 // ── 30. Byzance : voir frames/byzance.tsx
 // ── 31. Echiquier : voir frames/echiquier.tsx
 // ── 32. Viking : voir frames/viking.tsx
-// ── 33. Tableau noir : la rentree, dessin a la craie
-function Tableau({ card, day }: SkinProps) {
-  return (
-    <div className="sk sk-tableau">
-      <i className="tn-chalk" />
-      <div className="tn-img">
-        <Img card={card} />
-      </div>
-      <i className="tn-magnet l" />
-      <i className="tn-magnet r" />
-      <div className="tn-name">{card.name}</div>
-      <div className="tn-anime">{card.anime}</div>
-      <div className="tn-math">
-        {rankOf(card)} + {day} = {rankOf(card) + day}
-      </div>
-      <i className="tn-tray" />
-    </div>
-  );
-}
-
-// ── 34. Ligne Yamanote : chaque perso est une station
-function Metro({ card, seed }: SkinProps) {
-  return (
-    <div className="sk sk-metro">
-      <svg className="me-lines" viewBox="0 0 100 140" preserveAspectRatio="none" aria-hidden>
-        <path className="l1" d="M-5 118 C 20 118, 18 96, 40 96 S 70 120, 105 104" />
-        <path className="l2" d="M78 -5 C 78 20, 96 30, 96 60 S 70 90, 104 100" />
-        <path className="l3" d="M-5 22 C 15 22, 22 8, 44 8 S 70 18, 105 12" />
-        <circle cx="40" cy="96" r="2.6" />
-        <circle cx="96" cy="60" r="2.6" />
-        <circle cx="44" cy="8" r="2.6" />
-      </svg>
-      <div className="me-img">
-        <Img card={card} />
-      </div>
-      <div className="me-station">
-        <span className="me-badge">
-          JY
-          <b>{(seed % 30) + 1}</b>
-        </span>
-        <div>
-          <b>{card.name}</b>
-          <span>
-            {card.anime} · {rankTxt(card)}
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ── 35. Encre de Chine : lavis et sceau rouge
-function Encre({ card }: SkinProps) {
-  return (
-    <div className="sk sk-encre">
-      <div className="en-img">
-        <Img card={card} />
-      </div>
-      <div className="en-name">{card.name}</div>
-      <div className="en-seal">{rankOf(card)}</div>
-      <div className="en-anime">{card.anime}</div>
-    </div>
-  );
-}
-
+// ── 33. Ruche : voir frames/ruche.tsx
+// ── 34. Arabesque : voir frames/arabesque.tsx
+// ── 35. Chine : voir frames/chine.tsx
 // ── 36. Fiche de bibliotheque : tapee, tamponnee
 function Fiche({ card, seed }: SkinProps) {
   const cote = `${String.fromCharCode(65 + (seed % 26))}${seed % 900 + 100}.${rankOf(card)}`;
@@ -367,9 +308,9 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   riso: Byzance,
   rpg: Echiquier,
   cassette: Viking,
-  tableau: Tableau,
-  metro: Metro,
-  encre: Encre,
+  tableau: Ruche,
+  metro: Arabesque,
+  encre: Chine,
   fiche: Fiche,
   vitrail: Vitrail,
   azulejo: Azulejo,

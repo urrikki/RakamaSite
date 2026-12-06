@@ -1,0 +1,60 @@
+/* ═══════════════ Chine imperiale (semaine « encre ») ═══════════════ */
+.sk-chine {
+  background: #e8b020;
+}
+/* Lanternes : balancement depuis l'attache sous le toit */
+.sk-chine .cn-lantern {
+  transform-box: view-box;
+  animation: cn-swing 2.8s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -1.4s);
+}
+@keyframes cn-swing {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+.sk-chine .cn-glow {
+  filter: drop-shadow(0 0 2px #ff7a3a);
+  animation: cn-glow 1.4s ease-in-out infinite alternate;
+}
+@keyframes cn-glow {
+  to {
+    filter: drop-shadow(0 0 5px #ffb03a);
+  }
+}
+/* Nuages au-dessus du toit */
+.sk-chine .cn-cloud {
+  animation: cn-cloud 10s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -5s);
+}
+@keyframes cn-cloud {
+  to {
+    translate: 18px 0;
+  }
+}
+.sk-chine .cn-name {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 84.4%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #f6d24a;
+}
+.sk-chine .cn-meta {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 90.6%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.8em;
+  color: #fff0c8;
+}
