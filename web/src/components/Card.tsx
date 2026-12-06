@@ -1,13 +1,15 @@
 import { memo, useMemo, useRef, type CSSProperties } from "react";
 import type { Card as CardT } from "../types";
-import { RARITY_META, isIconCard } from "../types";
+import { RARITY_META, cardFace, isIconCard } from "../types";
 import { eventTheme, eventYear } from "../eventThemes";
 import { eventName } from "../eventNames";
 import { Motif } from "./motifs";
 import { SKINS } from "./skins/skins";
 import { Fleuron, type Tier } from "./gothic/GothicDefs";
+import { RARITY_SKINS } from "./rarity/skins";
 import "./card.css";
 import "./gothic/gothic.css";
+import "./classic.css";
 
 interface Props {
   card: CardT;
@@ -66,6 +68,7 @@ function CardImpl({ card, width = 240, interactive = true, flipped = false, lite
   };
 
   const variant = card.kind === "normal" ? (card.rarity ?? "C") : card.kind;
+  const face = card.kind === "normal" ? cardFace(card) : undefined;
   const theme = card.kind === "event" ? eventTheme(card.eventId) : null;
   // Semaines a concept : skin structurellement different (voir components/skins)
   const Skin = theme?.skin ? SKINS[theme.skin] : undefined;
@@ -79,8 +82,9 @@ function CardImpl({ card, width = 240, interactive = true, flipped = false, lite
   return (
     <div
       ref={ref}
-      className={`tcg ${className} ${onClick ? "is-clickable" : ""} ${card.kind === "normal" ? "is-gothic" : ""} ${isIconCard(card) ? "is-icon" : ""}`}
+      className={`tcg ${className} ${onClick ? "is-clickable" : ""} ${face === "gothique" ? "is-gothic" : ""} ${isIconCard(card) ? "is-icon" : ""}`}
       data-variant={variant}
+      data-face={face}
       data-skin={Skin ? theme?.skin : undefined}
       data-lite={lite ? "" : undefined}
       style={vars}
@@ -133,6 +137,95 @@ function Art({ card }: { card: CardT }) {
   );
 }
 
+function Stars({ n }: { n: number }) {
+  return (
+    <div className="tcg-stars">
+      {Array.from({ length: n }, (_, i) => (
+        <svg key={i} viewBox="0 0 24 24">
+          <path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z" />
+        </svg>
+      ))}
+    </div>
+  );
+}
+
+/** Couronne de laurier des UR / MYTH du top 100 (remplace le medaillon de rang) */
+function IconLaurel({ rank }: { rank: number }) {
+  const leaves = Array.from({ length: 7 }, (_, i) => i);
+  return (
+    <div className="ic-laurel" title="Top 100 AniList">
+      <svg viewBox="0 0 100 100" aria-hidden>
+        {[-1, 1].map((side) => (
+          <g key={side} transform={side === 1 ? "translate(100 0) scale(-1 1)" : undefined}>
+            <path d="M50 92 C 26 88, 12 66, 16 34" fill="none" stroke="currentColor" strokeWidth="2.4" />
+            {leaves.map((i) => {
+              const t = i / 6;
+              const x = 50 - 34 * Math.sin(t * 1.9) - 2;
+              const y = 90 - t * 58;
+              return <ellipse key={i} cx={x} cy={y} rx="5.5" ry="2.6" transform={`rotate(${-40 - t * 60} ${x} ${y})`} />;
+            })}
+          </g>
+        ))}
+      </svg>
+      <b>#{rank}</b>
+      <span>TOP 100</span>
+    </div>
+  );
+}
+
+function IconLayer() {
+  return (
+    <>
+      <div className="ic-ring" />
+      <div className="ic-stars">
+        {Array.from({ length: 10 }, (_, i) => (
+          <span key={i} className={`s${i}`}>
+            <Motif name={i % 3 === 0 ? "crown" : "sparkle"} size={14} />
+          </span>
+        ))}
+      </div>
+    </>
+  );
+}
+
+/** Cadre classique (avant les niches gothiques) : cartes C a SSR, et style au choix des UR / MYTH */
+function ClassicFace({ card }: { card: CardT }) {
+  const r = card.rarity ?? "C";
+  const meta = RARITY_META[r];
+  const icon = isIconCard(card);
+  return (
+    <div className="tcg-normal">
+      <div className="tcg-frame" />
+      <div className="tcg-window">
+        <Art card={card} />
+        {icon && <div className="ic-rays" />}
+        <div className="tcg-holo" />
+        <div className="tcg-glitter" />
+        <div className="tcg-shade" />
+      </div>
+      {icon ? <IconLaurel rank={card.rank!} /> : <RankMedal card={card} />}
+      {icon && <IconLayer />}
+      <div className="tcg-gem" title={meta.label}>
+        <span>{r}</span>
+      </div>
+      <div className="tcg-plate">
+        <div className="tcg-name">{card.name}</div>
+        <div className="tcg-anime">{card.anime || "—"}</div>
+        <Stars n={meta.stars} />
+      </div>
+      <div className="tcg-frame-shine" />
+    </div>
+  );
+}
+
+function NormalFace({ card }: { card: CardT }) {
+  const face = cardFace(card);
+  if (face === "classique") return <ClassicFace card={card} />;
+  if (face === "gothique") return <GothicFace card={card} />;
+  const Face = RARITY_SKINS[face];
+  return <Face card={card} />;
+}
+
 /** Rang dans l'oculus : « # » jusqu'a 3 chiffres, sans « # » a 4 chiffres, « 5k+ » sans rang */
 function oculusRank(rank: number | null | undefined): { text: string; size: string } {
   if (!rank) return { text: "5k+", size: "0.9em" };
@@ -144,7 +237,7 @@ function oculusRank(rank: number | null | undefined): { text: string; size: stri
 /** Nom en lettres gothiques : jamais sous 1.1em, points de suspension au-dela */
 const gothicNameSize = (name: string) => (name.length <= 14 ? "1.45em" : name.length <= 19 ? "1.25em" : "1.1em");
 
-function NormalFace({ card }: { card: CardT }) {
+function GothicFace({ card }: { card: CardT }) {
   const r = (card.rarity ?? "C") as Tier;
   const meta = RARITY_META[r];
   const icon = isIconCard(card);

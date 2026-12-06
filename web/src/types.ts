@@ -17,6 +17,8 @@ export interface Card {
   origin: string;
   obtainedAt: number | null;
   favorite: boolean;
+  /** UR / MYTH : style de cadre choisi (null = gothique) */
+  skin?: CardSkin | null;
 }
 
 export interface Me {
@@ -127,4 +129,21 @@ export function isIconCard(c: Card): boolean {
 export function rarityRank(c: Card): number {
   if (c.kind === "normal" && c.rarity) return RARITY_ORDER.indexOf(c.rarity);
   return c.kind === "event" ? 6 : 7;
+}
+
+// ── Styles de cadre : les UR / MYTH se choisissent, les autres raretes gardent le cadre classique
+export type CardSkin = "gothique" | "classique" | "mignon" | "neon" | "celeste";
+export const CARD_SKINS: { id: CardSkin; label: string; blurb: string }[] = [
+  { id: "gothique", label: "Gothique", blurb: "Niche de pierre sculptée, arc brisé et fleurons." },
+  { id: "classique", label: "Classique", blurb: "Le cadre d’origine : plaque, gemme et étoiles." },
+  { id: "mignon", label: "Mignon", blurb: "Biscuit pastel, nœud, cœurs et étoiles qui pétillent." },
+  { id: "neon", label: "Néon", blurb: "Écran holographique, lignes de néon et interface de pilote." },
+  { id: "celeste", label: "Céleste", blurb: "Ciel de nuit, constellations d’or et phases de lune." },
+];
+
+export const isSkinnable = (c: Card) => c.kind === "normal" && (c.rarity === "UR" || c.rarity === "MYTH");
+
+/** Style de cadre affiche pour une carte normale */
+export function cardFace(c: Card): CardSkin {
+  return isSkinnable(c) ? (c.skin ?? "gothique") : "classique";
 }

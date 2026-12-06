@@ -1,0 +1,110 @@
+/* ═══════════════ Style « Céleste » (UR / MYTH au choix) ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-celeste {
+  background: #040822;
+  color: var(--cl-ink);
+  font-family: "Cinzel", serif;
+}
+.sk.sk-celeste[data-tier="MYTH"] {
+  background: #120310;
+}
+.sk-celeste .cl-ticks {
+  animation: cl-turn 48s linear infinite;
+}
+.sk-celeste .cl-ticks.slow {
+  animation-duration: 80s;
+  animation-direction: reverse;
+}
+@keyframes cl-turn {
+  to {
+    stroke-dashoffset: -630;
+  }
+}
+.sk-celeste .cl-tw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cl-tw 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.45s);
+}
+@keyframes cl-tw {
+  0%,
+  100% {
+    transform: scale(0.3);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+/* Etoile filante : traverse le haut du ciel une fois toutes les 7 s */
+.sk-celeste .cl-shoot {
+  opacity: 0;
+  animation: cl-shoot 7s ease-out infinite;
+}
+@keyframes cl-shoot {
+  0%,
+  70% {
+    transform: translate(200px, 6px);
+    opacity: 0;
+  }
+  74% {
+    opacity: 1;
+  }
+  86%,
+  100% {
+    transform: translate(60px, 44px);
+    opacity: 0;
+  }
+}
+
+/* ── Textes */
+.sk-celeste .cl-rank,
+.sk-celeste .cl-tier {
+  position: absolute;
+  top: 8.47%;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 800;
+  line-height: 1;
+}
+.sk-celeste .cl-rank {
+  left: 11.36%;
+  font-size: 0.7em;
+}
+.sk-celeste .cl-rank small {
+  font-size: 0.6em;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+}
+.sk-celeste .cl-tier {
+  left: 88.64%;
+  font-size: 0.74em;
+}
+.sk-celeste .cl-name {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 80.2%;
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  text-shadow: 0 0 0.5em rgba(255, 230, 160, 0.35);
+}
+.sk-celeste .cl-anime {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 86.4%;
+  text-align: center;
+  font-family: "Marcellus SC", "Cinzel", serif;
+  font-size: 0.58em;
+  letter-spacing: 0.06em;
+  opacity: 0.8;
+}
+.tcg[data-lite] .sk-celeste .cl-shoot {
+  opacity: 0;
+}

@@ -5,7 +5,7 @@ import { useStore } from "../store";
 import { toast } from "../toast";
 import { Card } from "./Card";
 import { eventName } from "../eventNames";
-import { RARITY_META, type Card as CardT } from "../types";
+import { CARD_SKINS, RARITY_META, cardFace, isSkinnable, type Card as CardT, type CardSkin } from "../types";
 import { sfx } from "../sound";
 import "./modal.css";
 
@@ -80,6 +80,20 @@ export default function CardModal({
       toast(inShowcase ? "Retirée du top 4" : "Ajoutée au top 4");
     } catch (e) {
       toast((e as Error).message, true);
+    }
+  };
+
+  // UR / MYTH : changer le style du cadre (enregistre sur la carte)
+  const setSkin = async (skin: CardSkin) => {
+    const prev = card.skin ?? null;
+    if (cardFace(card) === skin) return;
+    sfx.pop();
+    setCards((cs) => cs.map((c) => (c.uid === card.uid ? { ...c, skin } : c)));
+    try {
+      await api(`/game/cards/${card.uid}/skin`, { body: { skin } });
+    } catch (e) {
+      toast((e as Error).message, true);
+      setCards((cs) => cs.map((c) => (c.uid === card.uid ? { ...c, skin: prev } : c)));
     }
   };
 
@@ -174,6 +188,27 @@ export default function CardModal({
               </div>
             )}
           </dl>
+
+          {!readOnly && isSkinnable(card) && (
+            <div className="skin-pick" role="radiogroup" aria-label="Style du cadre">
+              <span className="skin-pick-title">Style du cadre</span>
+              <div className="skin-pick-list">
+                {CARD_SKINS.map((s) => (
+                  <button
+                    key={s.id}
+                    role="radio"
+                    aria-checked={cardFace(card) === s.id}
+                    className={`skin-chip ${cardFace(card) === s.id ? "is-on" : ""}`}
+                    data-skin={s.id}
+                    title={s.blurb}
+                    onClick={() => setSkin(s.id)}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {!readOnly && (
             <div className="modal-actions">

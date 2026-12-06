@@ -1,0 +1,150 @@
+/* ═══════════════ Style « Mignon » (UR / MYTH au choix) ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-mignon {
+  background: #ffe9c4;
+  font-family: "Fredoka", "Sora", sans-serif;
+  color: var(--mi-ink);
+}
+.sk.sk-mignon[data-tier="MYTH"] {
+  background: #f6c8e6;
+}
+/* Lueur pastel au bord de l'image */
+.sk-mignon .mi-blush {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 1.2em rgba(255, 170, 200, 0.55);
+  pointer-events: none;
+}
+
+/* Oreilles qui fremissent */
+.sk-mignon .mi-ear {
+  transform-box: fill-box;
+  transform-origin: 60% 100%;
+  animation: mi-ear 4.2s ease-in-out infinite;
+}
+.sk-mignon .mi-ear.r {
+  animation-delay: -1.3s;
+}
+@keyframes mi-ear {
+  0%,
+  86%,
+  100% {
+    transform: rotate(0deg);
+  }
+  90% {
+    transform: rotate(-9deg);
+  }
+  94% {
+    transform: rotate(4deg);
+  }
+}
+.sk-mignon .mi-bow {
+  transform-box: fill-box;
+  transform-origin: 50% 40%;
+  animation: mi-bow 3s ease-in-out infinite alternate;
+}
+@keyframes mi-bow {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+/* Paillettes */
+.sk-mignon .mi-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: mi-spark 2.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.37s);
+}
+@keyframes mi-spark {
+  0%,
+  100% {
+    transform: scale(0.5) rotate(0deg);
+    opacity: 0.4;
+  }
+  50% {
+    transform: scale(1.15) rotate(45deg);
+    opacity: 1;
+  }
+}
+/* Coeurs qui montent (repos : invisibles) */
+.sk-mignon .mi-float {
+  animation: mi-float 5.2s ease-in infinite;
+  animation-delay: calc(var(--i) * -1.3s);
+}
+@keyframes mi-float {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-200px) scale(1.2);
+    opacity: 0;
+  }
+}
+/* Top 100 : liseré arc-en-ciel */
+.sk-mignon .mi-rainbow {
+  animation: mi-rainbow 4s linear infinite;
+}
+@keyframes mi-rainbow {
+  to {
+    filter: hue-rotate(360deg);
+  }
+}
+
+/* ── Textes */
+.sk-mignon .mi-rank,
+.sk-mignon .mi-tier {
+  position: absolute;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-weight: 700;
+  line-height: 1;
+}
+.sk-mignon .mi-rank {
+  left: 14.09%;
+  top: 10.1%;
+  font-size: 0.9em;
+}
+.sk-mignon .mi-rank small {
+  font-size: 0.48em;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+}
+.sk-mignon .mi-tier {
+  left: 85.91%;
+  top: 10.1%;
+  font-size: 1em;
+  color: #fff;
+  text-shadow: 0 0.06em 0 var(--mi-ink);
+}
+.sk-mignon .mi-name {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 79.6%;
+  text-align: center;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.sk-mignon .mi-anime {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 86.6%;
+  text-align: center;
+  font-weight: 500;
+  font-size: 0.62em;
+  opacity: 0.85;
+}
+.tcg[data-lite] .sk-mignon .mi-float {
+  opacity: 0;
+}

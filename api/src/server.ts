@@ -11,6 +11,7 @@ import { GameError, eventPacksAvailable, grindCards, openEventPacks, openPacks }
 import { EVENTS, currentEvent, endOf, parisDay, unlockedDays } from "./events.ts";
 import { animeOfDay, quizCoverSource, quizGuess, quizSkip, quizState, quizStreak, quizToday } from "./quiz.ts";
 import {
+  CARD_SKINS,
   FUSION_RULES,
   GRIND_EVENT_POINTS,
   MAX_PACKS_PER_OPEN,
@@ -19,7 +20,9 @@ import {
   PITY_THRESHOLD,
   POINTS_PER_DAY_PASSIVE,
   RECYCLE_THRESHOLDS,
+  SKINNABLE,
   SLOT_RATES,
+  type Rarity,
 } from "./config.ts";
 import { ensureUsers } from "./seed.ts";
 import { importDiscord, type DiscordData } from "./importer.ts";
@@ -126,6 +129,7 @@ function cardOut(c: CardRow) {
     origin: c.origin,
     obtainedAt: c.obtained_at,
     favorite: !!c.favorite,
+    skin: c.skin ?? null,
   };
 }
 
@@ -404,6 +408,21 @@ app.post("/api/game/cards/:uid/favorite", async (c) => {
   if (typeof body.on !== "boolean") throw new GameError("Requête invalide.");
   const r = db.prepare("UPDATE cards SET favorite = ? WHERE uid = ? AND user_id = ?").run(body.on ? 1 : 0, c.req.param("uid"), id);
   if (!r.changes) throw new GameError("Carte introuvable.", 404);
+  return c.json({ ok: true });
+});
+
+// Style de cadre d'une UR / MYTH : seulement ses propres cartes
+app.post("/api/game/cards/:uid/skin", async (c) => {
+  const id = c.get("userId");
+  const body = await readJson(c);
+  const skin = body.skin;
+  if (typeof skin !== "string" || !(CARD_SKINS as readonly string[]).includes(skin)) throw new GameError("Style inconnu.");
+  const card = db.prepare("SELECT kind, rarity FROM cards WHERE uid = ? AND user_id = ?").get(c.req.param("uid"), id) as
+    | { kind: string; rarity: Rarity | null }
+    | undefined;
+  if (!card) throw new GameError("Carte introuvable.", 404);
+  if (card.kind !== "normal" || !card.rarity || !SKINNABLE.has(card.rarity)) throw new GameError("Seules les UR et les Mythiques changent de style.");
+  db.prepare("UPDATE cards SET skin = ? WHERE uid = ? AND user_id = ?").run(skin === "gothique" ? null : skin, c.req.param("uid"), id);
   return c.json({ ok: true });
 });
 

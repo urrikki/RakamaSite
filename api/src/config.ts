@@ -63,3 +63,7 @@ export const PAGE_BANDS_EVENT = [
 export const CHAR_PAGE_TTL_MS = 24 * 3600 * 1000;
 
 export const TIMEZONE = "Europe/Paris";
+
+// Styles de cadre au choix pour les UR / MYTH (null en base = gothique)
+export const CARD_SKINS = ["gothique", "classique", "mignon", "neon", "celeste"] as const;
+export const SKINNABLE: ReadonlySet<Rarity> = new Set(["UR", "MYTH"]);

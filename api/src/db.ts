@@ -96,8 +96,25 @@ addColumn("users", "token_version", "INTEGER NOT NULL DEFAULT 0");
 addColumn("users", "last_seen", "INTEGER");
 // Cartes evenement : numero du pack dans la semaine (1 a 7), pour la serie J1-J7
 addColumn("cards", "ev_day", "INTEGER");
+// UR / MYTH : style de cadre choisi par le joueur (null = gothique)
+addColumn("cards", "skin", "TEXT");
 db.exec("CREATE INDEX IF NOT EXISTS cards_user_kind ON cards(user_id, kind, rarity)");
 db.exec("CREATE INDEX IF NOT EXISTS quiz_progress_day ON quiz_progress(day)");
+
+// ── Operations ponctuelles sur les donnees, jouees une seule fois (cle notee dans meta)
+db.exec("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, done_at INTEGER NOT NULL)");
+function once(key: string, fn: () => void) {
+  if (db.prepare("SELECT 1 FROM meta WHERE key = ?").get(key)) return;
+  tx(() => {
+    fn();
+    db.prepare("INSERT INTO meta (key, done_at) VALUES (?, ?)").run(key, Date.now());
+  });
+}
+// 2026-12-06 : les 2 premieres semaines ont change de theme (Foret d'automne, Grimoire) :
+// leurs 7 packs redeviennent ouvrables, les cartes deja obtenues restent.
+once("repull-thanksgiving-polaroid-2026", () => {
+  db.prepare("UPDATE event_claims SET opened = 0 WHERE event_id IN ('thanksgiving-2026', 'polaroid-2026')").run();
+});
 
 export interface UserRow {
   id: string;
@@ -132,6 +149,7 @@ export interface CardRow {
   favorite: number;
   legacy_rarity: string | null;
   ev_day?: number | null;
+  skin?: string | null;
 }
 
 export function tx<T>(fn: () => T): T {

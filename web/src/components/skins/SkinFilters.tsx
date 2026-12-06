@@ -39,6 +39,7 @@ import { MechaDefs } from "./frames/mecha";
 import { TheatreDefs } from "./frames/theatre";
 import { GrimoireDefs } from "./frames/grimoire";
 import { ArcadeDefs } from "./frames/arcade";
+import { RarityDefs } from "../rarity/skins";
 import { AutomneDefs } from "./frames/automne";
 import { LutherieDefs } from "./frames/lutherie";
 import { MedailleDefs } from "./frames/medaille";
@@ -55,6 +56,7 @@ export function SkinFilters() {
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
       <defs>
         <ArcadeDefs />
+        <RarityDefs />
         <AutomneDefs />
         <LutherieDefs />
         <MedailleDefs />

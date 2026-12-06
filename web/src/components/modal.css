@@ -167,3 +167,47 @@
   height: 100%;
   background: var(--gold);
 }
+
+/* Choix du style de cadre (UR / MYTH) */
+.skin-pick {
+  margin: 4px 0 14px;
+}
+.skin-pick-title {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.skin-pick-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.skin-chip {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.05);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    transform 0.15s;
+}
+.skin-chip:hover {
+  border-color: var(--acc, #fff);
+}
+.skin-chip:active {
+  transform: scale(0.96);
+}
+.skin-chip.is-on {
+  background: var(--acc, #ffc93c);
+  border-color: var(--acc, #ffc93c);
+  color: #140c00;
+  font-weight: 700;
+}
