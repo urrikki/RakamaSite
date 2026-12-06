@@ -2,6 +2,9 @@ import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../types";
 import { HOLIDAY_SKINS } from "./holidays";
 import { Arcade } from "./frames/arcade";
+import { Casino } from "./frames/casino";
+import { Station } from "./frames/station";
+import { Tempete } from "./frames/tempete";
 import { Egypte } from "./frames/egypte";
 import { Planetarium } from "./frames/planetarium";
 import { Montgolfiere } from "./frames/montgolfiere";
@@ -74,101 +77,9 @@ function Img({ card, className, style }: { card: CardT; className?: string; styl
 // ── 21. Montgolfiere : voir frames/montgolfiere.tsx
 // ── 22. Planetarium : voir frames/planetarium.tsx
 // ── 23. Egypte : voir frames/egypte.tsx
-// ── 24. Outrun 1986 : soleil a rayures, grille et chrome
-function Synthwave({ card }: SkinProps) {
-  return (
-    <div className="sk sk-synth">
-      <i className="sy-sunbg" />
-      <svg className="sy-mtn" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden>
-        <polygon points="0,30 0,16.5 12,9 22,15.6 35,5.4 47,14.4 58,7.8 70,16.5 82,6.6 92,13.5 100,9 100,30" />
-        <polyline points="12,9 16,30 M35,5.4 31,30 M35,5.4 40,30 M58,7.8 55,30 M82,6.6 79,30 M82,6.6 87,30" />
-      </svg>
-      <i className="sy-grid" />
-      <div className="sy-img">
-        <Img card={card} />
-      </div>
-      <div className="sy-name">{card.name}</div>
-      <div className="sy-anime">
-        {card.anime} · {rankTxt(card)}
-      </div>
-    </div>
-  );
-}
-
-// ── 25. Passeport : page d'identite, tampons et ligne lisible par machine
-function Passeport({ card }: SkinProps) {
-  const clean = card.name
-    .toUpperCase()
-    .normalize("NFKD")
-    .replace(/[^A-Z ]/g, "")
-    .trim()
-    .replace(/\s+/g, "<");
-  const l1 = `P<RAK${clean}`.padEnd(30, "<").slice(0, 30);
-  const l2 = `${String(rankOf(card)).padStart(6, "0")}<RAK<${dmy(card).replace(/\./g, "")}`.padEnd(30, "<").slice(0, 30);
-  return (
-    <div className="sk sk-passeport">
-      <div className="pa-head">
-        <span>PASSEPORT</span>
-        <span>RAKAMA</span>
-      </div>
-      <div className="pa-photo">
-        <Img card={card} />
-        <i className="pa-holo" />
-      </div>
-      <dl className="pa-fields">
-        <dt>Nom</dt>
-        <dd>{card.name}</dd>
-        <dt>Œuvre</dt>
-        <dd>{card.anime}</dd>
-        <dt>N°</dt>
-        <dd>{rankOf(card)}</dd>
-        <dt>Délivré le</dt>
-        <dd>{dmy(card)}</dd>
-      </dl>
-      <div className="pa-stamp">
-        ENTRÉE
-        <b>{dmy(card)}</b>
-      </div>
-      <div className="pa-mrz">
-        <span>{l1}</span>
-        <span>{l2}</span>
-      </div>
-    </div>
-  );
-}
-
-// ── 26. As de coeur : carte a jouer a deux tetes
-const SUITS = ["♥", "♠", "♦", "♣"];
-function CarteAJouer({ card, seed }: SkinProps) {
-  const suit = SUITS[seed % 4];
-  const red = suit === "♥" || suit === "♦";
-  const idx = rankOf(card) <= 1 ? "A" : String(rankOf(card));
-  return (
-    <div className={`sk sk-cartejeu ${red ? "red" : ""}`}>
-      <div className="cj-corner tl">
-        <b>{idx}</b>
-        <i>{suit}</i>
-      </div>
-      <div className="cj-corner br">
-        <b>{idx}</b>
-        <i>{suit}</i>
-      </div>
-      <div className="cj-court">
-        <div className="cj-half top">
-          <Img card={card} />
-        </div>
-        <div className="cj-half bot">
-          <Img card={card} />
-        </div>
-        <div className="cj-band">
-          <b>{card.name}</b>
-          <span>{card.anime}</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
+// ── 24. Tempete : voir frames/tempete.tsx
+// ── 25. Station : voir frames/station.tsx
+// ── 26. Casino : voir frames/casino.tsx
 // ── 27. Radiographie : rayons X sur le negatoscope
 function Radio({ card }: SkinProps) {
   return (
@@ -560,9 +471,9 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   vinyle: Montgolfiere,
   atlas: Planetarium,
   cahier: Egypte,
-  synthwave: Synthwave,
-  passeport: Passeport,
-  "carte-a-jouer": CarteAJouer,
+  synthwave: Tempete,
+  passeport: Station,
+  "carte-a-jouer": Casino,
   radio: Radio,
   graffiti: Graffiti,
   photomaton: Photomaton,

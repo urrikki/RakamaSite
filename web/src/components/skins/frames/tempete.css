@@ -1,0 +1,94 @@
+/* ═══════════════ Tempete (semaine « synthwave ») ═══════════════ */
+.sk-tempete {
+  background: #1e2a30;
+}
+/* Pluie et eclairs restent sur le cadre */
+.sk-tempete .tp-rain,
+.sk-tempete .tp-flash {
+  -webkit-mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+  mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+}
+.sk-tempete .tp-drop {
+  animation: tp-rain 0.9s linear infinite;
+  animation-delay: calc(var(--d) * -1);
+}
+@keyframes tp-rain {
+  from {
+    transform: translate(10px, -40px);
+  }
+  to {
+    transform: translate(-10px, 40px);
+  }
+}
+/* Houle : deux rangs de vagues qui roulent en sens contraire */
+.sk-tempete .tp-wave {
+  animation: tp-roll 4s ease-in-out infinite alternate;
+}
+.sk-tempete .tp-wave-back {
+  animation-direction: alternate-reverse;
+  animation-duration: 5s;
+}
+@keyframes tp-roll {
+  from {
+    translate: -12px 2px;
+  }
+  to {
+    translate: 12px -2px;
+  }
+}
+/* Eclairs : deux coups rapides toutes les 6 s, et le ciel blanchit */
+.sk-tempete .tp-bolt {
+  opacity: 0;
+  filter: drop-shadow(0 0 3px #bfe0ff);
+  animation: tp-bolt 6s linear infinite;
+}
+.sk-tempete .tp-bolt2 {
+  animation-delay: 2.7s;
+}
+.sk-tempete .tp-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #dfefff;
+  opacity: 0;
+  mix-blend-mode: overlay;
+  animation: tp-bolt 6s linear infinite;
+}
+@keyframes tp-bolt {
+  0%,
+  6%,
+  100% {
+    opacity: 0;
+  }
+  1%,
+  4% {
+    opacity: 1;
+  }
+  2.5% {
+    opacity: 0.2;
+  }
+}
+.sk-tempete .tp-name {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 82.4%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #2a1806;
+}
+.sk-tempete .tp-meta {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 94.2%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "IM Fell English SC", serif;
+  font-size: 0.85em;
+  color: #e8f2f6;
+  text-shadow: 0 0.06em 0.12em #000;
+}

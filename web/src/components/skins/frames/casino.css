@@ -1,0 +1,42 @@
+/* ═══════════════ Casino Belle Epoque (semaine « carte-a-jouer ») ═══════════════ */
+.sk-casino {
+  background: #0e4a2a;
+}
+/* Roulette : lancee fort a l'apparition, puis tourne en continu */
+.sk-casino .ce-wheel {
+  transform-box: view-box;
+  transform-origin: 50% 7.17%;
+  animation: ce-spin 6s linear infinite;
+}
+.sk-casino .ce-ball {
+  transform-box: view-box;
+  transform-origin: 50% 7.17%;
+  animation: ce-spin 2.2s linear infinite reverse;
+}
+@keyframes ce-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sk-casino .ce-name {
+  position: absolute;
+  left: 23%;
+  right: 23%;
+  top: 85.2%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Limelight", serif;
+  line-height: 1.1;
+  color: #ffe9a0;
+}
+.sk-casino .ce-meta {
+  position: absolute;
+  left: 23%;
+  right: 23%;
+  top: 90.8%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.8em;
+  color: #f2ead8;
+}

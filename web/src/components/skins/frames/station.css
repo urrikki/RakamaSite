@@ -1,0 +1,113 @@
+/* ═══════════════ Station spatiale (semaine « passeport ») ═══════════════ */
+.sk-station {
+  background: #e6eaee;
+}
+/* Portes du sas : repos = ouvertes (hors du hublot) ; elles s'ouvrent a l'apparition */
+.sk-station .ss-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 1.6em, rgba(0, 0, 0, 0.18) 1.6em 1.7em),
+    linear-gradient(90deg, #8a929c, #e6eaee 40%, #b8c0ca);
+  pointer-events: none;
+}
+.sk-station .ss-door-l {
+  left: 0;
+  transform: translateX(-101%);
+  animation: ss-open-l 1.3s cubic-bezier(0.6, 0, 0.3, 1) 0.2s both;
+}
+.sk-station .ss-door-r {
+  right: 0;
+  transform: translateX(101%);
+  animation: ss-open-r 1.3s cubic-bezier(0.6, 0, 0.3, 1) 0.2s both;
+}
+@keyframes ss-open-l {
+  from {
+    transform: translateX(0);
+  }
+}
+@keyframes ss-open-r {
+  from {
+    transform: translateX(0);
+  }
+}
+/* Ligne de balayage du hublot */
+.sk-station .ss-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 12%;
+  background: linear-gradient(transparent, rgba(58, 255, 200, 0.22), transparent);
+  opacity: 0;
+  pointer-events: none;
+  animation: ss-scan 5s ease-in-out 1.6s infinite;
+}
+@keyframes ss-scan {
+  0% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  10%,
+  40% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+    transform: translateY(800%);
+  }
+}
+.sk-station .ss-led {
+  animation: ss-led 2.4s steps(1) infinite;
+  animation-delay: calc(var(--i) * 0.4s);
+}
+@keyframes ss-led {
+  0%,
+  60% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.2;
+  }
+}
+.sk-station .ss-tag {
+  position: absolute;
+  left: 36.4%;
+  right: 36.4%;
+  top: 5.6%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.85em;
+  letter-spacing: 0.12em;
+  color: #ff8a1a;
+}
+.sk-station .ss-name {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 82.6%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #3affc8;
+  text-shadow: 0 0 0.3em rgba(58, 255, 200, 0.5);
+}
+.sk-station .ss-meta {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 88.3%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 500;
+  font-size: 0.8em;
+  color: #c8f4ff;
+}
