@@ -1,0 +1,220 @@
+/* ═══════════════ Borne d'arcade (semaine « pixel ») ═══════════════
+   Repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. 1em = largeur / 22. */
+
+.sk-arcade {
+  background: #0d0b12;
+  --ar-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 307' preserveAspectRatio='none'%3E%3Cpath fill-rule='evenodd' d='M0 0H220V307H0Z M36 56H184A16 16 0 0 1 200 72V210A16 16 0 0 1 184 226H36A16 16 0 0 1 20 210V72A16 16 0 0 1 36 56Z'/%3E%3C/svg%3E");
+}
+:is(.ar-frame, .ar-live) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Ecran CRT (x 20-200, y 56-226) : s'allume a l'apparition */
+.sk-arcade .ar-screen {
+  position: absolute;
+  left: 9.09%;
+  top: 18.24%;
+  width: 81.82%;
+  height: 55.37%;
+  overflow: hidden;
+  border-radius: 1.6em;
+  background: #000;
+  animation: ar-on 1.2s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes ar-on {
+  0% {
+    transform: scale(0.8, 0.006);
+    filter: brightness(5);
+  }
+  35% {
+    transform: scale(1, 0.006);
+    filter: brightness(4);
+  }
+  70% {
+    transform: scale(1, 1);
+    filter: brightness(1.8);
+  }
+  100% {
+    transform: none;
+    filter: none;
+  }
+}
+.sk-arcade .ar-screen img {
+  filter: saturate(1.12) contrast(1.05);
+}
+/* Lignes de balayage et masque de phosphore, tres legers (le visage reste net) */
+.sk-arcade .ar-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 0.07em, transparent 0.07em 0.22em),
+    radial-gradient(ellipse 75% 70% at 50% 46%, transparent 62%, rgba(0, 0, 0, 0.55));
+  mix-blend-mode: multiply;
+}
+
+/* Ampoules du fronton : chenillard en trois phases */
+.sk-arcade .ar-bulb {
+  animation: ar-chase 1.5s steps(1) infinite;
+  animation-delay: calc(var(--i) * -0.5s);
+}
+@keyframes ar-chase {
+  0% {
+    opacity: 1;
+  }
+  33% {
+    opacity: 0.28;
+  }
+  66% {
+    opacity: 0.28;
+  }
+}
+/* Manette : petit coup de joueur de temps en temps */
+.sk-arcade .ar-stick {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ar-stick 5s ease-in-out infinite;
+}
+@keyframes ar-stick {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0);
+  }
+  66% {
+    transform: rotate(-12deg);
+  }
+  72% {
+    transform: rotate(9deg);
+  }
+  78% {
+    transform: rotate(-4deg);
+  }
+}
+/* Lueur de l'ecran sur la facade, qui respire */
+.sk-arcade .ar-glow {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  top: 13%;
+  height: 66%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, transparent 80%, rgba(46, 232, 255, 0.22) 90%, transparent 100%);
+  mix-blend-mode: screen;
+  animation: ar-breathe 3.6s ease-in-out infinite;
+}
+@keyframes ar-breathe {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Nom en lettres de fronton (plexi x 14-206, y 12-44) */
+.sk-arcade .ar-name {
+  position: absolute;
+  left: 7.3%;
+  width: 85.4%;
+  top: 3.9%;
+  height: 10.6%;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.sk-arcade .ar-name span {
+  max-width: 100%;
+  font-family: "Press Start 2P", monospace;
+  line-height: 1.2;
+  color: #fff;
+  -webkit-text-stroke: 0.14em #3c0a3c;
+  paint-order: stroke fill;
+  text-shadow:
+    0 0.12em 0 #3c0a3c,
+    0 0 0.5em rgba(255, 63, 164, 0.8);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: ar-buzz 4s steps(1) infinite;
+}
+@keyframes ar-buzz {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  91% {
+    opacity: 0.7;
+  }
+  93% {
+    opacity: 1;
+  }
+}
+
+/* Afficheur a LED (x 126-210, y 246-298) */
+.sk-arcade .ar-led {
+  position: absolute;
+  left: 58.6%;
+  width: 36.4%;
+  top: 80.8%;
+  height: 16%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 0.5em;
+  box-sizing: border-box;
+  font-family: "VT323", monospace;
+  font-size: 1em;
+  line-height: 1.05;
+  color: #ffb03b;
+  text-shadow: 0 0 0.35em rgba(255, 140, 30, 0.85);
+}
+.sk-arcade .ar-led span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sk-arcade .ar-led span:first-child {
+  color: #ffe2a6;
+}
+.sk-arcade .ar-led span:last-child {
+  animation: ar-blink 1.2s steps(2) infinite;
+}
+@keyframes ar-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+/* Mention decorative en bas de l'ecran, seulement sur les grandes cartes */
+.sk-arcade .ar-press {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 68.6%;
+  text-align: center;
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.55em;
+  color: #fff;
+  text-shadow: 0 0 0.4em #2ee8ff;
+  animation: ar-blink 1.2s steps(2) infinite;
+}
+@container (max-width: 279px) {
+  .sk-arcade .ar-press {
+    display: none;
+  }
+}
+
+/* Reflet du chrome et de la laque qui suit la souris, jamais sur l'ecran */
+.sk-arcade .ar-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.4) 48%, transparent 64%);
+  background-size: 260% 100%;
+  background-position: calc(100% - var(--mx)) 0;
+  mix-blend-mode: soft-light;
+  opacity: calc(0.35 + var(--hyp) * 0.6);
+  -webkit-mask: var(--ar-mask) 0 0 / 100% 100% no-repeat;
+  mask: var(--ar-mask) 0 0 / 100% 100% no-repeat;
+}

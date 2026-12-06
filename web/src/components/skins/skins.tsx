@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../types";
 import { HOLIDAY_SKINS } from "./holidays";
+import { Arcade } from "./frames/arcade";
 import "./skins.css";
 
 // ─────────────────────────────────────────────────────────────
@@ -80,36 +81,7 @@ function Givre({ card }: SkinProps) {
   );
 }
 
-// ── 3. Cartouche 8 bits : console de poche, 4 tons de vert
-function Pixel({ card, day }: SkinProps) {
-  return (
-    <div className="sk sk-pixel">
-      <div className="px-bezel">
-        <i className="px-led" />
-        <span className="px-brand">DOT MATRIX · NIVEAU {day}</span>
-        <div className="px-screen">
-          <Img card={card} className="px-img" />
-          <div className="px-grid" />
-          <div className="px-hud">
-            <span>{card.name}</span>
-            <span>{rankTxt(card)}</span>
-          </div>
-        </div>
-      </div>
-      <div className="px-logo">
-        RAKAMA <i>boy</i>
-      </div>
-      <div className="px-controls">
-        <i className="px-dpad" />
-        <span className="px-ab">
-          <i>B</i>
-          <i>A</i>
-        </span>
-      </div>
-      <div className="px-anime">{card.anime}</div>
-    </div>
-  );
-}
+// ── 3. Borne d'arcade : voir frames/arcade.tsx
 
 // ── 4. Estampe d'Edo : gravure sur bois, cartouche vertical, sceau rouge
 function Estampe({ card, day }: SkinProps) {
@@ -1124,7 +1096,7 @@ function AnneesFolles({ card, day }: SkinProps) {
 export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   polaroid: Polaroid,
   givre: Givre,
-  pixel: Pixel,
+  pixel: Arcade,
   estampe: Estampe,
   ticket: Ticket,
   neon: Neon,
