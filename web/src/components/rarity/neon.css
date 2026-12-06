@@ -1,7 +1,7 @@
 /* ═══════════════ Style « Néon » (UR / MYTH au choix) ═══════════════
    Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
 .sk.sk-neon {
-  background: #03060c;
+  background: #060401;
   color: var(--nx-ink);
   font-family: "Space Grotesk", "Sora", sans-serif;
 }

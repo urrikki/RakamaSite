@@ -8,7 +8,7 @@ import "./neon.css";
 // Style « Néon » (UR / MYTH au choix) : l'ecran d'un cockpit holographique.
 // Coque sombre quadrillee, fenetre a pans coupes cerclee d'un tube de neon,
 // regles graduees, bandeau d'identification et jauge d'energie (5 ou 6
-// segments). UR : cyan et or. MYTH : magenta et rouge.
+// segments). UR : neon or. MYTH : neon rouge et or.
 // Animation : le neon gresille, une ligne de balayage descend sur l'image,
 // les viseurs pulsent, le nom a des sursauts de glitch.
 // ─────────────────────────────────────────────────────────────
@@ -16,8 +16,8 @@ import "./neon.css";
 const WIN = chamfer(18, 34, 184, 194, 16);
 
 const PAL: Record<RTier, { a: string; b: string; top: string; bot: string; ink: string }> = {
-  UR: { a: "#38f0ff", b: "#ffd447", top: "#0c1a2e", bot: "#03060c", ink: "#dcfbff" },
-  MYTH: { a: "#ff3fb0", b: "#ff5a3d", top: "#22071a", bot: "#070108", ink: "#ffe2f3" },
+  UR: { a: "#ffc93c", b: "#fff0a8", top: "#1e1605", bot: "#060401", ink: "#fff3cf" },
+  MYTH: { a: "#ff2a3c", b: "#ffc93c", top: "#26040a", bot: "#080103", ink: "#ffe4e4" },
 };
 
 /** Segment de jauge (parallelogramme) */
