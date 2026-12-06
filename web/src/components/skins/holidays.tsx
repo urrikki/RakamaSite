@@ -3,6 +3,9 @@ import type { Card as CardT } from "../../types";
 import "./holidays.css";
 import { Tresor } from "./frames/tresor";
 import { Phare } from "./frames/phare";
+import { Automne } from "./frames/automne";
+import { Lutherie } from "./frames/lutherie";
+import { Medaille } from "./frames/medaille";
 
 // ─────────────────────────────────────────────────────────────
 // Skins des fetes : chacune imite un objet IMPRIME ou artisanal, dessine
@@ -439,153 +442,8 @@ function Paques({ card, day }: P) {
   );
 }
 
-// ═════════════════════════════ FETE DE LA MUSIQUE : partition ancienne
-
-function staffLines(y: number, x0: number, x1: number) {
-  return Array.from({ length: 5 }, (_, i) => <line key={i} x1={x0} x2={x1} y1={y + i * 3.1} y2={y + i * 3.1} />);
-}
-
-type Note = { x: number; s: number; beam?: boolean };
-
-/** Notes : tete inclinee de -20 degres, hampe, croche si `beam` */
-function Notes({ y, notes, from = 0 }: { y: number; notes: Note[]; from?: number }) {
-  return (
-    <g>
-      {notes.map((n, i) => {
-        const ny = y + 12.4 - n.s * 1.55;
-        const up = n.s < 4;
-        return (
-          <g key={i} className="sc-note" style={{ "--i": from + i } as CSSProperties}>
-            <ellipse cx={n.x} cy={ny} rx="2.3" ry="1.6" transform={`rotate(-20 ${n.x} ${ny})`} fill="#2a2420" />
-            <line x1={up ? n.x + 2.1 : n.x - 2.1} y1={ny} x2={up ? n.x + 2.1 : n.x - 2.1} y2={up ? ny - 10 : ny + 10} stroke="#2a2420" strokeWidth="0.8" />
-            {n.beam && <path d={up ? `M${n.x + 2.1} ${ny - 10} q3 2.4 2.6 6` : `M${n.x - 2.1} ${ny + 10} q3 -2.4 2.6 -6`} stroke="#2a2420" strokeWidth="1" fill="none" />}
-          </g>
-        );
-      })}
-    </g>
-  );
-}
-
-function Musique({ card, day }: P) {
-  return (
-    <div className="sk sk-score">
-      <Art className="sc-ink">
-        <g stroke="#2a2420" strokeWidth="0.5">
-          {staffLines(18.6, 8, 212)}
-          {staffLines(266, 8, 212)}
-        </g>
-        <path d="M209 266 V278.4 M211.6 266 V278.4" stroke="#2a2420" strokeWidth="0.7" />
-        <path d="M211.6 266 V278.4" stroke="#2a2420" strokeWidth="1.8" />
-        <Notes
-          y={18.6}
-          notes={[
-            { x: 52, s: 2 },
-            { x: 62, s: 4, beam: true },
-            { x: 72, s: 5 },
-            { x: 86, s: 3 },
-            { x: 100, s: 6, beam: true },
-            { x: 150, s: 5 },
-            { x: 162, s: 3, beam: true },
-            { x: 176, s: 1 },
-            { x: 190, s: 4 },
-          ]}
-        />
-        <Notes
-          y={266}
-          from={9}
-          notes={[
-            { x: 34, s: 3 },
-            { x: 46, s: 5, beam: true },
-            { x: 58, s: 6 },
-            { x: 72, s: 4 },
-            { x: 86, s: 2, beam: true },
-            { x: 100, s: 3 },
-            { x: 116, s: 5 },
-            { x: 130, s: 7, beam: true },
-            { x: 144, s: 6 },
-            { x: 158, s: 4 },
-            { x: 172, s: 3, beam: true },
-            { x: 186, s: 1 },
-            { x: 198, s: 2 },
-          ]}
-        />
-        {/* Filets fin et gras autour de l'image */}
-        <rect x="16.8" y="36.9" width="186.4" height="187.1" fill="none" stroke="#2a2420" strokeWidth="0.5" />
-        <rect x="18.8" y="38.9" width="182.4" height="183.1" fill="none" stroke="#2a2420" strokeWidth="1.8" />
-      </Art>
-      <div className="sc-clef" aria-hidden>
-        𝄞
-      </div>
-      <div className="sc-opus">
-        Op. {rankNum(card)} · n° {day}
-      </div>
-      <div className="sc-img">
-        <Img card={card} />
-      </div>
-      <div className="sc-name" style={{ fontSize: fit(card.name, 1.45, 15) }}>{card.name}</div>
-      <div className="sc-anime">d'après {card.anime}</div>
-      <div className="sc-tempo">Allegro con brio</div>
-    </div>
-  );
-}
-
-// ═════════════════════════════ 14 JUILLET : bal populaire
-
-const FLAGS = ["#1f3fbf", "#f4f1ea", "#e1262d"];
-
-function Burst({ x, y, r, color }: { x: number; y: number; r: number; color: string }) {
-  return (
-    <g className="bl-burst" stroke={color} strokeLinecap="round">
-      <g strokeWidth="1.25" strokeDasharray="0.1 2.4">
-        {Array.from({ length: 24 }, (_, i) => {
-          const a = (i / 24) * Math.PI * 2;
-          return <line key={i} x1={x + Math.cos(a) * r * 0.22} y1={y + Math.sin(a) * r * 0.22} x2={x + Math.cos(a) * r} y2={y + Math.sin(a) * r} />;
-        })}
-      </g>
-      {Array.from({ length: 24 }, (_, i) => {
-        const a = (i / 24) * Math.PI * 2;
-        return <circle key={i} cx={x + Math.cos(a) * r * 1.08} cy={y + Math.sin(a) * r * 1.08} r="0.9" fill={color} stroke="none" />;
-      })}
-    </g>
-  );
-}
-
-function Juillet({ card, day }: P) {
-  const at = (t: number) => ({ x: 4 + 212 * t, y: 6 + 4 * 9 * t * (1 - t) });
-  return (
-    <div className="sk sk-bal">
-      <div className="bl-img">
-        <Img card={card} />
-      </div>
-      <Art className="bl-art">
-        <Burst x={38} y={54} r={21} color="#fff6d6" />
-        <Burst x={184} y={50} r={16} color="#ff8a8f" />
-        <Burst x={24} y={286} r={11} color="#9fb4ff" />
-        <Burst x={196} y={288} r={12} color="#ff8a8f" />
-        {/* Guirlande de 9 fanions */}
-        <path d="M4 6 Q110 24 216 6" fill="none" stroke="#f4f1ea" strokeWidth="0.7" />
-        {Array.from({ length: 9 }, (_, i) => {
-          const p = at((i + 0.5) / 9);
-          const c = FLAGS[i % 3];
-          return (
-            <g key={i}>
-              <path d={`M${p.x - 8} ${p.y - 0.6} L${p.x + 8} ${p.y + 0.6} L${p.x} ${p.y + 20} Z`} transform={`translate(0 2)`} fill="#000" opacity="0.3" />
-              <path d={`M${p.x - 8} ${p.y - 0.6} L${p.x + 8} ${p.y + 0.6} L${p.x} ${p.y + 20} Z`} fill={c} stroke="#0b1640" strokeWidth="0.6" strokeLinejoin="round" />
-            </g>
-          );
-        })}
-      </Art>
-      <div className="bl-banner">
-        <span>Bal du 14 Juillet</span>
-        <b style={{ fontSize: fit(card.name, 1.5, 14) }}>{card.name}</b>
-      </div>
-      <div className="bl-anime">{card.anime}</div>
-      <div className="bl-meta">
-        <em>{rankTxt(card)}</em> · {yearOf(card)} · {ORD(day)} valse
-      </div>
-    </div>
-  );
-}
+// Fete de la musique : voir frames/lutherie.tsx (Lutherie)
+// 14 juillet : voir frames/medaille.tsx (Medaille)
 
 // ═════════════════════════════ HALLOWEEN : planche Ouija
 
@@ -667,125 +525,17 @@ function Ouija({ card, day }: P) {
   );
 }
 
-// ═════════════════════════════ THANKSGIVING : herbier d'automne
-
-const MAPLE =
-  "M12 1.5l1.7 4.4 3.1-1.7-.8 4.8 4.2-1-2.3 3.8 3.1 1.5-4.6 2.1.8 2.9-4.4-1.3V23h-1.6v-5.9l-4.4 1.3.8-2.9-4.6-2.1 3.1-1.5-2.3-3.8 4.2 1-.8-4.8 3.1 1.7z";
-const OAK =
-  "M0 -18 C4 -16 2 -12 6 -10 C10 -9 7 -5 9 -2 C12 0 8 3 9 6 C10 9 5 10 4 13 C3 16 1 17 0 18 C-1 17 -3 16 -4 13 C-5 10 -10 9 -9 6 C-8 3 -12 0 -9 -2 C-7 -5 -10 -9 -6 -10 C-2 -12 -4 -16 0 -18 Z";
-const GINKGO = "M0 14 L0 3 C-9 1 -15 -7 -14 -14 C-8 -16 -2 -15 0 -12 C2 -15 8 -16 14 -14 C15 -7 9 1 0 3";
-const BIRCH = "M0 -16 C7 -10 9 -2 7 6 C5 11 2 14 0 16 C-2 14 -5 11 -7 6 C-9 -2 -7 -10 0 -16 Z";
-
-type Leaf = { kind: "maple" | "oak" | "ginkgo" | "birch"; x: number; y: number; r: number; s: number; c: string };
-
-const LEAVES: Leaf[] = [
-  { kind: "maple", x: 17, y: 20, r: -24, s: 1.35, c: "#b5541c" },
-  { kind: "oak", x: 203, y: 24, r: 28, s: 1, c: "#7a2e0e" },
-  { kind: "ginkgo", x: 128, y: 14, r: 8, s: 0.85, c: "#d98e04" },
-  { kind: "birch", x: 16, y: 124, r: -20, s: 1, c: "#8a8a2b" },
-  { kind: "maple", x: 205, y: 136, r: 22, s: 1.1, c: "#a63d2a" },
-  { kind: "oak", x: 17, y: 206, r: 150, s: 0.95, c: "#d98e04" },
-  { kind: "ginkgo", x: 204, y: 210, r: -150, s: 0.85, c: "#b5541c" },
-];
-
-function PressedLeaf({ l }: { l: Leaf }) {
-  const vein = "#3a1a08";
-  let body: ReactElement;
-  if (l.kind === "maple") {
-    body = (
-      <g transform="translate(-12 -12)">
-        <path d={MAPLE} fill={l.c} stroke={vein} strokeWidth="0.35" />
-        <path d="M12 23 V5 M12 13 L5 7.6 M12 13 L19 7.6 M12 17 L5.6 15 M12 17 L18.4 15" stroke={vein} strokeWidth="0.5" fill="none" opacity="0.6" />
-      </g>
-    );
-  } else if (l.kind === "oak") {
-    body = (
-      <g>
-        <path d={OAK} fill={l.c} stroke={vein} strokeWidth="0.5" />
-        <path d="M0 -16 V22 M0 -6 L5 -9 M0 -6 L-5 -9 M0 2 L6 0 M0 2 L-6 0 M0 9 L4 8 M0 9 L-4 8" stroke={vein} strokeWidth="0.5" fill="none" opacity="0.6" />
-      </g>
-    );
-  } else if (l.kind === "ginkgo") {
-    body = (
-      <g>
-        <path d={GINKGO} fill={l.c} stroke={vein} strokeWidth="0.5" />
-        <path d="M0 3 L-10 -12 M0 3 L-5 -14 M0 3 L5 -14 M0 3 L10 -12" stroke={vein} strokeWidth="0.45" fill="none" opacity="0.55" />
-      </g>
-    );
-  } else {
-    body = (
-      <g>
-        <path d={BIRCH} fill={l.c} stroke={vein} strokeWidth="0.5" />
-        <path d="M0 -14 V20 M0 -6 L5 -9 M0 -6 L-5 -9 M0 0 L6 -3 M0 0 L-6 -3 M0 6 L5 4 M0 6 L-5 4" stroke={vein} strokeWidth="0.5" fill="none" opacity="0.6" />
-      </g>
-    );
-  }
-  return (
-    <g transform={`translate(${l.x} ${l.y}) rotate(${l.r}) scale(${l.s})`}>
-      <g transform="translate(0.8 1.2)" opacity="0.22">
-        {body}
-      </g>
-      {body}
-      {/* bande de papier gomme sur la tige */}
-      <rect x="-6" y="11" width="12" height="4.4" rx="0.4" fill="#efe3c4" opacity="0.85" transform="rotate(-8 0 13)" />
-    </g>
-  );
-}
-
-function Thanksgiving({ card, day }: P) {
-  return (
-    <div className="sk sk-herbier">
-      <div className="hv-board" />
-      <div className="hv-img">
-        <Img card={card} />
-      </div>
-      <Art className="hv-art">
-        {/* Coins photo */}
-        {[
-          [24.2, 24.6, 0],
-          [195.8, 24.6, 90],
-          [195.8, 205.7, 180],
-          [24.2, 205.7, 270],
-        ].map(([x, y, r], i) => (
-          <path key={i} d="M0 0 H15 L0 15 Z" transform={`translate(${x} ${y}) rotate(${r}) translate(-2.4 -2.4)`} fill="#5a3a1a" stroke="#3a240e" strokeWidth="0.5" />
-        ))}
-        {LEAVES.map((l, i) => (
-          <PressedLeaf key={i} l={l} />
-        ))}
-      </Art>
-      <div className="hv-label">
-        <div className="hv-row hv-big">
-          <i>Nom</i>
-          <b style={{ fontSize: fit(card.name, 1.2, 16) }}>{card.name}</b>
-        </div>
-        <div className="hv-row">
-          <i>Récolte</i>
-          <span>
-            {yearOf(card)} · feuille n° {day}
-          </span>
-        </div>
-        <div className="hv-row">
-          <i>Lieu</i>
-          <span>{card.anime}</span>
-        </div>
-        <div className="hv-row">
-          <i>N°</i>
-          <span>{rankNum(card)}</span>
-        </div>
-      </div>
-    </div>
-  );
-}
+// Thanksgiving : voir frames/automne.tsx (Foret d'automne)
 
 export const HOLIDAY_SKINS: Record<string, (p: P) => ReactElement> = {
-  thanksgiving: Thanksgiving,
+  thanksgiving: Automne,
   noel: Noel,
   "nouvel-an": NouvelAn,
   epiphanie: Tresor,
   chandeleur: Phare,
   "saint-valentin": Valentin,
   paques: Paques,
-  "fete-de-la-musique": Musique,
-  "14-juillet": Juillet,
+  "fete-de-la-musique": Lutherie,
+  "14-juillet": Medaille,
   halloween: Ouija,
 };

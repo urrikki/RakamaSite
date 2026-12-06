@@ -1,3 +1,4 @@
+import { OrientDefs } from "./frames/orient";
 import { AztequeDefs } from "./frames/azteque";
 import { VeniseDefs } from "./frames/venise";
 import { FeesDefs } from "./frames/fees";
@@ -38,6 +39,9 @@ import { MechaDefs } from "./frames/mecha";
 import { TheatreDefs } from "./frames/theatre";
 import { GrimoireDefs } from "./frames/grimoire";
 import { ArcadeDefs } from "./frames/arcade";
+import { AutomneDefs } from "./frames/automne";
+import { LutherieDefs } from "./frames/lutherie";
+import { MedailleDefs } from "./frames/medaille";
 import { GlaceDefs } from "./frames/glace";
 import { LaqueDefs } from "./frames/laque";
 import { TresorDefs } from "./frames/tresor";
@@ -51,6 +55,10 @@ export function SkinFilters() {
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
       <defs>
         <ArcadeDefs />
+        <AutomneDefs />
+        <LutherieDefs />
+        <MedailleDefs />
+        <OrientDefs />
         <AztequeDefs />
         <VeniseDefs />
         <FeesDefs />

@@ -1,0 +1,57 @@
+/* ═══════════════ Lutherie (fete « fete-de-la-musique ») ═══════════════ */
+.sk-lutherie {
+  background: #b8641e;
+}
+/* Cordes : vibration rapide, chacune a sa frequence */
+.sk-lutherie .lu-string {
+  animation: lu-string calc(0.06s + var(--i) * 0.015s) linear infinite alternate;
+}
+@keyframes lu-string {
+  to {
+    translate: 0.6px 0;
+  }
+}
+/* Notes qui s'echappent des ouies et montent */
+.sk-lutherie .lu-note {
+  opacity: 0;
+  animation: lu-note 4.4s ease-out infinite;
+  animation-delay: var(--d);
+}
+@keyframes lu-note {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(4px, -110px) rotate(-14deg);
+  }
+}
+.sk-lutherie .lu-name {
+  position: absolute;
+  left: 32%;
+  right: 32%;
+  top: 88%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #f2e2c0;
+}
+.sk-lutherie .lu-meta {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 99%;
+  transform: translateY(-100%);
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.8em;
+  color: #fff0d8;
+  text-shadow: 0 0.05em 0.1em #2a0e02;
+}

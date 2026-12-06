@@ -1,0 +1,64 @@
+/* ═══════════════ Orient-Express (semaine « annees-folles ») ═══════════════ */
+.sk-orient {
+  background: #4a180a;
+}
+.sk-orient .oe-poles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, transparent 0 9em, rgba(0, 0, 0, 0.35) 9em 9.6em, transparent 9.6em 22em);
+  background-size: 22em 100%;
+  mix-blend-mode: multiply;
+  -webkit-mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+  mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+  animation: oe-poles 1.6s linear infinite;
+}
+@keyframes oe-poles {
+  to {
+    background-position: -22em 0;
+  }
+}
+/* L'applique s'allume en clignotant puis respire */
+.sk-orient .oe-lampglow {
+  animation: oe-on 1s steps(4) both, oe-breathe 2.4s ease-in-out 1s infinite alternate;
+}
+@keyframes oe-on {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.2;
+  }
+}
+@keyframes oe-breathe {
+  to {
+    opacity: 0.6;
+  }
+}
+.sk-orient .oe-name {
+  position: absolute;
+  left: 24%;
+  right: 24%;
+  top: 85.4%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Limelight", serif;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  color: #f0cc6a;
+}
+.sk-orient .oe-meta {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 96.2%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.8em;
+  color: #f2dcac;
+}

@@ -1,7 +1,8 @@
-import type { CSSProperties, ReactElement } from "react";
+import type { ReactElement } from "react";
 import type { Card as CardT } from "../../types";
 import { HOLIDAY_SKINS } from "./holidays";
 import { Arcade } from "./frames/arcade";
+import { Orient } from "./frames/orient";
 import { Azteque } from "./frames/azteque";
 import { Venise } from "./frames/venise";
 import { Fees } from "./frames/fees";
@@ -53,12 +54,7 @@ import "./skins.css";
 
 export type SkinProps = { card: CardT; day: number; seed: number };
 
-const rankTxt = (c: CardT) => (c.rank ? `#${c.rank}` : "#5000+");
-const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"];
 
-function Img({ card, className, style }: { card: CardT; className?: string; style?: CSSProperties }) {
-  return <img className={className} style={style} src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />;
-}
 
 // ── 1. Grimoire : voir frames/grimoire.tsx
 // ── 2. Palais de glace : voir frames/glace.tsx
@@ -102,25 +98,7 @@ function Img({ card, className, style }: { card: CardT; className?: string; styl
 // ── 39. Fees : voir frames/fees.tsx
 // ── 40. Venise : voir frames/venise.tsx
 // ── 41. Azteque : voir frames/azteque.tsx
-// ── 42. Cinema muet : sepia qui tremble et intertitre Art deco
-function AnneesFolles({ card, day }: SkinProps) {
-  return (
-    <div className="sk sk-folles">
-      <div className="af-screen">
-        <Img card={card} />
-        <i className="af-grain" />
-        <i className="af-scratch" />
-      </div>
-      <div className="af-title">
-        <span>~ {card.name} ~</span>
-      </div>
-      <div className="af-meta">
-        {card.anime} · bobine {ROMAN[day - 1]} · {rankTxt(card)}
-      </div>
-    </div>
-  );
-}
-
+// ── 42. Orient : voir frames/orient.tsx
 export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   polaroid: Grimoire,
   givre: Glace,
@@ -163,7 +141,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   origami: Fees,
   billet: Venise,
   broderie: Azteque,
-  "annees-folles": AnneesFolles,
+  "annees-folles": Orient,
   // Fetes populaires (voir holidays.tsx)
   ...HOLIDAY_SKINS,
 };
