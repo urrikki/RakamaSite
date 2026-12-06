@@ -2,6 +2,9 @@ import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../types";
 import { HOLIDAY_SKINS } from "./holidays";
 import { Arcade } from "./frames/arcade";
+import { Azteque } from "./frames/azteque";
+import { Venise } from "./frames/venise";
+import { Fees } from "./frames/fees";
 import { Aurore } from "./frames/aurore";
 import { Temple } from "./frames/temple";
 import { Alchimie } from "./frames/alchimie";
@@ -50,10 +53,8 @@ import "./skins.css";
 
 export type SkinProps = { card: CardT; day: number; seed: number };
 
-const rankOf = (c: CardT) => c.rank ?? 5000;
 const rankTxt = (c: CardT) => (c.rank ? `#${c.rank}` : "#5000+");
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"];
-const fr = (n: number) => n.toLocaleString("fr-FR");
 
 function Img({ card, className, style }: { card: CardT; className?: string; style?: CSSProperties }) {
   return <img className={className} style={style} src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />;
@@ -98,78 +99,9 @@ function Img({ card, className, style }: { card: CardT; className?: string; styl
 // ── 36. Alchimie : voir frames/alchimie.tsx
 // ── 37. Temple : voir frames/temple.tsx
 // ── 38. Aurore : voir frames/aurore.tsx
-// ── 39. Pliage : papier plie et grue en origami
-function Origami({ card, day }: SkinProps) {
-  return (
-    <div className="sk sk-origami" style={{ "--hue": `${day * 51}deg` } as CSSProperties}>
-      <svg className="or-facets" viewBox="0 0 220 307" preserveAspectRatio="none" aria-hidden>
-        <polygon points="0,0 110,0 17.6,18.4" fill="#f2efe0" />
-        <polygon points="110,0 220,0 202.4,18.4 17.6,18.4" fill="#e3dfcb" />
-        <polygon points="220,0 220,150 202.4,214.9 202.4,18.4" fill="#d4cfb6" />
-        <polygon points="0,0 17.6,18.4 17.6,214.9 0,150" fill="#ebe7d5" />
-        <polygon points="0,150 17.6,214.9 110,214.9 0,307" fill="#e3dfcb" />
-        <polygon points="110,214.9 202.4,214.9 220,150 220,307" fill="#d9d4bd" />
-        <polygon points="0,307 110,214.9 220,307" fill="#efebdb" />
-        <g fill="none" stroke="#b9b39a" strokeWidth="0.6">
-          <path d="M0 0 L17.6 18.4 M220 0 L202.4 18.4 M0 307 L110 214.9 L220 307 M0 150 L17.6 214.9 M220 150 L202.4 214.9 M110 0 L17.6 18.4" />
-        </g>
-      </svg>
-      <div className="or-paper">
-        <Img card={card} />
-      </div>
-      <svg className="or-crane" viewBox="0 0 24 20" aria-hidden>
-        <polygon points="12,11 3.5,1 10,10.4" className="f1" />
-        <polygon points="12,11 21,2 13.4,10.6" className="f2" />
-        <polygon points="6,12 12,11 18,12 12,15.6" className="f3" />
-        <polygon points="6,12 2.4,5 7.2,11.6" className="f2" />
-        <polygon points="2.4,5 1,7.6 3.4,6.6" className="f3" />
-        <polygon points="18,12 23.2,6.4 17,11.2" className="f1" />
-      </svg>
-      <div className="or-name">{card.name}</div>
-      <div className="or-anime">
-        {card.anime} · {rankTxt(card)}
-      </div>
-    </div>
-  );
-}
-
-// ── 40. Billet de banque : plus le perso est connu, plus il vaut cher
-function Billet({ card, seed }: SkinProps) {
-  const value = Math.max(50, Math.round(10000 / Math.sqrt(rankOf(card)) / 50) * 50);
-  const serial = `${String.fromCharCode(65 + (seed % 26))}${String.fromCharCode(65 + ((seed >> 5) % 26))} ${String(seed % 10000000).padStart(7, "0")}`;
-  return (
-    <div className="sk sk-billet">
-      <div className="bi-head">BANQUE DE RAKAMA</div>
-      <div className="bi-oval">
-        <Img card={card} />
-      </div>
-      <div className="bi-value tl">{fr(value)}</div>
-      <div className="bi-value br">{fr(value)}</div>
-      <div className="bi-name">{card.name}</div>
-      <div className="bi-anime">{card.anime}</div>
-      <div className="bi-serial">{serial}</div>
-    </div>
-  );
-}
-
-// ── 41. Ecusson brode : point satin et surpiqures
-function Broderie({ card }: SkinProps) {
-  return (
-    <div className="sk sk-broderie">
-      <div className="br-patch">
-        <div className="br-img">
-          <Img card={card} />
-          <i className="br-thread" />
-        </div>
-        <div className="br-name">{card.name}</div>
-      </div>
-      <div className="br-anime">
-        {card.anime} · {rankTxt(card)}
-      </div>
-    </div>
-  );
-}
-
+// ── 39. Fees : voir frames/fees.tsx
+// ── 40. Venise : voir frames/venise.tsx
+// ── 41. Azteque : voir frames/azteque.tsx
 // ── 42. Cinema muet : sepia qui tremble et intertitre Art deco
 function AnneesFolles({ card, day }: SkinProps) {
   return (
@@ -228,9 +160,9 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   fiche: Alchimie,
   vitrail: Temple,
   azulejo: Aurore,
-  origami: Origami,
-  billet: Billet,
-  broderie: Broderie,
+  origami: Fees,
+  billet: Venise,
+  broderie: Azteque,
   "annees-folles": AnneesFolles,
   // Fetes populaires (voir holidays.tsx)
   ...HOLIDAY_SKINS,

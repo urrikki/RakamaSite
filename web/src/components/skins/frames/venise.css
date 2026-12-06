@@ -1,0 +1,89 @@
+/* ═══════════════ Carnaval de Venise (semaine « billet ») ═══════════════ */
+.sk-venise {
+  background: #5a0e1e;
+}
+/* Plumes : ondulent depuis la base du masque */
+.sk-venise .cv-plume {
+  transform-box: view-box;
+  animation: cv-plume 2.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.5s);
+}
+@keyframes cv-plume {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+/* Paillettes du masque */
+.sk-venise .cv-glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: cv-glint 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.48s);
+}
+@keyframes cv-glint {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+  30% {
+    opacity: 0;
+    transform: scale(0.2) rotate(90deg);
+  }
+}
+/* Rubans : flottent (le trait se deplace le long de lui-meme) */
+.sk-venise .cv-ribbon {
+  animation: cv-ribbon 3s ease-in-out infinite alternate;
+}
+.sk-venise .cv-ribbon2 {
+  animation-delay: -1.5s;
+}
+@keyframes cv-ribbon {
+  to {
+    translate: 0 3px;
+    scale: 1 1.04;
+  }
+}
+.sk-venise .cv-name {
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  top: 84.4%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #ffe9a0;
+}
+.sk-venise .cv-meta {
+  position: absolute;
+  left: 32%;
+  right: 32%;
+  top: 89.6%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Bodoni Moda", serif;
+  font-size: 0.8em;
+  color: #f2ead8;
+}
+.sk-venise .cv-anime {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 97.6%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.8em;
+  color: #ffe9a0;
+}

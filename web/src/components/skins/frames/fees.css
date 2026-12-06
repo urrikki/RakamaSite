@@ -1,0 +1,62 @@
+/* ═══════════════ Bois des fees (semaine « origami ») ═══════════════ */
+.sk-fees {
+  background: #0a2a2a;
+}
+/* Lucioles : flottent, s'allument et s'eteignent */
+.sk-fees .bf-fly {
+  opacity: 0;
+  filter: drop-shadow(0 0 2px #eaff8a);
+  animation: bf-fly 4.2s ease-in-out infinite;
+  animation-delay: calc(var(--t) * -1);
+}
+@keyframes bf-fly {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  30%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy));
+  }
+}
+/* Halo des champignons */
+.sk-fees .bf-halo {
+  opacity: 0.15;
+  filter: blur(4px);
+  animation: bf-halo 3s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -1.5s);
+}
+@keyframes bf-halo {
+  to {
+    opacity: 0.45;
+  }
+}
+.sk-fees .bf-name {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 85.4%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  font-size: 1.3em;
+  line-height: 1.1;
+  color: #2a1606;
+}
+.sk-fees .bf-meta {
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  top: 91.4%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Kalam", cursive;
+  font-weight: 700;
+  font-size: 0.8em;
+  color: #3a2410;
+}

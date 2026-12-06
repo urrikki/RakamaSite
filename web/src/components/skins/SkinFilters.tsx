@@ -1,3 +1,6 @@
+import { AztequeDefs } from "./frames/azteque";
+import { VeniseDefs } from "./frames/venise";
+import { FeesDefs } from "./frames/fees";
 import { AuroreDefs } from "./frames/aurore";
 import { TempleDefs } from "./frames/temple";
 import { AlchimieDefs } from "./frames/alchimie";
@@ -48,6 +51,9 @@ export function SkinFilters() {
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
       <defs>
         <ArcadeDefs />
+        <AztequeDefs />
+        <VeniseDefs />
+        <FeesDefs />
         <AuroreDefs />
         <TempleDefs />
         <AlchimieDefs />
