@@ -1,0 +1,74 @@
+/* ═══════════════ Sablier (semaine « wanted ») ═══════════════ */
+.sk-sablier {
+  background: #1c0e04;
+}
+/* Sable : le haut se vide, le bas se remplit, puis le sablier se retourne */
+.sk-sablier .sb-mini {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sb-flip 8s ease-in-out infinite;
+}
+.sk-sablier .sb-top {
+  animation: sb-empty 8s linear infinite;
+}
+.sk-sablier .sb-bot {
+  animation: sb-fill 8s linear infinite;
+}
+.sk-sablier .sb-stream {
+  stroke-dasharray: 1 1.4;
+  animation: sb-stream 0.4s linear infinite;
+}
+@keyframes sb-empty {
+  0% {
+    transform: translateY(0);
+  }
+  85%,
+  100% {
+    transform: translateY(14px);
+  }
+}
+@keyframes sb-fill {
+  0% {
+    transform: translateY(15px);
+  }
+  85%,
+  100% {
+    transform: translateY(0);
+  }
+}
+@keyframes sb-stream {
+  to {
+    stroke-dashoffset: -2.4;
+  }
+}
+@keyframes sb-flip {
+  0%,
+  88% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(180deg);
+  }
+}
+.sk-sablier .sb-name {
+  position: absolute;
+  left: 25%;
+  right: 7%;
+  top: 87.6%;
+  transform: translateY(-50%);
+  font-family: "Cinzel", serif;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #f0d070;
+}
+.sk-sablier .sb-meta {
+  position: absolute;
+  left: 25%;
+  right: 7%;
+  top: 94%;
+  transform: translateY(-50%);
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 0.82em;
+  color: #e8d8b0;
+}

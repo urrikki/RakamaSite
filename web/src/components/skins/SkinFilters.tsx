@@ -1,3 +1,6 @@
+import { SablierDefs } from "./frames/sablier";
+import { RobotDefs } from "./frames/robot";
+import { NacreDefs } from "./frames/nacre";
 import { JukeboxDefs } from "./frames/jukebox";
 import { JoaillerieDefs } from "./frames/joaillerie";
 import { EnluminureDefs } from "./frames/enluminure";
@@ -27,6 +30,9 @@ export function SkinFilters() {
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
       <defs>
         <ArcadeDefs />
+        <SablierDefs />
+        <RobotDefs />
+        <NacreDefs />
         <JukeboxDefs />
         <JoaillerieDefs />
         <EnluminureDefs />

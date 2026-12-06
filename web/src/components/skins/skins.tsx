@@ -2,6 +2,9 @@ import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../types";
 import { HOLIDAY_SKINS } from "./holidays";
 import { Arcade } from "./frames/arcade";
+import { Sablier } from "./frames/sablier";
+import { Robot } from "./frames/robot";
+import { Nacre } from "./frames/nacre";
 import { Jukebox } from "./frames/jukebox";
 import { Joaillerie } from "./frames/joaillerie";
 import { Enluminure } from "./frames/enluminure";
@@ -72,93 +75,9 @@ function Img({ card, className, style }: { card: CardT; className?: string; styl
 // ── 15. Enluminure : voir frames/enluminure.tsx
 // ── 16. Joaillerie : voir frames/joaillerie.tsx
 // ── 17. Jukebox : voir frames/jukebox.tsx
-// ── 18. Abysses : vu par le hublot d'un sous-marin
-function Hublot({ card }: SkinProps) {
-  return (
-    <div className="sk sk-hublot">
-      <div className="hb-ring">
-        <div className="hb-glass">
-          <Img card={card} />
-          <i className="hb-caustics" />
-          <span className="hb-bubbles">
-            {[0, 1, 2, 3, 4].map((i) => (
-              <i key={i} style={{ "--i": i } as CSSProperties} />
-            ))}
-          </span>
-        </div>
-      </div>
-      <div className="hb-gauge">
-        PROFONDEUR <b>{fr(rankOf(card) * 2)} m</b>
-      </div>
-      <div className="hb-name">{card.name}</div>
-      <div className="hb-anime">{card.anime}</div>
-    </div>
-  );
-}
-
-// ── 19. Bureau 98 : visionneuse d'un vieil ordinateur
-function Bureau({ card }: SkinProps) {
-  const slug = card.name.toLowerCase().normalize("NFKD").replace(/[^\w]+/g, "_").slice(0, 14);
-  return (
-    <div className="sk sk-bureau">
-      <div className="bu-win">
-        <div className="bu-title">
-          <span>{slug}.jpg - Visionneuse</span>
-          <i>_</i>
-          <i>□</i>
-          <i>×</i>
-        </div>
-        <div className="bu-menu">
-          <span>Fichier</span>
-          <span>Édition</span>
-          <span>Affichage</span>
-        </div>
-        <div className="bu-view">
-          <Img card={card} />
-        </div>
-        <div className="bu-status">
-          <span>{card.name}</span>
-          <span>Rang {rankOf(card)}</span>
-        </div>
-      </div>
-      {rankOf(card) <= 300 && (
-        <div className="bu-dialog">
-          <div className="bu-dtitle">Avertissement</div>
-          <p>Ce perso est très populaire ({rankTxt(card)}).</p>
-          <span className="bu-ok">OK</span>
-        </div>
-      )}
-      <div className="bu-taskbar">
-        <span className="bu-start">Démarrer</span>
-        <span className="bu-task">{card.anime}</span>
-        <span className="bu-clock">{`${pad(when(card).getHours())}:${pad(when(card).getMinutes())}`}</span>
-      </div>
-    </div>
-  );
-}
-
-// ── 20. Avis de recherche : la prime grimpe avec la popularite
-function Wanted({ card }: SkinProps) {
-  const bounty = Math.round(5_000_000 / Math.sqrt(rankOf(card)) / 1000) * 1000;
-  return (
-    <div className="sk sk-wanted">
-      <div className="wa-paper">
-        <div className="wa-title">RECHERCHÉ</div>
-        <div className="wa-photo">
-          <Img card={card} />
-        </div>
-        <div className="wa-name">{card.name}</div>
-        <div className="wa-bounty">
-          <small>récompense</small>
-          <b>{fr(bounty)} pièces d'or</b>
-        </div>
-        <div className="wa-anime">vu pour la dernière fois dans {card.anime}</div>
-      </div>
-      <i className="wa-nail" />
-    </div>
-  );
-}
-
+// ── 18. Nacre : voir frames/nacre.tsx
+// ── 19. Robot : voir frames/robot.tsx
+// ── 20. Sablier : voir frames/sablier.tsx
 // ── 21. Face A : pochette de vinyle, le disque depasse
 function Vinyle({ card, day }: SkinProps) {
   return (
@@ -711,9 +630,9 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   journal: Enluminure,
   kintsugi: Joaillerie,
   comics: Jukebox,
-  hublot: Hublot,
-  bureau: Bureau,
-  wanted: Wanted,
+  hublot: Nacre,
+  bureau: Robot,
+  wanted: Sablier,
   vinyle: Vinyle,
   atlas: Atlas,
   cahier: Cahier,
