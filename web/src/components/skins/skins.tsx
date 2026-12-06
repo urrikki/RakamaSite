@@ -2,6 +2,8 @@ import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../types";
 import { HOLIDAY_SKINS } from "./holidays";
 import { Arcade } from "./frames/arcade";
+import { Glace } from "./frames/glace";
+import { Laque } from "./frames/laque";
 import "./skins.css";
 
 // ─────────────────────────────────────────────────────────────
@@ -63,48 +65,10 @@ function Polaroid({ card, day }: SkinProps) {
   );
 }
 
-// ── 2. Vitre givree : le givre s'efface sous la souris
-function Givre({ card }: SkinProps) {
-  return (
-    <div className="sk sk-givre">
-      <Img card={card} className="gv-img" />
-      <div className="gv-frost">
-        <Img card={card} className="gv-blur" />
-      </div>
-      <div className="gv-crystals" />
-      <div className="gv-text">
-        <b>{card.name}</b>
-        <span>{card.anime}</span>
-      </div>
-      <i className="gv-rank">{rankTxt(card)}</i>
-    </div>
-  );
-}
-
+// ── 2. Palais de glace : voir frames/glace.tsx
 // ── 3. Borne d'arcade : voir frames/arcade.tsx
 
-// ── 4. Estampe d'Edo : gravure sur bois, cartouche vertical, sceau rouge
-function Estampe({ card, day }: SkinProps) {
-  return (
-    <div className="sk sk-estampe">
-      <div className="es-paper">
-        <div className="es-img">
-          <Img card={card} />
-        </div>
-        <div className="es-cartouche">
-          <b>{card.name}</b>
-        </div>
-        <div className="es-seal">
-          <span>{rankOf(card)}</span>
-        </div>
-        <div className="es-caption">
-          {card.anime} · planche {ROMAN[day - 1]}
-        </div>
-      </div>
-    </div>
-  );
-}
-
+// ── 4. Laque japonaise : voir frames/laque.tsx
 // ── 5. Avant-premiere : ticket de cinema avec talon detachable
 function Ticket({ card, seed }: SkinProps) {
   const salle = (seed % 12) + 1;
@@ -1095,9 +1059,9 @@ function AnneesFolles({ card, day }: SkinProps) {
 
 export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   polaroid: Polaroid,
-  givre: Givre,
+  givre: Glace,
   pixel: Arcade,
-  estampe: Estampe,
+  estampe: Laque,
   ticket: Ticket,
   neon: Neon,
   manga: Manga,

@@ -1,4 +1,7 @@
 import { ArcadeDefs } from "./frames/arcade";
+import { GlaceDefs } from "./frames/glace";
+import { LaqueDefs } from "./frames/laque";
+import { TresorDefs } from "./frames/tresor";
 // Filtres SVG partages par les skins de cartes (rendus une seule fois dans la page).
 // Utilises en CSS : filter: url(#sk-thermal), etc.
 
@@ -9,6 +12,9 @@ export function SkinFilters() {
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
       <defs>
         <ArcadeDefs />
+        <GlaceDefs />
+        <LaqueDefs />
+        <TresorDefs />
 
         {/* Kintsugi : or a 4 arrets des fissures */}
         <linearGradient id="sk-kin-gold" x1="0" y1="0" x2="1" y2="1">

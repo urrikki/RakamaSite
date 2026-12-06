@@ -1,0 +1,81 @@
+/* ═══════════════ Tresor des rois (semaine « epiphanie ») ═══════════════ */
+.sk-tresor {
+  background: #2a1804;
+}
+/* Apparition : les pierres s'allument une a une */
+.sk-tresor .tr-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: tr-spark 4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.28s);
+  filter: drop-shadow(0 0 1.4px #fff6d0);
+}
+@keyframes tr-spark {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+  24% {
+    opacity: 0;
+    transform: scale(0.4) rotate(90deg);
+  }
+}
+/* Eclat de l'or qui balaie le reliquaire, en boucle (jamais sur l'image) */
+.sk-tresor .tr-glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 246, 214, 0.9) 49%, rgba(255, 255, 255, 1) 50%, rgba(255, 246, 214, 0.9) 51%, transparent 60%);
+  background-size: 300% 100%;
+  mix-blend-mode: overlay;
+  animation: tr-glint 4.5s ease-in-out infinite;
+  -webkit-mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+  mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+}
+@keyframes tr-glint {
+  0% {
+    background-position: 110% 0;
+  }
+  45%,
+  100% {
+    background-position: -10% 0;
+  }
+}
+/* Nom grave dans la plaque d'or (y 244-272) */
+.sk-tresor .tr-name {
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  top: 84%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: #3a2204;
+  text-shadow: 0 0.06em 0 rgba(255, 246, 214, 0.7);
+}
+.sk-tresor .tr-meta {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 94.2%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 0.82em;
+  letter-spacing: 0.03em;
+  color: #fff1c7;
+  padding: 0.12em 0.5em;
+  border-radius: 0.3em;
+  background: rgba(42, 24, 4, 0.82);
+  box-shadow: 0 0 0 0.06em #c9952f;
+}

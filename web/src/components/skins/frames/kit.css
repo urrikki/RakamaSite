@@ -1,0 +1,39 @@
+/* Boite a outils des cadres d'evenement (repere 220 x 307) */
+.fr-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.fr-win {
+  position: absolute;
+  overflow: hidden;
+}
+.fr-win > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+/* Reflet de matiere qui suit la souris, limite au cadre par --fr-mask */
+.fr-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 32%, rgba(255, 255, 255, 0.45) 48%, transparent 64%);
+  background-size: 260% 100%;
+  background-position: calc(100% - var(--mx)) 0;
+  mix-blend-mode: soft-light;
+  opacity: calc(0.35 + var(--hyp) * 0.6);
+  -webkit-mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+  mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+}
+/* Texte d'une ligne coupe proprement */
+.fr-line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

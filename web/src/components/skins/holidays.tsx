@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactElement, ReactNode } from "react";
 import type { Card as CardT } from "../../types";
 import "./holidays.css";
+import { Tresor } from "./frames/tresor";
 
 // ─────────────────────────────────────────────────────────────
 // Skins des fetes : chacune imite un objet IMPRIME ou artisanal, dessine
@@ -256,55 +257,7 @@ function NouvelAn({ card, day }: P) {
   );
 }
 
-// ═════════════════════════════ EPIPHANIE : la couronne des rois
-
-const CROWN = (() => {
-  const x0 = 19.8;
-  const w = 180.4;
-  const n = 7;
-  const step = w / n;
-  let d = `M${x0} 55 V37`;
-  for (let i = 0; i < n; i++) {
-    d += ` L${(x0 + (i + 0.5) * step).toFixed(1)} 14 L${(x0 + (i + 1) * step).toFixed(1)} 37`;
-  }
-  return d + ` V55 Z`;
-})();
-
-function Epiphanie({ card, day }: P) {
-  const step = 180.4 / 7;
-  return (
-    <div className="sk sk-galette">
-      <div className="ga-img">
-        <Img card={card} />
-      </div>
-      <Art className="ga-crown">
-        <path d={CROWN} transform="translate(0 2)" fill="#000" opacity="0.3" />
-        <path d={CROWN} fill="url(#ga-paper)" stroke="#8a5a12" strokeWidth="1" strokeLinejoin="round" />
-        {/* Pli clair et pointilles gaufres */}
-        <path d="M21 39.4 H199" stroke="#fff6d6" strokeWidth="0.8" opacity="0.8" />
-        <path d="M21 52.6 H199" stroke="#fff3c4" strokeWidth="1" strokeDasharray="0.1 2.2" strokeLinecap="round" />
-        {/* Losanges imprimes sur les pointes */}
-        {Array.from({ length: 7 }, (_, i) => {
-          const x = 19.8 + (i + 0.5) * step;
-          return <path key={i} d={`M${x} 22 L${x + 3.4} 28 L${x} 34 L${x - 3.4} 28 Z`} fill={i % 2 ? "#1e4fa8" : "#c62828"} stroke="#8a5a12" strokeWidth="0.4" />;
-        })}
-      </Art>
-      <div className="ga-name" style={{ fontSize: fit(card.name, 1.1, 20) }}>{card.name}</div>
-      <div className="ga-anime">{card.anime}</div>
-      <div className="ga-title">Épiphanie {yearOf(card)}</div>
-      <div className="ga-part">{ORD(day)} part de la galette</div>
-      <div className="ga-feve" title="Rang AniList">
-        <svg viewBox="0 0 34 24" aria-hidden>
-          <ellipse cx="17" cy="12.6" rx="16" ry="10.8" fill="#8f877a" opacity="0.5" />
-          <ellipse cx="17" cy="12" rx="16" ry="10.8" fill="url(#ga-porcelain)" stroke="#b8b0a0" strokeWidth="0.6" />
-          <path d="M11.4 7.6 L12.4 3.6 L14.6 6 L17 2.6 L19.4 6 L21.6 3.6 L22.6 7.6 Z" fill="#1e4fa8" />
-          <ellipse cx="11" cy="7" rx="4" ry="2" fill="#fff" opacity="0.7" transform="rotate(-20 11 7)" />
-        </svg>
-        <b>{rankTxt(card)}</b>
-      </div>
-    </div>
-  );
-}
+// Epiphanie : voir frames/tresor.tsx (Tresor des rois)
 
 // ═════════════════════════════ CHANDELEUR : plat de Quimper
 
@@ -907,7 +860,7 @@ export const HOLIDAY_SKINS: Record<string, (p: P) => ReactElement> = {
   thanksgiving: Thanksgiving,
   noel: Noel,
   "nouvel-an": NouvelAn,
-  epiphanie: Epiphanie,
+  epiphanie: Tresor,
   chandeleur: Chandeleur,
   "saint-valentin": Valentin,
   paques: Paques,
