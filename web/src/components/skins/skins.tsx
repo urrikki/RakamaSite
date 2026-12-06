@@ -2,6 +2,9 @@ import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../types";
 import { HOLIDAY_SKINS } from "./holidays";
 import { Arcade } from "./frames/arcade";
+import { Mecha } from "./frames/mecha";
+import { Theatre } from "./frames/theatre";
+import { Grimoire } from "./frames/grimoire";
 import { Glace } from "./frames/glace";
 import { Laque } from "./frames/laque";
 import "./skins.css";
@@ -40,84 +43,13 @@ function Img({ card, className, style }: { card: CardT; className?: string; styl
   return <img className={className} style={style} src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />;
 }
 
-// ── 1. Polaroid : photo instantanee punaisee sur du liege
-function Polaroid({ card, day }: SkinProps) {
-  const d = when(card);
-  return (
-    <div className="sk sk-polaroid" style={{ "--tilt": `${(day - 4) * 0.9}deg` } as CSSProperties}>
-      <div className="pol-photo">
-        <div className="pol-img">
-          <Img card={card} />
-          <i className="pol-date">
-            &apos;{String(d.getFullYear()).slice(2)} {pad(d.getMonth() + 1)} {pad(d.getDate())}
-          </i>
-        </div>
-        <div className="pol-caption">
-          <b>{card.name}</b>
-          <span>
-            {card.anime} <em>{rankTxt(card)}</em>
-          </span>
-        </div>
-      </div>
-      <i className="pol-tape t1" />
-      <i className="pol-tape t2" />
-    </div>
-  );
-}
-
+// ── 1. Grimoire : voir frames/grimoire.tsx
 // ── 2. Palais de glace : voir frames/glace.tsx
 // ── 3. Borne d'arcade : voir frames/arcade.tsx
 
 // ── 4. Laque japonaise : voir frames/laque.tsx
-// ── 5. Avant-premiere : ticket de cinema avec talon detachable
-function Ticket({ card, seed }: SkinProps) {
-  const salle = (seed % 12) + 1;
-  const row = "ABCDEFGHJK"[seed % 10];
-  return (
-    <div className="sk sk-ticket">
-      <div className="tk-main">
-        <div className="tk-head">
-          <span>AVANT-PREMIÈRE</span>
-          <span>SALLE {salle}</span>
-        </div>
-        <div className="tk-img">
-          <Img card={card} />
-        </div>
-        <div className="tk-title">
-          <b>{card.name}</b>
-          <span>{card.anime}</span>
-        </div>
-      </div>
-      <div className="tk-stub">
-        <span>
-          RANG {row} · PLACE {rankOf(card)}
-        </span>
-        <i className="tk-barcode" />
-        <span>ADMIS · 1 PERSONNE · {dmy(card)}</span>
-      </div>
-    </div>
-  );
-}
-
-// ── 6. Neo-Tokyo : tubes neon et image qui grésille
-function Neon({ card }: SkinProps) {
-  return (
-    <div className="sk sk-neon">
-      <div className="ne-frame">
-        <div className="ne-img">
-          <Img card={card} />
-          <Img card={card} className="ne-ghost" />
-          <div className="ne-scan" />
-        </div>
-      </div>
-      <div className="ne-sign">ネオン</div>
-      <div className="ne-name">{card.name}</div>
-      <div className="ne-anime">{card.anime}</div>
-      <div className="ne-rank">{rankTxt(card)}</div>
-    </div>
-  );
-}
-
+// ── 5. Theatre : voir frames/theatre.tsx
+// ── 6. Mecha : voir frames/mecha.tsx
 // ── 7. Planche de manga : trames, cases, bulle et onomatopee
 function Manga({ card }: SkinProps) {
   return (
@@ -1058,12 +990,12 @@ function AnneesFolles({ card, day }: SkinProps) {
 }
 
 export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
-  polaroid: Polaroid,
+  polaroid: Grimoire,
   givre: Glace,
   pixel: Arcade,
   estampe: Laque,
-  ticket: Ticket,
-  neon: Neon,
+  ticket: Theatre,
+  neon: Mecha,
   manga: Manga,
   pellicule: Pellicule,
   tarot: Tarot,
@@ -1105,4 +1037,4 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
 };
 
 /** Skins dont la silhouette n'est pas un rectangle arrondi (masque sur la face) */
-export const SHAPED_SKINS = new Set(["ticket", "timbre"]);
+export const SHAPED_SKINS = new Set(["timbre"]);

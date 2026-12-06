@@ -1,0 +1,94 @@
+/* ═══════════════ Grimoire (semaine « polaroid ») ═══════════════ */
+.sk-grimoire {
+  background: #2a1408;
+}
+/* Runes : s'allument en cascade a l'apparition, puis respirent */
+.sk-grimoire .gr-rune {
+  opacity: 0.85;
+  filter: drop-shadow(0 0 1.2px #b07aff) drop-shadow(0 0 2.4px #7a3cff);
+  animation: gr-ignite 0.5s ease-out both, gr-pulse 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.07s), calc(1.6s + var(--i) * 0.11s);
+}
+@keyframes gr-ignite {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes gr-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+.sk-grimoire .gr-halo {
+  animation: gr-halo 3.2s ease-in-out infinite;
+}
+@keyframes gr-halo {
+  50% {
+    opacity: 0.45;
+  }
+}
+/* Lueurs magiques qui montent sur les bords */
+.sk-grimoire .gr-mote {
+  position: absolute;
+  bottom: 4%;
+  width: 0.35em;
+  height: 0.35em;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, #f0e0ff, #9a5cff 60%, transparent 70%);
+  box-shadow: 0 0 0.4em #9a5cff;
+  animation: gr-rise 7.8s linear infinite;
+}
+@keyframes gr-rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0.6em, -24em);
+    opacity: 0;
+  }
+}
+/* Rang dans le medaillon (centre 110, 22) */
+.sk-grimoire .gr-rank {
+  position: absolute;
+  left: 50%;
+  top: 7.2%;
+  width: 2.5em;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 0.8em;
+  color: #e2c8ff;
+  text-shadow: 0 0 0.4em #7a3cff;
+}
+/* Titre grave dans la plaque (y 240-266) */
+.sk-grimoire .gr-name {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 82.4%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "IM Fell English SC", "Cinzel", serif;
+  line-height: 1.1;
+  color: #2a1806;
+  text-shadow: 0 0.06em 0 rgba(255, 246, 214, 0.65);
+}
+.sk-grimoire .gr-meta {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 91.6%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 0.85em;
+  color: #f0d9b0;
+  text-shadow: 0 0.06em 0 #1a0c04;
+}

@@ -1,3 +1,6 @@
+import { MechaDefs } from "./frames/mecha";
+import { TheatreDefs } from "./frames/theatre";
+import { GrimoireDefs } from "./frames/grimoire";
 import { ArcadeDefs } from "./frames/arcade";
 import { GlaceDefs } from "./frames/glace";
 import { LaqueDefs } from "./frames/laque";
@@ -12,6 +15,9 @@ export function SkinFilters() {
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
       <defs>
         <ArcadeDefs />
+        <MechaDefs />
+        <TheatreDefs />
+        <GrimoireDefs />
         <GlaceDefs />
         <LaqueDefs />
         <TresorDefs />

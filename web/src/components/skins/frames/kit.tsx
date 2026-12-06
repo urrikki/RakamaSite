@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactElement } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import "./kit.css";
 
 // ─────────────────────────────────────────────────────────────
@@ -64,7 +64,7 @@ export function frameMask(windowPath: string): string {
 }
 
 /** Fenetre de l'image, placee dans le repere (unites) */
-export function Win({ x, y, w, h, r = 0, className = "", children }: { x: number; y: number; w: number; h: number; r?: number; className?: string; children: ReactElement | ReactElement[] }) {
+export function Win({ x, y, w, h, r = 0, className = "", children }: { x: number; y: number; w: number; h: number; r?: number; className?: string; children: ReactNode }) {
   const style = {
     left: `${(x / 220) * 100}%`,
     top: `${(y / 307) * 100}%`,
@@ -80,7 +80,7 @@ export function Win({ x, y, w, h, r = 0, className = "", children }: { x: number
 }
 
 /** Calque SVG plein cadre dans le repere de la carte */
-export function Layer({ className = "", children }: { className?: string; children: ReactElement | ReactElement[] | (ReactElement | false)[] }) {
+export function Layer({ className = "", children }: { className?: string; children: ReactNode }) {
   return (
     <svg className={`fr-layer ${className}`} viewBox="0 0 220 307" preserveAspectRatio="none" aria-hidden>
       {children}
