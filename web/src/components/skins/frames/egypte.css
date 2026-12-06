@@ -1,0 +1,66 @@
+/* ═══════════════ Egypte (semaine « cahier ») ═══════════════ */
+.sk-egypte {
+  background: #1a2a8a;
+}
+/* Les ailes du disque se deploient a l'apparition */
+.sk-egypte .eg-wings {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: eg-unfold 1.1s cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+@keyframes eg-unfold {
+  from {
+    transform: scaleX(0.1);
+    opacity: 0;
+  }
+}
+.sk-egypte .eg-disk {
+  filter: drop-shadow(0 0 2px #ffb030);
+  animation: eg-sun 3s ease-in-out 1.1s infinite alternate;
+}
+@keyframes eg-sun {
+  to {
+    filter: drop-shadow(0 0 5px #ffd860);
+  }
+}
+/* Signes : s'allument de haut en bas, en boucle */
+.sk-egypte .eg-glow {
+  opacity: 0;
+  filter: drop-shadow(0 0 1.5px #ffb030);
+  animation: eg-glyph 4.8s ease-in-out infinite;
+  animation-delay: calc(1s + var(--i) * 0.4s);
+}
+@keyframes eg-glyph {
+  0%,
+  40%,
+  100% {
+    opacity: 0;
+  }
+  12%,
+  22% {
+    opacity: 1;
+  }
+}
+.sk-egypte .eg-name {
+  position: absolute;
+  left: 15%;
+  right: 18%;
+  top: 84.4%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #1a2a8a;
+}
+.sk-egypte .eg-meta {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 95.1%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.8em;
+  color: #ffe9a0;
+}

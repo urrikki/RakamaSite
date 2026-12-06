@@ -2,6 +2,9 @@ import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../types";
 import { HOLIDAY_SKINS } from "./holidays";
 import { Arcade } from "./frames/arcade";
+import { Egypte } from "./frames/egypte";
+import { Planetarium } from "./frames/planetarium";
+import { Montgolfiere } from "./frames/montgolfiere";
 import { Sablier } from "./frames/sablier";
 import { Robot } from "./frames/robot";
 import { Nacre } from "./frames/nacre";
@@ -43,16 +46,6 @@ const dmy = (c: CardT) => {
 };
 const fr = (n: number) => n.toLocaleString("fr-FR");
 
-/** Petit generateur pseudo-aleatoire deterministe (meme carte = meme dessin) */
-function rng(seed: number) {
-  let s = seed || 1;
-  return () => {
-    s = Math.imul(s ^ (s >>> 15), 2246822507) ^ Math.imul(s ^ (s >>> 13), 3266489909);
-    s ^= s >>> 16;
-    return (s >>> 0) / 4294967296;
-  };
-}
-
 function Img({ card, className, style }: { card: CardT; className?: string; style?: CSSProperties }) {
   return <img className={className} style={style} src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />;
 }
@@ -78,78 +71,9 @@ function Img({ card, className, style }: { card: CardT; className?: string; styl
 // ── 18. Nacre : voir frames/nacre.tsx
 // ── 19. Robot : voir frames/robot.tsx
 // ── 20. Sablier : voir frames/sablier.tsx
-// ── 21. Face A : pochette de vinyle, le disque depasse
-function Vinyle({ card, day }: SkinProps) {
-  return (
-    <div className="sk sk-vinyle">
-      <div className="vi-disc">
-        <div className="vi-label">
-          <b>{card.name}</b>
-          <small>45 tours</small>
-        </div>
-      </div>
-      <div className="vi-sleeve">
-        <Img card={card} />
-        <i className="vi-wear" />
-        <span className="vi-sticker">{rankTxt(card)}</span>
-      </div>
-      <div className="vi-tracks">
-        <b>FACE A</b>
-        <ol>
-          <li>{card.name}</li>
-          <li>{card.anime}</li>
-          <li>Piste {day} (inédit)</li>
-        </ol>
-      </div>
-    </div>
-  );
-}
-
-// ── 22. Atlas celeste : le perso devient une constellation
-function Atlas({ card, seed }: SkinProps) {
-  const rand = rng(seed);
-  const stars = Array.from({ length: 7 }, (_, i) => {
-    const a = (i / 7) * Math.PI * 2 + rand() * 0.6;
-    const r = 38 + rand() * 9;
-    return { x: 50 + Math.cos(a) * r, y: 52 + Math.sin(a) * r * 0.95, s: 0.8 + rand() * 1.4 };
-  });
-  return (
-    <div className="sk sk-atlas">
-      <div className="at-grid" />
-      <div className="at-lens">
-        <Img card={card} />
-      </div>
-      <svg className="at-const" viewBox="0 0 100 140" aria-hidden>
-        <polyline points={stars.map((s) => `${s.x.toFixed(1)},${s.y.toFixed(1)}`).join(" ")} />
-        {stars.map((s, i) => (
-          <circle key={i} cx={s.x} cy={s.y} r={s.s} />
-        ))}
-      </svg>
-      <div className="at-name">{card.name}</div>
-      <div className="at-meta">
-        {card.anime} · magnitude {(rankOf(card) / 1000).toFixed(2).replace(".", ",")}
-      </div>
-    </div>
-  );
-}
-
-// ── 23. Cahier Seyes : colle au scotch, ecrit a la plume
-function Cahier({ card }: SkinProps) {
-  return (
-    <div className="sk sk-cahier">
-      <div className="ca-photo">
-        <Img card={card} />
-      </div>
-      <i className="ca-tape a" />
-      <i className="ca-tape b" />
-      <div className="ca-name">{card.name}</div>
-      <div className="ca-anime">{card.anime}</div>
-      <div className="ca-note">{rankOf(card)}e de la classe</div>
-      <i className="ca-holes" />
-    </div>
-  );
-}
-
+// ── 21. Montgolfiere : voir frames/montgolfiere.tsx
+// ── 22. Planetarium : voir frames/planetarium.tsx
+// ── 23. Egypte : voir frames/egypte.tsx
 // ── 24. Outrun 1986 : soleil a rayures, grille et chrome
 function Synthwave({ card }: SkinProps) {
   return (
@@ -633,9 +557,9 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   hublot: Nacre,
   bureau: Robot,
   wanted: Sablier,
-  vinyle: Vinyle,
-  atlas: Atlas,
-  cahier: Cahier,
+  vinyle: Montgolfiere,
+  atlas: Planetarium,
+  cahier: Egypte,
   synthwave: Synthwave,
   passeport: Passeport,
   "carte-a-jouer": CarteAJouer,

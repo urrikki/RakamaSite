@@ -1,0 +1,73 @@
+/* ═══════════════ Planetarium (semaine « atlas ») ═══════════════ */
+.sk-planet {
+  background: #0c1430;
+}
+/* Les planetes ne se voient que sur le cadre : elles passent derriere l'image */
+.sk-planet .pl-orbits {
+  -webkit-mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+  mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+}
+.sk-planet .pl-spin {
+  animation: pl-spin var(--dur) linear var(--delay) infinite;
+}
+.sk-planet .pl-unspin {
+  animation: pl-spin var(--dur) linear var(--delay) infinite reverse;
+}
+@keyframes pl-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sk-planet .pl-sun {
+  transform-box: fill-box;
+  transform-origin: center;
+  filter: drop-shadow(0 0 3px #f0b830);
+  animation: pl-rise 1.2s ease-out both, pl-spin 30s linear 1.2s infinite;
+}
+@keyframes pl-rise {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+.sk-planet .pl-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: pl-twinkle 3s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.37s);
+}
+@keyframes pl-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.sk-planet .pl-name {
+  position: absolute;
+  left: 27%;
+  right: 27%;
+  top: 84.4%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #f0cc6a;
+}
+.sk-planet .pl-meta {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 92.2%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.8em;
+  color: #e8dcc0;
+}

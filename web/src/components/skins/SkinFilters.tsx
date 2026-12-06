@@ -1,3 +1,6 @@
+import { EgypteDefs } from "./frames/egypte";
+import { PlanetariumDefs } from "./frames/planetarium";
+import { MontgolfiereDefs } from "./frames/montgolfiere";
 import { SablierDefs } from "./frames/sablier";
 import { RobotDefs } from "./frames/robot";
 import { NacreDefs } from "./frames/nacre";
@@ -30,6 +33,9 @@ export function SkinFilters() {
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
       <defs>
         <ArcadeDefs />
+        <EgypteDefs />
+        <PlanetariumDefs />
+        <MontgolfiereDefs />
         <SablierDefs />
         <RobotDefs />
         <NacreDefs />
