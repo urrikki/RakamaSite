@@ -1,0 +1,111 @@
+/* ═══════════════ Steampunk (semaine « blueprint ») ═══════════════ */
+.sk-steampunk {
+  background: #3a1a0a;
+}
+.sk-steampunk .sp-gear {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sp-turn 9s linear infinite;
+}
+.sk-steampunk .sp-gear.b {
+  animation-duration: 6.3s;
+  animation-direction: reverse;
+}
+.sk-steampunk .sp-gear.c {
+  animation-direction: reverse;
+}
+@keyframes sp-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Aiguille du manometre qui monte puis tremble */
+.sk-steampunk .sp-needle {
+  transform-origin: 32px 268px;
+  transform-box: view-box;
+  animation: sp-rise 1.6s ease-out both, sp-shake 0.35s ease-in-out 1.6s infinite alternate;
+}
+@keyframes sp-rise {
+  from {
+    transform: rotate(-130deg);
+  }
+  to {
+    transform: rotate(40deg);
+  }
+}
+@keyframes sp-shake {
+  from {
+    transform: rotate(36deg);
+  }
+  to {
+    transform: rotate(44deg);
+  }
+}
+/* Vapeur qui s'echappe des vannes du haut */
+.sk-steampunk .sp-steam {
+  position: absolute;
+  top: 20%;
+  width: 3em;
+  height: 3em;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.55), transparent 65%);
+  filter: blur(0.15em);
+  animation: sp-steam 3.6s ease-out infinite;
+}
+.sk-steampunk .sp-steam.l {
+  left: -4%;
+}
+.sk-steampunk .sp-steam.r {
+  right: -4%;
+  animation-delay: -1.8s;
+}
+@keyframes sp-steam {
+  0% {
+    transform: translateY(0) scale(0.3);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-5em) scale(1.6);
+    opacity: 0;
+  }
+}
+.sk-steampunk .sp-rank {
+  position: absolute;
+  left: 7%;
+  width: 15%;
+  top: 91.2%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 0.8em;
+  color: #2a1806;
+}
+.sk-steampunk .sp-name {
+  position: absolute;
+  left: 27%;
+  right: 7%;
+  top: 84%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #2a1806;
+  text-shadow: 0 0.06em 0 rgba(255, 246, 214, 0.65);
+}
+.sk-steampunk .sp-meta {
+  position: absolute;
+  left: 27%;
+  right: 7%;
+  top: 94.4%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Special Elite", monospace;
+  font-size: 0.82em;
+  color: #ffe0b8;
+}

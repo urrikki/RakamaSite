@@ -1,0 +1,77 @@
+/* ═══════════════ Serre botanique (semaine « aquarelle ») ═══════════════ */
+.sk-serre {
+  background: #0c2018;
+}
+/* Gouttes de condensation qui glissent sur les vitres laterales */
+.sk-serre .se-drop {
+  position: absolute;
+  top: 6%;
+  width: 0.3em;
+  height: 0.42em;
+  pointer-events: none;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, rgba(200, 240, 225, 0.6) 50%, rgba(120, 180, 160, 0.3));
+  box-shadow: 0 0 0.1em rgba(255, 255, 255, 0.6);
+  animation: se-drip 5s ease-in infinite;
+}
+@keyframes se-drip {
+  0%,
+  20% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  28% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(15em);
+    opacity: 0;
+  }
+}
+/* Lumiere du jour qui passe a travers le verre (sur le decor) */
+.sk-serre .se-sun {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 250, 210, 0.35) 45%, transparent 60%);
+  background-size: 250% 100%;
+  mix-blend-mode: screen;
+  animation: se-sun 9s ease-in-out infinite alternate;
+  -webkit-mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+  mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+}
+@keyframes se-sun {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+.sk-serre .se-name {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 83.4%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  line-height: 1.1;
+  color: #123a28;
+}
+.sk-serre .se-meta {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 94.4%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "IM Fell English SC", serif;
+  font-size: 0.82em;
+  color: #f4e6d6;
+  text-shadow: 0 0.06em 0.1em #1a0804;
+}

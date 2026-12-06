@@ -1,3 +1,6 @@
+import { SerreDefs } from "./frames/serre";
+import { SteampunkDefs } from "./frames/steampunk";
+import { ArtNouveauDefs } from "./frames/artnouveau";
 import { PhareDefs } from "./frames/phare";
 import { CirqueDefs } from "./frames/cirque";
 import { SamouraiDefs } from "./frames/samourai";
@@ -18,6 +21,9 @@ export function SkinFilters() {
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
       <defs>
         <ArcadeDefs />
+        <SerreDefs />
+        <SteampunkDefs />
+        <ArtNouveauDefs />
         <PhareDefs />
         <CirqueDefs />
         <SamouraiDefs />

@@ -2,6 +2,9 @@ import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../types";
 import { HOLIDAY_SKINS } from "./holidays";
 import { Arcade } from "./frames/arcade";
+import { Serre } from "./frames/serre";
+import { Steampunk } from "./frames/steampunk";
+import { ArtNouveau } from "./frames/artnouveau";
 import { Cirque } from "./frames/cirque";
 import { Samourai } from "./frames/samourai";
 import { Mecha } from "./frames/mecha";
@@ -54,82 +57,9 @@ function Img({ card, className, style }: { card: CardT; className?: string; styl
 // ── 6. Mecha : voir frames/mecha.tsx
 // ── 7. Samourai : voir frames/samourai.tsx
 // ── 8. Cirque : voir frames/cirque.tsx
-// ── 9. Arcanes : carte de tarot ornee d'or, arcane = jour de la semaine
-function Tarot({ card, day }: SkinProps) {
-  return (
-    <div className="sk sk-tarot">
-      <div className="ta-frame" />
-      <div className="ta-num">{ROMAN[day - 1]}</div>
-      <div className="ta-window">
-        <Img card={card} />
-      </div>
-      <div className="ta-title">{card.name}</div>
-      <div className="ta-anime">
-        {card.anime} · {rankTxt(card)}
-      </div>
-      <div className="ta-orbs">
-        <i className="sun" />
-        <i className="moon" />
-      </div>
-    </div>
-  );
-}
-
-// ── 10. Plan d'architecte : cyanotype, cotes et cartouche technique
-function Blueprint({ card, day }: SkinProps) {
-  return (
-    <div className="sk sk-blueprint">
-      <div className="bp-img">
-        <Img card={card} />
-      </div>
-      <div className="bp-dim bp-h">
-        <span>{180 + rankOf(card) % 120} mm</span>
-      </div>
-      <div className="bp-dim bp-v">
-        <span>{rankOf(card)}</span>
-      </div>
-      <div className="bp-block">
-        <div className="wide">
-          <i>SUJET</i>
-          <b>{card.name}</b>
-        </div>
-        <div className="wide">
-          <i>PROJET</i>
-          <b>{card.anime}</b>
-        </div>
-        <div>
-          <i>PLAN</i>
-          <b>N° {rankOf(card)}</b>
-        </div>
-        <div>
-          <i>FEUILLE</i>
-          <b>{day}/7</b>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ── 11. Carnet d'aquarelle : bords qui bavent et nuancier
-function Aquarelle({ card, day }: SkinProps) {
-  return (
-    <div className="sk sk-aquarelle" style={{ "--hue": `${day * 48}deg` } as CSSProperties}>
-      <div className="aq-img">
-        <Img card={card} />
-      </div>
-      <div className="aq-swatches">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <i key={i} style={{ "--i": i } as CSSProperties} />
-        ))}
-      </div>
-      <div className="aq-name">{card.name}</div>
-      <div className="aq-anime">
-        {card.anime} · {rankTxt(card)}
-      </div>
-    </div>
-  );
-}
-
+// ── 9. ArtNouveau : voir frames/artnouveau.tsx
+// ── 10. Steampunk : voir frames/steampunk.tsx
+// ── 11. Serre : voir frames/serre.tsx
 // ── 12. Round 1 : ecran de jeu de combat
 function Versus({ card, day }: SkinProps) {
   const hp = Math.max(8, 100 - Math.round(Math.log10(rankOf(card) + 1) * 22));
@@ -957,9 +887,9 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   neon: Mecha,
   manga: Samourai,
   pellicule: Cirque,
-  tarot: Tarot,
-  blueprint: Blueprint,
-  aquarelle: Aquarelle,
+  tarot: ArtNouveau,
+  blueprint: Steampunk,
+  aquarelle: Serre,
   versus: Versus,
   timbre: Timbre,
   thermique: Thermique,
