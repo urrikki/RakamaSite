@@ -2,6 +2,9 @@ import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../types";
 import { HOLIDAY_SKINS } from "./holidays";
 import { Arcade } from "./frames/arcade";
+import { Volcan } from "./frames/volcan";
+import { TresorMap } from "./frames/tresormap";
+import { Arene } from "./frames/arene";
 import { Serre } from "./frames/serre";
 import { Steampunk } from "./frames/steampunk";
 import { ArtNouveau } from "./frames/artnouveau";
@@ -60,85 +63,9 @@ function Img({ card, className, style }: { card: CardT; className?: string; styl
 // ── 9. ArtNouveau : voir frames/artnouveau.tsx
 // ── 10. Steampunk : voir frames/steampunk.tsx
 // ── 11. Serre : voir frames/serre.tsx
-// ── 12. Round 1 : ecran de jeu de combat
-function Versus({ card, day }: SkinProps) {
-  const hp = Math.max(8, 100 - Math.round(Math.log10(rankOf(card) + 1) * 22));
-  return (
-    <div className="sk sk-versus">
-      <div className="vs-bg" />
-      <div className="vs-img">
-        <Img card={card} />
-      </div>
-      <div className="vs-hud">
-        <span className="vs-p1">P1</span>
-        <div className="vs-bar">
-          <i style={{ width: `${hp}%` }} />
-        </div>
-        <span className="vs-timer">{99 - day * 7}</span>
-      </div>
-      <div className="vs-vs">VS</div>
-      <div className="vs-name">{card.name}</div>
-      <div className="vs-anime">{card.anime}</div>
-      <div className="vs-power">
-        PUISSANCE <b>{fr(Math.round(9000 / Math.sqrt(rankOf(card))))}</b>
-      </div>
-    </div>
-  );
-}
-
-// ── 13. Courrier de Tokyo : timbre dentele et oblitere
-function Timbre({ card }: SkinProps) {
-  return (
-    <div className="sk sk-timbre">
-      <div className="tb-paper">
-        <div className="tb-img">
-          <Img card={card} />
-        </div>
-        <div className="tb-value">
-          {rankOf(card)}
-          <small>¥</small>
-        </div>
-        <div className="tb-name">{card.name}</div>
-        <div className="tb-country">RAKAMA · {card.anime}</div>
-      </div>
-      <div className="tb-cancel">
-        <span>TOKYO</span>
-        <b>{dmy(card)}</b>
-      </div>
-      <i className="tb-waves" />
-    </div>
-  );
-}
-
-// ── 14. Vision thermique : le perso en couleurs de chaleur
-function Thermique({ card }: SkinProps) {
-  const temp = (41.5 - Math.log10(rankOf(card) + 1) * 1.6).toFixed(1);
-  return (
-    <div className="sk sk-thermique">
-      <Img card={card} className="th-base" />
-      <Img card={card} className="th-img" />
-      <div className="th-scan" />
-      <div className="th-hud">
-        <i className="c tl" />
-        <i className="c tr" />
-        <i className="c bl" />
-        <i className="c br" />
-        <i className="th-cross" />
-        <span className="th-rec">● THERMO-CAM</span>
-      </div>
-      <div className="th-scale">
-        <span>45°</span>
-        <span>20°</span>
-      </div>
-      <div className="th-temp">{temp.replace(".", ",")} °C</div>
-      <div className="th-name">{card.name}</div>
-      <div className="th-anime">
-        {card.anime} · {rankTxt(card)}
-      </div>
-    </div>
-  );
-}
-
+// ── 12. Arene : voir frames/arene.tsx
+// ── 13. TresorMap : voir frames/tresormap.tsx
+// ── 14. Volcan : voir frames/volcan.tsx
 // ── 15. Edition speciale : le perso fait la une
 function Journal({ card, day }: SkinProps) {
   return (
@@ -890,9 +817,9 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   tarot: ArtNouveau,
   blueprint: Steampunk,
   aquarelle: Serre,
-  versus: Versus,
-  timbre: Timbre,
-  thermique: Thermique,
+  versus: Arene,
+  timbre: TresorMap,
+  thermique: Volcan,
   journal: Journal,
   kintsugi: Kintsugi,
   comics: Comics,
@@ -926,4 +853,4 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
 };
 
 /** Skins dont la silhouette n'est pas un rectangle arrondi (masque sur la face) */
-export const SHAPED_SKINS = new Set(["timbre"]);
+export const SHAPED_SKINS = new Set<string>();

@@ -1,0 +1,58 @@
+/* ═══════════════ Arene (semaine « versus ») ═══════════════ */
+.sk-arene {
+  background: #3a2a4a;
+}
+/* Flammes des braseros (x 16 et 204, y 196) */
+.sk-arene .ar2-fire {
+  position: absolute;
+  top: 56%;
+  width: 2.2em;
+  height: 3.4em;
+  pointer-events: none;
+  border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 50% 78%, #fffbe0 0%, #ffd84a 25%, #ff7a1a 55%, rgba(200, 40, 10, 0.6) 72%, transparent 76%);
+  filter: drop-shadow(0 0 0.5em rgba(255, 140, 40, 0.8));
+  transform-origin: 50% 100%;
+  animation: ar2-fire 0.8s ease-in-out infinite alternate;
+}
+.sk-arene .ar2-fire.l {
+  left: calc(7.27% - 1.1em);
+}
+.sk-arene .ar2-fire.r {
+  left: calc(92.73% - 1.1em);
+  animation-delay: -0.4s;
+}
+@keyframes ar2-fire {
+  from {
+    transform: scale(0.92, 0.88) skewX(-4deg);
+  }
+  to {
+    transform: scale(1.06, 1.1) skewX(4deg);
+  }
+}
+.sk-arene .ar2-name {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 85.3%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  color: #2a1404;
+  text-shadow: 0 0.06em 0 rgba(255, 220, 170, 0.6);
+}
+.sk-arene .ar2-meta {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 95%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  color: #3a2410;
+}

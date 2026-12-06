@@ -1,3 +1,6 @@
+import { VolcanDefs } from "./frames/volcan";
+import { TresorMapDefs } from "./frames/tresormap";
+import { AreneDefs } from "./frames/arene";
 import { SerreDefs } from "./frames/serre";
 import { SteampunkDefs } from "./frames/steampunk";
 import { ArtNouveauDefs } from "./frames/artnouveau";
@@ -21,6 +24,9 @@ export function SkinFilters() {
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
       <defs>
         <ArcadeDefs />
+        <VolcanDefs />
+        <TresorMapDefs />
+        <AreneDefs />
         <SerreDefs />
         <SteampunkDefs />
         <ArtNouveauDefs />
