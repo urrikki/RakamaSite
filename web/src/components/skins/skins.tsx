@@ -2,6 +2,9 @@ import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../types";
 import { HOLIDAY_SKINS } from "./holidays";
 import { Arcade } from "./frames/arcade";
+import { Miroir } from "./frames/miroir";
+import { Forge } from "./frames/forge";
+import { Horlogerie } from "./frames/horlogerie";
 import { Casino } from "./frames/casino";
 import { Station } from "./frames/station";
 import { Tempete } from "./frames/tempete";
@@ -80,64 +83,9 @@ function Img({ card, className, style }: { card: CardT; className?: string; styl
 // ── 24. Tempete : voir frames/tempete.tsx
 // ── 25. Station : voir frames/station.tsx
 // ── 26. Casino : voir frames/casino.tsx
-// ── 27. Radiographie : rayons X sur le negatoscope
-function Radio({ card }: SkinProps) {
-  return (
-    <div className="sk sk-radio">
-      <i className="ra-clip l" />
-      <i className="ra-clip r" />
-      <div className="ra-film">
-        <Img card={card} />
-        <span className="ra-marker">R</span>
-        <span className="ra-label">
-          {card.name.toUpperCase()} · {dmy(card)}
-        </span>
-      </div>
-      <div className="ra-name">{card.name}</div>
-      <div className="ra-anime">
-        {card.anime} · {rankTxt(card)}
-      </div>
-    </div>
-  );
-}
-
-// ── 28. Mur de Shibuya : pochoir, coulures et tag
-function Graffiti({ card }: SkinProps) {
-  return (
-    <div className="sk sk-graffiti">
-      <div className="gr-stencil">
-        <Img card={card} />
-      </div>
-      <i className="gr-drips" />
-      <div className="gr-tag">{card.name}</div>
-      <div className="gr-sticker">{rankTxt(card)}</div>
-      <div className="gr-anime">{card.anime}</div>
-    </div>
-  );
-}
-
-// ── 29. Photomaton : quatre poses, quatre eclairages
-function Photomaton({ card }: SkinProps) {
-  return (
-    <div className="sk sk-photomaton">
-      <div className="ph-strip">
-        {[0, 1, 2, 3].map((i) => (
-          <div key={i} className={`ph-shot s${i}`}>
-            <Img card={card} />
-          </div>
-        ))}
-        <div className="ph-stamp">{card.name}</div>
-      </div>
-      <div className="ph-meta">
-        <span>{card.anime}</span>
-        <span>
-          {rankTxt(card)} · {dmy(card)}
-        </span>
-      </div>
-    </div>
-  );
-}
-
+// ── 27. Horlogerie : voir frames/horlogerie.tsx
+// ── 28. Forge : voir frames/forge.tsx
+// ── 29. Miroir : voir frames/miroir.tsx
 // ── 30. Risographie : deux encres decalees
 function Riso({ card }: SkinProps) {
   return (
@@ -474,9 +422,9 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   synthwave: Tempete,
   passeport: Station,
   "carte-a-jouer": Casino,
-  radio: Radio,
-  graffiti: Graffiti,
-  photomaton: Photomaton,
+  radio: Horlogerie,
+  graffiti: Forge,
+  photomaton: Miroir,
   riso: Riso,
   rpg: Rpg,
   cassette: Cassette,

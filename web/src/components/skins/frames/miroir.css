@@ -1,0 +1,62 @@
+/* ═══════════════ Miroir rococo (semaine « photomaton ») ═══════════════ */
+.sk-miroir {
+  background: #b8d0de;
+}
+/* Reflet de la glace : une bande claire traverse l'image en biais */
+.sk-miroir .mr-glint {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.35) 47%, rgba(255, 255, 255, 0.08) 50%, transparent 56%);
+  transform: translateX(80%);
+  animation: mr-glint 6s ease-in-out 0.6s infinite;
+}
+@keyframes mr-glint {
+  0% {
+    transform: translateX(-80%);
+  }
+  35%,
+  100% {
+    transform: translateX(80%);
+  }
+}
+/* Flammes des bougies */
+.sk-miroir .mr-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 0 2px #ffb03a);
+  animation: mr-flicker 0.7s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.35s);
+}
+@keyframes mr-flicker {
+  from {
+    transform: scale(1, 1) skewX(-3deg);
+  }
+  to {
+    transform: scale(0.85, 1.15) skewX(3deg);
+  }
+}
+.sk-miroir .mr-name {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  top: 85.2%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #5a3a08;
+}
+.sk-miroir .mr-meta {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  top: 91.4%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.8em;
+  color: #3a2a10;
+}

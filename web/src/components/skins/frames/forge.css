@@ -1,0 +1,72 @@
+/* ═══════════════ Forge (semaine « graffiti ») ═══════════════ */
+.sk-forge {
+  background: #141012;
+}
+.sk-forge .fo-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 45% at 50% 100%, rgba(255, 110, 30, 0.55), transparent 70%);
+  mix-blend-mode: screen;
+  -webkit-mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+  mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+  animation: fo-heat 1.6s ease-out both, fo-pulse 2.4s ease-in-out 1.6s infinite alternate;
+}
+@keyframes fo-heat {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fo-pulse {
+  to {
+    opacity: 0.6;
+  }
+}
+.sk-forge .fo-bar {
+  filter: drop-shadow(0 0 3px #ff7a1a);
+}
+/* Etincelles : jaillissent du point de frappe en eventail */
+.sk-forge .fo-spark {
+  opacity: 0;
+  animation: fo-spark 1.6s ease-out infinite;
+  animation-delay: var(--t);
+}
+@keyframes fo-spark {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--a)) translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--a)) translateX(var(--d));
+  }
+}
+.sk-forge .fo-spark {
+  transform-box: view-box;
+  transform-origin: 50% 79.8%;
+}
+.sk-forge .fo-name {
+  position: absolute;
+  left: 20%;
+  right: 16%;
+  top: 79.8%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #2a0a02;
+}
+.sk-forge .fo-meta {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 98%;
+  transform: translateY(-100%);
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  color: #ffd8a0;
+  text-shadow: 0 0.05em 0.1em #000;
+}

@@ -1,3 +1,6 @@
+import { MiroirDefs } from "./frames/miroir";
+import { ForgeDefs } from "./frames/forge";
+import { HorlogerieDefs } from "./frames/horlogerie";
 import { CasinoDefs } from "./frames/casino";
 import { StationDefs } from "./frames/station";
 import { TempeteDefs } from "./frames/tempete";
@@ -36,6 +39,9 @@ export function SkinFilters() {
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
       <defs>
         <ArcadeDefs />
+        <MiroirDefs />
+        <ForgeDefs />
+        <HorlogerieDefs />
         <CasinoDefs />
         <StationDefs />
         <TempeteDefs />
