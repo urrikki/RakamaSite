@@ -1,0 +1,119 @@
+/* ═══════════════ Cadre « luxe » commun (voir luxe.tsx) ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-lx {
+  background: #050505;
+  color: var(--lx-ink);
+  font-family: "Cinzel", serif;
+}
+.sk-lx .lx-rank {
+  position: absolute;
+  left: 11.36%;
+  top: 8.47%;
+  translate: -50% -50%;
+  font-weight: 800;
+  font-size: 0.7em;
+  line-height: 1;
+}
+.sk-lx .lx-name {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 80.2%;
+  text-align: center;
+  font-family: var(--lx-font);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  text-shadow: 0 0 0.5em color-mix(in srgb, var(--lx-ink) 40%, transparent);
+}
+.sk-lx .lx-anime {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 86.4%;
+  text-align: center;
+  font-family: "Marcellus SC", "Cinzel", serif;
+  font-size: 0.58em;
+  letter-spacing: 0.06em;
+  opacity: 0.82;
+}
+
+/* ── Animations communes */
+.sk-lx .lx-ticks {
+  animation: lx-turn 48s linear infinite;
+}
+.sk-lx .lx-ticks.slow {
+  animation-duration: 80s;
+  animation-direction: reverse;
+}
+@keyframes lx-turn {
+  to {
+    stroke-dashoffset: -640;
+  }
+}
+.sk-lx .lx-p {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: lx-tw 3.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.45s);
+}
+@keyframes lx-tw {
+  0%,
+  100% {
+    transform: scale(0.35);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+}
+/* Flocons et bulles : derive lente au lieu du scintillement */
+.sk-lx .lx-p:is(.lx-flake, .lx-bubble) {
+  animation: lx-drift 6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.9s);
+}
+@keyframes lx-drift {
+  0%,
+  100% {
+    transform: translate(-1.5px, -2px) rotate(0deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate(1.5px, 2px) rotate(40deg);
+    opacity: 1;
+  }
+}
+/* Braises : montent et s'eteignent */
+.sk-lx .lx-p.lx-ember {
+  animation: lx-rise 3.6s ease-out infinite;
+  animation-delay: calc(var(--i) * -0.7s);
+}
+@keyframes lx-rise {
+  from {
+    transform: translateY(4px);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+}
+/* Pastille du jour allumee : respire doucement */
+.sk-lx .lx-pip.on {
+  animation: lx-pip 2.6s ease-in-out infinite;
+}
+@keyframes lx-pip {
+  50% {
+    opacity: 0.72;
+  }
+}
+/* Grilles : on fige les particules */
+.tcg[data-lite] .sk-lx :is(.lx-p, .lx-pip, .lx-fx) {
+  animation: none;
+}
+@container (max-width: 279px) {
+  .sk-lx .lx-anime {
+    font-size: 0.7em;
+  }
+}

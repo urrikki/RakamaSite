@@ -46,6 +46,7 @@ import { MedailleDefs } from "./frames/medaille";
 import { GlaceDefs } from "./frames/glace";
 import { LaqueDefs } from "./frames/laque";
 import { TresorDefs } from "./frames/tresor";
+import { NoelDefs } from "./frames/noel";
 // Filtres SVG partages par les skins de cartes (rendus une seule fois dans la page).
 // Utilises en CSS : filter: url(#sk-thermal), etc.
 
@@ -103,6 +104,7 @@ export function SkinFilters() {
         <GlaceDefs />
         <LaqueDefs />
         <TresorDefs />
+        <NoelDefs />
 
         {/* Kintsugi : or a 4 arrets des fissures */}
         <linearGradient id="sk-kin-gold" x1="0" y1="0" x2="1" y2="1">

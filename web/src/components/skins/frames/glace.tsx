@@ -1,194 +1,139 @@
-import type { CSSProperties, ReactElement } from "react";
+import type { ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { FULL, InnerShadow, Layer, Mat, Stops, Win, chamfer, fit, frameMask, rankTxt, rng, starPts } from "./kit";
+import { Stops } from "./kit";
+import { makeLuxe, type LuxeTheme } from "./luxe";
 import "./glace.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Palais de glace » (id givre) : un miroir de cristal.
-// Fenetre octogonale sertie d'argent, couronne d'eclats de glace
-// facettes autour, fleche de cristal au sommet, flocons en filigrane.
+// Semaine « Palais de glace » (id givre), refaite apres les avis du 2026-12-07
+// (1/5 et 1/5). Cadre luxe : nuit polaire bleu profond et argent,
+// fenetre en ogive facettee comme un cristal, eclats de glace aux coins,
+// lignes de facettes qui rayonnent, grands flocons au trait qui tournent.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
 
-const WX = 22;
-const WY = 40;
-const WW = 176;
-const WH = 186;
-const WC = 24;
-const WIN = chamfer(WX, WY, WW, WH, WC);
+const WIN = "M26 234 V104 L52 62 L84 36 L110 28 L136 36 L168 62 L194 104 V234 Z";
+const RING = "M14 236 V100 L42 54 L80 22 L110 13 L140 22 L178 54 L206 100 V236";
+/** Sommets de la fenetre, d'ou partent les facettes */
+const VERTS: [number, number][] = [[26, 104], [52, 62], [84, 36], [110, 28], [136, 36], [168, 62], [194, 104]];
+const EDGE: [number, number][] = [[4, 92], [4, 40], [60, 4], [110, 4], [160, 4], [216, 40], [216, 92]];
 
-/** Eclats de glace poses le long du contour de la fenetre, pointes vers l'exterieur */
-const SHARDS = (() => {
-  const r = rng(11);
-  const poly = [
-    [WX + WC, WY], [WX + WW - WC, WY], [WX + WW, WY + WC], [WX + WW, WY + WH - WC],
-    [WX + WW - WC, WY + WH], [WX + WC, WY + WH], [WX, WY + WH - WC], [WX, WY + WC],
-  ];
-  const out: { a: number[]; b: number[]; tip: number[]; mid: number[] }[] = [];
-  for (let e = 0; e < 8; e++) {
-    const [x0, y0] = poly[e];
-    const [x1, y1] = poly[(e + 1) % 8];
-    const len = Math.hypot(x1 - x0, y1 - y0);
-    const ux = (x1 - x0) / len;
-    const uy = (y1 - y0) / len;
-    const nx = uy;
-    const ny = -ux;
-    // pas de grands eclats sur le bas (cache par la plaque du nom)
-    if (e === 4) continue;
-    const n = Math.max(1, Math.floor(len / 13));
-    for (let k = 0; k < n; k++) {
-      const t = (k + 0.5) / n;
-      const px = x0 + ux * len * t;
-      const py = y0 + uy * len * t;
-      const half = 3.4 + r() * 2.2;
-      const L = (e === 0 ? 8 : 5) + r() * 9;
-      const lean = (r() - 0.5) * 4;
-      out.push({
-        a: [px - ux * half, py - uy * half],
-        b: [px + ux * half, py + uy * half],
-        tip: [px + nx * L + ux * lean, py + ny * L + uy * lean],
-        mid: [px + nx * L * 0.35, py + ny * L * 0.35],
-      });
-    }
-  }
-  return out;
-})();
-
-/** Fleche de cristal au sommet : eclats en eventail */
-const SPIRE = [
-  { x: 110, h: 34, w: 9 },
-  { x: 96, h: 22, w: 7 },
-  { x: 124, h: 22, w: 7 },
-  { x: 84, h: 13, w: 5.5 },
-  { x: 136, h: 13, w: 5.5 },
-];
-
-const pt = (p: number[]) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
-
-/** Flocon en filigrane d'argent (6 bras ramifies) */
-function Flake({ x, y, r }: { x: number; y: number; r: number }) {
+/** Flocon a 6 branches au trait, rayon r */
+function flake(r: number): string {
+  const arm = `M0 0 V${-r} M0 ${-r * 0.55} L${-r * 0.24} ${-r * 0.78} M0 ${-r * 0.55} L${r * 0.24} ${-r * 0.78} M0 ${-r * 0.3} L${-r * 0.16} ${-r * 0.44} M0 ${-r * 0.3} L${r * 0.16} ${-r * 0.44}`;
+  return arm;
+}
+function Flake({ r, stroke, w }: { r: number; stroke: string; w: number }) {
   return (
-    <g transform={`translate(${x} ${y})`} stroke="url(#gl-silver)" strokeWidth="1.2" strokeLinecap="round" fill="none">
+    <g fill="none" stroke={stroke} strokeWidth={w} strokeLinecap="round">
       {[0, 60, 120, 180, 240, 300].map((a) => (
-        <g key={a} transform={`rotate(${a})`}>
-          <line x1="0" y1="0" x2="0" y2={-r} />
-          <path d={`M0 ${-r * 0.45} l${-r * 0.28} ${-r * 0.22} M0 ${-r * 0.45} l${r * 0.28} ${-r * 0.22} M0 ${-r * 0.75} l${-r * 0.18} ${-r * 0.14} M0 ${-r * 0.75} l${r * 0.18} ${-r * 0.14}`} />
-        </g>
+        <path key={a} d={flake(r)} transform={`rotate(${a})`} />
       ))}
-      <circle r={r * 0.16} fill="url(#gl-silver)" stroke="none" />
+      <polygon points={Array.from({ length: 6 }, (_, i) => `${(r * 0.18 * Math.cos((i * Math.PI) / 3)).toFixed(2)},${(r * 0.18 * Math.sin((i * Math.PI) / 3)).toFixed(2)}`).join(" ")} />
     </g>
   );
 }
 
-/** Plaque hexagonale de cristal (rang, jour) */
-const hexa = (cx: number, cy: number, w: number, h: number) =>
-  `M${cx - w / 2} ${cy} L${cx - w / 2 + h / 2} ${cy - h / 2} H${cx + w / 2 - h / 2} L${cx + w / 2} ${cy} L${cx + w / 2 - h / 2} ${cy + h / 2} H${cx - w / 2 + h / 2} Z`;
-
-export function GlaceDefs(): ReactElement {
+/** Eclat de glace : prisme a deux faces (clair a gauche, sombre a droite) */
+function Shard({ x, y, h, w, a }: { x: number; y: number; h: number; w: number; a: number }) {
   return (
-    <>
-      <Mat id="gl-night" s={[[0, "#0a1a33"], [0.22, "#163a66"], [0.4, "#0c2240"], [0.6, "#1d4475"], [0.8, "#0a1c36"], [1, "#132e55"]]} />
-      <linearGradient id="gl-silver" x1="0" y1="0" x2="1" y2="1">
-        <Stops s={[[0, "#6c7c94"], [0.2, "#f2f8ff"], [0.38, "#9fb2cc"], [0.52, "#ffffff"], [0.7, "#7d8fa8"], [0.86, "#e4eefb"], [1, "#5a6880"]]} />
-      </linearGradient>
-      <linearGradient id="gl-ice-l" x1="0" y1="0" x2="1" y2="1">
-        <Stops s={[[0, "#ffffff"], [0.35, "#d6f1ff"], [0.7, "#8fd0f5"], [1, "#4f9fd6"]]} />
-      </linearGradient>
-      <linearGradient id="gl-ice-d" x1="0" y1="0" x2="1" y2="1">
-        <Stops s={[[0, "#a9dcf7"], [0.4, "#4f97cf"], [0.8, "#245a94"], [1, "#163a66"]]} />
-      </linearGradient>
-      <linearGradient id="gl-frost" x1="0" y1="0" x2="0" y2="1">
-        <Stops s={[[0, "rgba(230,246,255,0.42)"], [0.5, "rgba(170,215,245,0.28)"], [1, "rgba(120,180,230,0.36)"]]} />
-      </linearGradient>
-      <clipPath id="gl-clip">
-        <path d={WIN} />
-      </clipPath>
-      <symbol id="gl-palace" viewBox="0 0 220 307">
-        {/* Nuit de givre percee de la fenetre, grain */}
-        <path d={`${FULL} ${WIN}`} fillRule="evenodd" fill="url(#gl-night)" />
-        <path d={`${FULL} ${WIN}`} fillRule="evenodd" fill="url(#gth-grain)" opacity="0.16" />
-        <rect x="3" y="3" width="214" height="301" rx="9" fill="none" stroke="url(#gl-silver)" strokeWidth="2.4" />
-        <rect x="6.6" y="6.6" width="206.8" height="293.8" rx="6.6" fill="none" stroke="#bfe8ff" strokeWidth="0.5" opacity="0.5" />
-        {/* Eclats de glace facettes */}
-        {SHARDS.map((s, i) => (
-          <g key={i}>
-            <polygon points={`${pt(s.a)} ${pt(s.tip)} ${pt(s.mid)}`} fill="url(#gl-ice-l)" />
-            <polygon points={`${pt(s.mid)} ${pt(s.tip)} ${pt(s.b)}`} fill="url(#gl-ice-d)" />
-            <polyline points={`${pt(s.a)} ${pt(s.tip)} ${pt(s.b)}`} fill="none" stroke="#e8f8ff" strokeWidth="0.5" opacity="0.8" />
-          </g>
-        ))}
-        {/* Fleche de cristal */}
-        {SPIRE.map((s, i) => (
-          <g key={`s${i}`}>
-            <polygon points={`${s.x - s.w},${WY + 1} ${s.x},${WY - s.h} ${s.x},${WY + 1}`} fill="url(#gl-ice-l)" />
-            <polygon points={`${s.x},${WY + 1} ${s.x},${WY - s.h} ${s.x + s.w},${WY + 1}`} fill="url(#gl-ice-d)" />
-            <polyline points={`${s.x - s.w},${WY + 1} ${s.x},${WY - s.h} ${s.x + s.w},${WY + 1}`} fill="none" stroke="#f2fbff" strokeWidth="0.55" />
-          </g>
-        ))}
-        {/* Sertissage d'argent de la fenetre, ombre interieure */}
-        <InnerShadow d={WIN} clip="gl-clip" />
-        <path d={WIN} fill="none" stroke="url(#gl-silver)" strokeWidth="3" />
-        <path d={chamfer(WX + 2.2, WY + 2.2, WW - 4.4, WH - 4.4, WC - 1)} fill="none" stroke="#fff" strokeWidth="0.5" opacity="0.55" />
-        {/* Plaques de cristal du rang et du jour */}
-        {[
-          [36, 24],
-          [184, 24],
-        ].map(([cx, cy], i) => (
-          <g key={`h${i}`}>
-            <path d={hexa(cx, cy, 52, 22)} fill="url(#gl-frost)" stroke="url(#gl-silver)" strokeWidth="1.6" />
-            <path d={hexa(cx, cy - 0.8, 46, 16)} fill="none" stroke="#fff" strokeWidth="0.45" opacity="0.6" />
-          </g>
-        ))}
-        {/* Plaque de verre givre du nom */}
-        <path d={chamfer(18, 234, 184, 30, 8)} fill="#0a1a33" opacity="0.6" />
-        <path d={chamfer(18, 234, 184, 30, 8)} fill="url(#gl-frost)" stroke="url(#gl-silver)" strokeWidth="1.8" />
-        <path d="M27 236.6 H193" stroke="#fff" strokeWidth="0.6" opacity="0.55" />
-        {/* Flocons de filigrane aux coins du bas, filets */}
-        <Flake x={22} y={284} r={10} />
-        <Flake x={198} y={284} r={10} />
-        <path d="M40 290 H180" stroke="url(#gl-silver)" strokeWidth="0.8" opacity="0.7" />
-        <path d="M60 294 H160" stroke="url(#gl-silver)" strokeWidth="0.5" opacity="0.5" />
-      </symbol>
-    </>
+    <g transform={`translate(${x} ${y}) rotate(${a})`}>
+      <path d={`M0 0 L${-w} ${-h * 0.55} L0 ${-h} Z`} fill="url(#xg-ice-a)" />
+      <path d={`M0 0 L${w} ${-h * 0.55} L0 ${-h} Z`} fill="url(#xg-ice-b)" />
+      <path d={`M0 0 L${-w} ${-h * 0.55} L0 ${-h} L${w} ${-h * 0.55} Z`} fill="none" stroke="#e6f6ff" strokeWidth="0.45" opacity="0.8" />
+    </g>
   );
 }
 
-/** Points ou scintillent les etoiles (pointes d'eclats et fleche) */
-const GLINTS = [
-  [110, 8],
-  [80, 34],
-  [142, 30],
-  [14, 120],
-  [206, 150],
-  [30, 206],
-  [192, 70],
+const SHARDS = [
+  { x: 14, y: 304, h: 46, w: 7, a: 8 },
+  { x: 24, y: 306, h: 30, w: 5, a: 26 },
+  { x: 6, y: 300, h: 26, w: 4, a: -10 },
 ];
 
-export function Glace({ card, day }: P) {
-  return (
-    <div className="sk sk-glace" style={{ "--fr-mask": GL_MASK } as CSSProperties}>
-      <Win x={WX} y={WY} w={WW} h={WH} className="gl-win">
-        <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
-      </Win>
-      <Layer className="gl-frame">
-        <use href="#gl-palace" />
-      </Layer>
-      <i className="gl-iris" />
-      <Layer className="gl-glints">
-        {GLINTS.map(([x, y], i) => (
-          <polygon key={i} className="gl-glint" style={{ "--i": i } as CSSProperties} points={starPts(x, y, 4, 4.6, 0.9)} fill="#fff" />
+const THEME: LuxeTheme = {
+  id: "xg",
+  pal: {
+    top: "#0a2442",
+    bot: "#010308",
+    glow: "#3aa8e0",
+    glowAt: ["50%", "30%"],
+    metal: [[0, "#4a5a6c"], [0.2, "#cfe2f2"], [0.36, "#ffffff"], [0.52, "#8ea6bc"], [0.7, "#e8f4ff"], [0.86, "#5c6e82"], [1, "#b8cde0"]],
+    ink: "#e6f6ff",
+    plate: "#061629",
+  },
+  win: WIN,
+  box: { x: 26, y: 28, w: 168, h: 206 },
+  ring: RING,
+  particle: "flake",
+  font: "Cinzel",
+  dayWord: "nuit",
+  defs: () => (
+    <>
+      <linearGradient id="xg-ice-a" x1="0" y1="0" x2="1" y2="1">
+        <Stops s={[[0, "#f4fbff"], [0.5, "#9fd8f4"], [1, "#3a7aa8"]]} />
+      </linearGradient>
+      <linearGradient id="xg-ice-b" x1="0" y1="0" x2="1" y2="1">
+        <Stops s={[[0, "#5aa6d4"], [0.6, "#1c5684"], [1, "#0a2440"]]} />
+      </linearGradient>
+    </>
+  ),
+  deco: (m) => (
+    <>
+      {/* Facettes qui rayonnent depuis les sommets de la fenetre */}
+      <g stroke={m} strokeWidth="0.45" opacity="0.55">
+        {VERTS.map(([x, y], i) => (
+          <path key={i} d={`M${x} ${y} L${EDGE[i][0]} ${EDGE[i][1]}`} />
         ))}
-      </Layer>
-      <div className="gl-rank fr-line">{rankTxt(card.rank)}</div>
-      <div className="gl-day fr-line">Jour {day}</div>
-      <div className="gl-name fr-line" style={{ fontSize: fit(card.name, 1.4, 15) }}>
-        {card.name}
-      </div>
-      <div className="gl-anime fr-line">{card.anime}</div>
-      <i className="fr-sheen" />
-    </div>
-  );
+      </g>
+      {/* Grands flocons au trait sur les montants */}
+      {[1, -1].map((s) => (
+        <g key={s} transform={s < 0 ? "translate(220 0) scale(-1 1)" : undefined}>
+          <g transform="translate(13 214)" opacity="0.7">
+            <Flake r={5.5} stroke={m} w={0.6} />
+          </g>
+          {SHARDS.map((sh, i) => (
+            <Shard key={i} {...sh} />
+          ))}
+        </g>
+      ))}
+      {/* Givre en dentelle sous la fenetre */}
+      <path d="M30 236 Q40 231 50 236 T70 236 T90 236 T110 236 T130 236 T150 236 T170 236 T190 236" fill="none" stroke={m} strokeWidth="0.6" opacity="0.8" />
+    </>
+  ),
+  emblem: (m) => <Flake r={9} stroke={m} w={1.1} />,
+  pip: (on, m, p) => (
+    <>
+      <polygon points="0,-6 5.2,-3 5.2,3 0,6 -5.2,3 -5.2,-3" fill={on ? m : "#000"} opacity={on ? 1 : 0.45} stroke={m} strokeWidth="0.6" />
+      {on && <path d="M0 -6 L0 6 M-5.2 -3 L5.2 3 M5.2 -3 L-5.2 3" stroke={p.plate} strokeWidth="0.4" opacity="0.6" />}
+    </>
+  ),
+  live: (m) => (
+    <>
+      {/* Deux flocons qui tournent lentement sur les montants */}
+      <g transform="translate(14 168)">
+        <g className="lx-fx xg-spin">
+          <Flake r={9} stroke={m} w={0.9} />
+        </g>
+      </g>
+      <g transform="translate(206 168)">
+        <g className="lx-fx xg-spin rev">
+          <Flake r={9} stroke={m} w={0.9} />
+        </g>
+      </g>
+      {/* Eclat de lumiere qui court sur les facettes */}
+      <path className="lx-fx xg-glint" d={RING} fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" pathLength={1} strokeDasharray="0.04 0.96" />
+    </>
+  ),
+};
+
+const X = makeLuxe(THEME);
+
+export function GlaceDefs(): ReactElement {
+  return <X.Defs />;
 }
 
-const GL_MASK = frameMask(WIN);
+export function Glace({ card, day, seed }: P) {
+  return <X.Card card={card} day={day} seed={seed} />;
+}

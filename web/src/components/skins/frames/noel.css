@@ -1,0 +1,16 @@
+/* ═══════════════ Noel (fete) : voir noel.tsx ═══════════════ */
+/* Guirlande : chaque ampoule clignote en decale, avec un halo */
+.sk-xn .xn-light {
+  filter: drop-shadow(0 0 1.4px var(--c));
+  animation: xn-blink 2.4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.6s);
+}
+@keyframes xn-blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.25;
+  }
+}

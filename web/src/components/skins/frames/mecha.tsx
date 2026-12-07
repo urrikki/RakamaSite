@@ -1,143 +1,106 @@
-import type { CSSProperties, ReactElement } from "react";
+import type { ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { FULL, InnerShadow, Layer, Mat, Stops, Win, chamfer, fit, frameMask, rankTxt } from "./kit";
+import { chamfer } from "./kit";
+import { makeLuxe, type LuxeTheme } from "./luxe";
 import "./mecha.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Mecha » (id neon) : le cockpit d'un robot geant.
-// Plaques de blindage a pans coupes, rivets, bandes de danger, hublot
-// de visee, jauges laterales, voyants, plaque d'unite, ecran tactique.
+// Semaine « Mecha » (id neon), refaite apres les avis du 2026-12-07
+// (1/5 et 2/5). Cadre luxe : acier sombre et acier poli, accents orange
+// de cockpit. Fenetre octogonale, crochets de visee aux angles, lignes
+// de panneaux et rivets, bandes de danger, cellules d'energie pour le jour.
+// Signature : un balayage radar descend le long des montants.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
 
-const WX = 22;
-const WY = 40;
-const WW = 176;
-const WH = 182;
-const WIN = chamfer(WX, WY, WW, WH, 18);
+const WIN = chamfer(26, 30, 168, 204, 22);
+const RING = "M14 236 V50 M206 50 V236";
+const ORANGE = "#ff8a1e";
+/** Rivets le long du bord */
+const RIVETS = [60, 96, 132, 168, 204].flatMap((y) => [[9, y], [211, y]]);
 
-/** Plaques de blindage (polygones) et leurs rivets */
-const PLATES = [
-  "M0 0 H96 L86 30 H0 Z",
-  "M124 0 H220 V30 H134 Z",
-  "M0 34 H16 V150 L0 160 Z",
-  "M204 34 H220 V160 L204 150 Z",
-  "M0 164 L16 154 V232 H0 Z",
-  "M220 164 L204 154 V232 H220 Z",
-  "M0 236 H220 V307 H0 Z",
-];
-const RIVETS = [
-  [8, 8], [78, 8], [142, 8], [212, 8], [8, 24], [212, 24],
-  [8, 46], [212, 46], [8, 140], [212, 140], [8, 176], [212, 176], [8, 224], [212, 224],
-  [10, 244], [210, 244], [10, 298], [210, 298],
-];
+const THEME: LuxeTheme = {
+  id: "xm",
+  pal: {
+    top: "#1a2330",
+    bot: "#020305",
+    glow: "#ff6a10",
+    glowAt: ["50%", "104%"],
+    metal: [[0, "#2a323c"], [0.2, "#9aa8b6"], [0.36, "#eef4fa"], [0.52, "#5e6a78"], [0.7, "#c4d0dc"], [0.86, "#323a44"], [1, "#8894a2"]],
+    ink: "#ffd9a8",
+    plate: "#0b0f15",
+  },
+  win: WIN,
+  box: { x: 26, y: 30, w: 168, h: 204 },
+  ring: RING,
+  particle: "ember",
+  font: "Orbitron",
+  dayWord: "mission",
+  plate: "M22 240 H198 L204 248 V274 L198 282 H22 L16 274 V248 Z",
+  deco: (m) => (
+    <>
+      {/* Lignes de panneaux du blindage */}
+      <g stroke="#000" strokeWidth="1" opacity="0.55" fill="none">
+        <path d="M4 130 H22 M4 186 H22 M198 130 H216 M198 186 H216 M60 4 V20 M160 4 V20" />
+      </g>
+      <g stroke={m} strokeWidth="0.4" opacity="0.5" fill="none">
+        <path d="M4 131.2 H22 M4 187.2 H22 M198 131.2 H216 M198 187.2 H216 M61.2 4 V20 M161.2 4 V20" />
+      </g>
+      {RIVETS.map(([x, y], i) => (
+        <g key={i}>
+          <circle cx={x} cy={y} r="1.7" fill={m} />
+          <circle cx={x - 0.4} cy={y - 0.4} r="0.6" fill="#fff" opacity="0.7" />
+        </g>
+      ))}
+      {/* Crochets de visee aux angles de la fenetre */}
+      <g stroke={ORANGE} strokeWidth="1.3" fill="none" strokeLinecap="square">
+        <path d="M34 62 V44 L48 32 H62" />
+        <path d="M186 62 V44 L172 32 H158" />
+        <path d="M34 200 V220 L48 230" />
+        <path d="M186 200 V220 L172 230" />
+      </g>
+      {/* Bandes de danger en bas */}
+      {[1, -1].map((s) => (
+        <g key={s} transform={s < 0 ? "translate(220 0) scale(-1 1)" : undefined}>
+          <rect x="10" y="287" width="36" height="12" rx="1" fill="#14181e" stroke={m} strokeWidth="0.6" />
+          {[0, 1, 2, 3, 4].map((i) => (
+            <path key={i} d={`M${12 + i * 7.4} 298 L${17 + i * 7.4} 288 H${20.6 + i * 7.4} L${15.6 + i * 7.4} 298 Z`} fill={ORANGE} opacity="0.85" />
+          ))}
+        </g>
+      ))}
+      {/* Inscription de serie au fronton */}
+      <text x="110" y="17.5" textAnchor="middle" fontFamily="Orbitron, sans-serif" fontWeight="700" fontSize="6" fill={ORANGE} letterSpacing="1.4">
+        UNIT-07 · ONLINE
+      </text>
+    </>
+  ),
+  emblem: (m) => (
+    <g fill="none" stroke={m} strokeWidth="1.1">
+      <circle r="7.5" />
+      <circle r="2.4" fill={ORANGE} stroke="none" />
+      <path d="M0 -11 V-5 M0 5 V11 M-11 0 H-5 M5 0 H11" />
+    </g>
+  ),
+  pip: (on, m) => <path d="M-4 5 L-1 -5 H5 L2 5 Z" fill={on ? ORANGE : "#000"} opacity={on ? 1 : 0.55} stroke={on ? "#ffd0a0" : m} strokeWidth="0.5" />,
+  live: () => (
+    <>
+      {[14, 206].map((x) => (
+        <g key={x} className="lx-fx xm-scan">
+          <rect x={x - 6} y="40" width="12" height="2" fill={ORANGE} opacity="0.9" />
+          <rect x={x - 6} y="34" width="12" height="6" fill={ORANGE} opacity="0.25" />
+        </g>
+      ))}
+    </>
+  ),
+};
+
+const X = makeLuxe(THEME);
 
 export function MechaDefs(): ReactElement {
-  return (
-    <>
-      <Mat id="me-steel" s={[[0, "#1c2028"], [0.16, "#4a5260"], [0.28, "#9aa4b4"], [0.42, "#353b46"], [0.6, "#6a7484"], [0.8, "#232830"], [1, "#4c5462"]]} />
-      <Mat id="me-plate" s={[[0, "#2a2f38"], [0.3, "#3c434e"], [0.6, "#262b33"], [1, "#363c46"]]} />
-      <pattern id="me-hazard" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-        <rect width="12" height="12" fill="#ffb21a" />
-        <rect width="6" height="12" fill="#14161a" />
-      </pattern>
-      <linearGradient id="me-screen" x1="0" y1="0" x2="0" y2="1">
-        <Stops s={[[0, "#04141c"], [1, "#020a10"]]} />
-      </linearGradient>
-      <clipPath id="me-clip">
-        <path d={WIN} />
-      </clipPath>
-      <symbol id="me-cockpit" viewBox="0 0 220 307">
-        {/* Coque percee du hublot, grain */}
-        <path d={`${FULL} ${WIN}`} fillRule="evenodd" fill="url(#me-steel)" />
-        <path d={`${FULL} ${WIN}`} fillRule="evenodd" fill="url(#gth-grain)" opacity="0.18" />
-        {/* Plaques : biseau clair en haut, joint sombre */}
-        {PLATES.map((d, i) => (
-          <g key={i}>
-            <path d={d} fill="url(#me-plate)" stroke="#0a0c10" strokeWidth="1.2" />
-            <path d={d} fill="none" stroke="#a8b2c2" strokeWidth="0.45" opacity="0.5" transform="translate(0.6 0.6)" />
-          </g>
-        ))}
-        {/* Bandes de danger */}
-        <rect x="96" y="2" width="28" height="9" fill="url(#me-hazard)" stroke="#0a0c10" strokeWidth="0.6" />
-        <rect x="0" y="232" width="220" height="5" fill="url(#me-hazard)" />
-        {/* Cerclage du hublot, ombre */}
-        <path d={chamfer(WX - 6, WY - 6, WW + 12, WH + 12, 22)} fill="none" stroke="#0a0c10" strokeWidth="4" />
-        <path d={chamfer(WX - 6, WY - 6, WW + 12, WH + 12, 22)} fill="none" stroke="url(#me-steel)" strokeWidth="2.4" />
-        <InnerShadow d={WIN} clip="me-clip" />
-        <path d={WIN} fill="none" stroke="#ff8a1a" strokeWidth="1" opacity="0.8" />
-        {/* Rivets */}
-        {RIVETS.map(([x, y], i) => (
-          <g key={`r${i}`}>
-            <circle cx={x} cy={y} r="2" fill="url(#me-steel)" stroke="#0a0c10" strokeWidth="0.5" />
-            <circle cx={x - 0.6} cy={y - 0.6} r="0.6" fill="#e8eef8" opacity="0.8" />
-          </g>
-        ))}
-        {/* Jauges laterales (cadres) */}
-        <rect x="3" y="58" width="9" height="76" rx="1" fill="#05090c" stroke="#0a0c10" strokeWidth="0.8" />
-        <rect x="208" y="58" width="9" height="76" rx="1" fill="#05090c" stroke="#0a0c10" strokeWidth="0.8" />
-        {/* Ecran tactique (nom) et plaque d'unite (rang) */}
-        <rect x="18" y="244" width="184" height="30" rx="2" fill="url(#me-screen)" stroke="#2ee8ff" strokeWidth="0.8" />
-        <path d="M22 248 H198" stroke="#2ee8ff" strokeWidth="0.4" opacity="0.4" />
-        <rect x="18" y="280" width="118" height="18" rx="2" fill="url(#me-screen)" stroke="#2ee8ff" strokeWidth="0.6" opacity="0.9" />
-        <rect x="142" y="280" width="60" height="18" rx="2" fill="#2a1a04" stroke="#ffb21a" strokeWidth="0.8" />
-        <rect x="40" y="10" width="44" height="14" rx="1.5" fill="#05090c" stroke="#ffb21a" strokeWidth="0.7" />
-      </symbol>
-    </>
-  );
+  return <X.Defs />;
 }
 
-const LEDS = [
-  [134, 11, "#ff3a3a"],
-  [142, 11, "#ffb21a"],
-  [150, 11, "#2eff8a"],
-  [158, 11, "#2ee8ff"],
-] as const;
-
-export function Mecha({ card, day }: P) {
-  return (
-    <div className="sk sk-mecha" style={{ "--fr-mask": ME_MASK } as CSSProperties}>
-      <Win x={WX} y={WY} w={WW} h={WH} className="me-win">
-        <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
-        <i className="me-scanline" />
-      </Win>
-      <Layer className="me-frame">
-        <use href="#me-cockpit" />
-      </Layer>
-      {/* Interface de visee : crochets aux coins, reticule hors visage, jauges, voyants */}
-      <Layer className="me-hud">
-        <g className="me-trace" fill="none" stroke="#2ee8ff" strokeWidth="1.2" strokeLinecap="square">
-          <path pathLength={1} d={`M${WX + 6} ${WY + 26} V${WY + 8} H${WX + 26}`} />
-          <path pathLength={1} d={`M${WX + WW - 26} ${WY + 8} H${WX + WW - 6} V${WY + 26}`} />
-          <path pathLength={1} d={`M${WX + 6} ${WY + WH - 26} V${WY + WH - 8} H${WX + 26}`} />
-          <path pathLength={1} d={`M${WX + WW - 26} ${WY + WH - 8} H${WX + WW - 6} V${WY + WH - 26}`} />
-        </g>
-        <g className="me-gauge l">
-          {Array.from({ length: 9 }, (_, i) => (
-            <rect key={i} x="4.5" y={124 - i * 8} width="6" height="5.4" fill={i < 6 ? "#2eff8a" : i < 8 ? "#ffb21a" : "#ff3a3a"} />
-          ))}
-        </g>
-        <g className="me-gauge r">
-          {Array.from({ length: 9 }, (_, i) => (
-            <rect key={i} x="209.5" y={124 - i * 8} width="6" height="5.4" fill={i < 5 ? "#2ee8ff" : "#7affff"} />
-          ))}
-        </g>
-        {LEDS.map(([x, y, c], i) => (
-          <circle key={i} className="me-led" style={{ "--i": i } as CSSProperties} cx={x} cy={y} r="2.4" fill={c} />
-        ))}
-      </Layer>
-      <div className="me-unit fr-line">UNIT</div>
-      <div className="me-name fr-line" style={{ fontSize: fit(card.name, 1.25, 16) }}>
-        {card.name}
-      </div>
-      <div className="me-anime fr-line">
-        {card.anime} · J{day}
-      </div>
-      <div className="me-rank fr-line">{rankTxt(card.rank)}</div>
-      <i className="fr-sheen" />
-    </div>
-  );
+export function Mecha({ card, day, seed }: P) {
+  return <X.Card card={card} day={day} seed={seed} />;
 }
-
-const ME_MASK = frameMask(WIN);

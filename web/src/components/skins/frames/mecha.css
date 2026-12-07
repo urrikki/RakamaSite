@@ -1,103 +1,18 @@
-/* ═══════════════ Mecha (semaine « neon ») ═══════════════ */
-.sk-mecha {
-  background: #1c2028;
+/* ═══════════════ Mecha (semaine « neon ») : voir mecha.tsx ═══════════════ */
+/* Balayage radar qui descend le long des montants */
+.sk-xm .xm-scan {
+  animation: xm-scan 3.4s linear infinite;
 }
-/* Demarrage : les crochets de visee se tracent */
-.sk-mecha .me-trace path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  filter: drop-shadow(0 0 1.5px #2ee8ff);
-  animation: me-trace 1.1s ease-out both;
-}
-@keyframes me-trace {
+@keyframes xm-scan {
   from {
-    stroke-dashoffset: 1;
+    transform: translateY(0);
+    opacity: 1;
   }
-}
-/* Jauges qui montent et descendent, voyants qui clignotent */
-.sk-mecha .me-gauge {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  animation: me-gauge 2.6s ease-in-out infinite alternate;
-}
-.sk-mecha .me-gauge.r {
-  animation-duration: 3.4s;
-  animation-delay: -1s;
-}
-@keyframes me-gauge {
-  from {
-    transform: scaleY(0.55);
+  90% {
+    opacity: 1;
   }
   to {
-    transform: scaleY(1);
+    transform: translateY(195px);
+    opacity: 0;
   }
-}
-.sk-mecha .me-led {
-  animation: me-led 1.6s steps(1) infinite;
-  animation-delay: calc(var(--i) * -0.4s);
-}
-@keyframes me-led {
-  50% {
-    opacity: 0.25;
-  }
-}
-/* Ligne de balayage dans le hublot, sur les bords seulement */
-.sk-mecha .me-scanline {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 18%;
-  top: -20%;
-  pointer-events: none;
-  background: linear-gradient(transparent, rgba(46, 232, 255, 0.16), transparent);
-  -webkit-mask: linear-gradient(90deg, #000 0 22%, transparent 32% 68%, #000 78%);
-  mask: linear-gradient(90deg, #000 0 22%, transparent 32% 68%, #000 78%);
-  animation: me-scan 3.6s linear infinite;
-}
-@keyframes me-scan {
-  to {
-    transform: translateY(650%);
-  }
-}
-/* Textes de l'interface */
-.sk-mecha :is(.me-unit, .me-name, .me-anime, .me-rank) {
-  position: absolute;
-  transform: translateY(-50%);
-  font-family: "Space Grotesk", sans-serif;
-  font-weight: 700;
-}
-.sk-mecha .me-unit {
-  left: 18.2%;
-  width: 20%;
-  top: 5.5%;
-  text-align: center;
-  font-size: 0.8em;
-  letter-spacing: 0.2em;
-  color: #ffb21a;
-}
-.sk-mecha .me-name {
-  left: 11%;
-  right: 11%;
-  top: 84.4%;
-  text-align: center;
-  line-height: 1.1;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #bff8ff;
-  text-shadow: 0 0 0.4em rgba(46, 232, 255, 0.85);
-}
-.sk-mecha .me-anime {
-  left: 10%;
-  width: 51%;
-  top: 94.1%;
-  font-size: 0.8em;
-  color: #7ad8ec;
-}
-.sk-mecha .me-rank {
-  left: 64.5%;
-  width: 27.3%;
-  top: 94.1%;
-  text-align: center;
-  font-size: 0.9em;
-  color: #ffb21a;
 }

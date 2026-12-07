@@ -2,6 +2,7 @@ import type { CSSProperties, ReactElement, ReactNode } from "react";
 import type { Card as CardT } from "../../types";
 import "./holidays.css";
 import { Tresor } from "./frames/tresor";
+import { Noel } from "./frames/noel";
 import { Phare } from "./frames/phare";
 import { Automne } from "./frames/automne";
 import { Lutherie } from "./frames/lutherie";
@@ -56,121 +57,7 @@ function star(cx: number, cy: number, n: number, r1: number, r2: number, rot = -
   }).join(" ");
 }
 
-// ═════════════════════════════ NOEL : papier decoupe en couches
-
-type Fir = [x: number, h: number, b: number];
-
-/** Rangee de sapins a etages, remplie jusqu'au bas de la carte */
-function firRow(trees: Fir[], y0: number): string {
-  const f = (n: number) => n.toFixed(1);
-  let d = `M-10 307 V${y0}`;
-  for (const [x, h, b] of trees) {
-    d += ` L${f(x - b)} ${y0} L${f(x - 0.45 * b)} ${f(y0 - 0.36 * h)} L${f(x - 0.74 * b)} ${f(y0 - 0.36 * h)} L${f(x - 0.3 * b)} ${f(y0 - 0.68 * h)}`;
-    d += ` L${f(x - 0.52 * b)} ${f(y0 - 0.68 * h)} L${f(x)} ${f(y0 - h)} L${f(x + 0.52 * b)} ${f(y0 - 0.68 * h)} L${f(x + 0.3 * b)} ${f(y0 - 0.68 * h)}`;
-    d += ` L${f(x + 0.74 * b)} ${f(y0 - 0.36 * h)} L${f(x + 0.45 * b)} ${f(y0 - 0.36 * h)} L${f(x + b)} ${y0}`;
-  }
-  return d + ` L230 ${y0} V307 Z`;
-}
-
-const FIRS_BACK = firRow(
-  [
-    [6, 44, 15],
-    [34, 36, 13],
-    [60, 46, 16],
-    [88, 38, 13],
-    [116, 42, 15],
-    [142, 36, 13],
-    [168, 46, 16],
-    [196, 38, 14],
-    [222, 44, 15],
-  ],
-  246,
-);
-const FIRS_MID = firRow(
-  [
-    [-6, 46, 15],
-    [22, 40, 14],
-    [48, 52, 18],
-    [78, 42, 14],
-    [104, 50, 17],
-    [132, 40, 14],
-    [160, 52, 17],
-    [188, 42, 15],
-    [214, 48, 16],
-  ],
-  262,
-);
-const SNOW_FRONT = "M-10 307 V238 C20 226 52 229 80 235 C108 241 134 224 166 228 C190 231 208 238 230 232 V307 Z";
-
-/** Flocon en papier decoupe (6 bras) */
-function PaperFlake({ x, y, r }: { x: number; y: number; r: number }) {
-  return (
-    <g transform={`translate(${x} ${y})`} stroke="#f3ead7" strokeWidth="1.3" strokeLinecap="round">
-      {[0, 60, 120].map((a) => (
-        <g key={a} transform={`rotate(${a})`}>
-          <line x1={-r} y1="0" x2={r} y2="0" />
-          <path d={`M${r * 0.55} 0 l${r * 0.25} ${-r * 0.25} M${r * 0.55} 0 l${r * 0.25} ${r * 0.25} M${-r * 0.55} 0 l${-r * 0.25} ${-r * 0.25} M${-r * 0.55} 0 l${-r * 0.25} ${r * 0.25}`} fill="none" />
-        </g>
-      ))}
-    </g>
-  );
-}
-
-function Noel({ card, day }: P) {
-  // Guirlande : fil en chainette, ornements suspendus
-  const at = (t: number) => ({ x: 15 + 190 * t, y: 22 + 4 * 12 * t * (1 - t) });
-  const hang = [1, 2, 3, 4, 5, 6, 7].map((k) => at(k / 8));
-  return (
-    <div className="sk sk-noel">
-      <div className="no-img">
-        <Img card={card} />
-      </div>
-      <i className="no-snow s1" />
-      <Art className="no-garland">
-        <path d="M15 22 Q110 46 205 22" fill="none" stroke="#f3ead7" strokeWidth="0.6" opacity="0.9" />
-        {hang.map((p, i) => (
-          <g key={i} className="no-orn" style={{ "--i": i } as CSSProperties}>
-            <line x1={p.x} y1={p.y} x2={p.x} y2={p.y + 4.6} stroke="#f3ead7" strokeWidth="0.5" />
-            {i % 2 === 0 ? (
-              <polygon points={star(p.x, p.y + 11, 5, 6.6, 2.9)} fill="#f3ead7" stroke="#b9a684" strokeWidth="0.6" strokeLinejoin="round" />
-            ) : (
-              <PaperFlake x={p.x} y={p.y + 10.6} r={6} />
-            )}
-          </g>
-        ))}
-        {/* Etoile d'or a 8 branches */}
-        <circle className="no-halo" cx="110" cy="15" r="20" fill="url(#no-glow)" />
-        <g className="no-star">
-          <polygon points={star(110, 15, 8, 12, 5)} fill="url(#no-gold)" stroke="#7a4e00" strokeWidth="0.8" strokeLinejoin="round" />
-          <polygon points={star(110, 15, 8, 5.4, 2.4, -Math.PI / 2 + Math.PI / 8)} fill="#fff6d0" opacity="0.65" />
-        </g>
-      </Art>
-      {/* Trois couches de papier, ombres portees dessinees (pas de filtre) */}
-      <Art className="no-layer l1">
-        <path d={FIRS_BACK} transform="translate(0 2.4)" fill="#000" opacity="0.35" />
-        <path d={FIRS_BACK} fill="#1f4d3a" />
-      </Art>
-      <i className="no-snow s2" />
-      <Art className="no-layer l2">
-        <path d={FIRS_MID} transform="translate(0 2.4)" fill="#000" opacity="0.38" />
-        <path d={FIRS_MID} fill="#2f6b4f" />
-      </Art>
-      <Art className="no-layer l3">
-        <path d={SNOW_FRONT} transform="translate(0 2.6)" fill="#000" opacity="0.4" />
-        <path d={SNOW_FRONT} fill="#f3ead7" />
-      </Art>
-      <i className="no-snow s3" />
-      <div className="no-name" style={{ fontSize: fit(card.name, 1.5, 15) }}>{card.name}</div>
-      <div className="no-anime">{card.anime}</div>
-      <div className="no-tag">
-        <div className="no-tag-card">
-          <b>{rankTxt(card)}</b>
-          <span>jour {day}</span>
-        </div>
-      </div>
-    </div>
-  );
-}
+// Noel : voir frames/noel.tsx
 
 // ═════════════════════════════ NOUVEL AN : carton du Reveillon, Art deco
 
