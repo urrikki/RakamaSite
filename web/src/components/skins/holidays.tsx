@@ -3,6 +3,7 @@ import type { Card as CardT } from "../../types";
 import "./holidays.css";
 import { Tresor } from "./frames/tresor";
 import { Noel } from "./frames/noel";
+import { Halloween } from "./frames/halloween";
 import { Phare } from "./frames/phare";
 import { Automne } from "./frames/automne";
 import { Lutherie } from "./frames/lutherie";
@@ -332,87 +333,7 @@ function Paques({ card, day }: P) {
 // Fete de la musique : voir frames/lutherie.tsx (Lutherie)
 // 14 juillet : voir frames/medaille.tsx (Medaille)
 
-// ═════════════════════════════ HALLOWEEN : planche Ouija
-
-/** Lettres reparties sur un arc de cercle centre en (110, cy), rayon r, demi-ouverture span (rad) */
-function arcLetters(letters: string, cy: number, r: number, span: number) {
-  const n = letters.length;
-  return letters.split("").map((ch, i) => {
-    const a = -span + (2 * span * i) / (n - 1);
-    const x = 110 + r * Math.sin(a);
-    const y = cy - r * Math.cos(a);
-    return (
-      <text key={ch} x={x.toFixed(1)} y={y.toFixed(1)} transform={`rotate(${((a * 180) / Math.PI).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})`}>
-        {ch}
-      </text>
-    );
-  });
-}
-
-/** Image du Ouija : boite x 9-91 %, y 16-66 %, haut en arc */
-const OJ_TOP = 18;
-const OJ_BOX = { x: 19.8, y: 49.1, w: 180.4, h: 174 };
-const OJ_OUTLINE = `M${OJ_BOX.x} ${OJ_BOX.y + OJ_BOX.h} V${(OJ_BOX.y + (OJ_TOP / 100) * OJ_BOX.h).toFixed(1)} Q110 ${(OJ_BOX.y - 0.06 * OJ_BOX.h).toFixed(1)} ${OJ_BOX.x + OJ_BOX.w} ${(OJ_BOX.y + (OJ_TOP / 100) * OJ_BOX.h).toFixed(1)} V${OJ_BOX.y + OJ_BOX.h} Z`;
-const OJ_MASK = shapeMask(`M0 100 V${OJ_TOP} Q50 -6 100 ${OJ_TOP} V100 Z`);
-
-function Ouija({ card, day }: P) {
-  const letters1 = "ABCDEFGHIJKLM";
-  const letters2 = "NOPQRSTUVWXYZ";
-  return (
-    <div className="sk sk-ouija">
-      <Art className="oj-print">
-        <g fill="#1e120a" fontFamily="'IM Fell English SC', serif" fontSize="9.4" textAnchor="middle">
-          {arcLetters(letters1, 207.97, 187, 0.47)}
-          {arcLetters(letters2, 212.26, 169, 0.4)}
-        </g>
-        {/* Soleil grave et OUI, lune et NON */}
-        <g stroke="#1e120a" strokeWidth="0.8" fill="none">
-          <circle cx="16" cy="14" r="4.2" fill="#1e120a" />
-          {Array.from({ length: 12 }, (_, i) => {
-            const a = (i / 12) * Math.PI * 2;
-            return <line key={i} x1={16 + Math.cos(a) * 5.6} y1={14 + Math.sin(a) * 5.6} x2={16 + Math.cos(a) * (i % 2 ? 7.4 : 8.6)} y2={14 + Math.sin(a) * (i % 2 ? 7.4 : 8.6)} />;
-          })}
-          <path d="M207 8 A6.6 6.6 0 1 0 207 20.4 A5 5 0 1 1 207 8 Z" fill="#1e120a" />
-        </g>
-        <g fill="#1e120a" fontFamily="'IM Fell English SC', serif" fontSize="9.6">
-          <text x="27" y="17.6">
-            OUI
-          </text>
-          <text x="193" y="17.6" textAnchor="end">
-            NON
-          </text>
-        </g>
-        {/* Lisere de l'image, en arc sous les lettres */}
-        <path d={OJ_OUTLINE} fill="none" stroke="#1e120a" strokeWidth="1.6" />
-      </Art>
-      <div className="oj-img" style={OJ_MASK}>
-        <Img card={card} />
-      </div>
-      <i className="oj-candle l" />
-      <i className="oj-candle r" />
-      <div className="oj-digits">
-        {"1234567890".split("").map((d) => (
-          <span key={d} className={+d === day ? "is-day" : undefined}>
-            {d}
-          </span>
-        ))}
-      </div>
-      <div className="oj-name" style={{ fontSize: fit(card.name, 1.4, 14) }}>{card.name}</div>
-      <div className="oj-anime">{card.anime}</div>
-      <div className="oj-bye">AU REVOIR</div>
-      <div className="oj-planchette" style={{ "--dx": (10.84 + ((day + 9) % 10) * 8.7).toFixed(2) } as CSSProperties}>
-        <svg viewBox="0 0 50 54" aria-hidden>
-          <path d="M25 52 C14 44 2 34 2 18 C2 8 10 2 18 2 C22 2 24 4 25 6 C26 4 28 2 32 2 C40 2 48 8 48 18 C48 34 36 44 25 52 Z" fill="#f3e7cf" stroke="#1e120a" strokeWidth="1.4" />
-          <circle cx="25" cy="22" r="10.5" fill="#2a1a0f" opacity="0.18" />
-          <circle cx="25" cy="22" r="10" fill="none" stroke="#1e120a" strokeWidth="1.2" />
-        </svg>
-        <b style={{ fontSize: rankTxt(card).length > 4 ? "0.8em" : "0.95em" }}>{rankTxt(card)}</b>
-      </div>
-    </div>
-  );
-}
-
-// Thanksgiving : voir frames/automne.tsx (Foret d'automne)
+// Halloween : voir frames/halloween.tsx
 
 export const HOLIDAY_SKINS: Record<string, (p: P) => ReactElement> = {
   thanksgiving: Automne,
@@ -424,5 +345,5 @@ export const HOLIDAY_SKINS: Record<string, (p: P) => ReactElement> = {
   paques: Paques,
   "fete-de-la-musique": Lutherie,
   "14-juillet": Medaille,
-  halloween: Ouija,
+  halloween: Halloween,
 };

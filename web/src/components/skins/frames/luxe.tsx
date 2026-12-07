@@ -218,3 +218,83 @@ export function archWin(x0: number, x1: number, ys: number, yb: number): string 
   const r = (x1 - x0) / 2;
   return `M${x0} ${yb} V${ys} A${r} ${r} 0 0 1 ${x1} ${ys} V${yb} Z`;
 }
+
+/** Anneau en plein cintre autour d'archWin(26, 194, 112, ...) */
+export const ARCH_RING = "M14 236 V112 A96 96 0 0 1 206 112 V236";
+
+/** Ogive (arc brise) de x0 a x1 : naissance en ys, pointe en yp */
+export function ogiveWin(x0: number, x1: number, ys: number, yp: number, yb: number): string {
+  const mx = (x0 + x1) / 2;
+  const k = (ys - yp) * 0.55;
+  return `M${x0} ${yb} V${ys} C${x0} ${ys - k} ${mx - (x1 - x0) * 0.25} ${yp + 6} ${mx} ${yp} C${mx + (x1 - x0) * 0.25} ${yp + 6} ${x1} ${ys - k} ${x1} ${ys} V${yb} Z`;
+}
+
+/** Arc outrepasse (fer a cheval) : le cercle depasse la largeur de la fenetre */
+export function horseshoeWin(x0: number, x1: number, ys: number, yb: number): string {
+  const r = (x1 - x0) / 2 + 8;
+  return `M${x0} ${yb} V${ys} A${r} ${r} 0 1 1 ${x1} ${ys} V${yb} Z`;
+}
+
+/** Arc trilobe : trois lobes en haut */
+export function trefoilWin(x0: number, x1: number, ys: number, yb: number): string {
+  const w = x1 - x0;
+  const r1 = w * 0.3;
+  const r2 = w * 0.24;
+  const a = x0 + w * 0.26;
+  const b = x1 - w * 0.26;
+  return `M${x0} ${yb} V${ys} A${r1} ${r1} 0 0 1 ${a} ${ys - r1 * 0.9} A${r2} ${r2} 0 0 1 ${b} ${ys - r1 * 0.9} A${r1} ${r1} 0 0 1 ${x1} ${ys} V${yb} Z`;
+}
+
+/** Ellipse (miroir, medaillon) centree en (cx, cy) */
+export function ovalWin(cx: number, cy: number, rx: number, ry: number): string {
+  return `M${cx} ${cy - ry} A${rx} ${ry} 0 0 1 ${cx} ${cy + ry} A${rx} ${ry} 0 0 1 ${cx} ${cy - ry} Z`;
+}
+
+/** Fenetre a gradins (pyramide, Art deco) : marches de (sx, sy) */
+export function stepWin(x0: number, x1: number, ys: number, yb: number, steps: number, sx: number, sy: number): string {
+  let d = `M${x0} ${yb} V${ys}`;
+  for (let i = 0; i < steps; i++) d += ` H${x0 + sx * (i + 1)} V${ys - sy * (i + 1)}`;
+  d += ` H${x1 - sx * steps}`;
+  for (let i = steps - 1; i >= 0; i--) d += ` V${ys - sy * i} H${x1 - sx * i}`;
+  return `${d} V${yb} Z`;
+}
+
+/** Dessine un motif et son reflet de l'autre cote de la carte */
+export function Mirror({ children }: { children: ReactNode }) {
+  return (
+    <>
+      {children}
+      <g transform="translate(220 0) scale(-1 1)">{children}</g>
+    </>
+  );
+}
+
+/** Points regulierement espaces sur un arc de cercle (angles en degres, 180 = gauche) */
+export function arcPts(cx: number, cy: number, r: number, from: number, to: number, n: number) {
+  return Array.from({ length: n }, (_, i) => {
+    const deg = from + ((to - from) * i) / Math.max(1, n - 1);
+    const a = (deg * Math.PI) / 180;
+    return { x: cx + r * Math.cos(a), y: cy + r * Math.sin(a), deg };
+  });
+}
+
+/** Pastilles toutes faites : rond plein, losange, etoile */
+export const pipDot = (on: boolean, m: string, glow = "#fff") =>
+  on ? (
+    <g>
+      <circle r="5" fill={glow} opacity="0.18" />
+      <circle r="3.3" fill={m} />
+    </g>
+  ) : (
+    <circle r="3.3" fill="#000" opacity="0.5" stroke={m} strokeWidth="0.6" />
+  );
+export const pipDiamond = (on: boolean, m: string) => <path d="M0 -5.6 L4.2 0 L0 5.6 L-4.2 0 Z" fill={on ? m : "#000"} opacity={on ? 1 : 0.5} stroke={m} strokeWidth="0.6" />;
+export const pipStar = (on: boolean, m: string) => <polygon points={starPts(0, 0, 5, 5.6, 2.3)} fill={on ? m : "#000"} opacity={on ? 1 : 0.5} stroke={m} strokeWidth="0.5" />;
+
+/** Metaux prets a l'emploi (degrades de 7 arrets) */
+export const GOLD: Stop[] = [[0, "#6b4a10"], [0.2, "#d9a93a"], [0.34, "#fff3b8"], [0.5, "#b8862a"], [0.7, "#f2d27a"], [0.86, "#7a5414"], [1, "#e0b860"]];
+export const SILVER: Stop[] = [[0, "#4a5560"], [0.2, "#c8d2dc"], [0.36, "#ffffff"], [0.52, "#8a96a2"], [0.7, "#e6edf3"], [0.86, "#56616c"], [1, "#b4bec8"]];
+export const BRASS: Stop[] = [[0, "#5a3a10"], [0.2, "#d8a850"], [0.36, "#fff0b8"], [0.52, "#a87a2a"], [0.7, "#f0cc78"], [0.86, "#6a4614"], [1, "#c89848"]];
+export const COPPER: Stop[] = [[0, "#5a2410"], [0.2, "#d0784a"], [0.36, "#ffd2b0"], [0.52, "#a04e2a"], [0.7, "#f0a070"], [0.86, "#6a2c14"], [1, "#c87048"]];
+export const ROSE: Stop[] = [[0, "#6a3a3a"], [0.2, "#e0a49a"], [0.36, "#fff0ea"], [0.52, "#b87a72"], [0.7, "#f4c8be"], [0.86, "#7a4844"], [1, "#d8a098"]];
+export const STEEL: Stop[] = [[0, "#22282e"], [0.2, "#7e8a96"], [0.36, "#dfe6ec"], [0.52, "#4e5862"], [0.7, "#a8b4c0"], [0.86, "#2a3038"], [1, "#76828e"]];

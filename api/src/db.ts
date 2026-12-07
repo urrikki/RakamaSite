@@ -121,6 +121,25 @@ function once(key: string, fn: () => void) {
 once("repull-thanksgiving-polaroid-2026", () => {
   db.prepare("UPDATE event_claims SET opened = 0 WHERE event_id IN ('thanksgiving-2026', 'polaroid-2026')").run();
 });
+// 2026-12-07 : 36 cartes d'evenement refaites d'apres les avis. Leurs anciennes notes
+// passent dans ratings_archive (pour comparer avant / apres) et sont a refaire.
+db.exec("CREATE TABLE IF NOT EXISTS ratings_archive (user_id TEXT NOT NULL, item_id TEXT NOT NULL, stars INTEGER NOT NULL, comment TEXT NOT NULL, updated_at INTEGER NOT NULL, archived_at INTEGER NOT NULL, reason TEXT NOT NULL)");
+const REDONE_2026_12_07 = [
+  "thanksgiving-2026", "givre-2026", "pixel-2026", "noel-2026", "epiphanie-2027", "neon-2027", "chandeleur-2027",
+  "manga-2027", "aquarelle-2027", "timbre-2027", "thermique-2027", "journal-2027", "hublot-2027", "bureau-2027",
+  "wanted-2027", "vinyle-2027", "cahier-2027", "synthwave-2027", "passeport-2027", "14-juillet-2027",
+  "carte-a-jouer-2027", "radio-2027", "graffiti-2027", "photomaton-2027", "riso-2027", "rpg-2027", "cassette-2027",
+  "tableau-2027", "metro-2027", "encre-2027", "azulejo-2027", "origami-2027", "halloween-2027", "billet-2027",
+  "broderie-2027", "annees-folles-2027",
+];
+once("ratings-reset-redone-2026-12-07", () => {
+  const marks = REDONE_2026_12_07.map(() => "?").join(", ");
+  db.prepare(
+    `INSERT INTO ratings_archive (user_id, item_id, stars, comment, updated_at, archived_at, reason)
+     SELECT user_id, item_id, stars, comment, updated_at, ?, 'carte refaite 2026-12-07' FROM ratings WHERE item_id IN (${marks})`,
+  ).run(Date.now(), ...REDONE_2026_12_07);
+  db.prepare(`DELETE FROM ratings WHERE item_id IN (${marks})`).run(...REDONE_2026_12_07);
+});
 
 export interface UserRow {
   id: string;

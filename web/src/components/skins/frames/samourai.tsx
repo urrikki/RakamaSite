@@ -1,117 +1,82 @@
 import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { FULL, InnerShadow, Layer, Mat, Stops, Win, fit, frameMask, rankTxt, rrect } from "./kit";
-import "./samourai.css";
+import { rrect } from "./kit";
+import { Mirror, SILVER, makeLuxe, type LuxeTheme } from "./luxe";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Samourai » (id manga) : une armure o-yoroi.
-// Rangees de lamelles laquees (kozane) lacees de soie, cimier dore en
-// cornes (kuwagata), plaque frontale au mon, glands de soie.
+// Semaine « Samourai » (id manga), refaite en cadre luxe le 2026-12-07
+// (avis 2/5 et 2/5). Laque noire, argent et vermillon : poutres d'un
+// torii au sommet, branches de cerisier au trait, petales qui tombent.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
 
-const WIN = rrect(26, 52, 168, 178, 6);
+const RED = "#c8142a";
+const PETAL = "M0 -3 C2 -3 2.4 0 0 2.6 C-2.4 0 -2 -3 0 -3 Z";
 
-/** Lamelles : rangees horizontales de petites plaques sur les cotes et le bas */
-const KOZANE = (() => {
-  const out: { x: number; y: number; w: number; h: number }[] = [];
-  for (let y = 52; y < 236; y += 12) {
-    for (const [x0, x1] of [[4, 24], [196, 216]]) {
-      for (let x = x0; x < x1; x += 5) out.push({ x, y, w: 5, h: 11 });
-    }
-  }
-  for (let y = 238; y < 300; y += 12) for (let x = 4; x < 216; x += 5) out.push({ x, y, w: 5, h: 11 });
-  return out;
-})();
+function Sakura({ r, fill, stroke }: { r: number; fill: string; stroke: string }) {
+  return (
+    <g>
+      {[0, 72, 144, 216, 288].map((a) => (
+        <ellipse key={a} cx="0" cy={-r * 0.52} rx={r * 0.36} ry={r * 0.52} fill={fill} stroke={stroke} strokeWidth="0.4" transform={`rotate(${a})`} />
+      ))}
+      <circle r={r * 0.2} fill={stroke} />
+    </g>
+  );
+}
 
-/** Lacage en zigzag (odoshi) le long des rangees laterales */
-const LACING = (() => {
-  let d = "";
-  for (let y = 54; y < 232; y += 12) {
-    d += `M6 ${y} L14 ${y + 6} L22 ${y} M198 ${y} L206 ${y + 6} L214 ${y} `;
-  }
-  return d;
-})();
+const BLOSSOMS = [
+  [12, 252, 4.2], [20, 228, 3.4], [9, 206, 3.8], [17, 184, 3],
+];
+const FALL = [[10, 44], [18, 70], [204, 52], [212, 84], [14, 110], [206, 120]];
+
+const THEME: LuxeTheme = {
+  id: "ya",
+  pal: { top: "#1a0c10", bot: "#030203", glow: RED, glowAt: ["50%", "100%"], metal: SILVER, ink: "#f4eee8", plate: "#16080a" },
+  win: rrect(26, 32, 168, 202, 6),
+  box: { x: 26, y: 32, w: 168, h: 202 },
+  particle: "spark",
+  font: "Shippori Mincho",
+  dayWord: "jour",
+  deco: (m) => (
+    <>
+      {/* Torii : poutre courbe, linteau et cales */}
+      <path d="M40 12 Q110 4 180 12 L176 18 Q110 11 44 18 Z" fill={RED} stroke={m} strokeWidth="0.7" />
+      <rect x="54" y="21" width="112" height="4" fill={RED} stroke={m} strokeWidth="0.5" />
+      <rect x="106" y="17" width="8" height="8" fill="#000" stroke={m} strokeWidth="0.5" />
+      {/* Branches de cerisier sur les montants */}
+      <Mirror>
+        <path d="M4 290 C14 262 6 236 16 210 C22 194 10 182 16 168" fill="none" stroke="#3a2a2a" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M4 290 C14 262 6 236 16 210 C22 194 10 182 16 168" fill="none" stroke={m} strokeWidth="0.6" strokeLinecap="round" opacity="0.8" />
+        {BLOSSOMS.map(([x, y, r], i) => (
+          <g key={i} transform={`translate(${x} ${y})`}>
+            <Sakura r={r} fill="#f6c8d2" stroke="#a8142a" />
+          </g>
+        ))}
+      </Mirror>
+      {/* Filet vermillon interieur */}
+      <rect x="12" y="30" width="196" height="210" rx="3" fill="none" stroke={RED} strokeWidth="0.8" opacity="0.7" />
+    </>
+  ),
+  emblem: () => <Sakura r={10} fill="#f6c8d2" stroke="#a8142a" />,
+  pip: (on) => (on ? <Sakura r={5.4} fill="#f6c8d2" stroke="#a8142a" /> : <g opacity="0.45"><Sakura r={5.4} fill="#2a1a1c" stroke="#5a4a4c" /></g>),
+  live: () => (
+    <>
+      {FALL.map(([x, y], i) => (
+        <g key={i} transform={`translate(${x} ${y})`}>
+          <path className="lx-fx lx-fall" style={{ "--i": i } as CSSProperties} d={PETAL} fill="#f6c8d2" opacity="0.9" />
+        </g>
+      ))}
+    </>
+  ),
+};
+
+const X = makeLuxe(THEME);
 
 export function SamouraiDefs(): ReactElement {
-  return (
-    <>
-      <Mat id="sa-lacquer" s={[[0, "#2a0806"], [0.2, "#6a1610"], [0.32, "#a8301e"], [0.48, "#4a0e0a"], [0.66, "#7e2014"], [0.84, "#2e0806"], [1, "#5a120c"]]} />
-      <Mat id="sa-black" s={[[0, "#060506"], [0.24, "#221c1e"], [0.36, "#3a3032"], [0.52, "#0c0a0b"], [0.72, "#1e1819"], [1, "#0a0809"]]} />
-      <Mat id="sa-gold" s={[[0, "#5a3a08"], [0.18, "#d8a43a"], [0.3, "#fff0b8"], [0.46, "#b07a20"], [0.64, "#f0cd70"], [0.82, "#7a5210"], [1, "#e0b860"]]} />
-      <linearGradient id="sa-silk" x1="0" y1="0" x2="1" y2="0">
-        <Stops s={[[0, "#1a3a8a"], [0.5, "#3a6ad6"], [1, "#14306e"]]} />
-      </linearGradient>
-      <radialGradient id="sa-plate" cx="35%" cy="25%" r="80%">
-        <Stops s={[[0, "#fff"], [0.15, "#ffffff00"], [1, "#00000055"]]} />
-      </radialGradient>
-      <clipPath id="sa-clip">
-        <path d={WIN} />
-      </clipPath>
-      <symbol id="sa-armor" viewBox="0 0 220 307">
-        <path d={`${FULL} ${WIN}`} fillRule="evenodd" fill="url(#sa-black)" />
-        {/* Lamelles laquees, chacune avec son reflet */}
-        {KOZANE.map((k, i) => (
-          <g key={i}>
-            <rect x={k.x} y={k.y} width={k.w - 0.6} height={k.h} rx="1.6" fill="url(#sa-lacquer)" stroke="#1a0402" strokeWidth="0.35" />
-            <rect x={k.x} y={k.y} width={k.w - 0.6} height={k.h} rx="1.6" fill="url(#sa-plate)" />
-          </g>
-        ))}
-        <path d={LACING} fill="none" stroke="url(#sa-silk)" strokeWidth="1.5" strokeLinejoin="round" />
-        {/* Bord superieur en cuir noir laque, cimier dore */}
-        <path d="M0 0 H220 V48 H0 Z" fill="url(#sa-black)" />
-        <path d="M0 47 H220" stroke="url(#sa-gold)" strokeWidth="1.8" />
-        <path d="M110 44 C90 40 70 26 64 4 C76 18 92 26 104 30 Z" fill="url(#sa-gold)" stroke="#3a2204" strokeWidth="0.7" />
-        <path d="M110 44 C130 40 150 26 156 4 C144 18 128 26 116 30 Z" fill="url(#sa-gold)" stroke="#3a2204" strokeWidth="0.7" />
-        <circle cx="110" cy="34" r="9" fill="url(#sa-black)" stroke="url(#sa-gold)" strokeWidth="1.6" />
-        {/* Cadre laque de la fenetre */}
-        <InnerShadow d={WIN} clip="sa-clip" />
-        <path d={WIN} fill="none" stroke="url(#sa-gold)" strokeWidth="2.2" />
-        <path d={rrect(22, 48, 176, 186, 8)} fill="none" stroke="#000" strokeWidth="1.2" />
-        {/* Plaque frontale noire au mon dore */}
-        <path d={rrect(24, 240, 172, 30, 4)} fill="#000" opacity="0.5" transform="translate(0 1.4)" />
-        <path d={rrect(24, 240, 172, 30, 4)} fill="url(#sa-black)" stroke="url(#sa-gold)" strokeWidth="1.4" />
-        <path d="M28 242.4 H192" stroke="#fff" strokeWidth="0.5" opacity="0.25" />
-        <circle cx="38" cy="255" r="8" fill="none" stroke="url(#sa-gold)" strokeWidth="1.2" />
-        {[0, 72, 144, 216, 288].map((a) => (
-          <circle key={a} cx={38 + 4 * Math.cos(((a - 90) * Math.PI) / 180)} cy={255 + 4 * Math.sin(((a - 90) * Math.PI) / 180)} r="2.4" fill="url(#sa-gold)" />
-        ))}
-      </symbol>
-    </>
-  );
+  return <X.Defs />;
 }
 
-export function Samourai({ card, day }: P) {
-  return (
-    <div className="sk sk-samourai" style={{ "--fr-mask": SA_MASK } as CSSProperties}>
-      <Win x={26} y={52} w={168} h={178} r={6} className="sa-win">
-        <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
-      </Win>
-      <Layer className="sa-frame">
-        <use href="#sa-armor" />
-      </Layer>
-      {/* Laçage qui se serre a l'apparition, glands de soie qui se balancent */}
-      <Layer className="sa-live">
-        <path className="sa-lace" pathLength={1} d={LACING} fill="none" stroke="#9fc0ff" strokeWidth="0.7" />
-        {[16, 204].map((x, i) => (
-          <g key={i} className="sa-tassel" style={{ "--i": i } as CSSProperties}>
-            <line x1={x} y1="232" x2={x} y2="246" stroke="url(#sa-silk)" strokeWidth="1.6" />
-            <path d={`M${x - 3} 246 H${x + 3} L${x + 4} 262 H${x - 4} Z`} fill="url(#sa-silk)" stroke="#0a1a4a" strokeWidth="0.4" />
-          </g>
-        ))}
-      </Layer>
-      <i className="sa-glint" />
-      <div className="sa-rank fr-line">{rankTxt(card.rank)}</div>
-      <div className="sa-name fr-line" style={{ fontSize: fit(card.name, 1.3, 14) }}>
-        {card.name}
-      </div>
-      <div className="sa-meta fr-line">
-        {card.anime} · jour {day}
-      </div>
-      <i className="fr-sheen" />
-    </div>
-  );
+export function Samourai({ card, day, seed }: P) {
+  return <X.Card card={card} day={day} seed={seed} />;
 }
-
-const SA_MASK = frameMask(WIN);
