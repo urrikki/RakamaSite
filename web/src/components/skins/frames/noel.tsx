@@ -1,124 +1,124 @@
 import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { Stops, starPts } from "./kit";
-import { archWin, makeLuxe, type LuxeTheme } from "./luxe";
+import { FULL, Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
 import "./noel.css";
 
 // ─────────────────────────────────────────────────────────────
-// Fete « Noel », refaite apres les avis du 2026-12-07 (2/5 et 2/5).
-// Cadre luxe : nuit vert sapin, or et velours rouge, fenetre en plein
-// cintre couronnee de houx, guirlande lumineuse qui clignote le long
-// de l'arche, noeud de ruban au sommet, boules de Noel pour le jour.
+// Fete de Noel, version 3 du 2026-12-07.
+// Mise en page a part : une grosse boule de Noel en verre suspendue a un
+// ruban, l'image vue a travers le verre (fenetre ronde), qui se balance
+// doucement. Fond de velours rouge et neige doree. Le nom est ecrit a la
+// main sur une etiquette de cadeau cartonnee, nouee sous la boule.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
 
-const WIN = archWin(26, 194, 112, 234);
-/** Points de la couronne de houx, le long de l'arc exterieur (rayon 96) */
-const HOLLY = Array.from({ length: 13 }, (_, i) => {
-  const a = Math.PI + (i / 12) * Math.PI;
-  return { x: 110 + 97 * Math.cos(a), y: 112 + 97 * Math.sin(a), a: (a * 180) / Math.PI };
-});
-/** Ampoules de la guirlande, entre les feuilles */
-const LIGHTS = HOLLY.slice(0, -1).map((_, i) => {
-  const a = Math.PI + ((i + 0.5) / 12) * Math.PI;
-  return { x: 110 + 91 * Math.cos(a), y: 112 + 91 * Math.sin(a), c: ["#ff4a4a", "#ffd34a", "#4ad6ff", "#7aff8a"][i % 4], a: (a * 180) / Math.PI };
-});
-const LEAF = "M0 0 C2 -2 2 -4 1.4 -5.4 L3.4 -6.4 C3.6 -8.6 2.6 -10.4 0 -12 C-2.6 -10.4 -3.6 -8.6 -3.4 -6.4 L-1.4 -5.4 C-2 -4 -2 -2 0 0 Z";
+const CX = 110;
+const CY = 128;
+const R = 88;
+const BALL = `M${CX - R} ${CY} A${R} ${R} 0 1 0 ${CX + R} ${CY} A${R} ${R} 0 1 0 ${CX - R} ${CY} Z`;
+const TAG = "M40 236 H180 L194 250 V298 H26 V250 Z";
 
-function Holly({ x, y, a, m }: { x: number; y: number; a: number; m: string }) {
-  return (
-    <g transform={`translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(a + 90).toFixed(1)})`}>
-      <path d={LEAF} transform="rotate(-62)" fill="url(#xn-leaf)" stroke={m} strokeWidth="0.35" />
-      <path d={LEAF} transform="rotate(62)" fill="url(#xn-leaf)" stroke={m} strokeWidth="0.35" />
-      <circle cx="-1.4" cy="-0.6" r="1.6" fill="url(#xn-berry)" />
-      <circle cx="1.5" cy="-0.2" r="1.5" fill="url(#xn-berry)" />
-      <circle cx="0" cy="1.6" r="1.4" fill="url(#xn-berry)" />
-    </g>
-  );
-}
-
-function Bauble({ on, m }: { on: boolean; m: string }) {
-  return (
-    <g>
-      <rect x="-1.6" y="-7.2" width="3.2" height="2.2" rx="0.4" fill={m} />
-      <circle r="5.2" cy="0.4" fill={on ? "url(#xn-berry)" : "#000"} opacity={on ? 1 : 0.5} stroke={m} strokeWidth="0.6" />
-      {on && <ellipse cx="-1.8" cy="-1.4" rx="1.5" ry="1" fill="#fff" opacity="0.7" />}
-      {on && <path d="M-5 1 Q0 3 5 1" fill="none" stroke={m} strokeWidth="0.5" />}
-    </g>
-  );
-}
-
-const THEME: LuxeTheme = {
-  id: "xn",
-  pal: {
-    top: "#0c3a26",
-    bot: "#010a05",
-    glow: "#ff3a2a",
-    glowAt: ["50%", "100%"],
-    metal: [[0, "#6b4a10"], [0.2, "#d9a93a"], [0.34, "#fff3b8"], [0.5, "#b8862a"], [0.7, "#f2d27a"], [0.86, "#7a5414"], [1, "#e0b860"]],
-    ink: "#fff1d0",
-    plate: "#3a070c",
-  },
-  win: WIN,
-  box: { x: 26, y: 30, w: 168, h: 204 },
-  particle: "flake",
-  font: "Playfair Display",
-  dayWord: "jour",
-  defs: () => (
-    <>
-      <linearGradient id="xn-leaf" x1="0" y1="0" x2="1" y2="1">
-        <Stops s={[[0, "#5ac46a"], [0.5, "#1c6a30"], [1, "#06260e"]]} />
-      </linearGradient>
-      <radialGradient id="xn-berry" cx="35%" cy="32%" r="70%">
-        <Stops s={[[0, "#ff9a8a"], [0.45, "#d8141e"], [1, "#4a0206"]]} />
-      </radialGradient>
-    </>
-  ),
-  deco: (m) => (
-    <>
-      {/* Brins de sapin au trait sur les montants */}
-      {[1, -1].map((s) => (
-        <g key={s} transform={s < 0 ? "translate(220 0) scale(-1 1)" : undefined} stroke={m} strokeWidth="0.55" fill="none" opacity="0.8">
-          <path d="M14 140 V232" />
-          {Array.from({ length: 9 }, (_, i) => (
-            <path key={i} d={`M14 ${146 + i * 10} l-5 -5 M14 ${146 + i * 10} l5 -5`} />
-          ))}
-        </g>
-      ))}
-      {/* Fil de la guirlande */}
-      <path d="M19 112 A91 91 0 0 1 201 112" fill="none" stroke="#1a2a10" strokeWidth="0.8" />
-      {HOLLY.filter((_, i) => i !== 6).map((h, i) => (
-        <Holly key={i} {...h} m={m} />
-      ))}
-      {/* Noeud de ruban au sommet */}
-      <g transform="translate(110 13)">
-        <path d="M0 0 C-6 -8 -16 -6 -14 0 C-16 6 -6 8 0 0 Z M0 0 C6 -8 16 -6 14 0 C16 6 6 8 0 0 Z" fill="url(#xn-berry)" stroke={m} strokeWidth="0.6" />
-        <path d="M-2 2 L-7 12 L-4 11 L-2 14 Z M2 2 L7 12 L4 11 L2 14 Z" fill="#a00c18" stroke={m} strokeWidth="0.5" />
-        <circle r="2.6" fill={m} />
-      </g>
-    </>
-  ),
-  emblem: (m) => <polygon points={starPts(0, 0, 8, 10, 4.2)} fill={m} />,
-  pip: (on, m) => <Bauble on={on} m={m} />,
-  live: () => (
-    <>
-      {LIGHTS.map((l, i) => (
-        <g key={i} transform={`translate(${l.x.toFixed(2)} ${l.y.toFixed(2)}) rotate(${(l.a + 90).toFixed(1)})`}>
-          <rect x="-0.8" y="-1.8" width="1.6" height="1.4" fill="#3a3a2a" />
-          <ellipse className="lx-fx xn-light" style={{ "--i": i, "--c": l.c } as CSSProperties} cx="0" cy="1.2" rx="1.6" ry="2.4" fill={l.c} />
-        </g>
-      ))}
-    </>
-  ),
-};
-
-const X = makeLuxe(THEME);
+/** Flocons dores hors de la boule et de l'etiquette */
+const SNOW = (() => {
+  const r = rng(1225);
+  const out: { x: number; y: number; s: number }[] = [];
+  while (out.length < 26) {
+    const x = r() * 220;
+    const y = r() * 240;
+    if (Math.hypot(x - CX, y - CY) < R + 8) continue;
+    if (Math.abs(x - CX) < 12 && y < 44) continue;
+    out.push({ x, y, s: 0.5 + r() * 1.2 });
+  }
+  return out;
+})();
 
 export function NoelDefs(): ReactElement {
-  return <X.Defs />;
+  return (
+    <>
+      <radialGradient id="zn-velvet" cx="50%" cy="40%" r="75%">
+        <Stops s={[[0, "#a3121f"], [0.6, "#6a0710"], [1, "#2a0206"]]} />
+      </radialGradient>
+      <linearGradient id="zn-gold" x1="0" y1="0" x2="1" y2="1">
+        <Stops s={[[0, "#fff1b8"], [0.3, "#e6b54a"], [0.6, "#8a5a12"], [0.85, "#f4d27a"], [1, "#a8741c"]]} />
+      </linearGradient>
+      <linearGradient id="zn-card" x1="0" y1="0" x2="0" y2="1">
+        <Stops s={[[0, "#fbf3e2"], [1, "#eadbbb"]]} />
+      </linearGradient>
+      <radialGradient id="zn-glass" cx="50%" cy="50%" r="50%">
+        <Stops s={[[0, "rgba(255,255,255,0)"], [0.8, "rgba(255,255,255,0)"], [0.97, "rgba(120,0,10,0.45)"], [1, "rgba(60,0,4,0.7)"]]} />
+      </radialGradient>
+      <symbol id="zn-back" viewBox="0 0 220 307">
+        <path d={`${FULL} ${BALL}`} fillRule="evenodd" fill="url(#zn-velvet)" />
+        {/* Ombre de la boule sur le velours */}
+        <ellipse cx="116" cy="222" rx="70" ry="8" fill="#000" opacity="0.35" />
+      </symbol>
+      <symbol id="zn-ball" viewBox="0 0 220 307">
+        {/* Ruban qui descend du haut de la carte */}
+        <path d="M106 0 H114 V34 H106 Z" fill="#c8102e" />
+        <path d="M107.5 0 V34 M112.5 0 V34" stroke="url(#zn-gold)" strokeWidth="0.7" />
+        {/* Verre : ombre sur le pourtour, reflets sur le bord seulement */}
+        <path d={BALL} fill="url(#zn-glass)" />
+        <path d={BALL} fill="none" stroke="url(#zn-gold)" strokeWidth="2.2" />
+        <path d="M34 98 A82 82 0 0 1 80 50" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity="0.7" />
+        <path d="M30 118 A82 82 0 0 1 32 108" fill="none" stroke="#fff" strokeWidth="3" strokeLinecap="round" opacity="0.5" />
+        <path d="M186 168 A82 82 0 0 1 160 200" fill="none" stroke="#fff" strokeWidth="1.4" strokeLinecap="round" opacity="0.35" />
+        {/* Attache doree */}
+        <path d="M92 44 H128 L126 34 H94 Z" fill="url(#zn-gold)" stroke="#5a3608" strokeWidth="0.6" />
+        <path d="M96 34 V44 M101 34 V44 M106 34 V44 M111 34 V44 M116 34 V44 M121 34 V44" stroke="#5a3608" strokeWidth="0.4" opacity="0.7" />
+        <path d="M104 34 C104 26 116 26 116 34" fill="none" stroke="url(#zn-gold)" strokeWidth="2" />
+        {/* Brin de houx sur l'attache */}
+        <path d="M90 40 C80 30 70 34 62 30 C66 36 64 42 70 44 C74 40 82 44 90 40 Z" fill="#1f6b33" stroke="#0c3a1a" strokeWidth="0.5" />
+        <path d="M130 40 C140 30 150 34 158 30 C154 36 156 42 150 44 C146 40 138 44 130 40 Z" fill="#1f6b33" stroke="#0c3a1a" strokeWidth="0.5" />
+        <circle cx="88" cy="44" r="3" fill="#e01b2c" />
+        <circle cx="93" cy="47" r="2.6" fill="#c8102e" />
+        <circle cx="132" cy="44" r="3" fill="#e01b2c" />
+        {/* Ficelle de l'etiquette */}
+        <path d="M110 216 C104 224 116 232 110 244" fill="none" stroke="#e6c27a" strokeWidth="1" />
+      </symbol>
+      <symbol id="zn-tag" viewBox="0 0 220 307">
+        <path d={TAG} fill="#000" opacity="0.35" transform="translate(2 3)" />
+        <path d={TAG} fill="url(#zn-card)" stroke="#b8925a" strokeWidth="0.6" />
+        <path d="M44 240 H178 L190 252 V294 H30 V252 Z" fill="none" stroke="#c8102e" strokeWidth="0.6" strokeDasharray="3 2" />
+        <circle cx="110" cy="246" r="3" fill="#2a0206" stroke="url(#zn-gold)" strokeWidth="1.2" />
+      </symbol>
+    </>
+  );
 }
 
-export function Noel({ card, day, seed }: P) {
-  return <X.Card card={card} day={day} seed={seed} />;
+export function Noel({ card, day }: P) {
+  const d = Math.max(1, Math.min(7, day || 1));
+  return (
+    <div className="sk sk-zn">
+      <Layer>
+        <use href="#zn-back" />
+      </Layer>
+      <Layer className="zn-snow">
+        {SNOW.map((s, i) => (
+          <circle key={i} className="zn-flake" style={{ "--i": i } as CSSProperties} cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r={s.s.toFixed(2)} fill="#f4d27a" />
+        ))}
+      </Layer>
+      <div className="zn-swing">
+        <Win x={CX - R} y={CY - R} w={R * 2} h={R * 2} r={R} className="zn-win">
+          <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
+        </Win>
+        <Layer>
+          <use href="#zn-ball" />
+        </Layer>
+      </div>
+      <div className="zn-tagbox">
+        <Layer>
+          <use href="#zn-tag" />
+        </Layer>
+        <div className="zn-name fr-line" style={{ fontSize: fit(card.name, 1.5, 15, 0.95) }}>
+          {card.name}
+        </div>
+        <div className="zn-anime fr-line">{card.anime || "—"}</div>
+        <div className="zn-foot">
+          <span>{rankTxt(card.rank)}</span>
+          <span>jour {d} / 7</span>
+        </div>
+      </div>
+    </div>
+  );
 }

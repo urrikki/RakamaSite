@@ -1,16 +1,85 @@
-/* ═══════════════ Noel (fete) : voir noel.tsx ═══════════════ */
-/* Guirlande : chaque ampoule clignote en decale, avec un halo */
-.sk-xn .xn-light {
-  filter: drop-shadow(0 0 1.4px var(--c));
-  animation: xn-blink 2.4s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -0.6s);
+/* ═══════════════ Noel (fete) : voir noel.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-zn {
+  background: #6a0710;
+  color: #6a0710;
 }
-@keyframes xn-blink {
+/* La boule se balance autour du haut du ruban */
+.sk-zn .zn-swing {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+  animation: zn-swing 5s ease-in-out infinite;
+}
+@keyframes zn-swing {
   0%,
   100% {
-    opacity: 1;
+    transform: rotate(-1.6deg);
   }
   50% {
+    transform: rotate(1.6deg);
+  }
+}
+.sk-zn .zn-flake {
+  animation: zn-flake 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.37s);
+}
+@keyframes zn-flake {
+  50% {
     opacity: 0.25;
+  }
+}
+.tcg[data-lite] .sk-zn :is(.zn-swing, .zn-flake) {
+  animation: none;
+}
+
+/* ── Etiquette de cadeau, un peu de travers */
+.sk-zn .zn-tagbox {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 80%;
+  rotate: -3deg;
+}
+.sk-zn .zn-name {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 86%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #a30d1d;
+}
+.sk-zn .zn-anime {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 91.6%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.62em;
+  color: #4a2a10;
+}
+.sk-zn .zn-foot {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 95.4%;
+  translate: 0 -50%;
+  display: flex;
+  justify-content: space-between;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.56em;
+  color: #8a1420;
+}
+@container (max-width: 279px) {
+  .sk-zn .zn-anime {
+    font-size: 0.8em;
+  }
+  .sk-zn .zn-foot {
+    font-size: 0.72em;
   }
 }
