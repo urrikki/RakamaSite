@@ -43,7 +43,7 @@ interface Picked {
   rank: number;
 }
 
-async function pickCharacter(bands: typeof PAGE_BANDS_NORMAL): Promise<Picked> {
+export async function pickCharacter(bands: typeof PAGE_BANDS_NORMAL): Promise<Picked> {
   for (let attempt = 0; attempt < 3; attempt++) {
     const r = Math.random();
     const band = bands.find((b) => r < b.upTo) ?? bands[bands.length - 1];
@@ -76,7 +76,7 @@ function weightedIndex(weights: number[]): number {
   return weights.length - 1;
 }
 
-function makeCard(userId: string, p: Picked, extra: Partial<CardRow>): CardRow {
+export function makeCard(userId: string, p: Picked, extra: Partial<CardRow>): CardRow {
   return {
     uid: newUid(p.char.id),
     user_id: userId,
@@ -215,7 +215,7 @@ export interface OpenResult {
   pityAfter: number;
 }
 
-const openingLocks = new Set<string>();
+export const openingLocks = new Set<string>();
 
 // A partir de 10 packs d'un coup, le fil ne garde que les UR/MYTH une par une,
 // plus un resume de l'ouverture (sinon 200 packs noieraient le fil).
@@ -229,12 +229,14 @@ export async function openPacks(userId: string, count: number): Promise<OpenResu
   if (openingLocks.has(userId)) throw new GameError("Une ouverture est déjà en cours.", 409);
   openingLocks.add(userId);
   try {
-    // 1. On debite tout de suite (rembourse si AniList plante)
-    const cost = count * PACK_COST;
+    // 1. On debite tout de suite (rembourse si AniList plante). Les packs offerts passent avant les points.
+    let free = 0;
     tx(() => {
       const u = settle(getUser(userId)!);
+      free = Math.min(u.free_packs ?? 0, count);
+      const cost = (count - free) * PACK_COST;
       if (u.points < cost) throw new GameError(`Pas assez de points (${u.points}/${cost}).`, 402);
-      db.prepare("UPDATE users SET points = points - ? WHERE id = ?").run(cost, userId);
+      db.prepare("UPDATE users SET points = points - ?, free_packs = free_packs - ? WHERE id = ?").run(cost, free, userId);
     });
 
     const result: OpenResult = { packs: [], fusions: [], recycled: [], pityAfter: 0 };
@@ -261,9 +263,10 @@ export async function openPacks(userId: string, count: number): Promise<OpenResu
         await resolveRecycleAndFusion(userId, result, toFeed);
       }
     } catch (e) {
-      // Rembourse les packs non ouverts
-      const refund = (count - opened) * PACK_COST;
-      if (refund > 0) db.prepare("UPDATE users SET points = points + ? WHERE id = ?").run(refund, userId);
+      // Rembourse les packs non ouverts : d'abord les payants (ouverts en dernier), puis les offerts
+      const unopened = count - opened;
+      const paidBack = Math.min(unopened, count - free);
+      db.prepare("UPDATE users SET points = points + ?, free_packs = free_packs + ? WHERE id = ?").run(paidBack * PACK_COST, unopened - paidBack, userId);
       if (opened === 0) throw e;
     }
     result.pityAfter = pity;

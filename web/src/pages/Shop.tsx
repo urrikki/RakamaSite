@@ -12,6 +12,8 @@ import { Motif } from "../components/motifs";
 import { RARITY_META } from "../types";
 import { useFeed, feedText, timeAgo } from "./Feed";
 import { Card } from "../components/Card";
+import { GiftBanner } from "../components/Gifts";
+import { sfx } from "../sound";
 import "./shop.css";
 import "./feed.css";
 
@@ -32,11 +34,19 @@ export default function Shop() {
   const { rules, quizToday } = useStore();
   const me = useLiveMe();
   const { data: ev } = useEvents();
-  const [opening, setOpening] = useState<OpeningMode | null>(null);
+  const [opening, setOpeningRaw] = useState<OpeningMode | null>(null);
+  /** Lancer une ouverture fait claquer le levier de la machine */
+  const setOpening = (m: OpeningMode | null) => {
+    if (m) sfx.lever();
+    setOpeningRaw(m);
+  };
   const feed = useFeed(8);
   if (!me || !rules) return null;
 
-  const canOpen = Math.floor(me.points / rules.packCost);
+  // Les packs offerts (anniversaire, Noel) passent avant les points
+  const free = me.freePacks ?? 0;
+  const canOpen = free + Math.floor(me.points / rules.packCost);
+  const costOf = (n: number) => Math.max(0, n - free) * rules.packCost;
   const toNextPack = rules.packCost - (me.points % rules.packCost);
   const msToNextPack = (toNextPack - 1) * rules.msPerPoint + me.nextPointInMs;
   const progress = 1 - toNextPack / rules.packCost;
@@ -49,6 +59,7 @@ export default function Shop() {
   return (
     <div className="page shop">
       <Recap eventPacks={ev?.events.reduce((n, e) => n + e.available, 0) ?? 0} />
+      <GiftBanner />
       <section className="shop-hero">
         <div className="shop-pack-stage">
           <div className="shop-pack-halo" />
@@ -64,6 +75,7 @@ export default function Shop() {
               <AnimatedNumber value={me.points} />
               <span className="shop-points-packs">
                 soit {canOpen} pack{canOpen > 1 ? "s" : ""}
+                {free > 0 && <em className="shop-free"> dont {free} offert{free > 1 ? "s" : ""}</em>}
               </span>
             </div>
             <div className="shop-bar">
@@ -83,12 +95,12 @@ export default function Shop() {
               {choices.map((n) => (
                 <button key={n} className="shop-qty" disabled={n > canOpen} onClick={() => setOpening({ kind: "normal", count: n })}>
                   <span className="shop-qty-n">×{n}</span>
-                  <span className="shop-qty-cost">{n * rules.packCost} pts</span>
+                  <span className="shop-qty-cost">{costOf(n) ? `${costOf(n)} pts` : "offert"}</span>
                 </button>
               ))}
               <button className="shop-qty max" disabled={maxN < 1} onClick={() => setOpening({ kind: "normal", count: maxN })}>
                 <span className="shop-qty-n">Max ×{maxN}</span>
-                <span className="shop-qty-cost">{maxN * rules.packCost} pts</span>
+                <span className="shop-qty-cost">{costOf(maxN) ? `${costOf(maxN)} pts` : "offert"}</span>
               </button>
             </div>
           </div>

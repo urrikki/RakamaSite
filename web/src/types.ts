@@ -30,6 +30,19 @@ export interface Me {
   packsOpened: number;
   cardsPulled: number;
   showcase: string[];
+  /** Packs offerts (anniversaire, Noel), ouverts avant de payer en points */
+  freePacks?: number;
+  /** Cadeaux a recuperer maintenant */
+  gifts?: Gift[];
+}
+
+export interface Gift {
+  key: string;
+  kind: "birthday" | "noel";
+  title: string;
+  packs: number;
+  myth: boolean;
+  start: string;
 }
 
 export interface Rules {

@@ -3,11 +3,11 @@
   --pry: 0deg;
   --pmx: 50%;
   --pmy: 30%;
-  width: var(--pw);
+  width: calc(var(--pw) * var(--card-scale, 1));
   aspect-ratio: 0.62;
   perspective: 1000px;
   position: relative;
-  font-size: calc(var(--pw) / 20);
+  font-size: calc(var(--pw) * var(--card-scale, 1) / 20);
 }
 .pack-inner {
   position: absolute;

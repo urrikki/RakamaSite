@@ -4,6 +4,7 @@ import { HashRouter } from "react-router-dom";
 import { StoreProvider } from "./store";
 import App from "./App";
 import "./global.css";
+import "./mobile.css";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

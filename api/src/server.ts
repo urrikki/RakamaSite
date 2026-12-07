@@ -25,6 +25,7 @@ import {
   type Rarity,
 } from "./config.ts";
 import { ensureUsers } from "./seed.ts";
+import { claimGift, pendingGifts } from "./gifts.ts";
 import { importDiscord, type DiscordData } from "./importer.ts";
 import { getCharPage } from "./anilist.ts";
 
@@ -144,6 +145,8 @@ function userOut(u: UserRow) {
     packsOpened: u.packs_opened,
     cardsPulled: u.cards_pulled,
     showcase: JSON.parse(u.showcase) as string[],
+    freePacks: u.free_packs ?? 0,
+    gifts: pendingGifts(u.id),
   };
 }
 
@@ -399,6 +402,48 @@ app.post("/api/game/packs/open", async (c) => {
     recycled: res.recycled,
     user: userOut(getUser(id)!),
   });
+});
+
+// ── Avis sur le design des cartes : chaque joueur note (1 a 5) et commente, les deux voient tout
+const RATABLE = new Set([...EVENTS.map((e) => e.id), ...CARD_SKINS.map((s) => `skin-${s}`)]);
+
+app.get("/api/game/ratings", (c) => {
+  const names = new Map(listUsers().map((u) => [u.id, u.display_name]));
+  const rows = db.prepare("SELECT user_id, item_id, stars, comment, updated_at FROM ratings ORDER BY updated_at DESC").all() as {
+    user_id: string;
+    item_id: string;
+    stars: number;
+    comment: string;
+    updated_at: number;
+  }[];
+  return c.json(
+    rows.map((r) => ({ userId: r.user_id, userName: names.get(r.user_id) ?? r.user_id, itemId: r.item_id, stars: r.stars, comment: r.comment, at: r.updated_at })),
+  );
+});
+
+app.post("/api/game/ratings/:item", async (c) => {
+  const id = c.get("userId");
+  const item = c.req.param("item");
+  if (!RATABLE.has(item)) throw new GameError("Carte inconnue.", 404);
+  const body = await readJson(c);
+  const stars = Number(body.stars);
+  const comment = typeof body.comment === "string" ? body.comment.trim() : "";
+  if (!Number.isInteger(stars) || stars < 1 || stars > 5) throw new GameError("Note entre 1 et 5.");
+  if (comment.length > 600) throw new GameError("Commentaire trop long (600 caractères max).");
+  db.prepare(
+    `INSERT INTO ratings (user_id, item_id, stars, comment, updated_at) VALUES (?, ?, ?, ?, ?)
+     ON CONFLICT(user_id, item_id) DO UPDATE SET stars = excluded.stars, comment = excluded.comment, updated_at = excluded.updated_at`,
+  ).run(id, item, stars, comment, Date.now());
+  return c.json({ ok: true });
+});
+
+// ── Cadeaux (anniversaire, Noel)
+app.post("/api/game/gifts/:key/claim", async (c) => {
+  const id = c.get("userId");
+  const key = c.req.param("key");
+  if (key.length > 40) throw new GameError("Cadeau inconnu.", 404);
+  const res = await claimGift(id, key);
+  return c.json({ gift: res.gift, card: res.card ? cardOut(res.card) : null, user: userOut(getUser(id)!) });
 });
 
 // ── Cartes

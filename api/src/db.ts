@@ -98,6 +98,12 @@ addColumn("users", "last_seen", "INTEGER");
 addColumn("cards", "ev_day", "INTEGER");
 // UR / MYTH : style de cadre choisi par le joueur (null = gothique)
 addColumn("cards", "skin", "TEXT");
+// Packs offerts (anniversaire, Noel) : ouverts avant de payer en points
+addColumn("users", "free_packs", "INTEGER NOT NULL DEFAULT 0");
+// Avis des joueurs sur le design des cartes (evenements et styles UR / MYTH), pour les refaire
+db.exec("CREATE TABLE IF NOT EXISTS ratings (user_id TEXT NOT NULL REFERENCES users(id), item_id TEXT NOT NULL, stars INTEGER NOT NULL, comment TEXT NOT NULL DEFAULT '', updated_at INTEGER NOT NULL, PRIMARY KEY (user_id, item_id))");
+// Cadeaux deja recuperes (une ligne par joueur et par cadeau, ex. « birthday-2027 »)
+db.exec("CREATE TABLE IF NOT EXISTS gifts (user_id TEXT NOT NULL REFERENCES users(id), gift_key TEXT NOT NULL, claimed_at INTEGER NOT NULL, PRIMARY KEY (user_id, gift_key))");
 db.exec("CREATE INDEX IF NOT EXISTS cards_user_kind ON cards(user_id, kind, rarity)");
 db.exec("CREATE INDEX IF NOT EXISTS quiz_progress_day ON quiz_progress(day)");
 
@@ -130,6 +136,7 @@ export interface UserRow {
   created_at: number;
   token_version: number;
   last_seen: number | null;
+  free_packs: number;
 }
 
 export interface CardRow {

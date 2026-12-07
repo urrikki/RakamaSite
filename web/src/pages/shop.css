@@ -429,3 +429,9 @@
   border-radius: 50%;
   background: var(--accent);
 }
+
+/* Packs offerts (anniversaire, Noel) */
+.shop-free {
+  font-style: normal;
+  color: #ff6b85;
+}

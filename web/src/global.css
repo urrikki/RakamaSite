@@ -308,6 +308,8 @@ h3 {
 .btn.gold {
   --c1: var(--accent);
   --c2: var(--accent);
+  /* sinon la classe utilitaire .gold (texte dore) rend le libelle invisible */
+  color: var(--accent-ink);
 }
 .btn.ghost {
   color: var(--text);

@@ -16,6 +16,7 @@ const ORIGIN: Record<string, string> = {
   fusion: "Fusion",
   event: "Pack événement",
   discord: "Discord",
+  birthday: "Cadeau d’anniversaire",
 };
 
 export default function CardModal({

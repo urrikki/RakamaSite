@@ -10,6 +10,7 @@ import { RARITY_SKINS } from "./rarity/skins";
 import "./card.css";
 import "./gothic/gothic.css";
 import "./classic.css";
+import "./gifts.css";
 
 interface Props {
   card: CardT;
@@ -103,6 +104,7 @@ function CardImpl({ card, width = 240, interactive = true, flipped = false, lite
           ) : (
             <NormalFace card={card} />
           )}
+          {card.origin === "birthday" && <BirthdaySeal year={card.obtainedAt ? new Date(card.obtainedAt).getFullYear() : null} />}
           <div className="tcg-glare" />
         </div>
         <div className="tcg-face tcg-back">
@@ -118,6 +120,30 @@ export const Card = memo(CardImpl);
 // ─────────────────────────────────────────────
 // Faces
 // ─────────────────────────────────────────────
+
+/** Sceau de cire des Mythiques offertes pour un anniversaire (pas tirees au hasard) */
+function BirthdaySeal({ year }: { year: number | null }) {
+  const pts = Array.from({ length: 32 }, (_, i) => {
+    const a = (i / 32) * Math.PI * 2;
+    const r = i % 2 ? 19.5 : 21.5;
+    return `${(22 + r * Math.cos(a)).toFixed(2)},${(22 + r * Math.sin(a)).toFixed(2)}`;
+  }).join(" ");
+  return (
+    <div className="bday-seal" title={`Offerte pour l'anniversaire${year ? " " + year : ""}, pas tirée au hasard`}>
+      <svg viewBox="0 0 44 44" aria-hidden>
+        <polygon points={pts} fill="#9e0c24" />
+        <circle cx="22" cy="22" r="17" fill="#d21c3a" stroke="#ffd36b" strokeWidth="1.4" />
+        <circle cx="22" cy="22" r="14" fill="none" stroke="#ffd36b" strokeWidth="0.5" strokeDasharray="1.2 1.4" />
+        {/* Gateau et bougie */}
+        <rect x="14.5" y="15" width="15" height="7.5" rx="1.2" fill="#ffd36b" />
+        <path d="M14.5 17 Q16.4 19 18.2 17 T22 17 T25.8 17 T29.5 17 V15.6 Q29.5 15 28.9 15 H15.1 Q14.5 15 14.5 15.6 Z" fill="#fff3cf" />
+        <rect x="21.3" y="9.5" width="1.4" height="5.5" fill="#fff3cf" />
+        <ellipse cx="22" cy="8.2" rx="1.2" ry="1.9" fill="#ffb02e" />
+      </svg>
+      <b>{year ?? "ANNIV."}</b>
+    </div>
+  );
+}
 
 function RankMedal({ card }: { card: CardT }) {
   const migration = card.rankSource === "migration";
