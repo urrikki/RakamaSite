@@ -1,0 +1,100 @@
+/* ═══════════════ Chine (semaine « encre ») : voir chine.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-jm {
+  background: #8a0a10;
+  color: #f4d070;
+}
+/* Fenetre a pans coupes (12 sur 152 x 192) */
+.sk-jm .jm-win {
+  clip-path: polygon(7.9% 0, 92.1% 0, 100% 6.25%, 100% 93.75%, 92.1% 100%, 7.9% 100%, 0 93.75%, 0 6.25%);
+}
+/* Reflet qui court sur les ecailles */
+.sk-jm .jm-shine {
+  animation: jm-shine 4s linear infinite;
+}
+@keyframes jm-shine {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+.sk-jm .jm-whisker {
+  transform-origin: 22px 0;
+  animation: jm-whisker 2.4s ease-in-out infinite;
+}
+@keyframes jm-whisker {
+  50% {
+    transform: rotate(12deg);
+  }
+}
+.sk-jm .jm-flames {
+  transform-origin: 204px 46px;
+  animation: jm-flames 3s linear infinite;
+}
+@keyframes jm-flames {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sk-jm .jm-lantern {
+  animation: jm-sway 3s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.4s);
+}
+@keyframes jm-sway {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+.sk-jm .jm-lantern .on {
+  filter: drop-shadow(0 0 2.5px #ffa040);
+}
+.tcg[data-lite] .sk-jm :is(.jm-shine, .jm-whisker, .jm-flames, .jm-lantern) {
+  animation: none;
+}
+.sk-jm .jm-name {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 80.2%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  line-height: 1.2;
+  color: #f4d070;
+}
+.sk-jm .jm-anime {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 85.4%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.45em;
+  color: #e8b0a0;
+}
+.sk-jm .jm-rank {
+  position: absolute;
+  left: 50%;
+  top: 76.2%;
+  translate: -50% -50%;
+  padding: 0 0.6em;
+  background: #140808;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.5em;
+  color: #f4d070;
+  white-space: nowrap;
+}
+@container (max-width: 279px) {
+  .sk-jm .jm-anime,
+  .sk-jm .jm-rank {
+    font-size: 0.6em;
+  }
+}

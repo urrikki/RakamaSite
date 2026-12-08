@@ -1,0 +1,148 @@
+/* ═══════════════ Ruche (semaine « tableau ») : voir ruche.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-jk {
+  background: #c88a1a;
+  color: #5a3404;
+}
+/* Alveole hexagonale pointe en haut */
+.sk-jk .jk-hex {
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+/* Gouttes de miel : s'allongent, tombent, recommencent */
+.sk-jk .jk-drip {
+  animation: jk-drip 4s ease-in infinite;
+  animation-delay: var(--dl);
+}
+@keyframes jk-drip {
+  0% {
+    transform: scaleY(0.3);
+    opacity: 1;
+  }
+  60% {
+    transform: scaleY(1.6);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(40px) scaleY(1);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleY(0.3);
+    opacity: 0;
+  }
+}
+.sk-jk .jk-cell.on {
+  filter: drop-shadow(0 0 1.5px #ffe080);
+}
+/* Abeilles : chacune sa boucle */
+.sk-jk .jk-bee.b0 {
+  animation: jk-b0 7s ease-in-out infinite;
+}
+.sk-jk .jk-bee.b1 {
+  animation: jk-b1 9s ease-in-out infinite;
+}
+.sk-jk .jk-bee.b2 {
+  animation: jk-b2 8s ease-in-out infinite;
+}
+@keyframes jk-b0 {
+  0%,
+  100% {
+    transform: translate(14px, 60px);
+  }
+  25% {
+    transform: translate(36px, 30px) rotate(-20deg);
+  }
+  50% {
+    transform: translate(20px, 120px) rotate(30deg);
+  }
+  75% {
+    transform: translate(8px, 90px);
+  }
+}
+@keyframes jk-b1 {
+  0%,
+  100% {
+    transform: translate(204px, 200px) scaleX(-1);
+  }
+  30% {
+    transform: translate(186px, 150px) scaleX(-1) rotate(15deg);
+  }
+  60% {
+    transform: translate(208px, 100px) scaleX(-1);
+  }
+  80% {
+    transform: translate(196px, 230px) scaleX(-1) rotate(-15deg);
+  }
+}
+@keyframes jk-b2 {
+  0%,
+  100% {
+    transform: translate(170px, 284px);
+  }
+  40% {
+    transform: translate(200px, 270px) rotate(-25deg);
+  }
+  70% {
+    transform: translate(186px, 296px) rotate(10deg);
+  }
+}
+.sk-jk .jk-wings {
+  animation: jk-wings 0.12s linear infinite alternate;
+}
+@keyframes jk-wings {
+  to {
+    transform: scaleY(0.4);
+  }
+}
+.tcg[data-lite] .sk-jk :is(.jk-drip, .jk-bee, .jk-wings) {
+  animation: none;
+}
+.tcg[data-lite] .sk-jk .jk-bee.b0 {
+  transform: translate(20px, 80px);
+}
+.tcg[data-lite] .sk-jk .jk-bee.b1 {
+  transform: translate(200px, 180px) scaleX(-1);
+}
+.tcg[data-lite] .sk-jk .jk-bee.b2 {
+  transform: translate(190px, 286px);
+}
+.sk-jk .jk-name {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 80.8%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #5a3404;
+}
+.sk-jk .jk-anime {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 85.4%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 500;
+  font-size: 0.5em;
+  color: #8a5408;
+}
+.sk-jk .jk-rank {
+  position: absolute;
+  left: 4%;
+  top: 94%;
+  translate: 0 -50%;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 0.55em;
+  color: #5a3404;
+}
+@container (max-width: 279px) {
+  .sk-jk .jk-anime,
+  .sk-jk .jk-rank {
+    font-size: 0.66em;
+  }
+}

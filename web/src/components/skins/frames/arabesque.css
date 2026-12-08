@@ -1,0 +1,73 @@
+/* ═══════════════ Arabesque (semaine « metro ») : voir arabesque.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-jl {
+  background: #f4ecd8;
+  color: #6a1a0a;
+}
+.sk-jl .jl-lantern {
+  animation: jl-swing 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1.5s);
+}
+@keyframes jl-swing {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+.sk-jl .jl-glow {
+  animation: jl-glow 1.8s ease-in-out infinite alternate;
+}
+@keyframes jl-glow {
+  to {
+    opacity: 0.55;
+  }
+}
+.sk-jl .jl-star.on {
+  filter: drop-shadow(0 0 1.5px #ffe080);
+}
+.tcg[data-lite] .sk-jl :is(.jl-lantern, .jl-glow) {
+  animation: none;
+}
+.sk-jl .jl-name {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 82.6%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  line-height: 1.2;
+  color: #6a1a0a;
+}
+.sk-jl .jl-anime {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 87.6%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.45em;
+  color: #1a6a5a;
+}
+.sk-jl .jl-rank {
+  position: absolute;
+  left: 50%;
+  top: 1.4%;
+  translate: -50% -50%;
+  padding: 0 0.5em;
+  background: #f4ecd8;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.45em;
+  color: #6a1a0a;
+  white-space: nowrap;
+}
+@container (max-width: 279px) {
+  .sk-jl .jl-anime,
+  .sk-jl .jl-rank {
+    font-size: 0.6em;
+  }
+}

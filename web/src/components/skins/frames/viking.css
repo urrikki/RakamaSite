@@ -1,0 +1,92 @@
+/* ═══════════════ Viking (semaine « cassette ») : voir viking.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-jj {
+  background: #0e1e28;
+  color: #f0e0b8;
+}
+.sk-jj .jj-ship {
+  animation: jj-bob 4s ease-in-out infinite;
+}
+@keyframes jj-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(2px) rotate(-0.6deg);
+  }
+}
+.sk-jj .jj-waves {
+  animation: jj-waves 5s linear infinite;
+}
+@keyframes jj-waves {
+  to {
+    transform: translateX(-110px);
+  }
+}
+.sk-jj .jj-eye {
+  animation: jj-eye 2.4s ease-in-out infinite;
+}
+@keyframes jj-eye {
+  50% {
+    filter: drop-shadow(0 0 2px #ff3a1a);
+  }
+}
+.sk-jj .jj-snow {
+  animation: jj-snow 7s linear infinite;
+  animation-delay: var(--dl);
+}
+@keyframes jj-snow {
+  from {
+    transform: translate(0, 0);
+  }
+  to {
+    transform: translate(-14px, 300px);
+  }
+}
+.tcg[data-lite] .sk-jj :is(.jj-ship, .jj-waves, .jj-eye, .jj-snow) {
+  animation: none;
+}
+.tcg[data-lite] .sk-jj .jj-snow {
+  display: none;
+}
+.sk-jj .jj-name {
+  position: absolute;
+  left: 22%;
+  right: 8%;
+  top: 87.2%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  line-height: 1.2;
+  color: #f0d8a0;
+  text-shadow: 0 0.06em 0 #1a0e04;
+}
+.sk-jj .jj-anime {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 97%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.48em;
+  color: #d8eef4;
+}
+.sk-jj .jj-rank {
+  position: absolute;
+  right: 4%;
+  top: 4%;
+  translate: 0 -50%;
+  padding: 0.1em 0.5em;
+  background: rgba(14, 30, 40, 0.75);
+  font-family: "Marcellus SC", serif;
+  font-size: 0.55em;
+  color: #f0d8a0;
+}
+@container (max-width: 279px) {
+  .sk-jj .jj-anime,
+  .sk-jj .jj-rank {
+    font-size: 0.66em;
+  }
+}

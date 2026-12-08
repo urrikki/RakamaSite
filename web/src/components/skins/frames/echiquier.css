@@ -1,0 +1,78 @@
+/* ═══════════════ Echiquier (semaine « rpg ») : voir echiquier.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-ji {
+  background: #0e0e12;
+  color: #f4ecd8;
+}
+/* Cavalier : saut en L (deux cases en avant, une sur le cote) puis retour */
+.sk-ji .ji-knight {
+  transform: translate(34px, 298px) scale(1.2);
+  animation: ji-knight 5s ease-in-out infinite;
+}
+@keyframes ji-knight {
+  0%,
+  30% {
+    transform: translate(34px, 298px) scale(1.2);
+  }
+  38% {
+    transform: translate(44px, 266px) scale(1.05);
+  }
+  46%,
+  76% {
+    transform: translate(58px, 262px) scale(0.95);
+  }
+  84% {
+    transform: translate(44px, 270px) scale(1.1);
+  }
+  92%,
+  100% {
+    transform: translate(34px, 298px) scale(1.2);
+  }
+}
+.tcg[data-lite] .sk-ji .ji-knight {
+  animation: none;
+}
+.sk-ji .ji-name {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 65.5%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #f4ecd8;
+}
+.sk-ji .ji-anime {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 70.4%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-size: 0.45em;
+  color: #c8a050;
+}
+.sk-ji .ji-rank {
+  position: absolute;
+  left: 50%;
+  top: 1.95%;
+  translate: -50% -50%;
+  padding: 0 0.5em;
+  background: #f4ecd8;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 0.45em;
+  color: #141418;
+  white-space: nowrap;
+}
+@container (max-width: 279px) {
+  .sk-ji .ji-anime {
+    font-size: 0.6em;
+  }
+  .sk-ji .ji-rank {
+    font-size: 0.6em;
+  }
+}
