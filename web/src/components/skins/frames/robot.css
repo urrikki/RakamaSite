@@ -1,0 +1,132 @@
+/* ═══════════════ Robot (semaine « bureau ») : voir robot.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-kx {
+  background: #f4e8c8;
+  color: #3a0608;
+}
+/* Ecran bombe : fines lignes qui defilent */
+.sk-kx .kx-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(transparent 0 0.25em, rgba(0, 0, 0, 0.12) 0.25em 0.32em);
+  background-size: 100% 0.64em;
+  animation: kx-scan 2s linear infinite;
+}
+@keyframes kx-scan {
+  to {
+    background-position: 0 0.64em;
+  }
+}
+.sk-kx .kx-bulb {
+  animation: kx-blink 1.4s steps(1) infinite;
+}
+@keyframes kx-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+.sk-kx .kx-eyes {
+  animation: kx-eyes 4s ease-in-out infinite;
+}
+@keyframes kx-eyes {
+  0%,
+  100% {
+    transform: translateX(-5px);
+  }
+  45%,
+  55% {
+    transform: translateX(5px);
+  }
+}
+/* Cle qui tourne : vue de cote, elle s'aplatit et revient */
+.sk-kx .kx-key {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: kx-key 1.2s linear infinite;
+}
+@keyframes kx-key {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  25%,
+  75% {
+    transform: scaleX(0.15);
+  }
+  50% {
+    transform: scaleX(-1);
+  }
+}
+.sk-kx .kx-needle {
+  animation: kx-needle 2.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.9s);
+}
+@keyframes kx-needle {
+  0%,
+  100% {
+    transform: rotate(-50deg);
+  }
+  50% {
+    transform: rotate(50deg);
+  }
+}
+.tcg[data-lite] .sk-kx :is(.kx-scan, .kx-bulb, .kx-eyes, .kx-key, .kx-needle) {
+  animation: none;
+}
+.sk-kx .kx-count {
+  position: absolute;
+  left: 50%;
+  top: 74.3%;
+  translate: -50% -50%;
+  font-family: "VT323", monospace;
+  font-size: 1.1em;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: #ffd040;
+  white-space: nowrap;
+}
+.sk-kx .kx-count small {
+  font-size: 0.6em;
+  color: #c8c0a0;
+}
+.sk-kx .kx-name {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 86.6%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #a8141a;
+}
+.sk-kx .kx-anime {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 96%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 500;
+  font-size: 0.52em;
+  color: #ffe8d0;
+}
+.sk-kx .kx-rank {
+  position: absolute;
+  left: 3%;
+  top: 4.5%;
+  translate: 0 -50%;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 0.55em;
+  color: #7a0c10;
+}
+@container (max-width: 279px) {
+  .sk-kx .kx-anime,
+  .sk-kx .kx-rank {
+    font-size: 0.7em;
+  }
+}

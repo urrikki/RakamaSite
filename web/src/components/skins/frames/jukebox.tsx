@@ -1,101 +1,99 @@
 import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { FULL, InnerShadow, Layer, Mat, Stops, Win, fit, frameMask, rankTxt } from "./kit";
+import { FULL, Layer, Stops, Win, fit, rankTxt, rrect } from "./kit";
 import "./jukebox.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Jukebox » (id comics) : un juke-box des annees 50.
-// Arche de tubes lumineux qui changent de couleur, chromes, grille
-// du haut-parleur, selecteur de titres, disque qui tourne sur la platine.
+// Semaine « Jukebox » (id comics), version du 2026-12-08.
+// Un juke-box des annees 50 : grande arche chromee aux tubes lumineux qui
+// changent de couleur, deux colonnes ou montent des bulles, l'image dans
+// la vitrine en arc. Dessous, la fiche du disque (le nom en face A,
+// l'anime en face B), sept touches de selection dont celle du jour est
+// allumee, et la fente a pieces qui porte le rang.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
 
-const WIN = "M30 226 V112 A80 80 0 0 1 190 112 V226 Z";
+const ARCH_OUT = "M6 300 V112 A104 104 0 0 1 214 112 V300 Z";
+const ARCH_MID = "M18 300 V112 A92 92 0 0 1 202 112 V300 Z";
+const WIN_D = "M34 204 V108 A76 76 0 0 1 186 108 V204 Z";
+const BUBBLES = Array.from({ length: 10 }, (_, i) => ({ x: i % 2 ? 12 : 208, dl: (i * 0.47) % 3, r: 1.2 + (i % 3) * 0.5 }));
 
 export function JukeboxDefs(): ReactElement {
   return (
     <>
-      <Mat id="ju-chrome" s={[[0, "#5c626e"], [0.16, "#f4f6fa"], [0.32, "#9aa1ad"], [0.5, "#ffffff"], [0.66, "#7b8290"], [0.82, "#e6e9ef"], [1, "#4d525c"]]} />
-      <Mat id="ju-wood" s={[[0, "#3a1a0a"], [0.3, "#7a3a1a"], [0.5, "#5a2a12"], [0.7, "#8a4a22"], [1, "#3a1a0a"]]} />
-      <linearGradient id="ju-tube" x1="0" y1="0" x2="1" y2="0">
-        <Stops s={[[0, "#ff3a8a"], [0.25, "#ffb03a"], [0.5, "#5aff9a"], [0.75, "#3ad0ff"], [1, "#b05aff"]]} />
+      <linearGradient id="kv-chrome" x1="0" y1="0" x2="1" y2="0">
+        <Stops s={[[0, "#6a6e78"], [0.2, "#f4f6fa"], [0.4, "#9aa0ac"], [0.6, "#ffffff"], [0.8, "#80868f"], [1, "#d8dce4"]]} />
       </linearGradient>
-      <pattern id="ju-grille" width="6" height="6" patternUnits="userSpaceOnUse">
-        <rect width="6" height="6" fill="#1a1414" />
-        <circle cx="3" cy="3" r="1.4" fill="#4a3a32" />
-      </pattern>
-      <clipPath id="ju-clip">
-        <path d={WIN} />
-      </clipPath>
-      <symbol id="ju-box" viewBox="0 0 220 307">
-        <path d={`${FULL} ${WIN}`} fillRule="evenodd" fill="url(#ju-wood)" />
-        <path d={`${FULL} ${WIN}`} fillRule="evenodd" fill="url(#gth-grain)" opacity="0.18" />
-        {/* Eventail chrome et or dans les coins du haut */}
-        {Array.from({ length: 19 }, (_, i) => {
-          const a = Math.PI + (i / 18) * Math.PI;
-          return <line key={`r${i}`} x1={110 + 100 * Math.cos(a)} y1={112 + 100 * Math.sin(a)} x2={110 + 150 * Math.cos(a)} y2={112 + 150 * Math.sin(a)} stroke={i % 2 ? "#e8c063" : "#f4f6fa"} strokeWidth="1.4" opacity="0.55" />;
-        })}
-        {/* Pilastres de bois cannele */}
-        {[3, 7, 207, 211].map((x) => (
-          <line key={x} x1={x} y1="120" x2={x} y2="228" stroke="#1e0c04" strokeWidth="1.2" />
+      <linearGradient id="kv-tube" x1="0" y1="0" x2="0" y2="1">
+        <Stops s={[[0, "#ffd040"], [0.5, "#ff6a20"], [1, "#e0204a"]]} />
+      </linearGradient>
+      <linearGradient id="kv-wood" x1="0" y1="0" x2="1" y2="0">
+        <Stops s={[[0, "#3a120a"], [0.5, "#7a2a14"], [1, "#3a120a"]]} />
+      </linearGradient>
+      <filter id="kv-neon" x="-20%" y="-20%" width="140%" height="140%">
+        <feGaussianBlur stdDeviation="3" />
+      </filter>
+      <symbol id="kv-body" viewBox="0 0 220 307">
+        <path d={`${FULL} ${WIN_D}`} fillRule="evenodd" fill="#120608" />
+        <path d={`${ARCH_OUT} ${WIN_D}`} fillRule="evenodd" fill="url(#kv-wood)" />
+        {/* Tubes de l'arche */}
+        <path d={`${ARCH_OUT} ${ARCH_MID}`} fillRule="evenodd" fill="url(#kv-tube)" opacity="0.85" />
+        <path d={ARCH_OUT} fill="none" stroke="url(#kv-chrome)" strokeWidth="2" />
+        <path d={ARCH_MID} fill="none" stroke="url(#kv-chrome)" strokeWidth="1.4" />
+        {/* Cadre chrome de la vitrine */}
+        <path d={WIN_D} fill="none" stroke="url(#kv-chrome)" strokeWidth="4" />
+        {/* Fiche du disque */}
+        <path d={rrect(30, 212, 160, 38, 2)} fill="#fbf6ea" stroke="url(#kv-chrome)" strokeWidth="2" />
+        <path d="M30 222 H190" stroke="#d4202a" strokeWidth="0.8" />
+        <path d="M30 236 H190" stroke="#d4202a" strokeWidth="0.4" strokeDasharray="2 1.5" />
+        {/* Grille du haut-parleur */}
+        <path d={rrect(30, 276, 112, 22, 3)} fill="#1a0a0c" stroke="url(#kv-chrome)" strokeWidth="1.2" />
+        {Array.from({ length: 9 }, (_, i) => (
+          <path key={i} d={`M${38 + i * 12} 279 V295`} stroke="#c8ccd4" strokeWidth="2.2" />
         ))}
-        {/* Arches chromees autour des tubes */}
-        <path d="M14 230 V112 A96 96 0 0 1 206 112 V230" fill="none" stroke="url(#ju-chrome)" strokeWidth="5" />
-        <path d="M22 230 V112 A88 88 0 0 1 198 112 V230" fill="none" stroke="#120808" strokeWidth="6" />
-        <InnerShadow d={WIN} clip="ju-clip" />
-        <path d={WIN} fill="none" stroke="url(#ju-chrome)" strokeWidth="3" />
-        {/* Grille du haut-parleur et selecteur */}
-        <rect x="14" y="234" width="192" height="66" rx="8" fill="url(#ju-grille)" stroke="url(#ju-chrome)" strokeWidth="2.4" />
-        <rect x="40" y="240" width="140" height="30" rx="4" fill="#fff6e0" stroke="url(#ju-chrome)" strokeWidth="1.6" />
-        {Array.from({ length: 10 }, (_, i) => (
-          <rect key={i} x={46 + i * 13.2} y="276" width="9" height="7" rx="1.5" fill="url(#ju-chrome)" stroke="#2a2a33" strokeWidth="0.4" />
-        ))}
-        {/* Coiffe chromee */}
-        <path d="M60 16 Q110 0 160 16" fill="none" stroke="url(#ju-chrome)" strokeWidth="3" />
+        {/* Fente a pieces */}
+        <path d={rrect(150, 276, 40, 22, 3)} fill="url(#kv-chrome)" />
+        <path d="M168 280 V288" stroke="#1a0a0c" strokeWidth="1.6" strokeLinecap="round" />
       </symbol>
     </>
   );
 }
 
 export function Jukebox({ card, day }: P) {
+  const d = Math.max(1, Math.min(7, day || 1));
   return (
-    <div className="sk sk-jukebox" style={{ "--fr-mask": JU_MASK } as CSSProperties}>
-      <Win x={30} y={32} w={160} h={194} className="ju-win">
+    <div className="sk sk-kv">
+      <Win x={34} y={32} w={152} h={172} className="kv-win">
         <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
       </Win>
-      <Layer className="ju-frame">
-        <use href="#ju-box" />
+      <Layer>
+        <use href="#kv-body" />
       </Layer>
-      <Layer className="ju-live">
-        {/* Tube lumineux : la couleur defile */}
-        <path className="ju-tube" d="M18 230 V112 A92 92 0 0 1 202 112 V230" fill="none" stroke="url(#ju-tube)" strokeWidth="4" strokeLinecap="round" />
-        {/* Bulles qui montent dans les tubes droits */}
-        {[18, 202].flatMap((x, k) =>
-          Array.from({ length: 5 }, (_, i) => (
-            <circle key={`${k}-${i}`} className="ju-bubble" style={{ "--i": i + k * 0.5 } as CSSProperties} cx={x} cy="228" r={0.9 + (i % 3) * 0.3} fill="#fff" />
-          )),
-        )}
-        {/* Disque sur la platine (coin haut droit, hors visage) */}
-        <g className="ju-disc">
-          <circle cx="196" cy="24" r="18" fill="#0c0c0c" />
-          {[15, 12, 9].map((r) => (
-            <circle key={r} cx="196" cy="24" r={r} fill="none" stroke="#2a2a2a" strokeWidth="0.6" />
-          ))}
-          <circle cx="196" cy="24" r="5.6" fill="#e83a3a" />
-          <circle cx="196" cy="24" r="1" fill="#0c0c0c" />
-          <path d="M184 12 A17 17 0 0 1 206 10" fill="none" stroke="#fff" strokeWidth="0.8" opacity="0.4" />
-        </g>
+      <Layer className="kv-live">
+        {/* Halo des tubes qui change de couleur */}
+        <path className="kv-glow" d={`${ARCH_OUT} ${ARCH_MID}`} fillRule="evenodd" fill="#ff4a8a" filter="url(#kv-neon)" />
+        {BUBBLES.map((b, i) => (
+          <circle key={i} className="kv-bubble" style={{ "--dl": `${b.dl}s` } as CSSProperties} cx={b.x} cy="296" r={b.r} fill="none" stroke="#fff4c0" strokeWidth="0.6" />
+        ))}
+        {/* Touches de selection */}
+        {Array.from({ length: 7 }, (_, i) => (
+          <g key={i}>
+            <rect x={38 + i * 21} y="255" width="16" height="14" rx="2" fill={i === d - 1 ? "#ffd040" : "#f4f0e4"} stroke="#6a6e78" strokeWidth="0.6" className={i === d - 1 ? "kv-key on" : "kv-key"} />
+          </g>
+        ))}
       </Layer>
-      <div className="ju-name fr-line" style={{ fontSize: fit(card.name, 1.15, 14) }}>
+      <div className="kv-keys">
+        {Array.from({ length: 7 }, (_, i) => (
+          <span key={i}>{i + 1}</span>
+        ))}
+      </div>
+      <div className="kv-side">A{d}</div>
+      <div className="kv-name fr-line" style={{ fontSize: fit(card.name, 1.2, 15, 0.8) }}>
         {card.name}
       </div>
-      <div className="ju-meta fr-line">
-        {card.anime} · {rankTxt(card.rank)} · face {day}
-      </div>
-      <i className="fr-sheen" />
+      <div className="kv-anime fr-line">B · {card.anime || "—"}</div>
+      <div className="kv-rank">{rankTxt(card.rank)}</div>
     </div>
   );
 }
-
-const JU_MASK = frameMask(WIN);

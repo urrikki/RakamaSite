@@ -1,80 +1,122 @@
-/* ═══════════════ Jukebox (semaine « comics ») ═══════════════ */
-.sk-jukebox {
-  background: #3a1a0a;
+/* ═══════════════ Jukebox (semaine « comics ») : voir jukebox.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-kv {
+  background: #120608;
+  color: #1a0a0c;
 }
-/* Tube lumineux : s'allume puis la couleur defile */
-.sk-jukebox .ju-tube {
-  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px #ff3a8a);
-  animation: ju-on 1.2s steps(4) both, ju-hue 6s linear 1.2s infinite;
+/* Vitrine en arc : demi-cercle de rayon 76 en haut */
+.sk-kv .kv-win {
+  border-radius: 50% 50% 0 0 / 44% 44% 0 0;
 }
-@keyframes ju-on {
-  0% {
-    opacity: 0;
+.sk-kv .kv-glow {
+  opacity: 0.5;
+  animation: kv-glow 6s linear infinite;
+}
+@keyframes kv-glow {
+  0%,
+  100% {
+    filter: url(#kv-neon) hue-rotate(0deg);
+    opacity: 0.5;
   }
   50% {
-    opacity: 1;
-  }
-  75% {
-    opacity: 0.3;
+    filter: url(#kv-neon) hue-rotate(160deg);
+    opacity: 0.8;
   }
 }
-@keyframes ju-hue {
-  to {
-    filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px #ff3a8a) hue-rotate(360deg);
-  }
-}
-.sk-jukebox .ju-disc {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ju-spin 1.8s linear infinite;
-}
-@keyframes ju-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-/* Etiquette du selecteur (x 40-180, y 240-270) */
-.sk-jukebox .ju-name {
-  position: absolute;
-  left: 20%;
-  right: 20%;
-  top: 83%;
-  transform: translateY(-50%);
-  text-align: center;
-  font-family: "Bangers", "Abril Fatface", sans-serif;
-  letter-spacing: 0.04em;
-  line-height: 1.1;
-  color: #c8121a;
-}
-.sk-jukebox .ju-meta {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 95.4%;
-  transform: translateY(-50%);
-  text-align: center;
-  font-family: "Josefin Sans", sans-serif;
-  font-weight: 600;
-  font-size: 0.8em;
-  color: #ffe6c8;
-}
-/* Bulles : montent dans la partie droite des tubes (228 -> 116 = 36.5% de la hauteur) */
-.sk-jukebox .ju-bubble {
+.sk-kv .kv-bubble {
   opacity: 0;
-  animation: ju-bubble 2.6s linear infinite;
-  animation-delay: calc(var(--i) * 0.52s);
+  animation: kv-bubble 3s linear infinite;
+  animation-delay: var(--dl);
 }
-@keyframes ju-bubble {
+@keyframes kv-bubble {
   0% {
-    opacity: 0;
+    opacity: 0.9;
     transform: translateY(0);
   }
-  12%,
-  80% {
+  90% {
     opacity: 0.9;
   }
   100% {
     opacity: 0;
-    transform: translateY(-112px);
+    transform: translateY(-180px);
+  }
+}
+.sk-kv .kv-key.on {
+  filter: drop-shadow(0 0 2px #ffd040);
+}
+.tcg[data-lite] .sk-kv :is(.kv-glow, .kv-bubble) {
+  animation: none;
+}
+.tcg[data-lite] .sk-kv .kv-bubble {
+  display: none;
+}
+.sk-kv .kv-keys {
+  position: absolute;
+  left: 17.3%;
+  width: 66.8%;
+  top: 85.3%;
+  translate: 0 -50%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.55em;
+  color: #4a3a30;
+  pointer-events: none;
+}
+.sk-kv .kv-keys span {
+  text-align: center;
+  translate: -0.35em 0;
+}
+.sk-kv .kv-side {
+  position: absolute;
+  left: 17%;
+  top: 70.5%;
+  translate: 0 -50%;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.55em;
+  color: #d4202a;
+}
+.sk-kv .kv-name {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 74.8%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Limelight", serif;
+  line-height: 1.2;
+  color: #1a0a0c;
+}
+.sk-kv .kv-anime {
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  top: 79.2%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.5em;
+  color: #d4202a;
+}
+.sk-kv .kv-rank {
+  position: absolute;
+  left: 76.4%;
+  top: 96.7%;
+  translate: -50% -50%;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.5em;
+  color: #1a0a0c;
+  white-space: nowrap;
+}
+@container (max-width: 279px) {
+  .sk-kv .kv-anime,
+  .sk-kv .kv-rank,
+  .sk-kv .kv-side,
+  .sk-kv .kv-keys {
+    font-size: 0.66em;
   }
 }

@@ -1,0 +1,101 @@
+/* ═══════════════ Enluminure (semaine « journal ») : voir enluminure.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-kt {
+  background: #f4ead2;
+  color: #2a1a10;
+}
+/* Pastilles d'or qui scintillent l'une apres l'autre */
+.sk-kt .kt-bezant {
+  animation: kt-glint 3.3s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.3s);
+}
+@keyframes kt-glint {
+  0%,
+  80%,
+  100% {
+    filter: none;
+  }
+  88% {
+    filter: brightness(1.5) drop-shadow(0 0 1.5px #fff6c0);
+  }
+}
+.sk-kt .kt-snail {
+  animation: kt-snail 40s linear infinite;
+}
+@keyframes kt-snail {
+  from {
+    transform: translate(28px, 296px);
+  }
+  to {
+    transform: translate(184px, 296px);
+  }
+}
+.tcg[data-lite] .sk-kt .kt-bezant {
+  animation: none;
+}
+.tcg[data-lite] .sk-kt .kt-snail {
+  animation: none;
+  transform: translate(150px, 296px);
+}
+.sk-kt .kt-cap {
+  position: absolute;
+  left: 19.6%;
+  top: 71.2%;
+  translate: -50% -50%;
+  font-family: "Grenze Gotisch", serif;
+  font-weight: 800;
+  font-size: 2.6em;
+  line-height: 1;
+  color: #f0c850;
+  text-shadow: 0 0.03em 0 #8a5a10;
+}
+.sk-kt .kt-name {
+  position: absolute;
+  left: 29%;
+  right: 10%;
+  top: 72%;
+  translate: 0 -50%;
+  font-family: "Grenze Gotisch", serif;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #2a1a10;
+}
+.sk-kt .kt-anime {
+  position: absolute;
+  left: 29%;
+  right: 10%;
+  top: 80.6%;
+  translate: 0 -50%;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 0.6em;
+  color: #4a3420;
+}
+.sk-kt .kt-rank {
+  position: absolute;
+  left: 12%;
+  right: 10%;
+  top: 87.3%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "IM Fell English SC", serif;
+  font-size: 0.6em;
+  color: #b4241c;
+}
+.sk-kt .kt-folio {
+  position: absolute;
+  right: 4%;
+  top: 66.4%;
+  translate: 0 -50%;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 0.55em;
+  color: #b4241c;
+}
+@container (max-width: 279px) {
+  .sk-kt .kt-anime,
+  .sk-kt .kt-rank,
+  .sk-kt .kt-folio {
+    font-size: 0.72em;
+  }
+}

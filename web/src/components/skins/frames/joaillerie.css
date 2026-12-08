@@ -1,51 +1,94 @@
-/* ═══════════════ Joaillerie (semaine « kintsugi ») ═══════════════ */
-.sk-joaillerie {
-  background: #120e16;
+/* ═══════════════ Joaillerie (semaine « kintsugi ») : voir joaillerie.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-ku {
+  background: #3a0412;
+  color: #3a2004;
 }
-/* Les pierres s'allument une a une puis scintillent */
-.sk-joaillerie .jo-spark {
+/* Pierre taillee : l'image coupee en octogone (pans de 20 sur 144 x 172) */
+.sk-ku .ku-gem {
+  clip-path: polygon(13.9% 0, 86.1% 0, 100% 11.6%, 100% 88.4%, 86.1% 100%, 13.9% 100%, 0 88.4%, 0 11.6%);
+}
+/* Reflet qui balaie les facettes */
+.sk-ku .ku-facet {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.35) 46%, rgba(255, 255, 255, 0.05) 52%, transparent 60%);
+  background-size: 300% 100%;
+  mix-blend-mode: soft-light;
+  animation: ku-facet 5s ease-in-out infinite;
+}
+@keyframes ku-facet {
+  0%,
+  30% {
+    background-position: 100% 0;
+  }
+  70%,
+  100% {
+    background-position: 0 0;
+  }
+}
+.sk-ku .ku-glint {
+  opacity: 0;
   transform-box: fill-box;
   transform-origin: center;
-  opacity: 0;
-  filter: drop-shadow(0 0 1.6px #dff2ff);
-  animation: jo-spark 3.2s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 0.2s);
+  animation: ku-glint 4s ease-in-out infinite;
+  animation-delay: var(--dl);
 }
-@keyframes jo-spark {
+@keyframes ku-glint {
   0%,
+  80%,
   100% {
     opacity: 0;
     transform: scale(0.2) rotate(0deg);
   }
-  10% {
+  88% {
     opacity: 1;
     transform: scale(1) rotate(45deg);
   }
-  22% {
-    opacity: 0;
-    transform: scale(0.3) rotate(90deg);
-  }
 }
-.sk-joaillerie .jo-name {
+.tcg[data-lite] .sk-ku :is(.ku-facet, .ku-glint) {
+  animation: none;
+}
+.sk-ku .ku-name {
   position: absolute;
-  left: 18%;
-  right: 18%;
-  top: 86.6%;
-  transform: translateY(-50%);
+  left: 15%;
+  right: 15%;
+  top: 87.6%;
+  translate: 0 -50%;
   text-align: center;
-  font-family: "Marcellus SC", serif;
-  line-height: 1.1;
-  letter-spacing: 0.05em;
-  color: #fff3c0;
+  font-family: "Bodoni Moda", serif;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #3a2004;
+  text-shadow: 0 0.05em 0 rgba(255, 244, 200, 0.6);
 }
-.sk-joaillerie .jo-meta {
+.sk-ku .ku-anime {
   position: absolute;
   left: 8%;
   right: 8%;
-  top: 95.4%;
-  transform: translateY(-50%);
+  top: 96.4%;
+  translate: 0 -50%;
   text-align: center;
-  font-family: "Marcellus SC", serif;
-  font-size: 0.8em;
-  color: #e8c063;
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-size: 0.55em;
+  color: #e8c880;
+}
+.sk-ku .ku-rank {
+  position: absolute;
+  right: 4%;
+  top: 3.3%;
+  translate: 0 -50%;
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.6em;
+  color: #6a4a20;
+}
+@container (max-width: 279px) {
+  .sk-ku .ku-anime,
+  .sk-ku .ku-rank {
+    font-size: 0.72em;
+  }
 }

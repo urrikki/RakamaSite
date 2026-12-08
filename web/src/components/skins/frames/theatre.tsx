@@ -53,11 +53,11 @@ export function TheatreDefs(): ReactElement {
         {/* Lambrequin a festons et franges */}
         <path d="M0 0 H220 V26 Q205 40 190 26 Q175 40 160 26 Q145 40 130 26 Q110 44 90 26 Q75 40 60 26 Q45 40 30 26 Q15 40 0 26 Z" fill="url(#kl-velvet)" />
         <path d="M0 26 Q15 40 30 26 Q45 40 60 26 Q75 40 90 26 Q110 44 130 26 Q145 40 160 26 Q175 40 190 26 Q205 40 220 26" fill="none" stroke="url(#kl-gold)" strokeWidth="2" />
-        <path d="M0 8 H220" stroke="url(#kl-gold)" strokeWidth="1.2" />
+        <path d="M0 8 H220" stroke="#e0b050" strokeWidth="1.2" />
         <circle cx="110" cy="20" r="13" fill="#5a0408" stroke="url(#kl-gold)" strokeWidth="1.6" />
         {/* Plancher de scene et fosse */}
         <path d="M0 262 H220 V307 H0 Z" fill="#120406" />
-        <path d="M0 262 H220" stroke="url(#kl-gold)" strokeWidth="1.6" />
+        <path d="M0 262 H220" stroke="#e0b050" strokeWidth="1.6" />
         <path d="M0 266 H220" stroke="#3a1a0a" strokeWidth="2" />
       </symbol>
     </>
