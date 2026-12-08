@@ -1,82 +1,93 @@
-import type { CSSProperties, ReactElement } from "react";
+import type { ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { rrect } from "./kit";
-import { Mirror, SILVER, makeLuxe, type LuxeTheme } from "./luxe";
+import { FULL, Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
+import "./samourai.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Samourai » (id manga), refaite en cadre luxe le 2026-12-07
-// (avis 2/5 et 2/5). Laque noire, argent et vermillon : poutres d'un
-// torii au sommet, branches de cerisier au trait, petales qui tombent.
+// Semaine « Samourai » (id manga), version du 2026-12-08.
+// Peinture a l'encre sur papier de riz, carte claire : un grand soleil
+// rouge derriere, l'image posee d'un coup de pinceau (bords dechires a
+// l'encre), une trainee d'encre sous le nom ecrit au pinceau, un sceau
+// rouge pour le rang. De temps en temps, un coup de sabre blanc fend le coin.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
 
-const RED = "#c8142a";
-const PETAL = "M0 -3 C2 -3 2.4 0 0 2.6 C-2.4 0 -2 -3 0 -3 Z";
+const KANJI = ["一", "二", "三", "四", "五", "六", "七"];
+/** Contour irregulier, comme pose au pinceau, autour d'un rectangle */
+const BRUSH = (() => {
+  const r = rng(808);
+  const pts: string[] = [];
+  const x0 = 16, y0 = 20, x1 = 204, y1 = 228;
+  const j = (a: number) => (r() - 0.5) * a;
+  for (let x = x0; x <= x1; x += 8) pts.push(`${(x + j(2)).toFixed(1)},${(y0 + j(6)).toFixed(1)}`);
+  for (let y = y0 + 8; y <= y1; y += 8) pts.push(`${(x1 + j(6)).toFixed(1)},${(y + j(2)).toFixed(1)}`);
+  for (let x = x1 - 8; x >= x0; x -= 8) pts.push(`${(x + j(2)).toFixed(1)},${(y1 + j(8)).toFixed(1)}`);
+  for (let y = y1 - 8; y > y0; y -= 8) pts.push(`${(x0 + j(6)).toFixed(1)},${(y + j(2)).toFixed(1)}`);
+  return `M${pts.join(" L")} Z`;
+})();
+/** Trainee d'encre epaisse sous le nom */
+const STROKE = "M10 262 C40 248 90 252 130 250 C160 249 190 246 212 254 C190 262 160 266 120 268 C80 270 40 274 8 272 Z";
 
-function Sakura({ r, fill, stroke }: { r: number; fill: string; stroke: string }) {
+export function SamouraiDefs(): ReactElement {
   return (
-    <g>
-      {[0, 72, 144, 216, 288].map((a) => (
-        <ellipse key={a} cx="0" cy={-r * 0.52} rx={r * 0.36} ry={r * 0.52} fill={fill} stroke={stroke} strokeWidth="0.4" transform={`rotate(${a})`} />
-      ))}
-      <circle r={r * 0.2} fill={stroke} />
-    </g>
+    <>
+      <radialGradient id="km-paper" cx="50%" cy="40%" r="80%">
+        <Stops s={[[0, "#f8f2e4"], [1, "#e4d8bc"]]} />
+      </radialGradient>
+      <filter id="km-fiber" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="3" seed="3" />
+        <feColorMatrix values="0 0 0 0 0.45  0 0 0 0 0.38  0 0 0 0 0.28  0 0 0 0.18 0" />
+        <feComposite in2="SourceGraphic" operator="in" />
+      </filter>
+      <clipPath id="km-out">
+        <path d={`${FULL} ${BRUSH}`} clipRule="evenodd" />
+      </clipPath>
+      <symbol id="km-sheet" viewBox="0 0 220 307">
+        <path d={`${FULL} ${BRUSH}`} fillRule="evenodd" fill="url(#km-paper)" />
+        <path d={`${FULL} ${BRUSH}`} fillRule="evenodd" fill="#fff" filter="url(#km-fiber)" />
+        {/* Soleil rouge qui deborde derriere l'image */}
+        <circle cx="196" cy="26" r="54" fill="#c8102e" clipPath="url(#km-out)" />
+        {/* Bord de l'image : encre qui a bave */}
+        <path d={BRUSH} fill="none" stroke="#141010" strokeWidth="2.6" strokeLinejoin="round" opacity="0.9" />
+        <path d={BRUSH} fill="none" stroke="#141010" strokeWidth="0.8" strokeDasharray="14 6 2 6" transform="translate(1.5 2)" opacity="0.5" />
+        {/* Trainee d'encre et eclaboussures */}
+        <path d={STROKE} fill="#141010" />
+        {[[204, 244, 2.4], [196, 238, 1.2], [14, 280, 1.6], [24, 286, 0.9], [210, 272, 1.1]].map(([x, y, r], i) => (
+          <circle key={i} cx={x} cy={y} r={r} fill="#141010" />
+        ))}
+        {/* Sceau rouge */}
+        <rect x="180" y="276" width="24" height="24" rx="2" fill="#c8102e" transform="rotate(3 192 288)" />
+        <rect x="183" y="279" width="18" height="18" fill="none" stroke="#f8e0d0" strokeWidth="0.7" transform="rotate(3 192 288)" />
+      </symbol>
+    </>
   );
 }
 
-const BLOSSOMS = [
-  [12, 252, 4.2], [20, 228, 3.4], [9, 206, 3.8], [17, 184, 3],
-];
-const FALL = [[10, 44], [18, 70], [204, 52], [212, 84], [14, 110], [206, 120]];
-
-const THEME: LuxeTheme = {
-  id: "ya",
-  pal: { top: "#1a0c10", bot: "#030203", glow: RED, glowAt: ["50%", "100%"], metal: SILVER, ink: "#f4eee8", plate: "#16080a" },
-  win: rrect(26, 32, 168, 202, 6),
-  box: { x: 26, y: 32, w: 168, h: 202 },
-  particle: "spark",
-  font: "Shippori Mincho",
-  dayWord: "jour",
-  deco: (m) => (
-    <>
-      {/* Torii : poutre courbe, linteau et cales */}
-      <path d="M40 12 Q110 4 180 12 L176 18 Q110 11 44 18 Z" fill={RED} stroke={m} strokeWidth="0.7" />
-      <rect x="54" y="21" width="112" height="4" fill={RED} stroke={m} strokeWidth="0.5" />
-      <rect x="106" y="17" width="8" height="8" fill="#000" stroke={m} strokeWidth="0.5" />
-      {/* Branches de cerisier sur les montants */}
-      <Mirror>
-        <path d="M4 290 C14 262 6 236 16 210 C22 194 10 182 16 168" fill="none" stroke="#3a2a2a" strokeWidth="2.2" strokeLinecap="round" />
-        <path d="M4 290 C14 262 6 236 16 210 C22 194 10 182 16 168" fill="none" stroke={m} strokeWidth="0.6" strokeLinecap="round" opacity="0.8" />
-        {BLOSSOMS.map(([x, y, r], i) => (
-          <g key={i} transform={`translate(${x} ${y})`}>
-            <Sakura r={r} fill="#f6c8d2" stroke="#a8142a" />
-          </g>
-        ))}
-      </Mirror>
-      {/* Filet vermillon interieur */}
-      <rect x="12" y="30" width="196" height="210" rx="3" fill="none" stroke={RED} strokeWidth="0.8" opacity="0.7" />
-    </>
-  ),
-  emblem: () => <Sakura r={10} fill="#f6c8d2" stroke="#a8142a" />,
-  pip: (on) => (on ? <Sakura r={5.4} fill="#f6c8d2" stroke="#a8142a" /> : <g opacity="0.45"><Sakura r={5.4} fill="#2a1a1c" stroke="#5a4a4c" /></g>),
-  live: () => (
-    <>
-      {FALL.map(([x, y], i) => (
-        <g key={i} transform={`translate(${x} ${y})`}>
-          <path className="lx-fx lx-fall" style={{ "--i": i } as CSSProperties} d={PETAL} fill="#f6c8d2" opacity="0.9" />
+export function Samourai({ card, day }: P) {
+  const d = Math.max(1, Math.min(7, day || 1));
+  return (
+    <div className="sk sk-km">
+      <Win x={10} y={12} w={200} h={226}>
+        <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
+      </Win>
+      <Layer>
+        <use href="#km-sheet" />
+      </Layer>
+      <Layer className="km-live">
+        <g className="km-slash">
+          <path d="M-10 120 L120 -10 L124 -6 L-6 124 Z" fill="#fff" opacity="0.9" />
+          <path d="M-10 128 L128 -10" stroke="#fff" strokeWidth="0.6" opacity="0.6" />
         </g>
-      ))}
-    </>
-  ),
-};
-
-const X = makeLuxe(THEME);
-
-export function SamouraiDefs(): ReactElement {
-  return <X.Defs />;
-}
-
-export function Samourai({ card, day, seed }: P) {
-  return <X.Card card={card} day={day} seed={seed} />;
+      </Layer>
+      <div className="km-name fr-line" style={{ fontSize: fit(card.name, 1.45, 13, 0.9) }}>
+        {card.name}
+      </div>
+      <div className="km-anime fr-line">{card.anime || "—"}</div>
+      <div className="km-rank">{rankTxt(card.rank)}</div>
+      <div className="km-day" title={`Jour ${d} sur 7`}>
+        {KANJI[d - 1]}
+      </div>
+    </div>
+  );
 }

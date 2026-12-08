@@ -1,0 +1,83 @@
+/* ═══════════════ Samourai (semaine « manga ») : voir samourai.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-km {
+  background: #f0e8d4;
+  color: #141010;
+}
+/* Coup de sabre : un eclair blanc fend le coin, de temps en temps */
+.sk-km .km-slash {
+  opacity: 0;
+  animation: km-slash 6s ease-out infinite;
+}
+@keyframes km-slash {
+  0%,
+  88% {
+    opacity: 0;
+    transform: translate(-60px, 60px);
+  }
+  90% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 0.8;
+    transform: translate(40px, -40px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(60px, -60px);
+  }
+}
+.tcg[data-lite] .sk-km .km-slash {
+  animation: none;
+}
+.sk-km .km-name {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 84.2%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #f8f2e4;
+}
+.sk-km .km-anime {
+  position: absolute;
+  left: 6%;
+  right: 20%;
+  top: 92.6%;
+  translate: 0 -50%;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+  font-size: 0.6em;
+  color: #3a2a20;
+}
+.sk-km .km-rank {
+  position: absolute;
+  left: 6%;
+  top: 97%;
+  translate: 0 -50%;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+  font-size: 0.56em;
+  color: #c8102e;
+}
+.sk-km .km-day {
+  position: absolute;
+  left: 87.3%;
+  top: 93.8%;
+  translate: -50% -50%;
+  rotate: 3deg;
+  font-family: "Shippori Mincho", "Noto Sans JP", serif;
+  font-weight: 800;
+  font-size: 1.2em;
+  line-height: 1;
+  color: #f8e0d0;
+}
+@container (max-width: 279px) {
+  .sk-km .km-anime,
+  .sk-km .km-rank {
+    font-size: 0.72em;
+  }
+}

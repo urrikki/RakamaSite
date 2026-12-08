@@ -1,107 +1,91 @@
-/* ═══════════════ Theatre (semaine « ticket ») ═══════════════ */
-.sk-theatre {
-  background: #140306;
+/* ═══════════════ Theatre (semaine « ticket ») : voir theatre.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-kl {
+  background: #120406;
+  color: #f8e6c0;
 }
-/* Les rideaux s'ouvrent a l'apparition puis disparaissent */
-.sk-theatre .th-cur {
-  transform-box: fill-box;
+/* Poussiere qui danse dans la poursuite */
+.sk-kl .kl-dust {
   opacity: 0;
-  animation: th-open 1.8s cubic-bezier(0.6, 0, 0.25, 1) both;
+  animation: kl-dust var(--t) ease-in-out var(--d) infinite;
 }
-.sk-theatre .th-cur.l {
-  transform-origin: 0 50%;
-  --dir: -1;
-}
-.sk-theatre .th-cur.r {
-  transform-origin: 100% 50%;
-  --dir: 1;
-}
-@keyframes th-open {
+@keyframes kl-dust {
   0%,
-  20% {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-  90% {
-    opacity: 1;
-  }
   100% {
+    transform: translate(0, 0);
     opacity: 0;
-    transform: scaleX(0.05);
-  }
-}
-/* Rampe : vague de lumiere le long des ampoules */
-.sk-theatre .th-bulb {
-  animation: th-wave 2.4s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -0.2s);
-}
-@keyframes th-wave {
-  0%,
-  100% {
-    opacity: 1;
   }
   50% {
-    opacity: 0.45;
+    transform: translate(6px, -14px);
+    opacity: 0.8;
   }
 }
-/* Poursuite : un cercle de lumiere chaude glisse sur le plancher */
-.sk-theatre .th-spot {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 73.6%;
-  height: 6%;
-  pointer-events: none;
-  background: radial-gradient(ellipse 16% 70% at 50% 50%, rgba(255, 230, 170, 0.5), transparent);
-  mix-blend-mode: screen;
-  animation: th-spot 6s ease-in-out infinite alternate;
+/* La rampe s'allume d'un bout a l'autre puis respire */
+.sk-kl .kl-foot {
+  animation:
+    kl-on 0.4s ease-out both,
+    kl-breathe 3s ease-in-out 1.2s infinite;
+  animation-delay: calc(var(--i) * 0.06s), calc(1.2s + var(--i) * 0.1s);
 }
-@keyframes th-spot {
+@keyframes kl-on {
   from {
-    transform: translateX(-30%);
-  }
-  to {
-    transform: translateX(30%);
+    opacity: 0;
   }
 }
-/* Rang dans le cartouche du haut (x 86-134, y 4-32) */
-.sk-theatre .th-rank {
+@keyframes kl-breathe {
+  50% {
+    opacity: 0.6;
+  }
+}
+.tcg[data-lite] .sk-kl :is(.kl-dust, .kl-foot) {
+  animation: none;
+}
+.sk-kl .kl-act {
   position: absolute;
   left: 50%;
-  top: 5.9%;
-  width: 4em;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  font-family: "Cinzel", serif;
+  top: 6.5%;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Playfair Display", serif;
   font-weight: 900;
-  font-size: 0.9em;
-  color: #ffe9a6;
+  font-size: 0.82em;
+  line-height: 0.9;
+  color: #ffe6a0;
 }
-/* Titre sur le cartouche de velours (y 252-280) */
-.sk-theatre .th-name {
+.sk-kl .kl-act small {
+  font-size: 0.42em;
+  letter-spacing: 0.15em;
+}
+.sk-kl .kl-name {
   position: absolute;
-  left: 16%;
-  right: 16%;
-  top: 86.6%;
-  transform: translateY(-50%);
+  left: 6%;
+  right: 6%;
+  top: 92%;
+  translate: 0 -50%;
   text-align: center;
   font-family: "Playfair Display", serif;
-  font-style: italic;
   font-weight: 900;
-  line-height: 1.1;
-  color: #ffe9a6;
-  text-shadow: 0 0.07em 0 #2a0006;
+  font-style: italic;
+  line-height: 1.2;
+  color: #ffe6a0;
 }
-.sk-theatre .th-meta {
+.sk-kl .kl-anime {
   position: absolute;
-  left: 10%;
-  right: 10%;
-  top: 95.4%;
-  transform: translateY(-50%);
+  left: 6%;
+  right: 6%;
+  top: 97.4%;
+  translate: 0 -50%;
   text-align: center;
-  font-family: "Cinzel", serif;
-  font-weight: 700;
-  font-size: 0.8em;
-  letter-spacing: 0.05em;
-  color: #f0cd70;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.5em;
+  letter-spacing: 0.06em;
+  color: #c89a80;
+}
+@container (max-width: 279px) {
+  .sk-kl .kl-anime {
+    font-size: 0.66em;
+  }
 }

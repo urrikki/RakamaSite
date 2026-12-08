@@ -1,94 +1,88 @@
-/* ═══════════════ Grimoire (semaine « polaroid ») ═══════════════ */
-.sk-grimoire {
-  background: #2a1408;
+/* ═══════════════ Grimoire (semaine « polaroid ») : voir grimoire.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-kj {
+  background: #24100a;
+  color: #f2d48a;
 }
-/* Runes : s'allument en cascade a l'apparition, puis respirent */
-.sk-grimoire .gr-rune {
-  opacity: 0.85;
-  filter: drop-shadow(0 0 1.2px #b07aff) drop-shadow(0 0 2.4px #7a3cff);
-  animation: gr-ignite 0.5s ease-out both, gr-pulse 3.2s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 0.07s), calc(1.6s + var(--i) * 0.11s);
+/* Runes d'ambre qui montent dans les marges et s'eteignent */
+.sk-kj .kj-rune {
+  opacity: 0;
+  filter: drop-shadow(0 0 2px #ff9a2a);
+  animation: kj-rune 8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -1.35s);
 }
-@keyframes gr-ignite {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes gr-pulse {
-  50% {
-    opacity: 0.35;
-  }
-}
-.sk-grimoire .gr-halo {
-  animation: gr-halo 3.2s ease-in-out infinite;
-}
-@keyframes gr-halo {
-  50% {
-    opacity: 0.45;
-  }
-}
-/* Lueurs magiques qui montent sur les bords */
-.sk-grimoire .gr-mote {
-  position: absolute;
-  bottom: 4%;
-  width: 0.35em;
-  height: 0.35em;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(circle, #f0e0ff, #9a5cff 60%, transparent 70%);
-  box-shadow: 0 0 0.4em #9a5cff;
-  animation: gr-rise 7.8s linear infinite;
-}
-@keyframes gr-rise {
+@keyframes kj-rune {
   0% {
-    transform: translate(0, 0);
+    transform: translateY(240px);
     opacity: 0;
   }
-  15% {
-    opacity: 1;
+  20%,
+  70% {
+    opacity: 0.95;
   }
   100% {
-    transform: translate(0.6em, -24em);
+    transform: translateY(30px);
     opacity: 0;
   }
 }
-/* Rang dans le medaillon (centre 110, 22) */
-.sk-grimoire .gr-rank {
-  position: absolute;
-  left: 50%;
-  top: 7.2%;
-  width: 2.5em;
-  transform: translate(-50%, -50%);
-  text-align: center;
-  font-family: "Cinzel", serif;
-  font-weight: 900;
-  font-size: 0.8em;
-  color: #e2c8ff;
-  text-shadow: 0 0 0.4em #7a3cff;
+.sk-kj .kj-gem {
+  animation: kj-gem 3s ease-in-out infinite;
 }
-/* Titre grave dans la plaque (y 240-266) */
-.sk-grimoire .gr-name {
+@keyframes kj-gem {
+  50% {
+    opacity: 0.4;
+  }
+}
+.tcg[data-lite] .sk-kj :is(.kj-rune, .kj-gem) {
+  animation: none;
+}
+
+/* ── Titre dore a chaud */
+.sk-kj .kj-name {
   position: absolute;
   left: 16%;
   right: 16%;
-  top: 82.4%;
-  transform: translateY(-50%);
+  top: 83.2%;
+  translate: 0 -50%;
   text-align: center;
-  font-family: "IM Fell English SC", "Cinzel", serif;
-  line-height: 1.1;
-  color: #2a1806;
-  text-shadow: 0 0.06em 0 rgba(255, 246, 214, 0.65);
+  font-family: "IM Fell English SC", serif;
+  line-height: 1.2;
+  color: #f2d48a;
+  text-shadow:
+    0 0.05em 0 #5a3a10,
+    0 0 0.4em rgba(255, 190, 80, 0.35);
 }
-.sk-grimoire .gr-meta {
+.sk-kj .kj-anime {
   position: absolute;
-  left: 12%;
-  right: 12%;
-  top: 91.6%;
-  transform: translateY(-50%);
+  left: 17%;
+  right: 17%;
+  top: 89.6%;
+  translate: 0 -50%;
   text-align: center;
   font-family: "IM Fell English", serif;
   font-style: italic;
-  font-size: 0.85em;
-  color: #f0d9b0;
-  text-shadow: 0 0.06em 0 #1a0c04;
+  font-size: 0.6em;
+  color: #c8a060;
+}
+.sk-kj .kj-rank,
+.sk-kj .kj-chap {
+  position: absolute;
+  top: 5.6%;
+  translate: 0 -50%;
+  font-family: "IM Fell English SC", serif;
+  font-size: 0.62em;
+  color: #e8c070;
+}
+.sk-kj .kj-rank {
+  left: 16%;
+}
+.sk-kj .kj-chap {
+  right: 16%;
+}
+@container (max-width: 279px) {
+  .sk-kj .kj-anime,
+  .sk-kj .kj-rank,
+  .sk-kj .kj-chap {
+    font-size: 0.78em;
+  }
 }

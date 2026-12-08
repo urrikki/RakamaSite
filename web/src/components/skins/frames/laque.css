@@ -1,107 +1,90 @@
-/* ═══════════════ Laque japonaise (semaine « estampe ») ═══════════════ */
-.sk-laque {
-  background: #050405;
+/* ═══════════════ Laque japonaise (semaine « estampe ») : voir laque.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-kk {
+  background: #0a0606;
+  color: #1a0e08;
 }
-/* Apparition : l'or du maki-e se pose de gauche a droite */
-.sk-laque .lq-gilt {
+/* Le rouleau se balance a peine autour de son clou */
+.sk-kk .kk-swing {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  background: linear-gradient(100deg, transparent 0 40%, rgba(255, 220, 140, 0.55) 48%, rgba(255, 246, 214, 0.9) 50%, rgba(255, 220, 140, 0.55) 52%, transparent 60% 100%);
-  background-size: 300% 100%;
-  background-position: -10% 0;
-  mix-blend-mode: overlay;
-  animation: lq-gilt 2.2s ease-out both, lq-gilt-loop 7s ease-in-out 2.2s infinite;
-  -webkit-mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
-  mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+  transform-origin: 50% 1.6%;
+  animation: kk-swing 7s ease-in-out infinite;
 }
-@keyframes lq-gilt {
-  from {
-    background-position: 110% 0;
-  }
-  to {
-    background-position: -10% 0;
-  }
-}
-@keyframes lq-gilt-loop {
+@keyframes kk-swing {
   0%,
-  60% {
-    background-position: 110% 0;
-  }
   100% {
-    background-position: -10% 0;
-  }
-}
-/* Petales de cerisier qui tombent en tournoyant */
-.sk-laque .lq-petal {
-  position: absolute;
-  top: -4%;
-  width: 0.7em;
-  height: 0.55em;
-  pointer-events: none;
-  border-radius: 100% 0 100% 0;
-  background: linear-gradient(135deg, #fff2f6, #ffc2d6 60%, #f08fb0);
-  box-shadow: 0 0 0.2em rgba(255, 190, 210, 0.6);
-  opacity: 0.9;
-  animation: lq-fall linear infinite;
-}
-@keyframes lq-fall {
-  0% {
-    transform: translate(0, 0) rotate(0deg);
-    opacity: 0;
-  }
-  8% {
-    opacity: 0.9;
+    transform: rotate(-0.8deg);
   }
   50% {
-    transform: translate(-1.6em, 15em) rotate(220deg);
+    transform: rotate(0.8deg);
   }
-  92% {
-    opacity: 0.85;
+}
+.sk-kk .kk-petal {
+  animation: kk-petal var(--t) linear var(--d) infinite;
+}
+@keyframes kk-petal {
+  0% {
+    transform: translate(0, 170px) rotate(var(--a));
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
   }
   100% {
-    transform: translate(0.8em, 31em) rotate(470deg);
+    transform: translate(-14px, 320px) rotate(calc(var(--a) + 400deg));
     opacity: 0;
   }
 }
-/* Nom en or sur la laque vermillon (y 233-263) */
-.sk-laque .lq-name {
+.tcg[data-lite] .sk-kk :is(.kk-swing, .kk-petal) {
+  animation: none;
+}
+.sk-kk .kk-name {
   position: absolute;
-  left: 16%;
-  right: 16%;
-  top: 80.8%;
-  transform: translateY(-50%);
-  text-align: center;
+  left: 20%;
+  right: 30%;
+  top: 78.8%;
+  translate: 0 -50%;
   font-family: "Shippori Mincho", serif;
   font-weight: 800;
-  line-height: 1.15;
-  color: #f6e2b0;
-  text-shadow: 0 0.06em 0 #3a0604;
+  line-height: 1.2;
+  color: #1a0e08;
 }
-.sk-laque .lq-meta {
+.sk-kk .kk-anime {
   position: absolute;
-  left: 8%;
-  right: 22%;
-  top: 89.6%;
-  transform: translateY(-50%);
+  left: 20%;
+  right: 30%;
+  top: 84.6%;
+  translate: 0 -50%;
   font-family: "Shippori Mincho", serif;
   font-weight: 700;
-  font-size: 0.82em;
-  color: #e8c063;
+  font-size: 0.56em;
+  color: #6a4a30;
 }
-/* Sceau : rang en blanc sur vermillon (x 176-202, y 262-286) */
-.sk-laque .lq-seal {
+.sk-kk .kk-rank {
   position: absolute;
-  left: 77.3%;
-  width: 15.5%;
-  top: 85.3%;
-  height: 7.8%;
-  display: grid;
-  place-items: center;
-  transform: rotate(-4deg);
+  left: 20%;
+  top: 89.6%;
+  translate: 0 -50%;
   font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+  font-size: 0.56em;
+  color: #b8141e;
+}
+.sk-kk .kk-day {
+  position: absolute;
+  left: 73.2%;
+  top: 81.1%;
+  translate: -50% -50%;
+  font-family: "Shippori Mincho", "Noto Sans JP", serif;
   font-weight: 800;
-  font-size: 0.8em;
-  color: #f8ecd6;
-  white-space: nowrap;
+  font-size: 1.15em;
+  line-height: 1;
+  color: #f8e0d0;
+}
+@container (max-width: 279px) {
+  .sk-kk .kk-anime,
+  .sk-kk .kk-rank {
+    font-size: 0.72em;
+  }
 }
