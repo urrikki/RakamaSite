@@ -9,17 +9,30 @@ import "./celeste.css";
 // ouverte sur un ciel de nuit. Anneau zodiacal gradue autour de l'arc,
 // soleil d'or pour le rang, etoile a huit branches pour la rarete,
 // banderole pour le nom et phases de lune (5 ou 6) jusqu'a la pleine lune.
-// UR : nuit ambree et or. MYTH : nebuleuse rouge et or.
+// UR : nuit bleue et or. MYTH : nebuleuse pourpre et or rose.
 // Animation : les etoiles scintillent, l'anneau tourne, une etoile filante.
 // ─────────────────────────────────────────────────────────────
 
 const WIN = "M28 230 V112 A82 82 0 0 1 192 112 V230 Z";
 const RING = "M14 112 A96 96 0 0 1 206 112";
 
-const GOLD: [number, string][] = [[0, "#7a5410"], [0.3, "#fff1b0"], [0.55, "#d9a93a"], [0.8, "#fff6d0"], [1, "#8a6014"]];
 const PAL: Record<RTier, { top: string; bot: string; neb: string; metal: [number, string][]; ink: string; plate: string }> = {
-  UR: { top: "#2e2008", bot: "#0a0602", neb: "#ffb22e", metal: GOLD, ink: "#ffe9a6", plate: "#1c1204" },
-  MYTH: { top: "#560c16", bot: "#160204", neb: "#ff2a3a", metal: GOLD, ink: "#ffe6b0", plate: "#300509" },
+  UR: {
+    top: "#13235e",
+    bot: "#040822",
+    neb: "#4f6cff",
+    metal: [[0, "#7a5410"], [0.3, "#fff1b0"], [0.55, "#d9a93a"], [0.8, "#fff6d0"], [1, "#8a6014"]],
+    ink: "#ffe9a6",
+    plate: "#0a1238",
+  },
+  MYTH: {
+    top: "#45103f",
+    bot: "#120310",
+    neb: "#ff3f7f",
+    metal: [[0, "#7a2a2a"], [0.3, "#ffd8c8"], [0.55, "#e8938a"], [0.8, "#fff0e8"], [1, "#8a3434"]],
+    ink: "#ffdccf",
+    plate: "#2a0624",
+  },
 };
 
 /** Ciel etoile, hors de la fenetre et de la banderole */
@@ -114,7 +127,8 @@ export function CelesteDefs(): ReactElement {
   );
 }
 
-export function Celeste({ card }: { card: CardT }) {
+/** `day` : carte d'evenement (la pastille montre le jour au lieu de la rarete) */
+export function Celeste({ card, day }: { card: CardT; day?: number }) {
   const { tier, label, icon } = tierInfo(card);
   const p = PAL[tier];
   const style = { "--fr-mask": CL_MASK, "--cl-ink": p.ink } as CSSProperties;
@@ -146,8 +160,8 @@ export function Celeste({ card }: { card: CardT }) {
         {icon && <small>TOP</small>}
         {card.rank ? (card.rank < 1000 ? `#${card.rank}` : card.rank) : "5k+"}
       </div>
-      <div className="cl-tier" title={label}>
-        {tier === "MYTH" ? "MY" : tier}
+      <div className="cl-tier" title={day ? `Jour ${day} sur 7` : label}>
+        {day ? `J${day}` : tier === "MYTH" ? "MY" : tier}
       </div>
       <div className="cl-name fr-line" style={{ fontSize: fit(card.name, 1.12, 14, 0.75) }}>
         {card.name}

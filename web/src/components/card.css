@@ -1063,3 +1063,9 @@
     animation: none !important;
   }
 }
+
+/* Recadrage choisi par le joueur (FrameEditor) : toutes les images de la face avant suivent */
+.tcg[data-framed] .tcg-front img {
+  transform: translate(var(--img-x, 0%), var(--img-y, 0%)) scale(var(--img-z, 1));
+  transform-origin: 50% 50%;
+}

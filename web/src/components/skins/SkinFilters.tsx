@@ -1,9 +1,7 @@
 import { OrientDefs } from "./frames/orient";
 import { AztequeDefs } from "./frames/azteque";
 import { VeniseDefs } from "./frames/venise";
-import { FeesDefs } from "./frames/fees";
 import { AuroreDefs } from "./frames/aurore";
-import { TempleDefs } from "./frames/temple";
 import { AlchimieDefs } from "./frames/alchimie";
 import { ChineDefs } from "./frames/chine";
 import { ArabesqueDefs } from "./frames/arabesque";
@@ -18,7 +16,6 @@ import { CasinoDefs } from "./frames/casino";
 import { StationDefs } from "./frames/station";
 import { TempeteDefs } from "./frames/tempete";
 import { EgypteDefs } from "./frames/egypte";
-import { PlanetariumDefs } from "./frames/planetarium";
 import { MontgolfiereDefs } from "./frames/montgolfiere";
 import { SablierDefs } from "./frames/sablier";
 import { RobotDefs } from "./frames/robot";
@@ -35,7 +32,6 @@ import { ArtNouveauDefs } from "./frames/artnouveau";
 import { PhareDefs } from "./frames/phare";
 import { CirqueDefs } from "./frames/cirque";
 import { SamouraiDefs } from "./frames/samourai";
-import { MechaDefs } from "./frames/mecha";
 import { TheatreDefs } from "./frames/theatre";
 import { GrimoireDefs } from "./frames/grimoire";
 import { ArcadeDefs } from "./frames/arcade";
@@ -65,9 +61,7 @@ export function SkinFilters() {
         <OrientDefs />
         <AztequeDefs />
         <VeniseDefs />
-        <FeesDefs />
         <AuroreDefs />
-        <TempleDefs />
         <AlchimieDefs />
         <ChineDefs />
         <ArabesqueDefs />
@@ -82,7 +76,6 @@ export function SkinFilters() {
         <StationDefs />
         <TempeteDefs />
         <EgypteDefs />
-        <PlanetariumDefs />
         <MontgolfiereDefs />
         <SablierDefs />
         <RobotDefs />
@@ -99,7 +92,6 @@ export function SkinFilters() {
         <PhareDefs />
         <CirqueDefs />
         <SamouraiDefs />
-        <MechaDefs />
         <TheatreDefs />
         <GrimoireDefs />
         <GlaceDefs />

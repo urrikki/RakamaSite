@@ -1,0 +1,164 @@
+/* Editeur de recadrage : voir FrameEditor.tsx */
+.fe {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, rgba(40, 30, 70, 0.6), rgba(3, 2, 8, 0.94));
+  backdrop-filter: blur(12px);
+  animation: modal-in 0.2s ease-out;
+}
+.fe-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  max-height: 100dvh;
+}
+.fe-head {
+  text-align: center;
+}
+.fe-head h2 {
+  margin: 0;
+  font-size: 20px;
+}
+.fe-head p {
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+/* La carte : on l'attrape n'importe ou pour faire glisser l'image */
+.fe-stage {
+  position: relative;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  border-radius: 14px;
+}
+.fe-stage.is-dragging {
+  cursor: grabbing;
+}
+.fe-stage .tcg {
+  pointer-events: none;
+}
+/* Pendant le glisser, l'image ne glisse plus en douceur : elle suit le doigt */
+.fe-stage .tcg-front img {
+  transition: transform 0.12s ease-out;
+}
+.fe-stage.is-dragging .tcg-front img {
+  transition: none;
+}
+/* Grille des tiers, visible pendant le glisser pour placer le visage */
+.fe-grip {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.fe-stage.is-dragging .fe-grip,
+.fe-stage:hover .fe-grip {
+  opacity: 1;
+}
+.fe-stage:not(.is-dragging):hover .fe-grip {
+  opacity: 0.45;
+}
+.fe-grip i {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.35);
+}
+.fe-grip .h1,
+.fe-grip .h2 {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+.fe-grip .h1 {
+  top: 33.3%;
+}
+.fe-grip .h2 {
+  top: 66.6%;
+}
+.fe-grip .v1,
+.fe-grip .v2 {
+  top: 0;
+  bottom: 0;
+  width: 1px;
+}
+.fe-grip .v1 {
+  left: 33.3%;
+}
+.fe-grip .v2 {
+  left: 66.6%;
+}
+
+/* ── Zoom : - [curseur] + et pourcentage */
+.fe-zoom {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(360px, 86vw);
+}
+.fe-round {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 0;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px var(--line-2);
+  color: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.fe-round:hover:not(:disabled) {
+  background: rgba(226, 181, 83, 0.16);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+.fe-round:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.fe-zoom input[type="range"] {
+  flex: 1;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--gold) var(--fill), rgba(255, 255, 255, 0.12) var(--fill));
+  cursor: pointer;
+}
+.fe-zoom input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff1c6, var(--gold) 55%, #8c6518);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+.fe-zoom input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff1c6, var(--gold) 55%, #8c6518);
+}
+.fe-pct {
+  flex: none;
+  width: 48px;
+  text-align: right;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.fe-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: min(360px, 86vw);
+}
+.fe-spacer {
+  flex: 1;
+}

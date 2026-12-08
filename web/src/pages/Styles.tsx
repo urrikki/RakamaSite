@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { useStore } from "../store";
 import { useEvents } from "../useEvents";
 import { Card } from "../components/Card";
-import { CARD_SKINS, RARITY_ORDER, type Card as CardT } from "../types";
+import { RARITY_ORDER, type Card as CardT } from "../types";
 
 // Galerie de tous les styles de cartes : raretes, Archives et les 52 bordures d'evenement.
 export default function Styles() {
@@ -53,21 +53,6 @@ export default function Styles() {
           width={210}
         />
         <Card card={base(13, { rarity: "R", rank: null, rankSource: "migration", name: "Sans rang" })} width={210} />
-      </div>
-
-      <h3 className="section-title" style={{ marginTop: 40 }}>
-        Styles au choix des UR et Mythiques
-      </h3>
-      <div className="styles-row">
-        {CARD_SKINS.flatMap((s, i) =>
-          (["UR", "MYTH"] as const).map((r, j) => (
-            <Card
-              key={`${s.id}-${r}`}
-              card={base(60 + i * 2 + j, { rarity: r, skin: s.id, rank: j ? 42 : 812, name: `${s.label} ${r}` })}
-              width={210}
-            />
-          )),
-        )}
       </div>
 
       <h3 className="section-title" style={{ marginTop: 40 }}>

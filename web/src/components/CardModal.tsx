@@ -5,7 +5,8 @@ import { useStore } from "../store";
 import { toast } from "../toast";
 import { Card } from "./Card";
 import { eventName } from "../eventNames";
-import { CARD_SKINS, RARITY_META, cardFace, isSkinnable, type Card as CardT, type CardSkin } from "../types";
+import { RARITY_META, type Card as CardT } from "../types";
+import FrameEditor from "./FrameEditor";
 import { sfx } from "../sound";
 import "./modal.css";
 
@@ -37,14 +38,17 @@ export default function CardModal({
   const { me, cards: myCards, setCards, setMe, rules } = useStore();
   const [flipped, setFlipped] = useState(false);
   const [confirmGrind, setConfirmGrind] = useState(false);
+  const [framing, setFraming] = useState(false);
   const inShowcase = me?.showcase.includes(card.uid) ?? false;
 
   useEffect(() => {
     setFlipped(false);
     setConfirmGrind(false);
+    setFraming(false);
   }, [card.uid]);
 
   useEffect(() => {
+    if (framing) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
       if (e.key === "ArrowLeft") onPrev?.();
@@ -56,7 +60,7 @@ export default function CardModal({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [onClose, onPrev, onNext]);
+  }, [onClose, onPrev, onNext, framing]);
 
   const toggleFav = async () => {
     const on = !card.favorite;
@@ -81,20 +85,6 @@ export default function CardModal({
       toast(inShowcase ? "Retirée du top 4" : "Ajoutée au top 4");
     } catch (e) {
       toast((e as Error).message, true);
-    }
-  };
-
-  // UR / MYTH : changer le style du cadre (enregistre sur la carte)
-  const setSkin = async (skin: CardSkin) => {
-    const prev = card.skin ?? null;
-    if (cardFace(card) === skin) return;
-    sfx.pop();
-    setCards((cs) => cs.map((c) => (c.uid === card.uid ? { ...c, skin } : c)));
-    try {
-      await api(`/game/cards/${card.uid}/skin`, { body: { skin } });
-    } catch (e) {
-      toast((e as Error).message, true);
-      setCards((cs) => cs.map((c) => (c.uid === card.uid ? { ...c, skin: prev } : c)));
     }
   };
 
@@ -190,31 +180,13 @@ export default function CardModal({
             )}
           </dl>
 
-          {!readOnly && isSkinnable(card) && (
-            <div className="skin-pick" role="radiogroup" aria-label="Style du cadre">
-              <span className="skin-pick-title">Style du cadre</span>
-              <div className="skin-pick-list">
-                {CARD_SKINS.map((s) => (
-                  <button
-                    key={s.id}
-                    role="radio"
-                    aria-checked={cardFace(card) === s.id}
-                    className={`skin-chip ${cardFace(card) === s.id ? "is-on" : ""}`}
-                    data-skin={s.id}
-                    title={s.blurb}
-                    onClick={() => setSkin(s.id)}
-                  >
-                    {s.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
           {!readOnly && (
             <div className="modal-actions">
               <button className={`btn ${card.favorite ? "gold" : "ghost"}`} onClick={toggleFav}>
                 {card.favorite ? "★ Favorite" : "☆ Favori"}
+              </button>
+              <button className="btn ghost" onClick={() => setFraming(true)} title="Déplacer et zoomer l’image dans la carte">
+                ✥ Recadrer l’image
               </button>
               <button className={`btn ${inShowcase ? "" : "ghost"}`} onClick={toggleShowcase}>
                 {inShowcase ? "Retirer du top 4" : "Mettre dans le top 4"}
@@ -237,6 +209,7 @@ export default function CardModal({
           ✕
         </button>
       </div>
+      {framing && <FrameEditor card={card} onClose={() => setFraming(false)} />}
     </div>,
     document.body,
   );

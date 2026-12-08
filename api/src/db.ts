@@ -98,6 +98,8 @@ addColumn("users", "last_seen", "INTEGER");
 addColumn("cards", "ev_day", "INTEGER");
 // UR / MYTH : style de cadre choisi par le joueur (null = gothique)
 addColumn("cards", "skin", "TEXT");
+// Recadrage de l'image choisi par le joueur : "dx,dy,zoom" (decalage en % de la fenetre, zoom 0.5 a 3)
+addColumn("cards", "framing", "TEXT");
 // Packs offerts (anniversaire, Noel) : ouverts avant de payer en points
 addColumn("users", "free_packs", "INTEGER NOT NULL DEFAULT 0");
 // Avis des joueurs sur le design des cartes (evenements et styles UR / MYTH), pour les refaire
@@ -176,6 +178,7 @@ export interface CardRow {
   legacy_rarity: string | null;
   ev_day?: number | null;
   skin?: string | null;
+  framing?: string | null;
 }
 
 export function tx<T>(fn: () => T): T {

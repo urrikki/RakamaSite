@@ -1,19 +1,19 @@
 /* ═══════════════ Style « Mignon » (UR / MYTH au choix) ═══════════════
    Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
 .sk.sk-mignon {
-  background: #f8d36a;
+  background: #ffe9c4;
   font-family: "Fredoka", "Sora", sans-serif;
   color: var(--mi-ink);
 }
 .sk.sk-mignon[data-tier="MYTH"] {
-  background: #f0687a;
+  background: #f6c8e6;
 }
 /* Lueur pastel au bord de l'image */
 .sk-mignon .mi-blush {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  box-shadow: inset 0 0 1.2em color-mix(in srgb, var(--mi-acc) 55%, transparent);
+  box-shadow: inset 0 0 1.2em rgba(255, 170, 200, 0.55);
   pointer-events: none;
 }
 

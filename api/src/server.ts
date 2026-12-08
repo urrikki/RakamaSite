@@ -114,6 +114,13 @@ function tooManyTries(c: Context, waitMs: number) {
 }
 
 // ── Serialisation
+/** "dx,dy,zoom" -> { x, y, z } (null si absent ou illisible) */
+function framingOut(f: string | null | undefined) {
+  if (!f) return null;
+  const [x, y, z] = f.split(",").map(Number);
+  return [x, y, z].every(Number.isFinite) ? { x, y, z } : null;
+}
+
 function cardOut(c: CardRow) {
   return {
     uid: c.uid,
@@ -131,6 +138,7 @@ function cardOut(c: CardRow) {
     obtainedAt: c.obtained_at,
     favorite: !!c.favorite,
     skin: c.skin ?? null,
+    framing: framingOut(c.framing),
   };
 }
 
@@ -469,6 +477,24 @@ app.post("/api/game/cards/:uid/skin", async (c) => {
   if (card.kind !== "normal" || !card.rarity || !SKINNABLE.has(card.rarity)) throw new GameError("Seules les UR et les Mythiques changent de style.");
   db.prepare("UPDATE cards SET skin = ? WHERE uid = ? AND user_id = ?").run(skin === "gothique" ? null : skin, c.req.param("uid"), id);
   return c.json({ ok: true });
+});
+
+// Recadrage de l'image d'une carte : seulement ses propres cartes. { reset: true } remet par defaut.
+app.post("/api/game/cards/:uid/framing", async (c) => {
+  const id = c.get("userId");
+  const body = await readJson(c);
+  let value: string | null = null;
+  if (body.reset !== true) {
+    const x = Number(body.x);
+    const y = Number(body.y);
+    const z = Number(body.z);
+    if (![x, y, z].every(Number.isFinite) || Math.abs(x) > 150 || Math.abs(y) > 150 || z < 0.5 || z > 3) throw new GameError("Recadrage invalide.");
+    const r = (n: number) => Math.round(n * 100) / 100;
+    value = r(x) === 0 && r(y) === 0 && r(z) === 1 ? null : `${r(x)},${r(y)},${r(z)}`;
+  }
+  const res = db.prepare("UPDATE cards SET framing = ? WHERE uid = ? AND user_id = ?").run(value, c.req.param("uid"), id);
+  if (!res.changes) throw new GameError("Carte introuvable.", 404);
+  return c.json({ framing: framingOut(value) });
 });
 
 app.post("/api/game/cards/grind", async (c) => {

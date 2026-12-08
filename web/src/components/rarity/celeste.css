@@ -1,12 +1,12 @@
 /* ═══════════════ Style « Céleste » (UR / MYTH au choix) ═══════════════
    Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
 .sk.sk-celeste {
-  background: #0a0602;
+  background: #040822;
   color: var(--cl-ink);
   font-family: "Cinzel", serif;
 }
 .sk.sk-celeste[data-tier="MYTH"] {
-  background: #160204;
+  background: #120310;
 }
 .sk-celeste .cl-ticks {
   animation: cl-turn 48s linear infinite;

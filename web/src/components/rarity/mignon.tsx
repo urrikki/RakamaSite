@@ -7,7 +7,7 @@ import "./mignon.css";
 // ─────────────────────────────────────────────────────────────
 // Style « Mignon » (UR / MYTH au choix) : un biscuit pastel a pois bordé
 // de dentelle, une fenetre a oreilles de chat, un nuage pour le nom, un
-// noeud et une rangee de coeurs. UR : or et miel. MYTH : rouge fraise et or.
+// noeud et une rangee de coeurs. UR : miel et peche. MYTH : fraise et lilas.
 // Animation : les oreilles frémissent, les paillettes scintillent, des
 // coeurs montent le long des bords.
 // ─────────────────────────────────────────────────────────────
@@ -16,8 +16,8 @@ const WIN = rrect(24, 40, 172, 178, 30);
 const BODY = rrect(10, 10, 200, 287, 16);
 
 const PAL: Record<RTier, { a: string; b: string; dot: string; lace: string; ink: string; acc: string; accLight: string; heart: string }> = {
-  UR: { a: "#ffeaa0", b: "#f5c244", dot: "#fff5c8", lace: "#fffbea", ink: "#734404", acc: "#efa514", accLight: "#fff0bc", heart: "url(#mi-gold)" },
-  MYTH: { a: "#ffb4bc", b: "#ec4258", dot: "#ffd4da", lace: "#fff2f3", ink: "#7a0a1c", acc: "#de1a36", accLight: "#ffd4da", heart: "#de1a36" },
+  UR: { a: "#ffeab2", b: "#ffcfb8", dot: "#fff7de", lace: "#fffaf0", ink: "#9a5236", acc: "#ff9db4", accLight: "#ffe0e8", heart: "#ffb53d" },
+  MYTH: { a: "#ffc6da", b: "#e2bdff", dot: "#ffeaf3", lace: "#fff4fa", ink: "#a13a68", acc: "#ff5f92", accLight: "#ffd6e5", heart: "#ff4d7e" },
 };
 
 /** Festons de dentelle tout autour (cercles le long du bord) */
@@ -70,8 +70,7 @@ export function MignonDefs(): ReactElement {
               <path d={rrect(15, 15, 190, 277, 12)} fill="none" stroke={p.ink} strokeWidth="1" strokeDasharray="3 3" opacity="0.45" />
               {/* Bord de la fenetre : liseré blanc souligné */}
               <path d={rrect(19, 35, 182, 188, 34)} fill="none" stroke={p.ink} strokeWidth="1.4" />
-              <path d={WIN} fill="none" stroke="url(#mi-gold)" strokeWidth="7" />
-              <path d={WIN} fill="none" stroke="#fff" strokeWidth="1" opacity="0.8" />
+              <path d={WIN} fill="none" stroke="#fff" strokeWidth="7" />
               {/* Nuage du nom */}
               <Cloud fill={p.ink} stroke={p.ink} w={4} />
               <Cloud fill={p.lace} />
@@ -81,10 +80,10 @@ export function MignonDefs(): ReactElement {
                 <path key={i} d={HEART} transform={`translate(${110 + (i - (n - 1) / 2) * 15} 293) scale(1.25)`} fill={p.heart} stroke={p.ink} strokeWidth="0.8" />
               ))}
               {/* Pastille du rang et bulle de rareté */}
-              <circle cx="31" cy="31" r="18" fill="#fff" stroke="url(#mi-gold)" strokeWidth="2" />
+              <circle cx="31" cy="31" r="18" fill="#fff" stroke={p.ink} strokeWidth="1.2" />
               <circle cx="31" cy="31" r="14.5" fill={p.accLight} stroke={p.acc} strokeWidth="1.4" strokeDasharray="2.2 2.2" />
               <circle cx="189" cy="31" r="18" fill={p.acc} stroke="#fff" strokeWidth="2.4" />
-              <circle cx="189" cy="31" r="20" fill="none" stroke="url(#mi-gold)" strokeWidth="2" />
+              <circle cx="189" cy="31" r="20" fill="none" stroke={p.ink} strokeWidth="1" />
               <ellipse cx="183" cy="23" rx="5" ry="3" fill="#fff" opacity="0.6" transform="rotate(-30 183 23)" />
             </symbol>
           </g>
@@ -110,7 +109,8 @@ const SPARKS: [number, number, number][] = [
   [203, 226, 0.9],
 ];
 
-export function Mignon({ card }: { card: CardT }) {
+/** `day` : carte d'evenement (la pastille montre le jour au lieu de la rarete) */
+export function Mignon({ card, day }: { card: CardT; day?: number }) {
   const { tier, label, icon } = tierInfo(card);
   const p = PAL[tier];
   const style = { "--fr-mask": MI_MASK, "--mi-ink": p.ink, "--mi-acc": p.acc } as CSSProperties;
@@ -168,8 +168,8 @@ export function Mignon({ card }: { card: CardT }) {
           "5k+"
         )}
       </div>
-      <div className="mi-tier" title={label}>
-        {tier === "MYTH" ? "MY" : tier}
+      <div className="mi-tier" title={day ? `Jour ${day} sur 7` : label}>
+        {day ? `J${day}` : tier === "MYTH" ? "MY" : tier}
       </div>
       <div className="mi-name fr-line" style={{ fontSize: fit(card.name, 1.3, 13, 0.85) }}>
         {card.name}

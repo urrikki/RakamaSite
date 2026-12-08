@@ -19,6 +19,14 @@ export interface Card {
   favorite: boolean;
   /** UR / MYTH : style de cadre choisi (null = gothique) */
   skin?: CardSkin | null;
+  /** Recadrage choisi par le joueur : decalage en % de la fenetre et zoom */
+  framing?: Framing | null;
+}
+
+export interface Framing {
+  x: number;
+  y: number;
+  z: number;
 }
 
 export interface Me {
@@ -156,7 +164,8 @@ export const CARD_SKINS: { id: CardSkin; label: string; blurb: string }[] = [
 
 export const isSkinnable = (c: Card) => c.kind === "normal" && (c.rarity === "UR" || c.rarity === "MYTH");
 
-/** Style de cadre affiche pour une carte normale */
-export function cardFace(c: Card): CardSkin {
-  return isSkinnable(c) ? (c.skin ?? "gothique") : "classique";
+/** Style de cadre affiche pour une carte normale : le classique pour toutes depuis le 2026-12-08
+ *  (les styles gothique, mignon, neon et celeste sont devenus des cartes d'evenement) */
+export function cardFace(_c: Card): CardSkin {
+  return "classique";
 }

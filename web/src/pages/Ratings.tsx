@@ -5,7 +5,7 @@ import { useEvents } from "../useEvents";
 import { toast } from "../toast";
 import { sfx } from "../sound";
 import { Card } from "../components/Card";
-import { CARD_SKINS, type Card as CardT } from "../types";
+import type { Card as CardT } from "../types";
 import "./ratings.css";
 
 // Avis sur le design des cartes : chaque joueur note de 1 a 5 et dit ce qu'il aime ou non.
@@ -47,12 +47,6 @@ export default function Ratings() {
         name: e.name,
         group: "event" as const,
         preview: { kind: "event" as const, rarity: null, eventId: e.id, name: e.name },
-      })),
-      ...CARD_SKINS.map((s) => ({
-        id: `skin-${s.id}`,
-        name: `Style ${s.label} (UR / Mythique)`,
-        group: "skin" as const,
-        preview: { kind: "normal" as const, rarity: "MYTH" as const, skin: s.id, name: s.label },
       })),
     ],
     [data],

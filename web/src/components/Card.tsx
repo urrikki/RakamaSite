@@ -77,6 +77,8 @@ function CardImpl({ card, width = 240, interactive = true, flipped = false, lite
   const vars = {
     "--w": `${width}px`,
     ...(theme ? { "--ev-deep": theme.deep, "--ev-a": theme.a, "--ev-b": theme.b, "--ev-glow": theme.glow } : {}),
+    // Recadrage choisi par le joueur (voir FrameEditor)
+    ...(card.framing ? { "--img-x": `${card.framing.x}%`, "--img-y": `${card.framing.y}%`, "--img-z": card.framing.z } : {}),
     ...style,
   } as CSSProperties;
 
@@ -88,6 +90,7 @@ function CardImpl({ card, width = 240, interactive = true, flipped = false, lite
       data-face={face}
       data-skin={Skin ? theme?.skin : undefined}
       data-lite={lite ? "" : undefined}
+      data-framed={card.framing ? "" : undefined}
       style={vars}
       onPointerMove={onMove}
       onPointerLeave={onLeave}
@@ -263,7 +266,8 @@ function oculusRank(rank: number | null | undefined): { text: string; size: stri
 /** Nom en lettres gothiques : jamais sous 1.1em, points de suspension au-dela */
 const gothicNameSize = (name: string) => (name.length <= 14 ? "1.45em" : name.length <= 19 ? "1.25em" : "1.1em");
 
-function GothicFace({ card }: { card: CardT }) {
+/** `day` : carte d'evenement (la pastille montre le jour au lieu de la rarete) */
+export function GothicFace({ card, day }: { card: CardT; day?: number }) {
   const r = (card.rarity ?? "C") as Tier;
   const meta = RARITY_META[r];
   const icon = isIconCard(card);
@@ -302,8 +306,8 @@ function GothicFace({ card }: { card: CardT }) {
           <span style={{ fontSize: rank.size }}>{rank.text}</span>
         </div>
       )}
-      <div className="gth-tier" title={meta.label}>
-        {r}
+      <div className="gth-tier" title={day ? `Jour ${day} sur 7` : meta.label}>
+        {day ? `J${day}` : r}
       </div>
       <div className="gth-name">
         <span style={{ fontSize: gothicNameSize(card.name) }}>{card.name}</span>
