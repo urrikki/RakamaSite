@@ -4,7 +4,6 @@ import { useLiveMe, useStore } from "./store";
 import { AnimatedNumber } from "./components/AnimatedNumber";
 import { SkinFilters } from "./components/skins/SkinFilters";
 import { GothicDefs } from "./components/gothic/GothicDefs";
-import { HolidayDefs } from "./components/skins/HolidayDefs";
 import { onSoundChange, setSoundOn, soundOn } from "./sound";
 import { Toaster } from "./toast";
 import { useEvents } from "./useEvents";
@@ -41,7 +40,6 @@ export default function App() {
         <Toaster />
         <SkinFilters />
         <GothicDefs />
-        <HolidayDefs />
       </>
     );
   }
@@ -67,7 +65,6 @@ export default function App() {
       <Toaster />
       <SkinFilters />
       <GothicDefs />
-      <HolidayDefs />
     </>
   );
 }

@@ -1,0 +1,127 @@
+/* ═══════════════ Halloween (fete) : voir halloween.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-kh {
+  background: #0e0216;
+  color: #e8e8f0;
+}
+.sk-kh .fr-win > img {
+  filter: saturate(0.85) hue-rotate(-8deg) brightness(0.92);
+}
+/* L'araignee descend et remonte sur son fil */
+.sk-kh .kh-spider {
+  animation: kh-spider 6s ease-in-out infinite;
+}
+@keyframes kh-spider {
+  0%,
+  100% {
+    transform: translateY(-30px);
+  }
+  50% {
+    transform: translateY(26px);
+  }
+}
+/* Chauves-souris : elles traversent le haut de la carte */
+.sk-kh .kh-bat {
+  animation: kh-bat 7s linear infinite;
+  animation-delay: calc(var(--i) * -2.3s);
+}
+@keyframes kh-bat {
+  0% {
+    transform: translate(-30px, 10px) scaleY(1);
+  }
+  25% {
+    transform: translate(40px, -6px) scaleY(0.5);
+  }
+  50% {
+    transform: translate(110px, 8px) scaleY(1);
+  }
+  75% {
+    transform: translate(180px, -8px) scaleY(0.5);
+  }
+  100% {
+    transform: translate(250px, 6px) scaleY(1);
+  }
+}
+.sk-kh .kh-fog {
+  animation: kh-fog 9s ease-in-out infinite alternate;
+}
+@keyframes kh-fog {
+  to {
+    transform: translateX(50px);
+  }
+}
+.sk-kh .kh-candle {
+  animation: kh-candle 1.6s steps(4) infinite;
+}
+@keyframes kh-candle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.65;
+  }
+  60% {
+    opacity: 0.9;
+  }
+}
+.tcg[data-lite] .sk-kh :is(.kh-spider, .kh-bat, .kh-fog, .kh-candle) {
+  animation: none;
+}
+
+/* ── Gravure de la pierre */
+.sk-kh .kh-rip {
+  position: absolute;
+  left: 50%;
+  top: 77.5%;
+  translate: -50% -50%;
+  font-family: "Cinzel", serif;
+  font-weight: 800;
+  font-size: 0.7em;
+  letter-spacing: 0.15em;
+  color: #2a2a34;
+  text-shadow: 0 0.06em 0 rgba(255, 255, 255, 0.25);
+}
+.sk-kh .kh-name {
+  position: absolute;
+  left: 25%;
+  right: 25%;
+  top: 84%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #1e1e28;
+  text-shadow: 0 0.06em 0 rgba(255, 255, 255, 0.3);
+}
+.sk-kh .kh-anime {
+  position: absolute;
+  left: 26%;
+  right: 26%;
+  top: 89.6%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.5em;
+  color: #2a2a34;
+}
+.sk-kh .kh-meta {
+  position: absolute;
+  left: 26%;
+  right: 26%;
+  top: 95%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.56em;
+  color: #e8e8f0;
+}
+@container (max-width: 279px) {
+  .sk-kh .kh-anime {
+    font-size: 0.62em;
+  }
+  .sk-kh .kh-meta {
+    font-size: 0.66em;
+  }
+}

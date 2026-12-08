@@ -1,0 +1,104 @@
+/* ═══════════════ Paques (fete) : voir paques.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-ke {
+  background: #7cc860;
+  color: #8a2a52;
+}
+/* Herbe : deux groupes de brins qui ondulent a contretemps */
+.sk-ke :is(.ke-b1, .ke-b2) {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: ke-sway 3s ease-in-out infinite;
+}
+.sk-ke .ke-b2 {
+  animation-delay: -1.5s;
+}
+@keyframes ke-sway {
+  50% {
+    transform: rotate(7deg);
+  }
+}
+.sk-ke .ke-daisy {
+  animation: ke-daisy 4s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.6s);
+}
+@keyframes ke-daisy {
+  50% {
+    translate: 0 -1.5px;
+  }
+}
+/* Cloches : elles flottent et se balancent */
+.sk-ke .ke-fly {
+  animation: ke-fly 5s ease-in-out infinite;
+}
+.sk-ke .ke-fly.b {
+  animation-delay: -2.5s;
+}
+@keyframes ke-fly {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(4px, -6px) rotate(3deg);
+  }
+}
+.sk-ke .ke-egg.on {
+  animation: ke-egg 3s ease-in-out infinite;
+}
+@keyframes ke-egg {
+  50% {
+    filter: brightness(1.15);
+  }
+}
+.tcg[data-lite] .sk-ke :is(.ke-b1, .ke-b2, .ke-daisy, .ke-fly, .ke-egg) {
+  animation: none;
+}
+
+/* ── Textes */
+.sk-ke .ke-name {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 87.8%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #8a2a52;
+}
+.sk-ke .ke-anime {
+  position: absolute;
+  left: 26%;
+  right: 26%;
+  top: 92.2%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 500;
+  font-size: 0.5em;
+  color: #5a6a7a;
+}
+.sk-ke .ke-rank {
+  position: absolute;
+  left: 50%;
+  top: 3.5%;
+  translate: -50% 0;
+  padding: 0.15em 0.6em;
+  border-radius: 1em;
+  background: rgba(255, 250, 240, 0.9);
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 0.6em;
+  color: #c8507a;
+  box-shadow: 0 0.1em 0.3em rgba(0, 0, 0, 0.25);
+}
+@container (max-width: 279px) {
+  .sk-ke .ke-anime {
+    font-size: 0.66em;
+  }
+  .sk-ke .ke-rank {
+    font-size: 0.75em;
+  }
+}

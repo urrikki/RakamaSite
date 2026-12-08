@@ -1,109 +1,103 @@
-import type { ReactElement } from "react";
+import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { FULL, Stops, starPts } from "./kit";
-import { makeLuxe, type LuxeTheme } from "./luxe";
+import { FULL, Layer, Stops, Win, fit, rankTxt } from "./kit";
 import "./phare.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Phare » (id chandeleur), refaite apres les avis du 2026-12-07
-// (1/5 et 1/5). Cadre luxe : nuit marine et laiton. Fenetre en dome de
-// lanterne, vagues gravees au pied, rose des vents en embleme.
-// Signature : le faisceau du phare tourne et balaie le cadre
-// (jamais l'image : il est decoupe hors de la fenetre).
+// Semaine « Phare » (id chandeleur), version du 2026-12-08.
+// La nuit sur la mer : l'image en plein cadre, teintee de bleu nuit. Un
+// phare raye rouge et blanc se dresse sur le bord gauche et son faisceau
+// balaie la carte. En bas, les vagues roulent et le nom flotte sur l'eau.
+// Le rang dans une bouee de sauvetage, le jour sur la galerie du phare.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
 
-const WIN = "M26 234 V104 Q26 68 60 56 Q94 46 110 28 Q126 46 160 56 Q194 68 194 104 V234 Z";
-const RING = "M14 236 V102 Q14 58 54 44 M166 44 Q206 58 206 102 V236";
+const TOWER = "M8 307 L14 92 H32 L38 307 Z";
+const WAVE = (y: number, a: number) => {
+  let d = `M-40 ${y}`;
+  for (let x = -40; x < 280; x += 20) d += ` q5 ${-a} 10 0 t10 0`;
+  return `${d} V320 H-40 Z`;
+};
 
-/** Vague gravee (motif qui se repete) */
-const WAVE = "c4 -4 8 -4 12 0 c-3 -1 -5 0 -6 2 c4 -3 8 -2 10 1";
-
-function Compass({ m, r }: { m: string; r: number }) {
+export function PhareDefs(): ReactElement {
   return (
-    <g>
-      <polygon points={starPts(0, 0, 4, r, r * 0.22)} fill={m} />
-      <polygon points={starPts(0, 0, 4, r * 0.62, r * 0.16, -Math.PI / 2 + Math.PI / 4)} fill={m} opacity="0.75" />
-      <circle r={r * 0.16} fill="#071a2c" />
-    </g>
+    <>
+      <linearGradient id="kc-night" x1="0" y1="0" x2="0" y2="1">
+        <Stops s={[[0, "rgba(10,24,70,0.6)"], [0.5, "rgba(10,24,70,0.3)"], [0.8, "rgba(6,16,50,0.5)"], [1, "rgba(2,6,20,0.85)"]]} />
+      </linearGradient>
+      <radialGradient id="kc-vig" cx="55%" cy="45%" r="70%">
+        <Stops s={[[0, "rgba(0,0,0,0)"], [0.7, "rgba(0,0,0,0)"], [1, "rgba(0,4,16,0.6)"]]} />
+      </radialGradient>
+      <linearGradient id="kc-beam" x1="0" y1="0" x2="1" y2="0">
+        <Stops s={[[0, "rgba(255,244,200,0.75)"], [0.35, "rgba(255,236,170,0.28)"], [1, "rgba(255,236,170,0)"]]} />
+      </linearGradient>
+      <radialGradient id="kc-lamp" cx="50%" cy="50%" r="50%">
+        <Stops s={[[0, "#fffbe0"], [0.4, "#ffe58a"], [1, "rgba(255,200,80,0)"]]} />
+      </radialGradient>
+      <pattern id="kc-stripe" width="46" height="40" patternUnits="userSpaceOnUse" y="92">
+        <rect width="46" height="20" fill="#f4efe6" />
+        <rect y="20" width="46" height="20" fill="#c8202c" />
+      </pattern>
+      <symbol id="kc-frame" viewBox="0 0 220 307">
+        <path d={FULL} fill="url(#kc-night)" />
+        <path d={FULL} fill="url(#kc-vig)" />
+        {/* Phare */}
+        <path d={TOWER} fill="url(#kc-stripe)" stroke="#2a1a1a" strokeWidth="0.8" />
+        <path d="M23 92 L22 307" stroke="#000" strokeWidth="8" opacity="0.12" />
+        <rect x="8" y="86" width="30" height="6" fill="#2a2a32" />
+        <path d="M8 86 V80 M14 86 V80 M20 86 V80 M26 86 V80 M32 86 V80 M38 86 V80 M6 80 H40" stroke="#2a2a32" strokeWidth="1" />
+        <rect x="13" y="62" width="20" height="18" fill="#1a1a22" />
+        <path d="M10 62 L23 50 L36 62 Z" fill="#2a2a32" />
+        <path d="M23 50 V45" stroke="#2a2a32" strokeWidth="1.2" />
+        <rect x="21" y="200" width="4" height="7" rx="2" fill="#ffd36b" opacity="0.8" />
+        <path d="M20 270 H26 V307 H20 Z" fill="#3a2a22" />
+      </symbol>
+    </>
   );
 }
 
-const THEME: LuxeTheme = {
-  id: "xp",
-  pal: {
-    top: "#0c2238",
-    bot: "#01040a",
-    glow: "#b8862a",
-    glowAt: ["50%", "4%"],
-    metal: [[0, "#5a3a10"], [0.2, "#d8a850"], [0.36, "#fff0b8"], [0.52, "#a87a2a"], [0.7, "#f0cc78"], [0.86, "#6a4614"], [1, "#c89848"]],
-    ink: "#fff0c8",
-    plate: "#071a2c",
-  },
-  win: WIN,
-  box: { x: 26, y: 28, w: 168, h: 206 },
-  ring: RING,
-  particle: "star",
-  font: "Playfair Display",
-  dayWord: "quart",
-  defs: () => (
-    <>
-      <linearGradient id="xp-beam" x1="0" y1="0" x2="1" y2="0">
-        <Stops s={[[0, "rgba(255,236,170,0)"], [0.5, "rgba(255,236,170,0.32)"], [1, "rgba(255,236,170,0)"]]} />
-      </linearGradient>
-      <clipPath id="xp-out">
-        <path d={`${FULL} ${WIN}`} clipRule="evenodd" />
-      </clipPath>
-    </>
-  ),
-  deco: (m) => (
-    <>
-      {/* Lanterne au sommet du dome */}
-      <g transform="translate(110 20)">
-        <path d="M-5 6 L-3 -4 H3 L5 6 Z" fill="#ffe9a0" opacity="0.9" />
-        <path d="M-6 -4 L0 -10 L6 -4 Z M-7 6 H7" fill={m} stroke={m} strokeWidth="1" />
-        <path d="M-3 -4 V6 M3 -4 V6" stroke={m} strokeWidth="0.6" />
-      </g>
-      {/* Vagues gravees sur les montants, de plus en plus serrees vers le bas */}
-      {[1, -1].map((s) => (
-        <g key={s} transform={s < 0 ? "translate(220 0) scale(-1 1)" : undefined} fill="none" stroke={m} strokeWidth="0.6" strokeLinecap="round">
-          {[150, 168, 184, 198, 210, 220, 229].map((y, i) => (
-            <path key={y} d={`M${5 + (i % 2) * 4} ${y} ${WAVE}`} opacity={0.45 + i * 0.07} />
-          ))}
+export function Phare({ card, day }: P) {
+  const d = Math.max(1, Math.min(7, day || 1));
+  return (
+    <div className="sk sk-kc">
+      <Win x={0} y={0} w={220} h={307}>
+        <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
+      </Win>
+      <Layer>
+        <use href="#kc-frame" />
+      </Layer>
+      <Layer className="kc-live">
+        {/* Faisceau qui balaie */}
+        <g className="kc-beam">
+          <path d="M23 71 L260 20 L260 130 Z" fill="url(#kc-beam)" />
         </g>
-      ))}
-      {/* Cordage le long du dome */}
-      <path d="M18 104 Q18 62 54 50" fill="none" stroke={m} strokeWidth="1.6" strokeDasharray="2 1.2" opacity="0.8" />
-      <path d="M202 104 Q202 62 166 50" fill="none" stroke={m} strokeWidth="1.6" strokeDasharray="2 1.2" opacity="0.8" />
-    </>
-  ),
-  emblem: (m) => <Compass m={m} r={10.5} />,
-  pip: (on, m) =>
-    on ? (
-      <g>
-        <circle r="5.6" fill="#ffd56a" opacity="0.25" />
-        <circle r="3.4" fill="#fff0b8" stroke={m} strokeWidth="0.8" />
-      </g>
-    ) : (
-      <circle r="3.4" fill="#000" opacity="0.5" stroke={m} strokeWidth="0.6" />
-    ),
-  live: () => (
-    <g clipPath="url(#xp-out)">
-      <g className="lx-fx xp-beam">
-        <path d="M110 20 L330 -40 L330 80 Z" fill="url(#xp-beam)" />
-        <path d="M110 20 L-110 80 L-110 -40 Z" fill="url(#xp-beam)" opacity="0.6" />
-      </g>
-    </g>
-  ),
-};
-
-const X = makeLuxe(THEME);
-
-export function PhareDefs(): ReactElement {
-  return <X.Defs />;
-}
-
-export function Phare({ card, day, seed }: P) {
-  return <X.Card card={card} day={day} seed={seed} />;
+        <circle className="kc-lamp" cx="23" cy="71" r="12" fill="url(#kc-lamp)" />
+        <rect x="16" y="65" width="14" height="12" fill="#fff6c8" opacity="0.9" />
+        <path d="M16 65 V77 M23 65 V77 M30 65 V77" stroke="#1a1a22" strokeWidth="0.8" />
+        {/* Vagues */}
+        <g className="kc-wave b">
+          <path d={WAVE(262, 5)} fill="#0a1c3e" opacity="0.85" />
+        </g>
+        <g className="kc-wave f">
+          <path d={WAVE(276, 6)} fill="#061230" />
+          <path d={WAVE(276, 6)} fill="none" stroke="#9ec8ff" strokeWidth="0.6" opacity="0.5" />
+        </g>
+        {/* Bouee */}
+        <g transform="translate(194 26)">
+          <circle r="17" fill="none" stroke="#f4efe6" strokeWidth="9" />
+          <circle r="17" fill="none" stroke="#d0242e" strokeWidth="9" strokeDasharray="13.35 13.35" transform="rotate(22)" />
+          <circle r="21.5" fill="none" stroke="#1a1a22" strokeWidth="0.6" />
+          <circle r="12.5" fill="#0a1a3a" stroke="#1a1a22" strokeWidth="0.6" />
+        </g>
+      </Layer>
+      <div className="kc-rank">{rankTxt(card.rank)}</div>
+      <div className="kc-day">J{d}</div>
+      <div className="kc-name fr-line" style={{ fontSize: fit(card.name, 1.35, 13, 0.85) }}>
+        {card.name}
+      </div>
+      <div className="kc-anime fr-line">{card.anime || "—"}</div>
+      <i className="fr-sheen" style={{ "--fr-mask": "linear-gradient(#000, #000)" } as CSSProperties} />
+    </div>
+  );
 }

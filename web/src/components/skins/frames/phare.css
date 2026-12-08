@@ -1,13 +1,112 @@
-/* ═══════════════ Phare (semaine « chandeleur ») : voir phare.tsx ═══════════════ */
-/* Le faisceau tourne autour de la lanterne, au-dessus du cadre seulement */
-.sk-xp .xp-beam {
-  transform-box: view-box;
-  transform-origin: 110px 20px;
-  mix-blend-mode: screen;
-  animation: xp-turn 9s linear infinite;
+/* ═══════════════ Phare (semaine « chandeleur ») : voir phare.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-kc {
+  background: #061230;
+  color: #f4efe6;
 }
-@keyframes xp-turn {
+/* Image passee a la nuit : plus sombre, plus bleue */
+.sk-kc .fr-win > img {
+  filter: brightness(0.72) saturate(0.7) contrast(1.05);
+}
+/* Faisceau : il balaie lentement la carte, de haut en bas puis retour */
+.sk-kc .kc-beam {
+  transform-origin: 23px 71px;
+  transform-box: view-box;
+  mix-blend-mode: screen;
+  animation: kc-sweep 7s ease-in-out infinite;
+}
+@keyframes kc-sweep {
+  0%,
+  100% {
+    transform: rotate(-22deg);
+  }
+  50% {
+    transform: rotate(38deg);
+  }
+}
+.sk-kc .kc-lamp {
+  animation: kc-lamp 7s ease-in-out infinite;
+}
+@keyframes kc-lamp {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+/* Vagues : deux couches qui roulent a des vitesses differentes */
+.sk-kc .kc-wave {
+  animation: kc-wave 6s linear infinite;
+}
+.sk-kc .kc-wave.b {
+  animation-duration: 9s;
+  animation-direction: reverse;
+}
+@keyframes kc-wave {
   to {
-    transform: rotate(360deg);
+    transform: translateX(20px);
+  }
+}
+.tcg[data-lite] .sk-kc :is(.kc-beam, .kc-lamp, .kc-wave) {
+  animation: none;
+}
+
+/* ── Textes */
+.sk-kc .kc-name {
+  position: absolute;
+  left: 21%;
+  right: 4%;
+  top: 92%;
+  translate: 0 -50%;
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.2;
+  color: #fff6dc;
+  text-shadow: 0 0 0.5em rgba(255, 220, 140, 0.45);
+}
+.sk-kc .kc-anime {
+  position: absolute;
+  left: 21%;
+  right: 4%;
+  top: 97.4%;
+  translate: 0 -50%;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.56em;
+  letter-spacing: 0.06em;
+  color: #9ec8ff;
+}
+.sk-kc .kc-rank {
+  position: absolute;
+  left: 88.2%;
+  top: 8.5%;
+  translate: -50% -50%;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.5em;
+  color: #fff;
+}
+.sk-kc .kc-day {
+  position: absolute;
+  left: 10.5%;
+  top: 26.6%;
+  translate: -50% -50%;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.6em;
+  color: #ffd36b;
+}
+@container (max-width: 279px) {
+  .sk-kc .kc-anime {
+    font-size: 0.75em;
+  }
+  .sk-kc .kc-rank {
+    font-size: 0.6em;
+  }
+  .sk-kc .kc-day {
+    font-size: 0.75em;
   }
 }

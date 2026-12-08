@@ -1,0 +1,112 @@
+/* ═══════════════ 14 juillet (fete) : voir medaille.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-kg {
+  background: #05081e;
+  color: #fff;
+}
+/* Ampoules de guinguette qui scintillent en decale */
+.sk-kg .kg-bulb {
+  filter: drop-shadow(0 0 2px currentColor);
+  animation: kg-bulb 2.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.31s);
+}
+@keyframes kg-bulb {
+  50% {
+    opacity: 0.45;
+  }
+}
+/* Feux d'artifice derriere les toits */
+.sk-kg .kg-fw {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: kg-fw 3.3s ease-out infinite;
+  animation-delay: calc(var(--i) * 1.1s);
+}
+@keyframes kg-fw {
+  0% {
+    transform: scale(0.15);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+.sk-kg .kg-sparkle {
+  animation: kg-sparkle 0.8s steps(2) infinite;
+}
+@keyframes kg-sparkle {
+  50% {
+    opacity: 0.6;
+  }
+}
+.tcg[data-lite] .sk-kg :is(.kg-bulb, .kg-fw, .kg-sparkle) {
+  animation: none;
+}
+.tcg[data-lite] .sk-kg .kg-fw {
+  opacity: 0.6;
+}
+
+/* ── Textes */
+.sk-kg .kg-rank {
+  position: absolute;
+  left: 86.4%;
+  top: 24.8%;
+  translate: -50% -50%;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.5em;
+  color: #fff;
+}
+.sk-kg .kg-name {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 91%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 0 0.5em rgba(80, 120, 255, 0.6);
+}
+.sk-kg .kg-anime {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 96.6%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.54em;
+  letter-spacing: 0.05em;
+  color: #a8b8ff;
+}
+.sk-kg .kg-day {
+  position: absolute;
+  left: 4%;
+  top: 81%;
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  font-size: 1em;
+  color: #fff;
+}
+.sk-kg .kg-day small {
+  font-size: 0.6em;
+  color: #ff8a8a;
+}
+@container (max-width: 279px) {
+  .sk-kg .kg-anime {
+    font-size: 0.72em;
+  }
+  .sk-kg .kg-rank {
+    font-size: 0.6em;
+  }
+}

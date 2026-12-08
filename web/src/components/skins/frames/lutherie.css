@@ -1,57 +1,93 @@
-/* ═══════════════ Lutherie (fete « fete-de-la-musique ») ═══════════════ */
-.sk-lutherie {
-  background: #b8641e;
+/* ═══════════════ Fete de la musique : voir lutherie.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-kf {
+  background: #08020f;
+  color: #fff;
 }
-/* Cordes : vibration rapide, chacune a sa frequence */
-.sk-lutherie .lu-string {
-  animation: lu-string calc(0.06s + var(--i) * 0.015s) linear infinite alternate;
+/* Projecteurs : chaque faisceau balaie a son rythme */
+.sk-kf .kf-lights {
+  mix-blend-mode: screen;
 }
-@keyframes lu-string {
+.sk-kf .kf-cone {
+  transform-box: view-box;
+  animation: kf-cone 4s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -1.3s);
+}
+@keyframes kf-cone {
+  from {
+    transform: rotate(-16deg);
+  }
   to {
-    translate: 0.6px 0;
+    transform: rotate(16deg);
   }
 }
-/* Notes qui s'echappent des ouies et montent */
-.sk-lutherie .lu-note {
-  opacity: 0;
-  animation: lu-note 4.4s ease-out infinite;
-  animation-delay: var(--d);
+/* Egaliseur : les barres sautent, chacune decalee */
+.sk-kf .kf-bar {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scaleY(var(--h));
+  animation: kf-bar 0.9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.13s);
 }
-@keyframes lu-note {
+@keyframes kf-bar {
   0% {
-    opacity: 0;
-    transform: translate(0, 0) rotate(0deg);
-  }
-  15% {
-    opacity: 1;
+    transform: scaleY(0.15);
   }
   100% {
-    opacity: 0;
-    transform: translate(4px, -110px) rotate(-14deg);
+    transform: scaleY(var(--h));
   }
 }
-.sk-lutherie .lu-name {
-  position: absolute;
-  left: 32%;
-  right: 32%;
-  top: 88%;
-  transform: translateY(-50%);
-  text-align: center;
-  font-family: "Bodoni Moda", serif;
-  font-style: italic;
-  font-weight: 700;
-  line-height: 1.1;
-  color: #f2e2c0;
+.tcg[data-lite] .sk-kf :is(.kf-cone, .kf-bar) {
+  animation: none;
 }
-.sk-lutherie .lu-meta {
+
+/* ── Tableau lumineux */
+.sk-kf .kf-board {
   position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 99%;
-  transform: translateY(-100%);
-  text-align: center;
-  font-family: "Marcellus SC", serif;
+  left: 9%;
+  right: 9%;
+  top: 88%;
+  height: 8.5%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.sk-kf .kf-name {
+  max-width: 100%;
+  font-family: "VT323", monospace;
+  line-height: 0.95;
+  color: #ffb02e;
+  text-shadow:
+    0 0 0.25em #ff7a00,
+    0 0 0.6em rgba(255, 120, 0, 0.5);
+}
+.sk-kf .kf-anime {
+  max-width: 100%;
+  font-family: "VT323", monospace;
+  font-size: 0.72em;
+  line-height: 1;
+  color: #39e6ff;
+}
+.sk-kf .kf-rank,
+.sk-kf .kf-track {
+  position: absolute;
+  top: 7%;
+  padding: 0.1em 0.45em;
+  background: rgba(8, 2, 15, 0.8);
+  border: 0.06em solid #ff5ce1;
+  border-radius: 0.3em;
+  font-family: "VT323", monospace;
   font-size: 0.8em;
-  color: #fff0d8;
-  text-shadow: 0 0.05em 0.1em #2a0e02;
+  line-height: 1;
+  color: #fff06b;
+}
+.sk-kf .kf-rank {
+  left: 3%;
+  top: 13%;
+}
+.sk-kf .kf-track {
+  right: 3%;
+  top: 13%;
+  border-color: #39e6ff;
 }
