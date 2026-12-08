@@ -1,0 +1,98 @@
+/* ═══════════════ Orient-Express (semaine « annees-folles ») : voir orient.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-jt {
+  background: #3a1208;
+  color: #3a2004;
+}
+/* Paysage qui defile au bas de la vitre */
+.sk-jt .jt-hills {
+  animation: jt-hills 9s linear infinite;
+}
+@keyframes jt-hills {
+  to {
+    transform: translateX(-180px);
+  }
+}
+.sk-jt .jt-poles {
+  animation: jt-poles 1.8s linear infinite;
+}
+@keyframes jt-poles {
+  from {
+    transform: translateX(200px);
+  }
+  to {
+    transform: translateX(-20px);
+  }
+}
+.sk-jt .jt-glow {
+  animation: jt-glow 2.6s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -1.2s);
+}
+@keyframes jt-glow {
+  to {
+    opacity: 0.6;
+  }
+}
+.sk-jt .jt-tassel {
+  transform-origin: 110px 47px;
+  animation: jt-tassel 1.4s ease-in-out infinite alternate;
+}
+@keyframes jt-tassel {
+  from {
+    transform: rotate(-8deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+.tcg[data-lite] .sk-jt :is(.jt-hills, .jt-poles, .jt-glow, .jt-tassel) {
+  animation: none;
+}
+.tcg[data-lite] .sk-jt .jt-poles {
+  transform: translateX(60px);
+}
+.sk-jt .jt-name {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 73.2%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Limelight", serif;
+  line-height: 1.2;
+  color: #3a2004;
+  text-shadow: 0 0.05em 0 rgba(255, 244, 200, 0.6);
+}
+.sk-jt .jt-anime {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 78.8%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.45em;
+  color: #5a3a10;
+}
+.sk-jt .jt-car {
+  position: absolute;
+  left: 50%;
+  top: 87.8%;
+  translate: -50% -50%;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.55em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f4d890;
+  white-space: nowrap;
+}
+@container (max-width: 279px) {
+  .sk-jt .jt-anime {
+    font-size: 0.58em;
+  }
+  .sk-jt .jt-car {
+    font-size: 0.64em;
+  }
+}

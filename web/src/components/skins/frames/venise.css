@@ -1,0 +1,99 @@
+/* ═══════════════ Venise (semaine « billet ») : voir venise.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-jr {
+  background: #5a0a1e;
+  color: #5a0a1e;
+}
+.sk-jr .jr-mask {
+  transform-origin: 188px 34px;
+  animation: jr-mask 4s ease-in-out infinite;
+}
+@keyframes jr-mask {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+.sk-jr .jr-plumes {
+  transform-origin: 200px 34px;
+  animation: jr-plumes 2s ease-in-out infinite;
+}
+@keyframes jr-plumes {
+  50% {
+    transform: rotate(-6deg);
+  }
+}
+.sk-jr .jr-dia.on {
+  filter: drop-shadow(0 0 1.5px #ffe080);
+}
+.sk-jr .jr-confetti {
+  opacity: 0;
+  animation: jr-confetti 6s linear infinite;
+  animation-delay: var(--dl);
+}
+@keyframes jr-confetti {
+  0% {
+    opacity: 1;
+    transform: translate(var(--x), -6px) rotate(0deg);
+  }
+  50% {
+    transform: translate(calc(var(--x) + 8px), 150px) rotate(360deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(calc(var(--x) - 4px), 312px) rotate(720deg);
+  }
+}
+.tcg[data-lite] .sk-jr :is(.jr-mask, .jr-plumes, .jr-confetti) {
+  animation: none;
+}
+.tcg[data-lite] .sk-jr .jr-confetti {
+  display: none;
+}
+.sk-jr .jr-name {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 81.4%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Bodoni Moda", serif;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.2;
+  color: #5a0a1e;
+}
+.sk-jr .jr-anime {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 86.2%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-size: 0.42em;
+  color: #8a1028;
+}
+.sk-jr .jr-rank {
+  position: absolute;
+  left: 4%;
+  top: 4%;
+  translate: 0 -50%;
+  font-family: "Bodoni Moda", serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 0.55em;
+  color: #f0d8a0;
+}
+@container (max-width: 279px) {
+  .sk-jr .jr-rank {
+    font-size: 0.66em;
+  }
+  .sk-jr .jr-anime {
+    font-size: 0.56em;
+  }
+}

@@ -1,123 +1,120 @@
 import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { FULL, InnerShadow, Layer, Mat, Stops, Win, fit, frameMask, rankTxt, rrect } from "./kit";
+import { FULL, Layer, Stops, Win, fit, rankTxt } from "./kit";
 import "./alchimie.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Alchimie » (id fiche) : l'etabli d'un alchimiste.
-// Ardoise sombre, cercle de transmutation grave (triangle, carre, signes
-// des sept metaux), cadre de laiton, deux fioles sur l'etabli,
-// etiquette de parchemin pour le nom.
-// Animation : le cercle se trace en lumiere verte, les fioles bouillonnent.
+// Semaine « Alchimie » (id fiche), version du 2026-12-08.
+// Le laboratoire : l'image est dans un grand ballon de verre (col en haut,
+// panse ronde) ou bouillonne une liqueur verte. Derriere, un cercle de
+// transmutation tourne lentement avec ses signes. Le nom est sur
+// l'etiquette de parchemin. Le jour : les sept metaux des planetes (Soleil,
+// Lune, Mercure, Venus, Mars, Jupiter, Saturne), un de plus brille par jour.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
 
-const WIN = rrect(38, 56, 144, 162, 3);
-const CX = 110;
-const CY = 137;
-
-/** Signes des metaux (soleil, lune, venus, mars, jupiter, saturne, mercure), en 10 x 10 */
-const METALS = [
-  "M5 1 A4 4 0 1 1 4.9 1 Z M5 4.6 A0.4 0.4 0 1 1 4.9 4.6 Z",
-  "M6 1 A4 4 0 1 0 6 9 A3 4 0 1 1 6 1 Z",
-  "M5 0 A3 3 0 1 1 4.9 0 Z M5 6 V10 M3 8 H7",
-  "M4 3 A3 3 0 1 0 4.1 3 Z M6 4 L9 1 M6.4 1 H9 V3.6",
-  "M2 2 C4 0 6 2 3 6 H9 M7 3 V10",
-  "M3 0 V8 C3 10 6 10 7 8 C8 6 5 5 3 6 M1 2 H5",
-  "M5 3 A2.4 2.4 0 1 1 4.9 3 Z M3 0 C3 2 7 2 7 0 M5 7.8 V10 M3.4 9 H6.6",
-];
+const BULB = { cx: 110, cy: 156, r: 80 };
+const NECK = { x0: 92, x1: 128, top: 14 };
+const BOX = { x: BULB.cx - BULB.r, y: NECK.top, w: BULB.r * 2, h: BULB.cy + BULB.r - NECK.top };
+/** Ballon : col droit puis panse circulaire, sens horaire depuis le haut gauche du col */
+const FLASK_PTS: [number, number][] = (() => {
+  const pts: [number, number][] = [[NECK.x0, NECK.top], [NECK.x1, NECK.top]];
+  const a0 = Math.asin((NECK.x1 - BULB.cx) / BULB.r);
+  const start = -Math.PI / 2 + a0;
+  const end = -Math.PI / 2 - a0 + Math.PI * 2;
+  for (let i = 0; i <= 40; i++) {
+    const a = start + ((end - start) * i) / 40;
+    pts.push([BULB.cx + BULB.r * Math.cos(a), BULB.cy + BULB.r * Math.sin(a)]);
+  }
+  return pts;
+})();
+const FLASK_D = `M${FLASK_PTS.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(" L")} Z`;
+const FLASK_CLIP = `polygon(${FLASK_PTS.map(([x, y]) => `${(((x - BOX.x) / BOX.w) * 100).toFixed(1)}% ${(((y - BOX.y) / BOX.h) * 100).toFixed(1)}%`).join(", ")})`;
+const METALS = ["☉", "☽", "☿", "♀", "♂", "♃", "♄"];
+const RING_SIGNS = ["△", "▽", "☿", "☉", "☽", "♄", "△", "▽", "♃", "♂", "♀", "☿"];
+const BUBBLES = Array.from({ length: 8 }, (_, i) => ({ x: 70 + ((i * 29) % 80), dl: (i * 0.45) % 3.2, r: 1.2 + (i % 3) * 0.7 }));
+const LIQUID = "M0 196 Q20 190 40 196 T80 196 T120 196 T160 196 T200 196 T240 196 T280 196 T320 196 T360 196 T400 196 V240 H0 Z";
 
 export function AlchimieDefs(): ReactElement {
   return (
     <>
-      <radialGradient id="al-slate" cx="50%" cy="45%" r="75%">
-        <Stops s={[[0, "#2a3230"], [0.6, "#161c1c"], [1, "#0a0c0e"]]} />
+      <radialGradient id="jp-room" cx="50%" cy="50%" r="75%">
+        <Stops s={[[0, "#1e1a34"], [1, "#08060f"]]} />
       </radialGradient>
-      <Mat id="al-brass" s={[[0, "#5a3e0a"], [0.18, "#d8aa44"], [0.3, "#fff0b8"], [0.46, "#b8862a"], [0.64, "#f0cc6a"], [0.82, "#7a5410"], [1, "#d8aa44"]]} />
-      <linearGradient id="al-parch" x1="0" y1="0" x2="1" y2="1">
-        <Stops s={[[0, "#f2e2b8"], [0.5, "#e2c890"], [1, "#c8a464"]]} />
+      <linearGradient id="jp-brew" x1="0" y1="0" x2="0" y2="1">
+        <Stops s={[[0, "rgba(120,255,160,0.55)"], [1, "rgba(20,120,70,0.8)"]]} />
       </linearGradient>
-      <linearGradient id="al-glass" x1="0" y1="0" x2="1" y2="0">
-        <Stops s={[[0, "#ffffff40"], [0.3, "#ffffff10"], [0.7, "#ffffff08"], [1, "#ffffff30"]]} />
+      <linearGradient id="jp-parch" x1="0" y1="0" x2="0" y2="1">
+        <Stops s={[[0, "#f4e4bc"], [1, "#d8bf88"]]} />
       </linearGradient>
-      <linearGradient id="al-green" x1="0" y1="0" x2="0" y2="1">
-        <Stops s={[[0, "#9affb0"], [1, "#1a8a4a"]]} />
-      </linearGradient>
-      <linearGradient id="al-violet" x1="0" y1="0" x2="0" y2="1">
-        <Stops s={[[0, "#e0a0ff"], [1, "#5a1a8a"]]} />
-      </linearGradient>
-      <clipPath id="al-clip">
-        <path d={WIN} />
+      <clipPath id="jp-flask">
+        <path d={FLASK_D} />
       </clipPath>
-      <symbol id="al-bench" viewBox="0 0 220 307">
-        <path d={`${FULL} ${WIN}`} fillRule="evenodd" fill="url(#al-slate)" />
-        <path d={`${FULL} ${WIN}`} fillRule="evenodd" fill="url(#gth-grain)" opacity="0.22" />
-        {/* Cercle de transmutation grave (craie) */}
-        <g fill="none" stroke="#c8d4cc" strokeWidth="0.6" opacity="0.55">
-          <circle cx={CX} cy={CY} r="104" />
-          <circle cx={CX} cy={CY} r="98" />
-          <path d={`M${CX} ${CY - 104} L${CX + 90} ${CY + 52} L${CX - 90} ${CY + 52} Z`} />
-          <path d={`M${CX} ${CY + 104} L${CX + 90} ${CY - 52} L${CX - 90} ${CY - 52} Z`} />
-        </g>
-        {METALS.map((d, i) => {
-          const a = (i / 7) * Math.PI * 2 - Math.PI / 2;
-          return <path key={i} d={d} transform={`translate(${CX + 101 * Math.cos(a) - 5} ${CY + 101 * Math.sin(a) - 5})`} fill="none" stroke="#e8f0ea" strokeWidth="0.8" />;
-        })}
-        {/* Cadre de laiton */}
-        <InnerShadow d={WIN} clip="al-clip" />
-        <path d={rrect(33, 51, 154, 172, 5)} fill="none" stroke="url(#al-brass)" strokeWidth="4" />
-        <path d={WIN} fill="none" stroke="#2a1a04" strokeWidth="0.8" />
-        {/* Etabli */}
-        <rect x="0" y="262" width="220" height="45" fill="#2a1608" />
-        <rect x="0" y="262" width="220" height="3" fill="#5a3418" />
-        {/* Fioles : verre et goulot */}
-        {[24, 196].map((x) => (
-          <g key={x}>
-            <path d={`M${x - 4} 236 V246 C${x - 14} 250 ${x - 16} 264 ${x - 12} 270 H${x + 12} C${x + 16} 264 ${x + 14} 250 ${x + 4} 246 V236 Z`} fill="url(#al-glass)" stroke="#dfe8e4" strokeWidth="0.7" />
-            <rect x={x - 5} y="232" width="10" height="4" rx="1" fill="#6a4a2a" />
-          </g>
-        ))}
-        {/* Etiquette de parchemin */}
-        <path d="M50 244 H170 L176 250 V286 L170 292 H50 L44 286 V250 Z" fill="url(#al-parch)" stroke="#5a3a10" strokeWidth="0.8" />
-        <path d="M52 250 H168 M52 286 H168" stroke="#8a5a2a" strokeWidth="0.4" />
+      <symbol id="jp-lab" viewBox="0 0 220 307">
+        <path d={`${FULL} ${FLASK_D}`} fillRule="evenodd" fill="url(#jp-room)" />
+        {/* Verre : bord et reflets */}
+        <path d={FLASK_D} fill="none" stroke="#c8e8ff" strokeWidth="2" opacity="0.8" />
+        <path d={FLASK_D} fill="none" stroke="#ffffff" strokeWidth="0.5" opacity="0.6" transform="translate(-1.5 0)" />
+        <path d="M56 120 C48 140 48 170 58 194" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity="0.25" />
+        <path d="M98 22 V70" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" opacity="0.3" />
+        <rect x="88" y="10" width="44" height="7" rx="2" fill="#c8a060" stroke="#5a3a10" strokeWidth="0.6" />
+        {/* Etiquette */}
+        <path d="M24 248 L196 248 L192 286 L28 286 Z" fill="url(#jp-parch)" stroke="#5a3a10" strokeWidth="0.8" />
+        <path d="M30 254 H190 M32 280 H188" stroke="#8a6a30" strokeWidth="0.4" />
       </symbol>
     </>
   );
 }
 
 export function Alchimie({ card, day }: P) {
+  const d = Math.max(1, Math.min(7, day || 1));
   return (
-    <div className="sk sk-alchimie" style={{ "--fr-mask": AL_MASK } as CSSProperties}>
-      <Win x={38} y={56} w={144} h={162} r={3} className="al-win">
+    <div className="sk sk-jp">
+      <Win x={BOX.x} y={BOX.y} w={BOX.w} h={BOX.h} style={{ clipPath: FLASK_CLIP }}>
         <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
       </Win>
-      <Layer className="al-frame">
-        <use href="#al-bench" />
+      <Layer>
+        <use href="#jp-lab" />
       </Layer>
-      <Layer className="al-trace">
-        <circle className="al-ring" cx={CX} cy={CY} r="104" pathLength={1} fill="none" stroke="#7affa0" strokeWidth="1.4" />
-        <path className="al-ring al-ring2" d={`M${CX} ${CY - 104} L${CX + 90} ${CY + 52} L${CX - 90} ${CY + 52} Z`} pathLength={1} fill="none" stroke="#7affa0" strokeWidth="1" />
+      <Layer className="jp-live">
+        {/* Cercle de transmutation, autour du ballon */}
+        <g className="jp-circle" fill="none" stroke="#e0b860" strokeWidth="0.8">
+          <circle cx={BULB.cx} cy={BULB.cy} r="100" />
+          <circle cx={BULB.cx} cy={BULB.cy} r="92" strokeDasharray="1 3" />
+          {RING_SIGNS.map((s, i) => {
+            const a = (i / RING_SIGNS.length) * Math.PI * 2;
+            return (
+              <text key={i} x={BULB.cx + 96 * Math.cos(a)} y={BULB.cy + 96 * Math.sin(a) + 2.5} fontSize="7" textAnchor="middle" fill="#e0b860" stroke="none">
+                {s}
+              </text>
+            );
+          })}
+        </g>
       </Layer>
-      <Layer className="al-live">
-        {[24, 196].map((x, i) => (
-          <g key={x}>
-            <path d={`M${x - 12.6} 258 C${x - 13} 264 ${x - 12} 268 ${x - 11} 269 H${x + 11} C${x + 12} 268 ${x + 13} 264 ${x + 12.6} 258 Z`} fill={i ? "url(#al-violet)" : "url(#al-green)"} opacity="0.85" />
-            {[0, 1, 2, 3].map((k) => (
-              <circle key={k} className="al-bubble" style={{ "--i": k + i * 0.5 } as CSSProperties} cx={x - 5 + k * 3.4} cy="266" r={0.8 + (k % 2) * 0.5} fill="#fff" />
-            ))}
+      <Layer className="jp-live">
+        <g clipPath="url(#jp-flask)">
+          <g className="jp-liquid">
+            <path d={LIQUID} fill="url(#jp-brew)" />
           </g>
-        ))}
+          {BUBBLES.map((b, i) => (
+            <circle key={i} className="jp-bubble" style={{ "--dl": `${b.dl}s` } as CSSProperties} cx={b.x} cy="232" r={b.r} fill="none" stroke="#c8ffd8" strokeWidth="0.6" />
+          ))}
+        </g>
       </Layer>
-      <div className="al-name fr-line" style={{ fontSize: fit(card.name, 1.15, 13) }}>
+      <div className="jp-name fr-line" style={{ fontSize: fit(card.name, 1.25, 14, 0.8) }}>
         {card.name}
       </div>
-      <div className="al-meta fr-line">
-        {card.anime} · {rankTxt(card.rank)} · œuvre {day}
+      <div className="jp-anime fr-line">
+        {card.anime || "—"} · {rankTxt(card.rank)}
       </div>
-      <i className="fr-sheen" />
+      <div className="jp-metals" title={`Jour ${d} sur 7`}>
+        {METALS.map((m, i) => (
+          <span key={i} className={i < d ? "on" : undefined}>
+            {m}
+          </span>
+        ))}
+      </div>
     </div>
   );
 }
-
-const AL_MASK = frameMask(WIN);

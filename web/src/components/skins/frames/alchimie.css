@@ -1,76 +1,90 @@
-/* ═══════════════ Alchimie (semaine « fiche ») ═══════════════ */
-.sk-alchimie {
-  background: #161c1c;
+/* ═══════════════ Alchimie (semaine « fiche ») : voir alchimie.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-jp {
+  background: #08060f;
+  color: #3a2410;
 }
-/* Le trace lumineux ne passe que sur le cadre, pas sur l'image */
-.sk-alchimie .al-trace {
-  -webkit-mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
-  mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+.sk-jp .jp-circle {
+  transform-origin: 110px 156px;
+  animation: jp-turn 60s linear infinite;
+  opacity: 0.75;
 }
-/* Repos : traits caches ; la lumiere fait le tour puis s'eteint */
-.sk-alchimie .al-ring {
-  stroke-dasharray: 0.18 0.82;
-  stroke-dashoffset: 0;
+@keyframes jp-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sk-jp .jp-liquid {
+  animation: jp-wave 4s linear infinite;
+}
+@keyframes jp-wave {
+  to {
+    transform: translateX(-80px);
+  }
+}
+.sk-jp .jp-bubble {
   opacity: 0;
-  filter: drop-shadow(0 0 2px #3aff7a);
-  animation: al-trace 5s linear infinite;
+  animation: jp-bubble 3.2s ease-in infinite;
+  animation-delay: var(--dl);
 }
-.sk-alchimie .al-ring2 {
-  animation-delay: 2.5s;
-}
-@keyframes al-trace {
+@keyframes jp-bubble {
   0% {
-    opacity: 0;
-    stroke-dashoffset: 0;
-  }
-  10%,
-  80% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    stroke-dashoffset: -1;
-  }
-}
-.sk-alchimie .al-bubble {
-  opacity: 0;
-  animation: al-bubble 1.6s ease-in infinite;
-  animation-delay: calc(var(--i) * 0.4s);
-}
-@keyframes al-bubble {
-  0% {
-    opacity: 0;
+    opacity: 0.9;
     transform: translateY(0);
   }
-  20% {
-    opacity: 0.9;
-  }
   100% {
     opacity: 0;
-    transform: translateY(-26px);
+    transform: translateY(-40px);
   }
 }
-.sk-alchimie .al-name {
+.tcg[data-lite] .sk-jp :is(.jp-circle, .jp-liquid, .jp-bubble) {
+  animation: none;
+}
+.tcg[data-lite] .sk-jp .jp-bubble {
+  display: none;
+}
+.sk-jp .jp-name {
   position: absolute;
-  left: 22%;
-  right: 22%;
-  top: 84.2%;
-  transform: translateY(-50%);
+  left: 14%;
+  right: 14%;
+  top: 85.3%;
+  translate: 0 -50%;
   text-align: center;
   font-family: "IM Fell English SC", serif;
-  font-size: 1.15em;
-  line-height: 1.1;
-  color: #3a1a04;
+  line-height: 1.2;
+  color: #3a2410;
 }
-.sk-alchimie .al-meta {
+.sk-jp .jp-anime {
   position: absolute;
-  left: 22%;
-  right: 22%;
-  top: 90.6%;
-  transform: translateY(-50%);
+  left: 14%;
+  right: 14%;
+  top: 90.4%;
+  translate: 0 -50%;
   text-align: center;
   font-family: "IM Fell English", serif;
   font-style: italic;
-  font-size: 0.8em;
-  color: #3a2208;
+  font-size: 0.45em;
+  color: #5a3a10;
+}
+.sk-jp .jp-metals {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 96.4%;
+  translate: 0 -50%;
+  display: flex;
+  justify-content: space-between;
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols", "Noto Music", serif;
+  font-size: 1em;
+  line-height: 1;
+  color: #4a4060;
+}
+.sk-jp .jp-metals .on {
+  color: #f4d070;
+  text-shadow: 0 0 0.4em rgba(255, 200, 80, 0.8);
+}
+@container (max-width: 279px) {
+  .sk-jp .jp-anime {
+    font-size: 0.6em;
+  }
 }

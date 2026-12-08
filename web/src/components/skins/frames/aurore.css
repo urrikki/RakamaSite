@@ -1,17 +1,89 @@
-/* ═══════════════ Aurore boreale (semaine « azulejo ») : voir aurore.tsx ═══════════════ */
-/* Les voiles d'aurore ondulent lentement derriere le cadre */
-.sk-yx .yx-wave {
-  mix-blend-mode: screen;
-  animation: yx-wave 9s ease-in-out infinite alternate;
-  animation-delay: calc(var(--i) * -4s);
+/* ═══════════════ Aurore (semaine « azulejo ») : voir aurore.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-jq {
+  background: #03061a;
+  color: #0a1a3a;
 }
-@keyframes yx-wave {
-  from {
-    transform: translate(-14px, 4px) scaleY(0.9);
-    opacity: 0.6;
+.sk-jq .jq-win {
+  box-shadow:
+    0 0 0 0.08em rgba(150, 255, 210, 0.7),
+    0 0 1.2em rgba(90, 255, 170, 0.35);
+}
+/* Les voiles passent en transparence sur l'image */
+.sk-jq .jq-screen {
+  mix-blend-mode: screen;
+  opacity: 0.45;
+}
+.sk-jq .jq-veil.v0 {
+  animation: jq-veil 11s ease-in-out infinite;
+}
+.sk-jq .jq-veil.v1 {
+  animation: jq-veil 14s ease-in-out infinite reverse;
+}
+@keyframes jq-veil {
+  0%,
+  100% {
+    transform: translateX(0) skewX(0deg);
+    opacity: 0.8;
   }
-  to {
-    transform: translate(14px, -4px) scaleY(1.1);
+  50% {
+    transform: translateX(-30px) skewX(-8deg);
     opacity: 1;
+  }
+}
+.sk-jq .jq-star,
+.sk-jq .jq-glint {
+  animation: jq-twinkle 3.2s ease-in-out infinite;
+  animation-delay: var(--dl);
+}
+@keyframes jq-twinkle {
+  50% {
+    opacity: 0.15;
+  }
+}
+.sk-jq .jq-dip.on {
+  filter: drop-shadow(0 0 1.5px #bfe8ff);
+}
+.tcg[data-lite] .sk-jq :is(.jq-veil, .jq-star, .jq-glint) {
+  animation: none;
+}
+.sk-jq .jq-name {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 85%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #0a1a3a;
+}
+.sk-jq .jq-anime {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 92.2%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Sora", sans-serif;
+  font-weight: 600;
+  font-size: 0.5em;
+  color: #2a4a70;
+}
+.sk-jq .jq-rank {
+  position: absolute;
+  left: 4%;
+  top: 4%;
+  translate: 0 -50%;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.55em;
+  color: #bfe8ff;
+}
+@container (max-width: 279px) {
+  .sk-jq .jq-anime,
+  .sk-jq .jq-rank {
+    font-size: 0.66em;
   }
 }

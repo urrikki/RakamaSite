@@ -1,0 +1,91 @@
+/* ═══════════════ Azteque (semaine « broderie ») : voir azteque.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-js {
+  background: #bca478;
+  color: #7a1a0a;
+}
+.sk-js .js-sun {
+  transform-origin: 110px 22px;
+  animation: js-sun 24s linear infinite;
+}
+@keyframes js-sun {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sk-js .js-plumes {
+  transform-origin: 30px 270px;
+  animation: js-plumes 3s ease-in-out infinite;
+}
+@keyframes js-plumes {
+  50% {
+    transform: scale(1.06) rotate(3deg);
+  }
+}
+.sk-js .js-tongue {
+  opacity: 0;
+  animation: js-tongue 3.4s steps(1) infinite;
+}
+@keyframes js-tongue {
+  0%,
+  70% {
+    opacity: 0;
+  }
+  72%,
+  80% {
+    opacity: 1;
+  }
+  82%,
+  86% {
+    opacity: 0;
+  }
+  88%,
+  94% {
+    opacity: 1;
+  }
+}
+.tcg[data-lite] .sk-js :is(.js-sun, .js-plumes, .js-tongue) {
+  animation: none;
+}
+.sk-js .js-name {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 72.8%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Alegreya SC", serif;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #7a1a0a;
+}
+.sk-js .js-anime {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 77.4%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Alegreya SC", serif;
+  font-weight: 800;
+  font-size: 0.42em;
+  color: #0e5a5a;
+}
+.sk-js .js-rank {
+  position: absolute;
+  right: 4%;
+  top: 7.8%;
+  translate: 0 -50%;
+  padding: 0 0.4em;
+  background: #7a1a0a;
+  font-family: "Alegreya SC", serif;
+  font-weight: 800;
+  font-size: 0.5em;
+  color: #e8c070;
+}
+@container (max-width: 279px) {
+  .sk-js .js-anime,
+  .sk-js .js-rank {
+    font-size: 0.58em;
+  }
+}
