@@ -11,9 +11,11 @@ import { BOTTOM, CX, archPath, archPoints, cuspedPath, outlinePoints, wave, type
 // Repere : viewBox 0 0 220 307 (22em x 30.7em, 10 unites = 1em).
 // ─────────────────────────────────────────────────────────────
 
-export type Tier = "C" | "R" | "SR" | "SSR" | "UR" | "MYTH";
-const TIERS: Tier[] = ["C", "R", "SR", "SSR", "UR", "MYTH"];
-const LVL: Record<Tier, number> = { C: 0, R: 1, SR: 2, SSR: 3, UR: 4, MYTH: 5 };
+// NOIR : la semaine Gothique des evenements (fer noirci, amethyste, argent), meme
+// structure que le MYTH mais sans cierges ni rouge
+export type Tier = "C" | "R" | "SR" | "SSR" | "UR" | "MYTH" | "NOIR";
+const TIERS: Tier[] = ["C", "R", "SR", "SSR", "UR", "MYTH", "NOIR"];
+const LVL: Record<Tier, number> = { C: 0, R: 1, SR: 2, SSR: 3, UR: 4, MYTH: 5, NOIR: 5 };
 
 type Stops = [number, string][];
 type Look = {
@@ -178,13 +180,38 @@ const LOOK: Record<Tier, Look> = {
     plateEdge: "#e8c063",
     gem: ["#ffd6de", "#ff2d55", "#5c0014"],
   },
+  // Fer noirci, verre d'amethyste, argent
+  NOIR: {
+    mat: [
+      [0, "#060608"],
+      [0.18, "#1c1c22"],
+      [0.32, "#46464f"],
+      [0.48, "#101014"],
+      [0.64, "#303039"],
+      [0.82, "#0a0a0d"],
+      [1, "#26262d"],
+    ],
+    clair: "#c9ccd6",
+    profond: "#020203",
+    field: ["#1b1026", "#040306"],
+    grain: 0.1,
+    lozenge: "#2c2140",
+    glass: ["#eadcff", "#8a3cff", "#3a0f73", "#12031f"],
+    glow: ["#8a3cff", 0.5],
+    enamel: "#07060a",
+    plate: ["#141119", "#211c2b", "#0b0a0e"],
+    plateEdge: "#c9ccd6",
+    gem: ["#f1e8ff", "#9b59ff", "#2a0a52"],
+  },
 };
 
 const LEAD = "#0b0e16";
 const MIRROR = "translate(220 0) scale(-1 1)";
 
-/** Metal des ornements : la matiere, sauf le MYTH (fer) dont les ornements sont dores */
-const orn = (t: Tier) => (t === "MYTH" ? "url(#gtm-UR)" : `url(#gtm-${t})`);
+/** Metal des ornements : la matiere, sauf le MYTH (fer, ornements d'or) et le NOIR (fer, ornements d'argent) */
+const orn = (t: Tier) => (t === "MYTH" ? "url(#gtm-UR)" : t === "NOIR" ? "url(#gtm-SR)" : `url(#gtm-${t})`);
+/** Metal precieux des pieces hautes (ronce, volutes, phylactere) */
+const accent = (t: Tier) => (t === "NOIR" ? "url(#gtm-SR)" : "url(#gtm-UR)");
 const glassFill = (t: Tier, i = 0) => (LOOK[t].glass2 && i % 2 ? `url(#gtg2-${t})` : `url(#gtg-${t})`);
 
 // Fenetre : simple (C, R) ou a redents (SR et plus)
@@ -331,7 +358,7 @@ function Oculus({ t, cx, inner }: { t: Tier; cx: number; inner: "rank" | "gem" |
       )}
       <circle cx={cx} cy={cy} r="13" fill={L.enamel} stroke={L.clair} strokeWidth="0.8" />
       {inner === "gem" && <Gem t={t} cx={cx} cy={cy} r={11} />}
-      {inner === "rose" && <Rose cx={cx} cy={cy} r={11} fill={`url(#gtg-${t})`} edge="#e8c063" />}
+      {inner === "rose" && <Rose cx={cx} cy={cy} r={11} fill={`url(#gtg-${t})`} edge={t === "NOIR" ? L.clair : "#e8c063"} />}
     </g>
   );
 }
@@ -412,7 +439,7 @@ function Colonnette({ t }: { t: Tier }) {
 }
 
 /** Ronce d'or le long de la colonnette (MYTH) : tige de 1 u, epine tous les 6 u */
-function Briar() {
+function Briar({ t }: { t: Tier }) {
   const y0 = 234;
   const y1 = 134;
   const at = (y: number) => 13 + 3 * Math.sin((y0 - y) / 7.5);
@@ -432,27 +459,27 @@ function Briar() {
       <path
         key={k}
         d={`M${x - tx * 0.6} ${y - ty * 0.6} L${x + nx * 1.9} ${y + ny * 1.9} L${x + tx * 0.6} ${y + ty * 0.6} Z`}
-        fill="url(#gtm-UR)"
+        fill={accent(t)}
       />,
     );
   }
   return (
     <g>
-      <path d={d} fill="none" stroke="#2a1806" strokeWidth="1.6" opacity="0.6" />
-      <path d={d} fill="none" stroke="url(#gtm-UR)" strokeWidth="1" />
+      <path d={d} fill="none" stroke={t === "NOIR" ? "#000" : "#2a1806"} strokeWidth="1.6" opacity="0.6" />
+      <path d={d} fill="none" stroke={accent(t)} strokeWidth="1" />
       {thorns}
     </g>
   );
 }
 
 /** Ferronnerie des ecoincons (MYTH) : volutes en S et en C */
-function Volutes() {
+function Volutes({ t }: { t: Tier }) {
   return (
-    <g fill="none" stroke="url(#gtm-MYTH)" strokeWidth="1.6" strokeLinecap="round">
+    <g fill="none" stroke={`url(#gtm-${t})`} strokeWidth="1.6" strokeLinecap="round">
       <path d="M52.5 26 C55 18 62 13.5 70 13.5 C77 13.5 82 17 86.5 16 C89 15.4 89.5 12.4 87.4 12 C85.6 11.7 85 13.8 86.4 14.4" />
       <path d="M52.5 26 C51.8 28.6 54.4 30.2 56 28.6 C57 27.5 55.8 26.2 54.8 26.8" />
       <path d="M13.6 54 C11.6 64 11.6 78 14.6 88 C15.8 92 19.4 91.4 18.8 88.6 C18.4 86.8 16.2 87.2 16.4 88.8" />
-      <g stroke="url(#gtm-UR)" strokeWidth="0.5" opacity="0.8">
+      <g stroke={accent(t)} strokeWidth="0.5" opacity="0.8">
         <path d="M52.5 26 C55 18 62 13.5 70 13.5 C77 13.5 82 17 86.5 16" />
         <path d="M13.6 54 C11.6 64 11.6 78 14.6 88" />
       </g>
@@ -478,18 +505,19 @@ function Plate({ t }: { t: Tier }) {
   const lvl = LVL[t];
   const o = orn(t);
   if (lvl >= 4) {
-    // Phylactere : bande, retours plus sombres, rouleaux d'or
+    // Phylactere : bande, retours plus sombres, rouleaux d'or (d'argent en NOIR)
+    const A = accent(t);
     return (
       <g>
         <Both>
           <path d="M14 238 H26 V266 H14 Z" fill="#000" opacity="0.35" />
-          <path d="M15 236.4 H25 V264.6 H15 Z" fill={`url(#gtp-${t})`} stroke="url(#gtm-UR)" strokeWidth="0.8" />
+          <path d="M15 236.4 H25 V264.6 H15 Z" fill={`url(#gtp-${t})`} stroke={A} strokeWidth="0.8" />
         </Both>
-        <rect x="24" y="232" width="172" height="30" fill={`url(#gtp-${t})`} stroke="url(#gtm-UR)" strokeWidth="1.2" />
-        <path d="M24 234.6 H196 M24 259.4 H196" stroke="url(#gtm-UR)" strokeWidth="0.7" />
+        <rect x="24" y="232" width="172" height="30" fill={`url(#gtp-${t})`} stroke={A} strokeWidth="1.2" />
+        <path d="M24 234.6 H196 M24 259.4 H196" stroke={A} strokeWidth="0.7" />
         <path d="M26 233.2 H194" stroke="#fff" strokeWidth="0.5" opacity="0.18" />
         <Both>
-          <ellipse cx="24" cy="247" rx="5" ry="15.6" fill="url(#gtm-UR)" stroke="#1e1303" strokeWidth="0.6" />
+          <ellipse cx="24" cy="247" rx="5" ry="15.6" fill={A} stroke="#1e1303" strokeWidth="0.6" />
           <ellipse cx="24.8" cy="247" rx="2.2" ry="12.8" fill="#000" opacity="0.28" />
           <path d="M22 233.6 C20.6 240 20.6 254 22 260.4" stroke="#fff" strokeWidth="0.6" fill="none" opacity="0.5" />
         </Both>
@@ -563,15 +591,15 @@ function Gloire({ cusped }: { cusped: boolean }) {
 
 /** Cle de voute des icones : medaillon emaille sous une couronne fermee */
 function IconKeystone({ t }: { t: Tier }) {
-  const enamel = t === "MYTH" ? "#120d08" : "#9e1b2f";
-  const gold = "url(#gtm-UR)";
+  const enamel = t === "MYTH" || t === "NOIR" ? "#120d08" : "#9e1b2f";
+  const gold = accent(t);
   return (
     <g>
       <circle cx={CX} cy="27" r="22" fill="url(#gth-icon-glow)" />
       <circle cx={CX} cy="27" r="17" fill={gold} stroke="#1e1303" strokeWidth="0.8" />
       <circle cx={CX} cy="27" r="13.8" fill={enamel} stroke="#fff0bf" strokeWidth="0.6" />
       {/* couronne fermee */}
-      <path d="M98.6 12.6 C98.6 6 104 3.9 110 4.4 C116 3.9 121.4 6 121.4 12.6 Z" fill="#6b0d24" />
+      <path d="M98.6 12.6 C98.6 6 104 3.9 110 4.4 C116 3.9 121.4 6 121.4 12.6 Z" fill={t === "NOIR" ? "#2a0f4a" : "#6b0d24"} />
       <g fill="none" stroke={gold} strokeWidth="1.3" strokeLinecap="round">
         <path d="M98.8 12.6 C98.8 6.2 104 4.1 110 4.5 C116 4.1 121.2 6.2 121.2 12.6" />
       </g>
@@ -595,7 +623,7 @@ function IconKeystone({ t }: { t: Tier }) {
 /** Fleuron de la pointe (SSR et plus) : fleur de lys, cabochon (UR), rose (MYTH) */
 function Finial({ t }: { t: Tier }) {
   const L = LOOK[t];
-  if (t === "MYTH") return <Rose cx={CX} cy={8.6} r={7} fill="url(#gtg-MYTH)" edge="#e8c063" />;
+  if (t === "MYTH" || t === "NOIR") return <Rose cx={CX} cy={8.6} r={7} fill={`url(#gtg-${t})`} edge={L.clair} />;
   return (
     <g>
       <path d={FLEUR} transform="translate(102.8 1.4) scale(0.6)" fill={orn(t)} stroke={L.profond} strokeWidth="0.9" />
@@ -611,12 +639,12 @@ function TierFrame({ t, icon }: { t: Tier; icon: boolean }) {
   const hole = cusped ? WIN_CUSPED : WIN_PLAIN;
   const field = `${FIELD_RECT} ${hole}`;
   const o = orn(t);
-  const mould = t === "MYTH" ? "url(#gtm-UR)" : `url(#gtm-${t})`;
+  const mould = t === "MYTH" || t === "NOIR" ? accent(t) : `url(#gtm-${t})`;
   return (
     <symbol id={`gth-${t}${icon ? "-icon" : ""}`} viewBox="0 0 220 307">
       {/* Bordure de matiere, rinceaux graves */}
       <path d={`M0 0 H220 V307 H0 Z ${hole}`} fillRule="evenodd" fill={`url(#gtm-${t})`} />
-      {lvl >= 4 && <Rinceaux color={t === "MYTH" ? "#c9952f" : "#7a5212"} opacity={t === "MYTH" ? 0.5 : 0.6} />}
+      {lvl >= 4 && <Rinceaux color={t === "MYTH" ? "#c9952f" : t === "NOIR" ? "#8a8d99" : "#7a5212"} opacity={t === "UR" ? 0.6 : 0.5} />}
 
       {/* Champ perce de la fenetre : couleur, grain, losanges */}
       <path d={field} fillRule="evenodd" fill={`url(#gtf-${t})`} />
@@ -651,14 +679,14 @@ function TierFrame({ t, icon }: { t: Tier; icon: boolean }) {
       {lvl >= 2 && (
         <Both>
           <Colonnette t={t} />
-          {lvl >= 5 && <Briar />}
+          {lvl >= 5 && <Briar t={t} />}
         </Both>
       )}
 
       {/* Ecoincons : trefle, ferronnerie, oculus du rang, sceau de rarete */}
       <Both>
         <Trefoil t={t} />
-        {lvl >= 5 && <Volutes />}
+        {lvl >= 5 && <Volutes t={t} />}
       </Both>
       <Oculus t={t} cx={31} inner={icon ? "rose" : "rank"} />
       <Oculus t={t} cx={189} inner="gem" />
@@ -689,7 +717,7 @@ function TierFrame({ t, icon }: { t: Tier; icon: boolean }) {
 
       {/* Plaque du nom, cierges (MYTH) */}
       <Plate t={t} />
-      {lvl >= 5 && (
+      {t === "MYTH" && (
         <Both>
           <PlateCandle />
         </Both>
@@ -804,6 +832,7 @@ export function GothicDefs(): ReactElement {
         ))}
         <TierFrame t="UR" icon />
         <TierFrame t="MYTH" icon />
+        <TierFrame t="NOIR" icon />
       </defs>
     </svg>
   );
@@ -815,7 +844,7 @@ export function Fleuron({ t }: { t: Tier }) {
   if (lvl >= 5) {
     return (
       <svg viewBox="0 0 24 24" aria-hidden>
-        <Rose cx={12} cy={12} r={10.5} fill="#ff2d55" edge="#e8c063" />
+        <Rose cx={12} cy={12} r={10.5} fill={t === "NOIR" ? "#8a3cff" : "#ff2d55"} edge={t === "NOIR" ? "#c9ccd6" : "#e8c063"} />
       </svg>
     );
   }

@@ -8,7 +8,8 @@ import "./glace.css";
 // Mise en page a part : PAS de fenetre ni de cadre. L'image occupe toute
 // la carte et le givre l'envahit par les bords (dendrites au trait qui
 // poussent depuis les coins, voile blanc sur le pourtour, jamais au
-// centre). Le nom est grave dans un bloc de glace pose en bas ; le rang
+// centre). Le nom est grave dans le givre epais du bas (plus de bloc de
+// glace, rejete le 2026-12-08), sous un filet orne d'un flocon ; le rang
 // et le jour sont graves dans deux cristaux hexagonaux.
 // ─────────────────────────────────────────────────────────────
 
@@ -39,12 +40,41 @@ const FROST = (() => {
     [220, 170, Math.PI + 0.1, 18],
     [70, 0, Math.PI / 2 + 0.2, 16],
     [150, 0, Math.PI / 2 - 0.2, 16],
+    [44, 307, -Math.PI / 2 - 0.25, 15],
+    [110, 307, -Math.PI / 2, 13],
+    [176, 307, -Math.PI / 2 + 0.25, 15],
   ];
   for (const [x, y, a, l] of roots) grow(x, y, a, l, 4);
   return d.trim();
 })();
 
-const SLAB = "M12 248 L38 232 H182 L208 248 L200 300 H20 Z";
+/** Flocon a 6 branches, chaque branche portant deux paires de barbes */
+const flake = (cx: number, cy: number, r: number) => {
+  let d = "";
+  for (let i = 0; i < 6; i++) {
+    const a = (i * Math.PI) / 3 - Math.PI / 2;
+    const P = (k: number, da = 0, len = 0) => {
+      const x = cx + Math.cos(a) * r * k;
+      const y = cy + Math.sin(a) * r * k;
+      return len ? [x + Math.cos(a + da) * len, y + Math.sin(a + da) * len] : [x, y];
+    };
+    const [x0, y0] = P(0);
+    const [x1, y1] = P(1);
+    d += `M${x0.toFixed(2)} ${y0.toFixed(2)} L${x1.toFixed(2)} ${y1.toFixed(2)} `;
+    for (const [k, len] of [[0.45, r * 0.34], [0.72, r * 0.24]]) {
+      const [bx, by] = P(k);
+      for (const da of [-0.8, 0.8]) {
+        const [ex, ey] = P(k, da, len);
+        d += `M${bx.toFixed(2)} ${by.toFixed(2)} L${ex.toFixed(2)} ${ey.toFixed(2)} `;
+      }
+    }
+  }
+  return d.trim();
+};
+const FLAKE = flake(110, 270.5, 6.2);
+/** Filet du nom : deux traits qui s'affinent vers le flocon, losanges aux bouts */
+const RULE = "M46 270.5 H98 M122 270.5 H174";
+const TIPS = [42, 178].map((x) => `M${x - 3.4} 270.5 L${x} 268 L${x + 3.4} 270.5 L${x} 273 Z`).join(" ");
 const hex = (cx: number, cy: number, rr: number) =>
   Array.from({ length: 6 }, (_, i) => `${(cx + rr * Math.cos((i * Math.PI) / 3 + Math.PI / 6)).toFixed(1)},${(cy + rr * Math.sin((i * Math.PI) / 3 + Math.PI / 6)).toFixed(1)}`).join(" ");
 const GLINTS = [[22, 26], [196, 22], [44, 246], [176, 250], [16, 140], [204, 118], [110, 236], [64, 296]];
@@ -55,8 +85,9 @@ export function GlaceDefs(): ReactElement {
       <radialGradient id="zg-vig" cx="50%" cy="38%" r="72%">
         <Stops s={[[0, "rgba(220,240,255,0)"], [0.45, "rgba(220,240,255,0)"], [0.72, "rgba(206,232,255,0.62)"], [0.9, "rgba(236,248,255,0.9)"], [1, "rgba(250,253,255,0.98)"]]} />
       </radialGradient>
-      <linearGradient id="zg-ice" x1="0" y1="0" x2="0.3" y2="1">
-        <Stops s={[[0, "rgba(236,248,255,0.92)"], [0.35, "rgba(170,214,244,0.86)"], [0.7, "rgba(120,180,226,0.9)"], [1, "rgba(70,130,190,0.94)"]]} />
+      {/* Givre epais du bas : le nom y est grave, sans bloc */}
+      <linearGradient id="zg-floor" gradientUnits="userSpaceOnUse" x1="0" y1="200" x2="0" y2="307">
+        <Stops s={[[0, "rgba(236,248,255,0)"], [0.28, "rgba(232,246,255,0.55)"], [0.45, "rgba(240,249,255,0.86)"], [0.7, "rgba(246,251,255,0.93)"], [1, "rgba(252,254,255,0.98)"]]} />
       </linearGradient>
       <linearGradient id="zg-crys" x1="0" y1="0" x2="1" y2="1">
         <Stops s={[[0, "rgba(255,255,255,0.95)"], [0.5, "rgba(180,220,250,0.85)"], [1, "rgba(90,150,210,0.9)"]]} />
@@ -65,11 +96,15 @@ export function GlaceDefs(): ReactElement {
         <path d={FULL} fill="url(#zg-vig)" />
         <path d={FROST} fill="none" stroke="#5a9ccc" strokeWidth="1.8" strokeLinecap="round" opacity="0.35" />
         <path d={FROST} fill="none" stroke="#ffffff" strokeWidth="1" strokeLinecap="round" opacity="0.85" />
-        {/* Bloc de glace : faces, aretes claires, reflet du haut */}
-        <path d={SLAB} fill="#000" opacity="0.25" transform="translate(0 3)" />
-        <path d={SLAB} fill="url(#zg-ice)" stroke="#ffffff" strokeWidth="1" />
-        <path d="M12 248 H208 M38 232 L52 248 M182 232 L168 248 M20 300 L52 248 M200 300 L168 248" fill="none" stroke="#ffffff" strokeWidth="0.5" opacity="0.7" />
-        <path d="M42 235 H178" stroke="#ffffff" strokeWidth="1.4" opacity="0.8" />
+        <path d="M0 200 H220 V307 H0 Z" fill="url(#zg-floor)" />
+        {/* Filet grave sous le nom, flocon au centre */}
+        <g fill="none" strokeLinecap="round">
+          <path d={RULE} stroke="#ffffff" strokeWidth="1.6" transform="translate(0 0.6)" />
+          <path d={RULE} stroke="#3f86bd" strokeWidth="0.7" />
+          <path d={FLAKE} stroke="#ffffff" strokeWidth="1.8" transform="translate(0 0.6)" />
+          <path d={FLAKE} stroke="#2f77b0" strokeWidth="0.75" />
+        </g>
+        <path d={TIPS} fill="#3f86bd" stroke="#ffffff" strokeWidth="0.4" />
         {/* Cristaux du rang et du jour */}
         {[24, 196].map((x) => (
           <g key={x}>

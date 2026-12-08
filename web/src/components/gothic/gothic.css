@@ -47,6 +47,12 @@
   --gth-ink: #ffdbe2;
   --gth-metal: #e8c063;
 }
+.gth[data-tier="NOIR"] {
+  --gth-name: #f1edf7;
+  --gth-anime: #b3aac2;
+  --gth-ink: #ece6f6;
+  --gth-metal: #c9ccd6;
+}
 
 /* ── Fenetre : rectangle englobant l'arc (x 16-204, y 16-240), le cadre recouvre le reste */
 .gth-window {
@@ -77,7 +83,7 @@
   mix-blend-mode: color-dodge;
   mask-image: radial-gradient(circle at var(--mx) var(--my), #000 0%, rgba(0, 0, 0, 0.35) 55%, rgba(0, 0, 0, 0.15) 100%);
 }
-.gth:is([data-tier="SR"], [data-tier="SSR"], [data-tier="UR"], [data-tier="MYTH"]) .gth-glitter {
+.gth:is([data-tier="SR"], [data-tier="SSR"], [data-tier="UR"], [data-tier="MYTH"], [data-tier="NOIR"]) .gth-glitter {
   display: block;
 }
 /* Rai de lumiere (UR, MYTH) qui suit la souris */
@@ -98,7 +104,7 @@
   background-position: calc(100% - var(--mx)) 0;
   mix-blend-mode: soft-light;
 }
-.gth:is([data-tier="UR"], [data-tier="MYTH"]) .gth-ray {
+.gth:is([data-tier="UR"], [data-tier="MYTH"], [data-tier="NOIR"]) .gth-ray {
   display: block;
 }
 
@@ -191,6 +197,16 @@
   mix-blend-mode: color-dodge;
   animation: gth-hue 6s ease-in-out infinite alternate;
 }
+/* NOIR : argent et amethyste, meme respiration de teinte */
+.gth[data-tier="NOIR"] .gth-foil {
+  display: block;
+  opacity: calc(0.08 + var(--hyp) * 0.4);
+  background-image: repeating-linear-gradient(110deg, #8a3cff 0%, #e6e8f0 7%, #5b2bb5 14%, #b9bcc8 21%, #8a3cff 28%);
+  background-size: 300% 300%;
+  background-position: var(--mx) var(--my);
+  mix-blend-mode: color-dodge;
+  animation: gth-hue 6s ease-in-out infinite alternate;
+}
 @keyframes gth-hue {
   from {
     filter: brightness(0.75) contrast(1.3) hue-rotate(-20deg);
@@ -235,6 +251,9 @@
 }
 .gth-pulse.r {
   left: calc(85.91% - 2.8em);
+}
+.gth[data-tier="NOIR"] .gth-pulse {
+  background: radial-gradient(circle, rgba(138, 60, 255, 0.5), transparent 66%);
 }
 @keyframes gth-pulse {
   to {
@@ -315,6 +334,10 @@
 .gth[data-tier="MYTH"] .gth-tier {
   letter-spacing: -0.04em;
   transform: translate(-50%, -50%) scaleX(0.87);
+}
+.gth[data-tier="NOIR"] .gth-tier {
+  color: #fbf8ff;
+  text-shadow: 0 0.05em 0.08em rgba(0, 0, 0, 0.9);
 }
 /* Rang des icones dans la cle de voute (centre 110, 31) */
 .gth-icon-rank {

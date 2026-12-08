@@ -62,7 +62,7 @@ export const EVENTS: GameEvent[] = [
   { id: "metro-2027", name: "Arabesque", start: "2027-09-13", blurb: "Zellige, stuc ciselé et arc outrepassé." },
   { id: "encre-2027", name: "Chine impériale", start: "2027-09-20", blurb: "Laque rouge, dragon d'or et lanternes." },
   { id: "fiche-2027", name: "Alchimie", start: "2027-09-27", blurb: "Des cercles de transmutation qui tournent autour du perso." },
-  { id: "vitrail-2027", name: "Cathédrale", start: "2027-10-04", blurb: "La niche gothique de pierre : arc brisé, fleurons et flammes écarlates." },
+  { id: "vitrail-2027", name: "Gothique", start: "2027-10-04", blurb: "Une niche gothique de fer noirci : arc brisé, roses d'améthyste et ronces d'argent." },
   { id: "azulejo-2027", name: "Aurore boréale", start: "2027-10-11", blurb: "Le ciel polaire s'embrase de voiles verts et violets." },
   { id: "origami-2027", name: "Mignon", start: "2027-10-18", blurb: "Un biscuit pastel à pois, oreilles de chat, nœud et cœurs qui pétillent." },
   { id: "halloween-2027", name: "Halloween", start: "2027-10-25", blurb: "Citrouilles, fantômes et chauves-souris." },

@@ -8,7 +8,7 @@ import { Celeste } from "../../rarity/celeste";
 // Depuis le 2026-12-08, les cartes de base gardent toutes le cadre classique.
 // Les anciens styles au choix des UR / MYTH (notes 5/5 pour gothique et
 // celeste) deviennent des semaines d'evenement, avec leurs couleurs d'origine :
-//   vitrail -> Cathedrale (gothique, palette ecarlate)
+//   vitrail -> Gothique (niche gothique en fer noirci, amethyste et argent)
 //   origami -> Mignon (palette fraise et lilas)
 //   neon    -> Neon (palette cyan et or)
 //   atlas   -> Celeste (palette nuit bleue et or)
@@ -22,7 +22,7 @@ const as = (card: CardT, rarity: Rarity): CardT => ({ ...card, rarity });
 export function Cathedrale({ card, day }: P) {
   return (
     <div className="sk sk-cath">
-      <GothicFace card={as(card, "MYTH")} day={day} />
+      <GothicFace card={as(card, "MYTH")} day={day} tier="NOIR" />
     </div>
   );
 }

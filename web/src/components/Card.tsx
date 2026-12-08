@@ -266,10 +266,10 @@ function oculusRank(rank: number | null | undefined): { text: string; size: stri
 /** Nom en lettres gothiques : jamais sous 1.1em, points de suspension au-dela */
 const gothicNameSize = (name: string) => (name.length <= 14 ? "1.45em" : name.length <= 19 ? "1.25em" : "1.1em");
 
-/** `day` : carte d'evenement (la pastille montre le jour au lieu de la rarete) */
-export function GothicFace({ card, day }: { card: CardT; day?: number }) {
-  const r = (card.rarity ?? "C") as Tier;
-  const meta = RARITY_META[r];
+/** `day` : carte d'evenement (la pastille montre le jour au lieu de la rarete) ; `tier` force la matiere (NOIR) */
+export function GothicFace({ card, day, tier }: { card: CardT; day?: number; tier?: Tier }) {
+  const r = tier ?? ((card.rarity ?? "C") as Tier);
+  const meta = RARITY_META[r === "NOIR" ? "MYTH" : r];
   const icon = isIconCard(card);
   const rank = oculusRank(card.rank);
   const migration = card.rankSource === "migration";
@@ -286,10 +286,14 @@ export function GothicFace({ card, day }: { card: CardT; day?: number }) {
         <use href={`#gth-${r}${icon ? "-icon" : ""}`} />
       </svg>
       <div className="gth-foil" />
-      {r === "MYTH" && (
+      {(r === "MYTH" || r === "NOIR") && (
         <>
           <i className="gth-pulse l" />
           <i className="gth-pulse r" />
+        </>
+      )}
+      {r === "MYTH" && (
+        <>
           <i className="gth-flame l" />
           <i className="gth-flame r" />
         </>
