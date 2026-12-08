@@ -1,0 +1,108 @@
+/* ═══════════════ Station (semaine « passeport ») : voir station.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-jc {
+  background: #05060e;
+  color: #fff;
+}
+.sk-jc .jc-visor {
+  border-radius: 50%;
+}
+/* Balayage de l'affichage tete haute */
+.sk-jc .jc-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(transparent 46%, rgba(122, 232, 255, 0.35) 50%, transparent 54%);
+  background-size: 100% 250%;
+  animation: jc-scan 4s linear infinite;
+}
+@keyframes jc-scan {
+  from {
+    background-position: 0 100%;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+.sk-jc .jc-hud {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 14%;
+  display: flex;
+  justify-content: space-between;
+  font-family: "VT323", monospace;
+  font-size: 0.75em;
+  line-height: 1;
+  color: #7ae8ff;
+  text-shadow: 0 0 0.3em rgba(0, 200, 255, 0.8);
+  pointer-events: none;
+}
+.sk-jc .jc-star {
+  animation: jc-star 3.6s ease-in-out infinite;
+  animation-delay: var(--dl);
+}
+@keyframes jc-star {
+  50% {
+    opacity: 0.15;
+  }
+}
+.sk-jc .jc-lamp {
+  animation: jc-lamp 1.8s steps(1) infinite;
+}
+.sk-jc .jc-lamp.b {
+  animation-delay: -0.9s;
+}
+@keyframes jc-lamp {
+  50% {
+    opacity: 0.3;
+  }
+}
+.tcg[data-lite] .sk-jc :is(.jc-scan, .jc-star, .jc-lamp) {
+  animation: none;
+}
+.sk-jc .jc-name {
+  position: absolute;
+  left: 12%;
+  right: 37%;
+  top: 87.6%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: #f2f4f8;
+}
+.sk-jc .jc-anime {
+  position: absolute;
+  left: 10%;
+  right: 34%;
+  top: 96%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 500;
+  font-size: 0.48em;
+  color: #2a3450;
+}
+.sk-jc .jc-rank {
+  position: absolute;
+  left: 79.1%;
+  top: 88.6%;
+  translate: -50% -50%;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 800;
+  font-size: 0.5em;
+  color: #fff;
+  white-space: nowrap;
+}
+@container (max-width: 279px) {
+  .sk-jc .jc-anime,
+  .sk-jc .jc-rank {
+    font-size: 0.62em;
+  }
+  .sk-jc .jc-hud {
+    font-size: 0.85em;
+  }
+}

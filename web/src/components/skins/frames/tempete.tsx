@@ -1,60 +1,96 @@
-import type { CSSProperties, ReactElement } from "react";
+import type { ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { ARCH_RING, Mirror, SILVER, archWin, makeLuxe, type LuxeTheme } from "./luxe";
+import { Layer, Stops, Win, fit, rankTxt } from "./kit";
+import "./tempete.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Tempete » (id synthwave), refaite en cadre luxe le 2026-12-07
-// (avis 1/5 et 2/5). Nuit d'orage indigo et argent : pluie fine gravee,
-// nuages au trait, eclairs qui zebrent les montants par surprise.
+// Semaine « Tempete » (id synthwave), version du 2026-12-08.
+// L'image prise dans l'orage : ciel bas de nuages noirs qui roulent, pluie
+// battante, un eclair qui zebre le ciel et illumine toute la carte. Un
+// ruban d'alerte jaune et noir barre le bas avec le nom. Le jour : la
+// manche a air a droite se gonfle un peu plus chaque jour (a plat au 7e).
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
 
-const BOLT = "M16 64 L8 98 L15 98 L6 140 L20 92 L13 92 L22 64 Z";
-const BOLT2 = "M210 150 L202 180 L209 180 L200 220 L214 176 L207 176 L216 150 Z";
-const VOLT = "#c8e8ff";
-
-const THEME: LuxeTheme = {
-  id: "yk",
-  pal: { top: "#1a1e44", bot: "#02030a", glow: "#7a8aff", glowAt: ["50%", "0%"], metal: SILVER, ink: "#eef4ff", plate: "#0c0f2a" },
-  win: archWin(26, 194, 112, 234),
-  box: { x: 26, y: 30, w: 168, h: 204 },
-  ring: ARCH_RING,
-  particle: "spark",
-  font: "Bodoni Moda",
-  dayWord: "nuit",
-  deco: (m) => (
-    <>
-      {/* Pluie fine en diagonale sur les montants */}
-      <Mirror>
-        <g stroke={m} strokeWidth="0.4" opacity="0.35">
-          {Array.from({ length: 14 }, (_, i) => (
-            <path key={i} d={`M${6 + (i % 3) * 5} ${150 + i * 9} l-3 7`} />
-          ))}
-        </g>
-        <path d="M2 288 C8 280 18 282 20 288 C26 284 36 286 36 294 C42 294 44 302 38 303 H2 Z" fill="#14183a" stroke={m} strokeWidth="0.6" />
-      </Mirror>
-      <path d={BOLT} fill="none" stroke={m} strokeWidth="0.5" opacity="0.5" />
-      <path d={BOLT2} fill="none" stroke={m} strokeWidth="0.5" opacity="0.5" />
-    </>
-  ),
-  emblem: () => <path d="M3 -11 L-6 2 L0 2 L-3 11 L7 -3 L1 -3 Z" fill={VOLT} stroke="#5a7aff" strokeWidth="0.6" />,
-  pip: (on, m) => <path d="M0 -6 C2.6 -2 3.8 0.6 3.8 2.2 A3.8 3.8 0 0 1 -3.8 2.2 C-3.8 0.6 -2.6 -2 0 -6 Z" fill={on ? VOLT : "#000"} opacity={on ? 1 : 0.5} stroke={m} strokeWidth="0.5" />,
-  live: () => (
-    <>
-      {[BOLT, BOLT2].map((d, i) => (
-        <path key={i} className="lx-fx lx-flash" style={{ "--i": i, filter: "drop-shadow(0 0 2px #9ab8ff)" } as CSSProperties} d={d} fill={VOLT} />
-      ))}
-    </>
-  ),
-};
-
-const X = makeLuxe(THEME);
+const CLOUD_BLOBS: [number, number, number][] = [
+  [10, 14, 26], [44, 8, 24], [80, 18, 28], [118, 6, 26], [154, 16, 28], [192, 8, 26], [220, 20, 24],
+  [24, 46, 20], [66, 52, 22], [106, 46, 18], [144, 54, 22], [186, 48, 20],
+];
+const BOLT = "M64 38 L50 84 L62 84 L44 132 L58 130 L36 186 L74 114 L60 116 L78 72 L66 72 L80 38 Z";
 
 export function TempeteDefs(): ReactElement {
-  return <X.Defs />;
+  return (
+    <>
+      <linearGradient id="jb-tint" x1="0" y1="0" x2="0" y2="1">
+        <Stops s={[[0, "rgba(10,16,40,0.55)"], [0.5, "rgba(20,40,80,0.25)"], [1, "rgba(6,10,24,0.85)"]]} />
+      </linearGradient>
+      <radialGradient id="jb-cloud" cx="50%" cy="30%" r="70%">
+        <Stops s={[[0, "#4a5468"], [1, "#161a26"]]} />
+      </radialGradient>
+      <filter id="jb-soft" x="-20%" y="-40%" width="140%" height="180%">
+        <feGaussianBlur stdDeviation="3" />
+      </filter>
+      <linearGradient id="jb-sky" x1="0" y1="0" x2="0" y2="1">
+        <Stops s={[[0, "rgba(8,10,18,0.95)"], [0.6, "rgba(14,18,30,0.7)"], [1, "rgba(14,18,30,0)"]]} />
+      </linearGradient>
+      <filter id="jb-glow" x="-50%" y="-20%" width="200%" height="140%">
+        <feGaussianBlur stdDeviation="4" />
+      </filter>
+    </>
+  );
 }
 
-export function Tempete({ card, day, seed }: P) {
-  return <X.Card card={card} day={day} seed={seed} />;
+export function Tempete({ card, day }: P) {
+  const d = Math.max(1, Math.min(7, day || 1));
+  const droop = (7 - d) * 11;
+  return (
+    <div className="sk sk-jb">
+      <Win x={0} y={0} w={220} h={307} className="jb-img">
+        <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
+      </Win>
+      <Layer>
+        <rect width="220" height="307" fill="url(#jb-tint)" />
+      </Layer>
+      <div className="jb-rain" />
+      <Layer className="jb-live">
+        {/* Eclair */}
+        <g className="jb-bolt">
+          <path d={BOLT} fill="#bfe4ff" filter="url(#jb-glow)" />
+          <path d={BOLT} fill="#ffffff" />
+        </g>
+        {/* Nuages qui roulent */}
+        <g className="jb-clouds">
+          <rect x="-20" y="0" width="260" height="80" fill="url(#jb-sky)" />
+          <g filter="url(#jb-soft)">
+            {CLOUD_BLOBS.map(([x, y, r], i) => (
+              <ellipse key={i} cx={x} cy={y} rx={r * 1.7} ry={r * 1.05} fill={i < 7 ? "#141824" : "url(#jb-cloud)"} opacity={i < 7 ? 1 : 0.9} />
+            ))}
+          </g>
+        </g>
+        {/* Manche a air */}
+        <path d="M204 307 V176" stroke="#c8ccd4" strokeWidth="2" />
+        <circle cx="204" cy="176" r="2" fill="#c8ccd4" />
+        <g transform={`translate(204 180) rotate(${droop})`}>
+          <g className="jb-sock">
+            {Array.from({ length: 5 }, (_, i) => {
+              const x0 = -i * 9;
+              const h0 = 9 - i * 1.2;
+              const h1 = 9 - (i + 1) * 1.2;
+              return <path key={i} d={`M${x0} ${-h0} L${x0 - 9} ${-h1} V${h1} L${x0} ${h0} Z`} fill={i % 2 ? "#f4f4f4" : "#ff5a1a"} stroke="#2a1a10" strokeWidth="0.3" />;
+            })}
+          </g>
+        </g>
+      </Layer>
+      <div className="jb-flash" />
+      <div className="jb-rank">Vigilance {rankTxt(card.rank)}</div>
+      <div className="jb-tape">
+        <div className="jb-name fr-line" style={{ fontSize: fit(card.name, 1.3, 14, 0.8) }}>
+          {card.name}
+        </div>
+      </div>
+      <div className="jb-anime fr-line">{card.anime || "—"}</div>
+      <div className="jb-force">Force {d}</div>
+    </div>
+  );
 }

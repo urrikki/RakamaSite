@@ -1,0 +1,152 @@
+/* ═══════════════ Tempete (semaine « synthwave ») : voir tempete.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-jb {
+  background: #0a0e18;
+  color: #fff;
+}
+.sk-jb .jb-img > img {
+  filter: brightness(0.78) saturate(0.7) contrast(1.05);
+}
+/* Pluie battante en biais */
+.sk-jb .jb-rain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(105deg, transparent 0 0.7em, rgba(200, 225, 255, 0.28) 0.7em 0.76em, transparent 0.76em 1.6em),
+    repeating-linear-gradient(100deg, transparent 0 1.1em, rgba(200, 225, 255, 0.18) 1.1em 1.15em, transparent 1.15em 2.4em);
+  background-size: 4em 6em, 6em 9em;
+  animation: jb-rain 0.45s linear infinite;
+}
+@keyframes jb-rain {
+  to {
+    background-position: -1.1em 6em, -1.6em 9em;
+  }
+}
+/* Eclair et eclat : meme rythme */
+.sk-jb .jb-bolt,
+.sk-jb .jb-flash {
+  opacity: 0;
+  animation: jb-strike 5.5s linear infinite;
+}
+.sk-jb .jb-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #dceeff;
+  mix-blend-mode: overlay;
+}
+@keyframes jb-strike {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+  }
+  71% {
+    opacity: 1;
+  }
+  73% {
+    opacity: 0.2;
+  }
+  75% {
+    opacity: 0.9;
+  }
+  80% {
+    opacity: 0;
+  }
+}
+.sk-jb .jb-clouds {
+  animation: jb-clouds 8s ease-in-out infinite;
+}
+@keyframes jb-clouds {
+  50% {
+    transform: translateX(-8px);
+  }
+}
+.sk-jb .jb-sock {
+  animation: jb-sock 0.9s ease-in-out infinite;
+}
+@keyframes jb-sock {
+  50% {
+    transform: rotate(-6deg) scaleY(0.9);
+  }
+}
+.tcg[data-lite] .sk-jb :is(.jb-rain, .jb-clouds, .jb-sock) {
+  animation: none;
+}
+.tcg[data-lite] .sk-jb :is(.jb-bolt, .jb-flash) {
+  animation: none;
+}
+.tcg[data-lite] .sk-jb .jb-bolt {
+  opacity: 0.8;
+}
+/* Ruban d'alerte */
+.sk-jb .jb-tape {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  top: 80%;
+  height: 10.5%;
+  translate: 0 -50%;
+  rotate: -6deg;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14%;
+  background:
+    repeating-linear-gradient(-45deg, #141414 0 0.5em, #ffd020 0.5em 1em) left / 13% 100% no-repeat,
+    repeating-linear-gradient(-45deg, #141414 0 0.5em, #ffd020 0.5em 1em) right / 13% 100% no-repeat,
+    #ffd020;
+  box-shadow: 0 0.2em 0.6em rgba(0, 0, 0, 0.6);
+}
+.sk-jb .jb-name {
+  min-width: 0;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: #141414;
+}
+.sk-jb .jb-anime {
+  position: absolute;
+  left: 6%;
+  right: 22%;
+  top: 92.4%;
+  translate: 0 -50%;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 500;
+  font-size: 0.52em;
+  color: #d8e4f4;
+}
+.sk-jb .jb-rank {
+  position: absolute;
+  left: 4%;
+  top: 22%;
+  translate: 0 -50%;
+  padding: 0.15em 0.5em;
+  background: #ff5a1a;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.5em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.sk-jb .jb-force {
+  position: absolute;
+  right: 4%;
+  top: 54%;
+  translate: 0 -50%;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.5em;
+  color: #fff;
+  text-shadow: 0 0.05em 0.3em #000;
+}
+@container (max-width: 279px) {
+  .sk-jb .jb-anime,
+  .sk-jb .jb-rank,
+  .sk-jb .jb-force {
+    font-size: 0.66em;
+  }
+}

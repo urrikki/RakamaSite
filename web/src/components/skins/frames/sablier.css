@@ -1,0 +1,82 @@
+/* ═══════════════ Sablier (semaine « wanted ») : voir sablier.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-ky {
+  background: #1a0e06;
+  color: #fff;
+}
+/* Bulbe du haut (TOP_BULB) en % de la fenetre 176 x 158 */
+.sk-ky .ky-top {
+  clip-path: polygon(0 0, 100% 0, 100% 39%, 96% 58%, 84% 75%, 66% 92%, 54.5% 100%, 45.5% 100%, 34% 92%, 16% 75%, 4% 58%, 0 39%);
+}
+.sk-ky .ky-grain {
+  opacity: 0;
+  animation: ky-grain 1.2s linear infinite;
+  animation-delay: calc(var(--i) * -0.15s);
+}
+@keyframes ky-grain {
+  0% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(96px);
+  }
+}
+.tcg[data-lite] .sk-ky .ky-grain {
+  animation: none;
+  display: none;
+}
+.sk-ky .ky-rank {
+  position: absolute;
+  left: 50%;
+  top: 2.6%;
+  translate: -50% -50%;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 0.6em;
+  color: #fbe0b0;
+}
+.sk-ky .ky-name {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 70.2%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.2;
+  color: #fbe8c0;
+}
+.sk-ky .ky-anime {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 76.8%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Sora", sans-serif;
+  font-weight: 600;
+  font-size: 0.5em;
+  color: #b8c4e8;
+}
+.sk-ky .ky-day {
+  position: absolute;
+  left: 50%;
+  top: 97.4%;
+  translate: -50% -50%;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 0.55em;
+  color: #fbe0b0;
+  white-space: nowrap;
+}
+@container (max-width: 279px) {
+  .sk-ky .ky-anime,
+  .sk-ky .ky-rank,
+  .sk-ky .ky-day {
+    font-size: 0.7em;
+  }
+}
