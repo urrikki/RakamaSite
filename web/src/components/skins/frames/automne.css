@@ -1,211 +1,94 @@
 /* ═══════════════ Foret d'automne (semaine « thanksgiving ») : voir automne.tsx ═══════════════
-   Lumiere doree d'octobre sur l'image plein cadre. Positions en % du repere
-   220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+   Version herbier : image nue, etiquette en papier en bas a gauche, feuille
+   sechee scotchee a cote. Positions en % du repere 220 x 307. */
 .sk.sk-ta {
   background: #2a1406;
-  color: #fff1d8;
-}
-.sk-ta .ta-img > img {
-  filter: saturate(1.08) sepia(0.14) hue-rotate(-6deg);
 }
 
-/* Etalonnage de fin d'apres-midi : chaleur en haut a droite, bords cuivres */
-.sk-ta .ta-grade {
+/* ── Etiquette d'herbier (x 12 a 146, y 236), legerement penchee */
+.sk-ta .ta-label {
   position: absolute;
-  inset: 0;
-  pointer-events: none;
+  left: 5.45%;
+  top: 77%;
+  width: 13.4em;
+  box-sizing: border-box;
+  padding: 0.62em 0.85em 0.55em;
+  rotate: -2.5deg;
+  transform-origin: 0 0;
+  color: #2a1a0e;
   background:
-    radial-gradient(ellipse 85% 60% at 92% 0%, rgba(255, 176, 70, 0.75), transparent 72%),
-    radial-gradient(ellipse 72% 66% at 52% 42%, transparent 48%, rgba(150, 56, 8, 0.85) 100%),
-    linear-gradient(rgba(255, 150, 50, 0.35), rgba(255, 150, 50, 0.35));
-  mix-blend-mode: soft-light;
+    radial-gradient(circle at 86% 22%, rgba(150, 96, 40, 0.14) 0 0.5em, transparent 0.9em),
+    radial-gradient(circle at 12% 84%, rgba(150, 96, 40, 0.1) 0 0.4em, transparent 0.8em),
+    linear-gradient(172deg, #f5ecd3 0%, #ecdfbd 60%, #e2d0a6 100%);
+  box-shadow:
+    inset 0 0 0 0.32em transparent,
+    inset 0 0 0 0.4em rgba(110, 70, 30, 0.55),
+    inset 0 0 1.2em rgba(150, 100, 40, 0.18),
+    0 0.06em 0.12em rgba(0, 0, 0, 0.45),
+    0 0.3em 0.7em rgba(0, 0, 0, 0.45);
+}
+.sk-ta .ta-head {
+  display: flex;
+  justify-content: space-between;
+  font-family: "IM Fell English SC", "Cinzel", serif;
+  font-size: 0.6em;
+  letter-spacing: 0.12em;
+  color: #7a4a22;
+  padding-bottom: 0.25em;
+  margin-bottom: 0.35em;
+  border-bottom: 0.1em solid rgba(110, 70, 30, 0.55);
+}
+.sk-ta .ta-name {
+  font-family: "Kalam", "Caveat", cursive;
+  font-weight: 700;
+  line-height: 1.12;
+  color: #24140a;
+}
+.sk-ta .ta-anime {
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 0.6em;
+  line-height: 1.2;
+  color: #5a3a1e;
+}
+.sk-ta .ta-foot {
+  margin-top: 0.45em;
+  text-align: right;
+  font-family: "Special Elite", "Courier New", monospace;
+  font-size: 0.5em;
+  letter-spacing: 0.04em;
+  color: #6a4422;
 }
 
-/* Vignette ambree : les bords prennent la couleur des feuilles */
-.sk-ta .ta-amber {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse 70% 62% at 50% 40%, transparent 52%, rgba(214, 120, 40, 0.55) 82%, rgba(150, 60, 12, 0.8) 100%);
-  mix-blend-mode: multiply;
+/* ── Feuille sechee : un courant d'air la souleve autour de sa tige scotchee */
+.sk-ta .ta-flutter {
+  transform-origin: 0 9px;
+  animation: ta-flutter 5.5s ease-in-out infinite alternate;
 }
-
-/* Soleil bas et rais de lumiere, depuis le haut a droite, jamais sur le visage */
-.sk-ta .ta-sun {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 96% 2%, rgba(255, 226, 160, 0.55), rgba(255, 190, 100, 0.18) 22%, transparent 40%),
-    linear-gradient(242deg, transparent 14%, rgba(255, 206, 128, 0.3) 19%, transparent 26%),
-    linear-gradient(242deg, transparent 34%, rgba(255, 214, 150, 0.2) 39%, transparent 45%),
-    linear-gradient(242deg, transparent 56%, rgba(255, 196, 110, 0.16) 60%, transparent 66%);
-  mix-blend-mode: screen;
-  -webkit-mask-image: radial-gradient(ellipse 30% 22% at 52% 32%, transparent 50%, #000 100%);
-  mask-image: radial-gradient(ellipse 30% 22% at 52% 32%, transparent 50%, #000 100%);
-  animation: ta-sun 7s ease-in-out infinite alternate;
-}
-@keyframes ta-sun {
-  from {
-    opacity: 0.55;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-/* Bokeh du contre-jour : respire lentement */
-.sk-ta .ta-bokeh {
-  mix-blend-mode: screen;
-  animation: ta-bokeh 6s ease-in-out var(--d) infinite alternate;
-}
-@keyframes ta-bokeh {
-  from {
-    opacity: 0.25;
-  }
-  to {
-    opacity: 0.8;
-  }
-}
-
-/* Poussieres dorees qui montent lentement et scintillent */
-.sk-ta .ta-mote {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ta-mote var(--t) ease-in-out var(--d) infinite;
-}
-@keyframes ta-mote {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(0.6);
-    opacity: 0.25;
-  }
-  50% {
-    transform: translate(3px, -14px) scale(1.1);
-    opacity: 1;
-  }
-}
-/* Feuilles qui tombent en tournoyant ; au repos (mode leger), suspendues en l'air */
-.sk-ta .ta-fall {
-  transform: translate(0, var(--y0)) rotate(var(--a0));
-  animation: ta-fall var(--t) linear var(--d) infinite;
-}
-@keyframes ta-fall {
+@keyframes ta-flutter {
   0% {
-    transform: translate(0, -20px) rotate(var(--a0)) scaleX(1);
-    opacity: 0;
+    transform: rotate(-1.5deg) scale(1);
   }
-  8% {
-    opacity: 1;
-  }
-  25% {
-    transform: translate(var(--dx), 70px) rotate(calc(var(--a0) + 110deg)) scaleX(0.35);
-  }
-  50% {
-    transform: translate(0, 150px) rotate(calc(var(--a0) + 220deg)) scaleX(-1);
-  }
-  75% {
-    transform: translate(calc(var(--dx) * -0.6), 225px) rotate(calc(var(--a0) + 320deg)) scaleX(0.4);
-  }
-  88% {
-    opacity: 1;
+  60% {
+    transform: rotate(2.5deg) scale(1.02, 0.99);
   }
   100% {
-    transform: translate(0, 290px) rotate(calc(var(--a0) + 420deg)) scaleX(1);
-    opacity: 0;
+    transform: rotate(0.5deg) scale(1);
   }
 }
-/* Les feuilles-medaillons se balancent au bout de leur tige */
-.sk-ta .ta-sway {
-  transform-origin: 0 10px;
-  animation: ta-sway 4.2s ease-in-out infinite alternate;
-}
-.sk-ta .ta-sway.r {
-  animation-delay: -2.1s;
-}
-@keyframes ta-sway {
-  from {
-    transform: rotate(-4deg);
-  }
-  to {
-    transform: rotate(4deg);
-  }
-}
-.tcg[data-lite] .sk-ta :is(.ta-sun, .ta-bokeh, .ta-mote, .ta-fall, .ta-sway) {
+.tcg[data-lite] .sk-ta .ta-flutter {
   animation: none;
 }
 .sk-ta .ta-sheen {
-  opacity: calc(0.15 + var(--hyp) * 0.4);
+  opacity: calc(0.12 + var(--hyp) * 0.35);
 }
 
-/* ── Textes */
-/* Rang dans la feuille pourpre (29, 32), jour dans la feuille doree (191, 32) */
-.sk-ta .ta-rank,
-.sk-ta .ta-day {
-  position: absolute;
-  top: 10.6%;
-  translate: -50% -50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  font-family: "IM Fell English SC", "Cinzel", serif;
-  line-height: 1;
-  white-space: nowrap;
-}
-.sk-ta .ta-rank {
-  left: 13.18%;
-  color: #fff3dc;
-  letter-spacing: -0.03em;
-  text-shadow: 0 0.06em 0.1em rgba(40, 6, 0, 0.9);
-}
-.sk-ta .ta-day {
-  left: 86.82%;
-  color: #ffd98a;
-  text-shadow: 0 0.06em 0.1em rgba(40, 6, 0, 0.9);
-}
-.sk-ta .ta-day b {
-  font-size: 1.3em;
-  font-weight: 400;
-}
-.sk-ta .ta-day small {
-  font-size: 0.44em;
-  letter-spacing: 0.08em;
-  margin-top: 0.05em;
-}
-/* Nom dans la brume chaude du bas */
-.sk-ta .ta-name {
-  position: absolute;
-  left: 10%;
-  right: 10%;
-  top: 85.3%;
-  translate: 0 -50%;
-  text-align: center;
-  font-family: "IM Fell English SC", "Cinzel", serif;
-  line-height: 1.15;
-  letter-spacing: 0.03em;
-  color: #fff1d8;
-  text-shadow:
-    0 0.06em 0.12em rgba(30, 8, 0, 0.9),
-    0 0 0.5em rgba(255, 170, 70, 0.35);
-}
-.sk-ta .ta-anime {
-  position: absolute;
-  left: 14%;
-  right: 14%;
-  top: 94%;
-  translate: 0 -50%;
-  text-align: center;
-  font-family: "IM Fell English", serif;
-  font-style: italic;
-  font-size: 0.68em;
-  color: #f0c98c;
-  text-shadow: 0 0.05em 0.1em rgba(30, 8, 0, 0.9);
-}
 @container (max-width: 279px) {
   .sk-ta .ta-anime {
-    font-size: 0.8em;
+    font-size: 0.72em;
   }
-  .sk-ta .ta-day small {
-    display: none;
+  .sk-ta .ta-head,
+  .sk-ta .ta-foot {
+    font-size: 0.62em;
   }
 }
