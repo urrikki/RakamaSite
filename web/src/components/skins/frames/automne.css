@@ -1,126 +1,169 @@
 /* ═══════════════ Foret d'automne (semaine « thanksgiving ») : voir automne.tsx ═══════════════
-   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
-.sk.sk-ka {
-  background: #2a1206;
+   Le tronc d'un chene, le perso dans le creux. Positions en % du repere 220 x 307 :
+   x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-ta {
+  background: #140b05;
+  color: #3a210c;
 }
-.sk-ka .fr-win > img {
-  filter: saturate(1.08) sepia(0.12);
+.sk-ta .ta-img > img {
+  filter: saturate(1.06) sepia(0.08);
 }
-/* Feuilles qui tombent en tournoyant */
-.sk-ka .ka-fall {
-  animation: ka-fall var(--t) linear var(--d) infinite;
+
+/* Rais de soleil bas, d'en haut a gauche, jamais sur le visage */
+.sk-ta .ta-sun {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(118deg, transparent 14%, rgba(255, 196, 110, 0.34) 19%, transparent 27%),
+    linear-gradient(118deg, transparent 36%, rgba(255, 214, 140, 0.24) 41%, transparent 47%),
+    linear-gradient(118deg, transparent 58%, rgba(255, 190, 100, 0.2) 62%, transparent 68%);
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(ellipse 34% 24% at 50% 30%, transparent 55%, #000 100%);
+  mask-image: radial-gradient(ellipse 34% 24% at 50% 30%, transparent 55%, #000 100%);
+  opacity: 0.8;
+  animation: ta-sun 7s ease-in-out infinite alternate;
 }
-@keyframes ka-fall {
+@keyframes ta-sun {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+
+/* Les branches suivent un peu la souris (profondeur) */
+.sk-ta .ta-canopy {
+  transform: translate(calc((var(--mx) - 50%) * -0.03), calc((var(--my) - 50%) * -0.02));
+}
+/* Apparition : les feuilles des branches s'ouvrent une a une */
+.sk-ta .ta-pop {
+  animation: ta-pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
+  animation-delay: calc(var(--i) * 70ms);
+}
+@keyframes ta-pop {
+  from {
+    transform: scale(0.2) rotate(-40deg);
+    opacity: 0;
+  }
+}
+/* Puis elles frissonnent dans le vent */
+.sk-ta .ta-shiver {
+  animation: ta-shiver 3.6s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.41s);
+}
+@keyframes ta-shiver {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+/* Feuilles qui tombent en tournoyant ; au repos (mode leger), suspendues en l'air */
+.sk-ta .ta-fall {
+  transform: translate(0, var(--y0)) rotate(var(--a0));
+  animation: ta-fall var(--t) linear var(--d) infinite;
+}
+@keyframes ta-fall {
   0% {
-    transform: translate(0, -20px) rotate(0deg);
+    transform: translate(0, -20px) rotate(var(--a0)) scaleX(1);
     opacity: 0;
   }
   8% {
     opacity: 1;
   }
+  25% {
+    transform: translate(var(--dx), 70px) rotate(calc(var(--a0) + 110deg)) scaleX(0.35);
+  }
   50% {
-    transform: translate(var(--dx), 150px) rotate(260deg);
+    transform: translate(0, 150px) rotate(calc(var(--a0) + 220deg)) scaleX(-1);
+  }
+  75% {
+    transform: translate(calc(var(--dx) * -0.6), 235px) rotate(calc(var(--a0) + 320deg)) scaleX(0.4);
   }
   92% {
     opacity: 1;
   }
   100% {
-    transform: translate(0, 330px) rotate(540deg);
+    transform: translate(0, 330px) rotate(calc(var(--a0) + 420deg)) scaleX(1);
     opacity: 0;
   }
 }
-.sk-ka .ka-shiver {
-  animation: ka-shiver 3.4s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -0.37s);
-}
-@keyframes ka-shiver {
-  50% {
-    transform: rotate(9deg);
-  }
-}
-.sk-ka .ka-tag {
-  transform-origin: 84px 0;
-  transform-box: view-box;
-  animation: ka-tag 4s ease-in-out infinite;
-}
-@keyframes ka-tag {
-  50% {
-    transform: rotate(4deg);
-  }
-}
-.tcg[data-lite] .sk-ka :is(.ka-fall, .ka-shiver, .ka-tag) {
+.tcg[data-lite] .sk-ta :is(.ta-sun, .ta-pop, .ta-shiver, .ta-fall) {
   animation: none;
 }
-.tcg[data-lite] .sk-ka .ka-fall {
-  opacity: 0;
+.sk-ta .ta-sheen {
+  opacity: calc(0.2 + var(--hyp) * 0.5);
 }
 
 /* ── Textes */
-.sk-ka .ka-rank {
+/* Rang et jour graves dans les noeuds (centres 18 et 202, 263) */
+.sk-ta .ta-rank,
+.sk-ta .ta-day {
   position: absolute;
-  left: 38.6%;
-  top: 7.2%;
+  top: 86%;
   translate: -50% -50%;
-  font-family: "Alegreya SC", serif;
-  font-weight: 800;
-  font-size: 0.66em;
-  color: #5a3214;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "IM Fell English SC", "Cinzel", serif;
+  line-height: 1;
+  color: #2e1606;
+  text-shadow: 0 0.06em 0 rgba(255, 236, 200, 0.7);
+  white-space: nowrap;
 }
-.sk-ka .ka-day {
+.sk-ta .ta-rank {
+  left: 8.64%;
+  letter-spacing: -0.03em;
+}
+.sk-ta .ta-day {
+  left: 91.36%;
+}
+.sk-ta .ta-day b {
+  font-size: 1.35em;
+  font-weight: 400;
+}
+.sk-ta .ta-day small {
+  font-size: 0.46em;
+  letter-spacing: 0.08em;
+  margin-top: 0.05em;
+}
+/* Nom grave au couteau dans l'aubier (y 236-291) */
+.sk-ta .ta-name {
   position: absolute;
-  right: 4%;
-  top: 70.5%;
-  width: 2.6em;
-  height: 3.2em;
-  display: grid;
-  place-items: center;
-}
-.sk-ka .ka-day svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  filter: drop-shadow(0 0.1em 0.15em rgba(0, 0, 0, 0.5));
-}
-.sk-ka .ka-day b {
-  position: relative;
-  top: 0.35em;
-  font-family: "Alegreya SC", serif;
-  font-size: 1em;
-  color: #fff3d6;
-  text-shadow: 0 0.06em 0 #5a3214;
-}
-.sk-ka .ka-name {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 84.6%;
+  left: 19%;
+  right: 19%;
+  top: 83.6%;
   translate: 0 -50%;
   text-align: center;
-  font-family: "Alegreya SC", serif;
-  font-weight: 800;
-  line-height: 1.2;
-  color: #3a1a06;
-  text-shadow: 0 0.06em 0 rgba(255, 220, 160, 0.45);
-  rotate: -1.2deg;
+  font-family: "IM Fell English SC", "Cinzel", serif;
+  line-height: 1.15;
+  color: #3a1d08;
+  text-shadow:
+    0 0.06em 0 rgba(255, 240, 210, 0.75),
+    0 -0.04em 0 rgba(70, 34, 8, 0.35);
 }
-.sk-ka .ka-anime {
+.sk-ta .ta-anime {
   position: absolute;
-  left: 10%;
-  right: 10%;
-  top: 92.6%;
+  left: 20%;
+  right: 20%;
+  top: 90.6%;
   translate: 0 -50%;
   text-align: center;
-  font-family: "Marcellus SC", serif;
-  font-size: 0.64em;
-  color: #fff0d6;
-  rotate: -1.2deg;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 0.7em;
+  color: #5a3316;
+  text-shadow: 0 0.05em 0 rgba(255, 240, 210, 0.6);
 }
 @container (max-width: 279px) {
-  .sk-ka .ka-anime {
+  .sk-ta .ta-anime {
     font-size: 0.8em;
   }
-  .sk-ka .ka-rank {
-    font-size: 0.8em;
+  .sk-ta .ta-day small {
+    display: none;
   }
 }
