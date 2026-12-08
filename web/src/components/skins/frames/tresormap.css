@@ -1,0 +1,119 @@
+/* ═══════════════ Carte au tresor (semaine « timbre ») : voir tresormap.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-kr {
+  background: #1a0c04;
+  color: #3a2410;
+}
+/* Portrait colle de travers */
+.sk-kr .kr-photo {
+  rotate: -2.5deg;
+  outline: 0.12em solid #3a2410;
+  outline-offset: 0.12em;
+  box-shadow: 0.15em 0.25em 0.4em rgba(60, 30, 10, 0.55);
+}
+.sk-kr .kr-ember {
+  animation: kr-ember 2.8s ease-in-out infinite;
+}
+@keyframes kr-ember {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+.sk-kr .kr-needle {
+  transform-box: view-box;
+  transform-origin: 190px 40px;
+  animation: kr-needle 4s ease-in-out infinite;
+}
+@keyframes kr-needle {
+  0%,
+  100% {
+    transform: rotate(-18deg);
+  }
+  30% {
+    transform: rotate(24deg);
+  }
+  55% {
+    transform: rotate(8deg);
+  }
+  75% {
+    transform: rotate(14deg);
+  }
+}
+.sk-kr .kr-boat {
+  transform-box: view-box;
+  transform-origin: 161px 220px;
+  animation: kr-boat 3s ease-in-out infinite;
+}
+@keyframes kr-boat {
+  0%,
+  100% {
+    transform: rotate(-5deg) translateY(0);
+  }
+  50% {
+    transform: rotate(5deg) translateY(-1px);
+  }
+}
+.sk-kr .kr-found {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kr-found 1.6s ease-out infinite;
+}
+@keyframes kr-found {
+  0% {
+    opacity: 1;
+    transform: scale(0.5);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6);
+  }
+}
+.tcg[data-lite] .sk-kr :is(.kr-ember, .kr-needle, .kr-boat, .kr-found) {
+  animation: none;
+}
+.sk-kr .kr-name {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 79.8%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "IM Fell English SC", serif;
+  line-height: 1.2;
+  color: #fff2d8;
+  text-shadow: 0 0.06em 0 #5a1a0a;
+}
+.sk-kr .kr-anime {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 87.4%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 0.58em;
+  color: #4a2c10;
+}
+.sk-kr .kr-rank {
+  position: absolute;
+  left: 86.4%;
+  top: 24%;
+  translate: -50% -50%;
+  rotate: 8deg;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 0.6em;
+  color: #4a2c10;
+  white-space: nowrap;
+}
+@container (max-width: 279px) {
+  .sk-kr .kr-anime,
+  .sk-kr .kr-rank {
+    font-size: 0.74em;
+  }
+}

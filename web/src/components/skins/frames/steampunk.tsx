@@ -1,133 +1,141 @@
 import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { FULL, InnerShadow, Layer, Mat, Stops, Win, fit, frameMask, rankTxt, rrect } from "./kit";
+import { Layer, Stops, Win, fit, rankTxt, rrect } from "./kit";
 import "./steampunk.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Steampunk » (id blueprint) : un panneau de machine a vapeur.
-// Plaques de cuivre rivetees, engrenages de laiton qui tournent, tuyaux
-// et vannes, hublot boulonne, manometre dont l'aiguille tremble, vapeur.
+// Semaine « Steampunk » (id blueprint), version du 2026-12-08.
+// Une machine a vapeur : l'image sous un cadre de laiton rivete, deux
+// engrenages qui tournent en haut a droite, un tuyau de cuivre qui crache
+// de la vapeur, une plaque gravee pour le nom. Le manometre en bas a droite
+// donne le jour : l'aiguille monte d'un cran chaque jour, rouge au 7e.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
 
-const WIN = rrect(26, 46, 168, 180, 14);
-
-/** Roue dentee : n dents, rayon exterieur r, interieur ri */
-export function gearPath(cx: number, cy: number, n: number, r: number, ri: number): string {
-  let d = "";
+/** Engrenage centre en (cx, cy) : dents carrees, trou au milieu */
+function gear(cx: number, cy: number, r: number, teeth: number, depth: number, hole: number): string {
+  const n = teeth * 4;
+  const pts: string[] = [];
   for (let i = 0; i < n; i++) {
-    const a0 = (i / n) * Math.PI * 2;
-    const a1 = a0 + (Math.PI * 2) / n / 4;
-    const a2 = a0 + ((Math.PI * 2) / n) * 0.5;
-    const a3 = a0 + ((Math.PI * 2) / n) * 0.75;
-    const p = (rr: number, a: number) => `${(cx + rr * Math.cos(a)).toFixed(2)} ${(cy + rr * Math.sin(a)).toFixed(2)}`;
-    d += `${i ? "L" : "M"}${p(ri, a0)} L${p(r, a1)} L${p(r, a2)} L${p(ri, a3)} `;
+    const a = (i / n) * Math.PI * 2;
+    const rr = i % 4 < 2 ? r : r - depth;
+    pts.push(`${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`);
   }
-  return d + "Z";
+  return `M${pts.join(" L")} Z M${cx + hole} ${cy} A${hole} ${hole} 0 1 0 ${cx - hole} ${cy} A${hole} ${hole} 0 1 0 ${cx + hole} ${cy} Z`;
 }
+
+const FRAME_OUT = rrect(8, 8, 184, 222, 6);
+const FRAME_IN = "M16 16 H184 V222 H16 Z";
+const RIVETS = [
+  ...Array.from({ length: 8 }, (_, i) => [24 + i * 22, 12]),
+  ...Array.from({ length: 8 }, (_, i) => [24 + i * 22, 226]),
+  ...Array.from({ length: 9 }, (_, i) => [12, 30 + i * 22]),
+  ...Array.from({ length: 9 }, (_, i) => [188, 30 + i * 22]),
+];
+const GAUGE = { x: 184, y: 262, r: 25 };
+const PUFFS = [0, 1, 2, 3];
 
 export function SteampunkDefs(): ReactElement {
   return (
     <>
-      <Mat id="sp-copper" s={[[0, "#3a1a0a"], [0.18, "#8a4a24"], [0.3, "#e8a070"], [0.46, "#6a3418"], [0.64, "#b06a3a"], [0.82, "#3e1e0c"], [1, "#9a5a30"]]} />
-      <Mat id="sp-brass" s={[[0, "#5a3a10"], [0.18, "#c9963a"], [0.3, "#fbe3a0"], [0.45, "#a8762a"], [0.62, "#e6c070"], [0.8, "#7a5418"], [1, "#d8b060"]]} />
-      <linearGradient id="sp-pipe" x1="0" y1="0" x2="1" y2="0">
-        <Stops s={[[0, "#5a2a12"], [0.35, "#e8a070"], [0.6, "#9a5a30"], [1, "#3a1a0a"]]} />
+      <linearGradient id="ko-brass" x1="0" y1="0" x2="1" y2="1">
+        <Stops s={[[0, "#f6dc8c"], [0.25, "#c8962e"], [0.5, "#f0cc6a"], [0.75, "#9a6a1c"], [1, "#d8a840"]]} />
       </linearGradient>
-      <radialGradient id="sp-dial" cx="45%" cy="40%" r="70%">
-        <Stops s={[[0, "#fffaf0"], [0.8, "#efe2c4"], [1, "#b8a070"]]} />
+      <linearGradient id="ko-copper" x1="0" y1="0" x2="1" y2="0">
+        <Stops s={[[0, "#5a2410"], [0.35, "#d0703a"], [0.55, "#f4a070"], [1, "#6a2a12"]]} />
+      </linearGradient>
+      <radialGradient id="ko-rivet" cx="35%" cy="35%" r="65%">
+        <Stops s={[[0, "#fff4c0"], [0.5, "#c8962e"], [1, "#5a3a10"]]} />
       </radialGradient>
-      <clipPath id="sp-clip">
-        <path d={WIN} />
-      </clipPath>
-      <symbol id="sp-panel" viewBox="0 0 220 307">
-        <path d={`${FULL} ${WIN}`} fillRule="evenodd" fill="url(#sp-copper)" />
-        <path d={`${FULL} ${WIN}`} fillRule="evenodd" fill="url(#gth-grain)" opacity="0.2" />
-        {/* Joints des plaques et rivets */}
-        <path d="M0 40 H220 M0 232 H220 M18 40 V232 M202 40 V232" stroke="#1e0c04" strokeWidth="1.4" />
-        <path d="M0 41 H220 M0 233 H220" stroke="#f0b088" strokeWidth="0.5" opacity="0.5" />
-        {[[6, 6], [214, 6], [6, 34], [214, 34], [6, 238], [214, 238], [6, 300], [214, 300], [110, 6], [60, 300], [160, 300]].map(([x, y], i) => (
-          <g key={i}>
-            <circle cx={x} cy={y} r="2.4" fill="url(#sp-brass)" stroke="#2a1806" strokeWidth="0.5" />
-            <circle cx={x - 0.7} cy={y - 0.7} r="0.7" fill="#fff6d0" />
-          </g>
+      <radialGradient id="ko-dial" cx="50%" cy="45%" r="60%">
+        <Stops s={[[0, "#fbf4e0"], [0.85, "#e8dcbc"], [1, "#b8a47a"]]} />
+      </radialGradient>
+      <radialGradient id="ko-iron" cx="50%" cy="30%" r="90%">
+        <Stops s={[[0, "#3a2c22"], [1, "#160e0a"]]} />
+      </radialGradient>
+      <symbol id="ko-machine" viewBox="0 0 220 307">
+        <path d={`M0 0 H220 V307 H0 Z ${FRAME_IN}`} fillRule="evenodd" fill="url(#ko-iron)" />
+        {/* Tuyau de cuivre, coude en haut, joints */}
+        <rect x="198" y="88" width="12" height="150" fill="url(#ko-copper)" />
+        <path d="M198 92 Q198 76 214 76 V88 Q210 88 210 92 Z" fill="url(#ko-copper)" />
+        {[100, 150, 200].map((y) => (
+          <rect key={y} x="195" y={y} width="18" height="7" rx="1.5" fill="url(#ko-brass)" />
         ))}
-        {/* Tuyaux lateraux et vannes */}
-        {[9, 211].map((x, i) => (
-          <g key={`t${i}`}>
-            <rect x={x - 4} y="46" width="8" height="180" fill="url(#sp-pipe)" />
-            {[70, 150].map((y) => (
-              <g key={y}>
-                <rect x={x - 6} y={y} width="12" height="7" rx="1.4" fill="url(#sp-brass)" stroke="#2a1806" strokeWidth="0.6" />
-                <circle cx={x} cy={y + 3.5} r="5" fill="none" stroke="#b01a1a" strokeWidth="1.6" />
-              </g>
-            ))}
-          </g>
+        {/* Volant de vanne */}
+        <circle cx="204" cy="128" r="9" fill="none" stroke="#9a1a12" strokeWidth="2.4" />
+        <path d="M195 128 H213 M204 119 V137" stroke="#9a1a12" strokeWidth="1.6" />
+        <circle cx="204" cy="128" r="2.4" fill="url(#ko-brass)" />
+        {/* Cadre de laiton rivete */}
+        <path d={`${FRAME_OUT} ${FRAME_IN}`} fillRule="evenodd" fill="url(#ko-brass)" />
+        <path d={FRAME_IN} fill="none" stroke="#4a2c0a" strokeWidth="1.4" />
+        <path d={FRAME_OUT} fill="none" stroke="#4a2c0a" strokeWidth="0.8" />
+        {RIVETS.map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r="1.9" fill="url(#ko-rivet)" />
         ))}
-        {/* Hublot boulonne */}
-        <InnerShadow d={WIN} clip="sp-clip" />
-        <path d={rrect(20, 40, 180, 192, 18)} fill="none" stroke="url(#sp-brass)" strokeWidth="7" />
-        <path d={rrect(20, 40, 180, 192, 18)} fill="none" stroke="#2a1806" strokeWidth="0.8" />
-        {Array.from({ length: 16 }, (_, i) => {
-          const pts = [[38, 43], [80, 43], [110, 43], [140, 43], [182, 43], [197, 80], [197, 136], [197, 190], [182, 229], [140, 229], [110, 229], [80, 229], [38, 229], [23, 190], [23, 136], [23, 80]];
-          const [x, y] = pts[i];
-          return <circle key={`b${i}`} cx={x} cy={y} r="1.6" fill="#2a1806" />;
+        {/* Plaque gravee */}
+        <path d={rrect(10, 234, 152, 48, 4)} fill="url(#ko-brass)" stroke="#4a2c0a" strokeWidth="1" />
+        <path d={rrect(15, 239, 142, 38, 2)} fill="none" stroke="#6a4410" strokeWidth="0.6" />
+        {[[15, 239], [157, 239], [15, 277], [157, 277]].map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r="2.2" fill="url(#ko-rivet)" />
+        ))}
+        {/* Manometre */}
+        <circle cx={GAUGE.x} cy={GAUGE.y} r={GAUGE.r + 4} fill="url(#ko-brass)" stroke="#4a2c0a" strokeWidth="1" />
+        <circle cx={GAUGE.x} cy={GAUGE.y} r={GAUGE.r} fill="url(#ko-dial)" />
+        <path
+          d={`M${GAUGE.x + 20 * Math.cos((60 * Math.PI) / 180 - Math.PI / 2)} ${GAUGE.y + 20 * Math.sin((60 * Math.PI) / 180 - Math.PI / 2)} A20 20 0 0 1 ${GAUGE.x + 20 * Math.cos((120 * Math.PI) / 180 - Math.PI / 2)} ${GAUGE.y + 20 * Math.sin((120 * Math.PI) / 180 - Math.PI / 2)}`}
+          fill="none"
+          stroke="#c41e14"
+          strokeWidth="3.4"
+        />
+        {Array.from({ length: 7 }, (_, i) => {
+          const a = ((-120 + i * 40) * Math.PI) / 180 - Math.PI / 2;
+          return (
+            <line
+              key={i}
+              x1={GAUGE.x + 16 * Math.cos(a)}
+              y1={GAUGE.y + 16 * Math.sin(a)}
+              x2={GAUGE.x + 22 * Math.cos(a)}
+              y2={GAUGE.y + 22 * Math.sin(a)}
+              stroke="#2a1a0c"
+              strokeWidth="1.3"
+            />
+          );
         })}
-        {/* Plaque du nom et cadran du manometre */}
-        <path d={rrect(56, 244, 150, 28, 3)} fill="url(#sp-brass)" stroke="#2a1806" strokeWidth="1" />
-        <path d={rrect(59, 247, 144, 22, 2)} fill="none" stroke="#2a1806" strokeWidth="0.6" opacity="0.7" />
-        <circle cx="32" cy="268" r="22" fill="url(#sp-brass)" stroke="#2a1806" strokeWidth="1" />
-        <circle cx="32" cy="268" r="17.6" fill="url(#sp-dial)" stroke="#2a1806" strokeWidth="0.8" />
-        {Array.from({ length: 11 }, (_, i) => {
-          const a = Math.PI * 0.75 + (i / 10) * Math.PI * 1.5;
-          return <line key={`g${i}`} x1={32 + Math.cos(a) * 14} y1={268 + Math.sin(a) * 14} x2={32 + Math.cos(a) * (i % 5 ? 16 : 17.2)} y2={268 + Math.sin(a) * (i % 5 ? 16 : 17.2)} stroke="#2a1806" strokeWidth={i % 5 ? 0.6 : 1.1} />;
-        })}
-        <path d="M40 278 A12 12 0 0 1 44 266" fill="none" stroke="#c81a1a" strokeWidth="2" />
       </symbol>
     </>
   );
 }
 
 export function Steampunk({ card, day }: P) {
+  const d = Math.max(1, Math.min(7, day || 1));
   return (
-    <div className="sk sk-steampunk" style={{ "--fr-mask": SP_MASK } as CSSProperties}>
-      <Win x={26} y={46} w={168} h={180} r={14} className="sp-win">
+    <div className="sk sk-ko">
+      <Win x={16} y={16} w={168} h={206}>
         <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
       </Win>
-      <Layer className="sp-frame">
-        <use href="#sp-panel" />
+      <Layer>
+        <use href="#ko-machine" />
       </Layer>
-      <Layer className="sp-live">
-        <g className="sp-gear a">
-          <path d={gearPath(30, 22, 14, 21, 17)} fill="url(#sp-brass)" stroke="#2a1806" strokeWidth="0.8" />
-          <circle cx="30" cy="22" r="10" fill="url(#sp-copper)" stroke="#2a1806" strokeWidth="0.8" />
-          <circle cx="30" cy="22" r="3" fill="#2a1806" />
-        </g>
-        <g className="sp-gear b">
-          <path d={gearPath(64, 18, 10, 14, 11)} fill="url(#sp-brass)" stroke="#2a1806" strokeWidth="0.8" />
-          <circle cx="64" cy="18" r="5" fill="#2a1806" />
-        </g>
-        <g className="sp-gear c">
-          <path d={gearPath(190, 22, 14, 21, 17)} fill="url(#sp-brass)" stroke="#2a1806" strokeWidth="0.8" />
-          <circle cx="190" cy="22" r="10" fill="url(#sp-copper)" stroke="#2a1806" strokeWidth="0.8" />
-          <circle cx="190" cy="22" r="3" fill="#2a1806" />
-        </g>
-        <line className="sp-needle" x1="32" y1="268" x2="32" y2="254" stroke="#1a0a04" strokeWidth="1.4" strokeLinecap="round" />
-        <circle cx="32" cy="268" r="2" fill="#1a0a04" />
+      <Layer className="ko-live">
+        <path className="ko-gear ko-g1" d={gear(204, 28, 26, 14, 5, 7)} fill="url(#ko-brass)" stroke="#4a2c0a" strokeWidth="0.8" fillRule="evenodd" />
+        <path className="ko-gear ko-g2" d={gear(206, 66, 13, 9, 3.5, 3.5)} fill="url(#ko-copper)" stroke="#4a1a08" strokeWidth="0.6" fillRule="evenodd" />
       </Layer>
-      <i className="sp-steam l" />
-      <i className="sp-steam r" />
-      <div className="sp-rank fr-line">{rankTxt(card.rank)}</div>
-      <div className="sp-name fr-line" style={{ fontSize: fit(card.name, 1.2, 14) }}>
+      <Layer className="ko-live">
+        {PUFFS.map((i) => (
+          <circle key={i} className="ko-puff" style={{ "--i": i } as CSSProperties} cx="214" cy="72" r="6" fill="#f4f0ea" />
+        ))}
+        <g className="ko-needle" style={{ "--a": -120 + (d - 1) * 40 } as CSSProperties}>
+          <path d={`M${GAUGE.x - 1.6} ${GAUGE.y} L${GAUGE.x} ${GAUGE.y - 20} L${GAUGE.x + 1.6} ${GAUGE.y} Z`} fill={d >= 6 ? "#c41e14" : "#1a120c"} />
+        </g>
+        <circle cx={GAUGE.x} cy={GAUGE.y} r="2.6" fill="url(#ko-rivet)" />
+      </Layer>
+      <div className="ko-name fr-line" style={{ fontSize: fit(card.name, 1.25, 14, 0.8) }}>
         {card.name}
       </div>
-      <div className="sp-meta fr-line">
-        {card.anime} · {day} bar{day > 1 ? "s" : ""}
-      </div>
-      <i className="fr-sheen" />
+      <div className="ko-anime fr-line">{card.anime || "—"}</div>
+      <div className="ko-rank">Brevet {rankTxt(card.rank)}</div>
+      <div className="ko-day">Jour {d}/7</div>
     </div>
   );
 }
-
-const SP_MASK = frameMask(WIN);

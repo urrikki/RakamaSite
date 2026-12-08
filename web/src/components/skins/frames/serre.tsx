@@ -1,98 +1,146 @@
-import type { CSSProperties, ReactElement } from "react";
+import type { ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { Stops } from "./kit";
-import { BRASS, Mirror, makeLuxe, ogiveWin, type LuxeTheme } from "./luxe";
+import { FULL, Layer, Stops, Win, fit, rankTxt } from "./kit";
+import "./serre.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Serre botanique » (id aquarelle), refaite en cadre luxe le
-// 2026-12-07 (avis 2/5 et 1/5). Nuit emeraude et laiton : fenetre en ogive
-// de verriere, nervures de fer forge, fougeres qui ondulent, rosee.
+// Semaine « Serre » (id aquarelle), version du 2026-12-08.
+// Une planche de botanique peinte a l'aquarelle, carte claire : l'image
+// dans un medaillon ovale, des taches de couleur qui ont bave sur le
+// papier, deux tiges de feuilles qui montent et se balancent, un papillon
+// pose en haut. Sous l'ovale, la legende a la plume. Le jour : sept
+// feuilles sechees en bas, une de plus chaque jour.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
 
-const RING = "M14 236 V120 C14 74 62 26 110 15 C158 26 206 74 206 120 V236";
-const FROND_STEM = "M0 0 C-2 -18 3 -36 0 -56";
-/** Folioles de la fougere : position sur la tige et longueur */
-const LEAFLETS = Array.from({ length: 8 }, (_, i) => ({ y: -6 - i * 6.4, l: 9 - i * 0.9 }));
+const OVAL = "M30 122 A80 100 0 1 0 190 122 A80 100 0 1 0 30 122 Z";
+const LEAF = "M0 0 Q5 -4.5 12 0 Q5 4.5 0 0 Z";
 
-function Frond({ m }: { m: string }) {
+/** Feuilles alternees le long d'une tige quadratique (p0, c, p1) */
+function leaves(p0: [number, number], c: [number, number], p1: [number, number], n: number, size: number) {
+  return Array.from({ length: n }, (_, i) => {
+    const t = 0.12 + (i / n) * 0.85;
+    const x = (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * c[0] + t * t * p1[0];
+    const y = (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * c[1] + t * t * p1[1];
+    const dx = 2 * (1 - t) * (c[0] - p0[0]) + 2 * t * (p1[0] - c[0]);
+    const dy = 2 * (1 - t) * (c[1] - p0[1]) + 2 * t * (p1[1] - c[1]);
+    const ang = (Math.atan2(dy, dx) * 180) / Math.PI + (i % 2 ? 50 : -50);
+    const s = size * (1 - t * 0.45);
+    return { x, y, ang, s };
+  });
+}
+const STEM_L = { p0: [24, 268] as [number, number], c: [2, 160] as [number, number], p1: [40, 40] as [number, number] };
+const STEM_R = { p0: [198, 266] as [number, number], c: [224, 190] as [number, number], p1: [192, 104] as [number, number] };
+const LEAVES_L = leaves(STEM_L.p0, STEM_L.c, STEM_L.p1, 11, 1.25);
+const LEAVES_R = leaves(STEM_R.p0, STEM_R.c, STEM_R.p1, 7, 1.1);
+
+export function SerreDefs(): ReactElement {
   return (
-    <g>
-      <path d={FROND_STEM} fill="none" stroke={m} strokeWidth="0.9" />
-      {LEAFLETS.map((f, i) => (
-        <g key={i}>
-          <path d={`M0 ${f.y} q${-f.l * 0.6} -2 ${-f.l} -5 q${f.l * 0.5} 4 ${f.l} 5 Z`} fill="url(#yb-leaf)" />
-          <path d={`M0 ${f.y} q${f.l * 0.6} -2 ${f.l} -5 q${-f.l * 0.5} 4 ${-f.l} 5 Z`} fill="url(#yb-leaf)" />
+    <>
+      <radialGradient id="kp-paper" cx="50%" cy="45%" r="75%">
+        <Stops s={[[0, "#fbf8ef"], [1, "#ece2c8"]]} />
+      </radialGradient>
+      <filter id="kp-wash" x="-30%" y="-30%" width="160%" height="160%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="3" seed="11" />
+        <feDisplacementMap in="SourceGraphic" scale="14" />
+        <feGaussianBlur stdDeviation="1.2" />
+      </filter>
+      <clipPath id="kp-out">
+        <path d={`${FULL} ${OVAL}`} clipRule="evenodd" />
+      </clipPath>
+      <symbol id="kp-plate" viewBox="0 0 220 307">
+        <path d={`${FULL} ${OVAL}`} fillRule="evenodd" fill="url(#kp-paper)" />
+        {/* Taches d'aquarelle hors du medaillon */}
+        <g clipPath="url(#kp-out)" filter="url(#kp-wash)">
+          <ellipse cx="26" cy="64" rx="30" ry="40" fill="#9cc8a0" opacity="0.45" />
+          <ellipse cx="200" cy="232" rx="34" ry="30" fill="#e8a4b8" opacity="0.4" />
+          <ellipse cx="190" cy="40" rx="26" ry="22" fill="#b8d0ec" opacity="0.45" />
+          <ellipse cx="30" cy="250" rx="26" ry="20" fill="#f0d090" opacity="0.4" />
         </g>
+        {/* Bord du medaillon : lavis vert et double trait a la plume */}
+        <path d={OVAL} fill="none" stroke="#8ab890" strokeWidth="6" opacity="0.5" filter="url(#kp-wash)" />
+        <path d={OVAL} fill="none" stroke="#5a4630" strokeWidth="0.9" />
+        <path d="M25 122 A85 105 0 1 0 195 122 A85 105 0 1 0 25 122 Z" fill="none" stroke="#5a4630" strokeWidth="0.4" />
+        {/* Filet de la legende */}
+        <path d="M54 258 H166" stroke="#5a4630" strokeWidth="0.4" />
+      </symbol>
+    </>
+  );
+}
+
+function Stem({ stem, items, cls, col }: { stem: typeof STEM_L; items: ReturnType<typeof leaves>; cls: string; col: string }) {
+  return (
+    <g className={`kp-stem ${cls}`}>
+      <path d={`M${stem.p0.join(" ")} Q${stem.c.join(" ")} ${stem.p1.join(" ")}`} fill="none" stroke="#4a6a3a" strokeWidth="1" />
+      {items.map((l, i) => (
+        <path
+          key={i}
+          d={LEAF}
+          transform={`translate(${l.x.toFixed(1)} ${l.y.toFixed(1)}) rotate(${l.ang.toFixed(0)}) scale(${l.s.toFixed(2)})`}
+          fill={col}
+          stroke="#3a5a2a"
+          strokeWidth="0.35"
+          opacity="0.9"
+        />
       ))}
     </g>
   );
 }
 
-const Leaf = ({ s = 1, fill }: { s?: number; fill: string }) => (
-  <g transform={`scale(${s})`}>
-    <path d="M0 9 C-8 2 -6 -8 0 -10 C6 -8 8 2 0 9 Z" fill={fill} />
-    <path d="M0 8 V-8 M0 -2 L-3 -5 M0 2 L3 -1 M0 -5 L3 -7" stroke="#0a2a16" strokeWidth="0.6" fill="none" />
-  </g>
-);
-
-const THEME: LuxeTheme = {
-  id: "yb",
-  pal: { top: "#0c3424", bot: "#010806", glow: "#7ae0a0", glowAt: ["50%", "8%"], metal: BRASS, ink: "#eef8e6", plate: "#062016" },
-  win: ogiveWin(26, 194, 120, 28, 234),
-  box: { x: 26, y: 28, w: 168, h: 206 },
-  ring: RING,
-  particle: "spark",
-  font: "Playfair Display",
-  dayWord: "jour",
-  defs: () => (
-    <linearGradient id="yb-leaf" x1="0" y1="0" x2="1" y2="1">
-      <Stops s={[[0, "#9ae0a8"], [0.5, "#2f8a4c"], [1, "#0c3a1c"]]} />
-    </linearGradient>
-  ),
-  deco: (m) => (
-    <>
-      {/* Nervures de la verriere : arcs de fer forge et rosaces */}
-      <path d="M8 236 V124 C8 70 60 18 110 8" fill="none" stroke={m} strokeWidth="0.5" opacity="0.6" />
-      <path d="M212 236 V124 C212 70 160 18 110 8" fill="none" stroke={m} strokeWidth="0.5" opacity="0.6" />
-      <Mirror>
-        {[150, 196].map((y) => (
-          <g key={y} transform={`translate(14 ${y})`} fill="none" stroke={m} strokeWidth="0.55">
-            <circle r="4.5" />
-            <path d="M0 -4.5 V4.5 M-4.5 0 H4.5" opacity="0.7" />
+export function Serre({ card, day }: P) {
+  const d = Math.max(1, Math.min(7, day || 1));
+  return (
+    <div className="sk sk-kp">
+      <Win x={30} y={22} w={160} h={200} className="kp-oval">
+        <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
+      </Win>
+      <Layer>
+        <use href="#kp-plate" />
+      </Layer>
+      <Layer className="kp-live">
+        <Stem stem={STEM_L} items={LEAVES_L} cls="kp-l" col="#7aa86a" />
+        <Stem stem={STEM_R} items={LEAVES_R} cls="kp-r" col="#94b878" />
+        {/* Fleurs au pied des tiges */}
+        {[
+          [22, 262, "#e88aa4"],
+          [200, 258, "#f0b0c4"],
+        ].map(([x, y, c], i) => (
+          <g key={i} transform={`translate(${x} ${y})`}>
+            {[0, 72, 144, 216, 288].map((a) => (
+              <ellipse key={a} rx="4.2" ry="2.4" cx="4" transform={`rotate(${a})`} fill={c as string} opacity="0.85" />
+            ))}
+            <circle r="1.8" fill="#e8b830" />
           </g>
         ))}
-        <g transform="translate(26 300) rotate(-28)">
-          <Leaf s={1.1} fill="url(#yb-leaf)" />
-        </g>
-      </Mirror>
-    </>
-  ),
-  emblem: () => <Leaf fill="url(#yb-leaf)" />,
-  pip: (on, m) => (on ? <Leaf s={0.6} fill="url(#yb-leaf)" /> : <g opacity="0.5"><path d="M0 5.4 C-4.8 1.2 -3.6 -4.8 0 -6 C3.6 -4.8 4.8 1.2 0 5.4 Z" fill="#000" stroke={m} strokeWidth="0.6" /></g>),
-  live: (m) => (
-    <>
-      {[
-        [16, 286, -8],
-        [204, 286, 8],
-      ].map(([x, y, a], i) => (
-        <g key={i} transform={`translate(${x} ${y}) rotate(${a})`}>
-          <g className="lx-fx lx-sway" style={{ "--i": i, transformOrigin: "bottom center" } as CSSProperties}>
-            <Frond m={m} />
+        {/* Papillon */}
+        <g transform="translate(178 30) rotate(18)">
+          <g className="kp-wing">
+            <path d="M0 0 C-10 -12 -16 -2 -10 4 C-14 10 -6 14 0 2 Z" fill="#e08a3a" stroke="#4a2a10" strokeWidth="0.4" />
+            <path d="M0 0 C10 -12 16 -2 10 4 C14 10 6 14 0 2 Z" fill="#e08a3a" stroke="#4a2a10" strokeWidth="0.4" />
+            <circle cx="-8" cy="-3" r="1.4" fill="#4a2a10" />
+            <circle cx="8" cy="-3" r="1.4" fill="#4a2a10" />
           </g>
+          <path d="M0 -4 V6" stroke="#2a1a0a" strokeWidth="1.2" strokeLinecap="round" />
         </g>
-      ))}
-    </>
-  ),
-};
-
-const X = makeLuxe(THEME);
-
-export function SerreDefs(): ReactElement {
-  return <X.Defs />;
-}
-
-export function Serre({ card, day, seed }: P) {
-  return <X.Card card={card} day={day} seed={seed} />;
+        {/* Herbier du jour */}
+        {Array.from({ length: 7 }, (_, i) => (
+          <path
+            key={i}
+            d={LEAF}
+            transform={`translate(${74 + i * 12} 293) rotate(-30)`}
+            fill={i < d ? "#6a9a5a" : "none"}
+            stroke="#5a4630"
+            strokeWidth="0.5"
+          />
+        ))}
+      </Layer>
+      <div className="kp-name fr-line" style={{ fontSize: fit(card.name, 1.4, 14, 0.85) }}>
+        {card.name}
+      </div>
+      <div className="kp-anime fr-line">{card.anime || "—"}</div>
+      <div className="kp-rank">Pl. {rankTxt(card.rank)}</div>
+      <div className="kp-day">Jour {d}</div>
+    </div>
+  );
 }

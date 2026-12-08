@@ -1,0 +1,106 @@
+/* ═══════════════ Volcan (semaine « thermique ») : voir volcan.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07.
+   L'eclat reprend SHARD de volcan.tsx. */
+.sk.sk-ks {
+  background: #0a0608;
+  color: #fff;
+}
+.sk-ks .ks-shard {
+  clip-path: polygon(8% 4%, 62% 2%, 96% 10%, 92% 60%, 70% 76%, 30% 74%, 4% 64%);
+}
+.sk-ks .ks-heat {
+  animation: ks-heat 2.6s ease-in-out infinite;
+}
+@keyframes ks-heat {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+/* Lave qui ondule : la vague fait deux fois la largeur et glisse */
+.sk-ks .ks-flow {
+  animation: ks-flow 7s linear infinite;
+}
+@keyframes ks-flow {
+  to {
+    transform: translateX(-110px);
+  }
+}
+.sk-ks .ks-ember {
+  opacity: 0;
+  animation: ks-ember 3.6s ease-out infinite;
+  animation-delay: var(--dl);
+}
+@keyframes ks-ember {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), -70px);
+  }
+}
+.tcg[data-lite] .sk-ks :is(.ks-heat, .ks-flow, .ks-ember) {
+  animation: none;
+}
+.tcg[data-lite] .sk-ks .ks-ember {
+  display: none;
+}
+.sk-ks .ks-name {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 89%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #1c0602;
+  text-shadow: 0 0 0.3em rgba(255, 220, 120, 0.6);
+}
+.sk-ks .ks-anime {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 95.6%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Sora", sans-serif;
+  font-weight: 600;
+  font-size: 0.5em;
+  color: #ffd8a0;
+}
+.sk-ks .ks-rank {
+  position: absolute;
+  right: 4%;
+  top: 3.4%;
+  translate: 0 -50%;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 0.55em;
+  color: #ffa050;
+}
+.sk-ks .ks-temp {
+  position: absolute;
+  left: 4%;
+  top: 79%;
+  translate: 0 -50%;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.6em;
+  color: #ffb060;
+  text-shadow: 0 0 0.4em #ff5a10;
+  white-space: nowrap;
+}
+@container (max-width: 279px) {
+  .sk-ks .ks-anime,
+  .sk-ks .ks-rank,
+  .sk-ks .ks-temp {
+    font-size: 0.72em;
+  }
+}

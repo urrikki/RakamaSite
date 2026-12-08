@@ -1,58 +1,137 @@
-/* ═══════════════ Arene (semaine « versus ») ═══════════════ */
-.sk-arene {
-  background: #3a2a4a;
+/* ═══════════════ Arene (semaine « versus ») : voir arene.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07.
+   Coupe diagonale de (0, 240) a (220, 178) : 78.2 % a gauche, 58 % a droite. */
+.sk.sk-kq {
+  background: #12040a;
+  color: #fff;
 }
-/* Flammes des braseros (x 16 et 204, y 196) */
-.sk-arene .ar2-fire {
+.sk-kq .kq-win {
+  clip-path: polygon(0 0, 100% 0, 100% 58%, 0 78.2%);
+}
+/* Lignes de vitesse qui filent sous la coupe */
+.sk-kq .kq-speed {
   position: absolute;
-  top: 56%;
-  width: 2.2em;
-  height: 3.4em;
-  pointer-events: none;
-  border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
-  background: radial-gradient(ellipse at 50% 78%, #fffbe0 0%, #ffd84a 25%, #ff7a1a 55%, rgba(200, 40, 10, 0.6) 72%, transparent 76%);
-  filter: drop-shadow(0 0 0.5em rgba(255, 140, 40, 0.8));
-  transform-origin: 50% 100%;
-  animation: ar2-fire 0.8s ease-in-out infinite alternate;
+  inset: 0;
+  clip-path: polygon(0 78.2%, 100% 58%, 100% 100%, 0 100%);
+  background: repeating-linear-gradient(-16deg, transparent 0 0.9em, rgba(255, 200, 120, 0.32) 0.9em 1.05em, transparent 1em 2.3em, rgba(255, 255, 255, 0.22) 2.3em 2.38em);
+  background-size: 12em 100%;
+  animation: kq-speed 0.7s linear infinite;
+  mix-blend-mode: screen;
 }
-.sk-arene .ar2-fire.l {
-  left: calc(7.27% - 1.1em);
-}
-.sk-arene .ar2-fire.r {
-  left: calc(92.73% - 1.1em);
-  animation-delay: -0.4s;
-}
-@keyframes ar2-fire {
-  from {
-    transform: scale(0.92, 0.88) skewX(-4deg);
-  }
+@keyframes kq-speed {
   to {
-    transform: scale(1.06, 1.1) skewX(4deg);
+    background-position: -12em 0;
   }
 }
-.sk-arene .ar2-name {
-  position: absolute;
-  left: 18%;
-  right: 18%;
-  top: 85.3%;
-  transform: translateY(-50%);
-  text-align: center;
-  font-family: "Cinzel", serif;
-  font-weight: 900;
-  line-height: 1.1;
-  letter-spacing: 0.06em;
-  color: #2a1404;
-  text-shadow: 0 0.06em 0 rgba(255, 220, 170, 0.6);
+.sk-kq .kq-slash {
+  animation: kq-flash 2.4s ease-out infinite;
 }
-.sk-arene .ar2-meta {
+@keyframes kq-flash {
+  0%,
+  70%,
+  100% {
+    opacity: 0.6;
+  }
+  74% {
+    opacity: 1;
+  }
+}
+.sk-kq .kq-seg.on {
+  filter: drop-shadow(0 0 1.5px #3ad0ff);
+}
+.sk-kq .kq-vs {
   position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 95%;
-  transform: translateY(-50%);
-  text-align: center;
-  font-family: "Cinzel", serif;
+  left: 84%;
+  top: 63%;
+  translate: -50% -50%;
+  rotate: -12deg;
+  font-family: "Bangers", sans-serif;
+  font-size: 3.4em;
+  line-height: 1;
+  color: #ffe040;
+  -webkit-text-stroke: 0.06em #b4000c;
+  paint-order: stroke fill;
+  text-shadow: 0.05em 0.05em 0 #1a0408;
+  animation: kq-vs 1.2s ease-in-out infinite;
+}
+@keyframes kq-vs {
+  50% {
+    transform: scale(1.08);
+  }
+}
+.tcg[data-lite] .sk-kq :is(.kq-speed, .kq-slash, .kq-vs) {
+  animation: none;
+}
+.sk-kq .kq-name {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 84.5%;
+  translate: 0 -50%;
+  rotate: -4deg;
+  font-family: "Bangers", sans-serif;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  color: #fff;
+  -webkit-text-stroke: 0.08em #12040a;
+  paint-order: stroke fill;
+  text-shadow: 0.06em 0.06em 0 #b4000c;
+}
+.sk-kq .kq-anime {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 91.4%;
+  translate: 0 -50%;
+  font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
-  font-size: 0.8em;
-  color: #3a2410;
+  font-size: 0.5em;
+  color: #ffc8c8;
+}
+.sk-kq .kq-rank {
+  position: absolute;
+  left: 3%;
+  top: 4.9%;
+  translate: 0 -50%;
+  font-family: "Bangers", sans-serif;
+  font-size: 0.68em;
+  letter-spacing: 0.04em;
+  color: #1a0a10;
+}
+.sk-kq .kq-timer {
+  position: absolute;
+  left: 90.9%;
+  top: 5.9%;
+  translate: -50% -50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Bangers", sans-serif;
+  font-size: 1.3em;
+  line-height: 0.85;
+  color: #ffe040;
+}
+.sk-kq .kq-timer small {
+  font-size: 0.32em;
+  letter-spacing: 0.08em;
+  color: #fff;
+}
+.sk-kq .kq-super {
+  position: absolute;
+  left: 72%;
+  top: 96.7%;
+  translate: 0 -50%;
+  font-family: "Bangers", sans-serif;
+  font-size: 0.7em;
+  letter-spacing: 0.06em;
+  color: #3ad0ff;
+}
+@container (max-width: 279px) {
+  .sk-kq .kq-anime {
+    font-size: 0.68em;
+  }
+  .sk-kq .kq-rank,
+  .sk-kq .kq-super {
+    font-size: 0.8em;
+  }
 }

@@ -1,111 +1,109 @@
-/* ═══════════════ Steampunk (semaine « blueprint ») ═══════════════ */
-.sk-steampunk {
-  background: #3a1a0a;
+/* ═══════════════ Steampunk (semaine « blueprint ») : voir steampunk.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-ko {
+  background: #1e140e;
+  color: #2a1608;
 }
-.sk-steampunk .sp-gear {
+.sk-ko .ko-gear {
   transform-box: fill-box;
   transform-origin: center;
-  animation: sp-turn 9s linear infinite;
 }
-.sk-steampunk .sp-gear.b {
-  animation-duration: 6.3s;
-  animation-direction: reverse;
+.sk-ko .ko-g1 {
+  animation: ko-spin 14s linear infinite;
 }
-.sk-steampunk .sp-gear.c {
-  animation-direction: reverse;
+.sk-ko .ko-g2 {
+  animation: ko-spin 8s linear infinite reverse;
 }
-@keyframes sp-turn {
+@keyframes ko-spin {
   to {
     transform: rotate(360deg);
   }
 }
-/* Aiguille du manometre qui monte puis tremble */
-.sk-steampunk .sp-needle {
-  transform-origin: 32px 268px;
-  transform-box: view-box;
-  animation: sp-rise 1.6s ease-out both, sp-shake 0.35s ease-in-out 1.6s infinite alternate;
+/* Vapeur : bouffees qui montent et s'effacent */
+.sk-ko .ko-puff {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ko-puff 3.2s ease-out infinite;
+  animation-delay: calc(var(--i) * -0.8s);
 }
-@keyframes sp-rise {
-  from {
-    transform: rotate(-130deg);
-  }
-  to {
-    transform: rotate(40deg);
-  }
-}
-@keyframes sp-shake {
-  from {
-    transform: rotate(36deg);
-  }
-  to {
-    transform: rotate(44deg);
-  }
-}
-/* Vapeur qui s'echappe des vannes du haut */
-.sk-steampunk .sp-steam {
-  position: absolute;
-  top: 20%;
-  width: 3em;
-  height: 3em;
-  pointer-events: none;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.55), transparent 65%);
-  filter: blur(0.15em);
-  animation: sp-steam 3.6s ease-out infinite;
-}
-.sk-steampunk .sp-steam.l {
-  left: -4%;
-}
-.sk-steampunk .sp-steam.r {
-  right: -4%;
-  animation-delay: -1.8s;
-}
-@keyframes sp-steam {
+@keyframes ko-puff {
   0% {
-    transform: translateY(0) scale(0.3);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.9;
+    opacity: 0.7;
+    transform: translate(0, 0) scale(0.4);
   }
   100% {
-    transform: translateY(-5em) scale(1.6);
     opacity: 0;
+    transform: translate(-6px, -52px) scale(2);
   }
 }
-.sk-steampunk .sp-rank {
+/* Aiguille : posee sur le jour, elle tremble sous la pression */
+.sk-ko .ko-needle {
+  transform-box: view-box;
+  transform-origin: 184px 262px;
+  transform: rotate(calc(var(--a) * 1deg));
+  animation: ko-needle 1.6s ease-in-out infinite;
+}
+@keyframes ko-needle {
+  50% {
+    transform: rotate(calc(var(--a) * 1deg + 4deg));
+  }
+}
+.tcg[data-lite] .sk-ko :is(.ko-gear, .ko-puff, .ko-needle) {
+  animation: none;
+}
+.tcg[data-lite] .sk-ko .ko-puff {
+  display: none;
+}
+.sk-ko .ko-name {
   position: absolute;
-  left: 7%;
-  width: 15%;
-  top: 91.2%;
-  transform: translateY(-50%);
+  left: 8%;
+  right: 28%;
+  top: 80.4%;
+  translate: 0 -50%;
   text-align: center;
   font-family: "Cinzel", serif;
-  font-weight: 900;
-  font-size: 0.8em;
-  color: #2a1806;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #3a1e06;
+  text-shadow: 0 0.06em 0 rgba(255, 244, 200, 0.6);
 }
-.sk-steampunk .sp-name {
+.sk-ko .ko-anime {
   position: absolute;
-  left: 27%;
-  right: 7%;
-  top: 84%;
-  transform: translateY(-50%);
-  text-align: center;
-  font-family: "Cinzel", serif;
-  font-weight: 900;
-  line-height: 1.1;
-  color: #2a1806;
-  text-shadow: 0 0.06em 0 rgba(255, 246, 214, 0.65);
-}
-.sk-steampunk .sp-meta {
-  position: absolute;
-  left: 27%;
-  right: 7%;
-  top: 94.4%;
-  transform: translateY(-50%);
+  left: 8%;
+  right: 28%;
+  top: 87.6%;
+  translate: 0 -50%;
   text-align: center;
   font-family: "Special Elite", monospace;
-  font-size: 0.82em;
-  color: #ffe0b8;
+  font-size: 0.52em;
+  color: #4a2c0a;
+}
+.sk-ko .ko-rank {
+  position: absolute;
+  left: 5%;
+  top: 96.2%;
+  translate: 0 -50%;
+  font-family: "Special Elite", monospace;
+  font-size: 0.6em;
+  color: #e8c070;
+}
+.sk-ko .ko-day {
+  position: absolute;
+  left: 83.6%;
+  top: 96.6%;
+  translate: -50% -50%;
+  font-family: "Special Elite", monospace;
+  font-size: 0.55em;
+  color: #e8c070;
+  white-space: nowrap;
+}
+@container (max-width: 279px) {
+  .sk-ko .ko-anime {
+    font-size: 0.68em;
+  }
+  .sk-ko .ko-rank,
+  .sk-ko .ko-day {
+    font-size: 0.72em;
+  }
 }
