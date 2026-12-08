@@ -1,83 +1,87 @@
 import type { ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { ARCH_RING, GOLD, Mirror, archWin, makeLuxe, type LuxeTheme } from "./luxe";
+import { Layer, Stops, Win, fit, rankTxt, rrect } from "./kit";
+import "./casino.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Casino Belle Epoque » (id carte-a-jouer), refaite en cadre
-// luxe le 2026-12-07 (avis 2/5 et 1/5). Velours bordeaux et or : les
-// quatre couleurs du jeu au trait sur les montants, roue de
-// roulette qui tourne au fronton, jetons pour le jour.
+// Semaine « Casino » (id carte-a-jouer), version du 2026-12-08.
+// Une vraie carte a jouer, claire : coins avec l'initiale et la couleur
+// (repetes tete-beche en bas), double filet rouge, l'image comme une figure,
+// un reflet holographique qui passe. Une pile de jetons est posee dessus :
+// un jeton de plus chaque jour, celui du haut tourne sur lui-meme.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
 
-const SUITS = {
-  spade: "M0 -6 C4 -2 7 0 4 3.4 C2.4 4.6 0.8 3.6 0.4 2.4 L1.4 6 H-1.4 L-0.4 2.4 C-0.8 3.6 -2.4 4.6 -4 3.4 C-7 0 -4 -2 0 -6 Z",
-  heart: "M0 5.6 C-6.4 1 -5.2 -5.4 0 -2.6 C5.2 -5.4 6.4 1 0 5.6 Z",
-  diamond: "M0 -6 L4.4 0 L0 6 L-4.4 0 Z",
-  club: "M0 -6 A2.6 2.6 0 1 1 -0.1 -6 Z M-3 -1.4 A2.6 2.6 0 1 0 -3 -1.41 Z M3 -1.4 A2.6 2.6 0 1 1 3 -1.41 Z M-0.8 1 L-1.6 6 H1.6 L0.8 1 Z",
-};
-const RED = "#d8203a";
+const SUITS = [
+  { s: "♥", red: true },
+  { s: "♠", red: false },
+  { s: "♦", red: true },
+  { s: "♣", red: false },
+];
+const CHIP_COL = ["#c8102e", "#1a4ab0", "#141414", "#2a8a4a"];
 
-function Wheel({ m }: { m: string }) {
+export function CasinoDefs(): ReactElement {
   return (
-    <g>
-      <circle r="10" fill="#14080a" stroke={m} strokeWidth="1" />
-      {Array.from({ length: 12 }, (_, i) => (
-        <path key={i} d="M0 0 L-2.6 -9.6 A10 10 0 0 1 2.6 -9.6 Z" fill={i % 2 ? RED : "#0a0a0a"} transform={`rotate(${i * 30})`} />
-      ))}
-      <circle r="4" fill={m} />
-      <path d="M0 -3 V3 M-3 0 H3" stroke="#3a1a04" strokeWidth="0.6" />
-    </g>
+    <>
+      <radialGradient id="jd-paper" cx="50%" cy="40%" r="80%">
+        <Stops s={[[0, "#ffffff"], [1, "#efe9dc"]]} />
+      </radialGradient>
+      <symbol id="jd-card" viewBox="0 0 220 307">
+        <rect width="220" height="307" fill="url(#jd-paper)" />
+        <path d={rrect(8, 8, 204, 291, 10)} fill="none" stroke="#c8102e" strokeWidth="1" />
+        <path d={rrect(11, 11, 198, 285, 8)} fill="none" stroke="#c8102e" strokeWidth="0.4" />
+        <path d={rrect(31, 25, 158, 190, 7)} fill="none" stroke="#c8102e" strokeWidth="1.4" />
+        <path d={rrect(28, 22, 164, 196, 9)} fill="none" stroke="#1a1a1a" strokeWidth="0.5" />
+        {/* Filets de la legende */}
+        <path d="M60 250 H160" stroke="#c8102e" strokeWidth="0.5" />
+        <path d="M100 250 l10 -3 l10 3 l-10 3 Z" fill="#c8102e" />
+      </symbol>
+    </>
   );
 }
 
-const THEME: LuxeTheme = {
-  id: "yn",
-  pal: { top: "#3a0612", bot: "#080103", glow: "#ffb040", glowAt: ["50%", "0%"], metal: GOLD, ink: "#fff0d0", plate: "#24040c" },
-  win: archWin(26, 194, 112, 234),
-  box: { x: 26, y: 30, w: 168, h: 204 },
-  ring: ARCH_RING,
-  particle: "spark",
-  font: "Playfair Display",
-  dayWord: "tour",
-  deco: (m) => (
-    <>
-      <Mirror>
-        {([["spade", 132], ["heart", 162], ["diamond", 192], ["club", 222]] as const).map(([k, y], i) => (
-          <g key={k} transform={`translate(14 ${y})`}>
-            <path d={SUITS[k]} fill={i % 3 ? RED : m} />
-          </g>
-        ))}
-      </Mirror>
-    </>
-  ),
-  emblem: (m) => <path d={SUITS.spade} fill={m} transform="scale(1.6)" />,
-  pip: (on, m) =>
-    on ? (
-      <g>
-        <circle r="5.2" fill={RED} stroke={m} strokeWidth="0.8" />
-        <circle r="5.2" fill="none" stroke="#fff" strokeWidth="1.2" strokeDasharray="1.6 2.5" />
-        <circle r="2.6" fill="none" stroke={m} strokeWidth="0.5" />
-      </g>
-    ) : (
-      <circle r="5" fill="#000" opacity="0.5" stroke={m} strokeWidth="0.6" />
-    ),
-  live: (m) => (
-    <g transform="translate(110 15) scale(0.95)">
-      <g className="lx-fx lx-spin" style={{ animationDuration: "14s" }}>
-        <Wheel m={m} />
-      </g>
-    </g>
-  ),
-};
-
-const X = makeLuxe(THEME);
-
-export function CasinoDefs(): ReactElement {
-  return <X.Defs />;
-}
-
-export function Casino({ card, day, seed }: P) {
-  return <X.Card card={card} day={day} seed={seed} />;
+export function Casino({ card, day }: P) {
+  const d = Math.max(1, Math.min(7, day || 1));
+  const suit = SUITS[(card.rank ?? 0) % 4];
+  const initial = (card.name || "?").charAt(0).toUpperCase();
+  return (
+    <div className={suit.red ? "sk sk-jd red" : "sk sk-jd"}>
+      <Layer>
+        <use href="#jd-card" />
+      </Layer>
+      <Win x={34} y={28} w={152} h={184} r={6}>
+        <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
+      </Win>
+      <div className="jd-holo" />
+      <div className="jd-idx">
+        {initial}
+        <span>{suit.s}</span>
+      </div>
+      <div className="jd-idx b">
+        {initial}
+        <span>{suit.s}</span>
+      </div>
+      <div className="jd-name fr-line" style={{ fontSize: fit(card.name, 1.35, 14, 0.85) }}>
+        {card.name}
+      </div>
+      <div className="jd-anime fr-line">{card.anime || "—"}</div>
+      <div className="jd-rank">{rankTxt(card.rank)}</div>
+      <Layer className="jd-live">
+        {/* Pile de jetons */}
+        {Array.from({ length: d }, (_, i) => {
+          const y = 292 - i * 4.2;
+          const top = i === d - 1;
+          return (
+            <g key={i} className={top ? "jd-chip top" : "jd-chip"} style={top ? { transformOrigin: `40px ${y}px` } : undefined}>
+              <ellipse cx="40" cy={y + 1.6} rx="15" ry="5" fill="#0a0a0a" opacity="0.35" />
+              <ellipse cx="40" cy={y} rx="15" ry="5" fill={CHIP_COL[i % 4]} stroke="#fff" strokeWidth="0.4" />
+              <ellipse cx="40" cy={y} rx="15" ry="5" fill="none" stroke="#fff" strokeWidth="1.6" strokeDasharray="3 4.2" />
+              {top && <ellipse cx="40" cy={y} rx="8" ry="2.6" fill="none" stroke="#fff" strokeWidth="0.5" />}
+            </g>
+          );
+        })}
+      </Layer>
+    </div>
+  );
 }

@@ -1,0 +1,133 @@
+/* ═══════════════ Forge (semaine « graffiti ») : voir forge.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-jf {
+  background: #0e0806;
+  color: #ffb060;
+}
+/* Lueur du feu qui monte par le bas de l'image */
+.sk-jf .jf-firelight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgba(255, 110, 30, 0.45), rgba(255, 110, 30, 0.08) 45%, transparent 70%);
+  mix-blend-mode: soft-light;
+  animation: jf-fire 2.2s ease-in-out infinite;
+}
+@keyframes jf-fire {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  40% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.8;
+  }
+}
+/* Marteau : leve, frappe, remonte */
+.sk-jf .jf-hammer {
+  transform-origin: 204px 238px;
+  animation: jf-hammer 2s ease-in infinite;
+}
+@keyframes jf-hammer {
+  0%,
+  35% {
+    transform: rotate(-24deg);
+  }
+  45% {
+    transform: rotate(0deg);
+  }
+  60%,
+  100% {
+    transform: rotate(-24deg);
+  }
+}
+.sk-jf .jf-sparks {
+  opacity: 0;
+  animation: jf-sparks 2s ease-out infinite;
+}
+@keyframes jf-sparks {
+  0%,
+  44% {
+    opacity: 0;
+    transform: translate(112px, 202px) scale(0.2);
+  }
+  46% {
+    opacity: 1;
+    transform: translate(112px, 202px) scale(0.6);
+  }
+  62% {
+    opacity: 0;
+    transform: translate(112px, 202px) scale(1.3);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(112px, 202px) scale(1.3);
+  }
+}
+.sk-jf .jf-ember {
+  opacity: 0;
+  animation: jf-ember 4s ease-out infinite;
+  animation-delay: var(--dl);
+}
+@keyframes jf-ember {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(8px, -60px);
+  }
+}
+.tcg[data-lite] .sk-jf :is(.jf-firelight, .jf-hammer, .jf-sparks, .jf-ember) {
+  animation: none;
+}
+.tcg[data-lite] .sk-jf .jf-ember {
+  display: none;
+}
+.sk-jf .jf-name {
+  position: absolute;
+  left: 19%;
+  right: 14%;
+  top: 71.7%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #ffb060;
+  text-shadow: 0 0 0.4em rgba(255, 90, 16, 0.7);
+}
+.sk-jf .jf-anime {
+  position: absolute;
+  left: 21%;
+  right: 21%;
+  top: 86%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Sora", sans-serif;
+  font-weight: 600;
+  font-size: 0.48em;
+  color: #c8b8a8;
+}
+.sk-jf .jf-rank {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 95%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 0.5em;
+  color: #ff9a40;
+  white-space: nowrap;
+}
+@container (max-width: 279px) {
+  .sk-jf .jf-anime,
+  .sk-jf .jf-rank {
+    font-size: 0.64em;
+  }
+}

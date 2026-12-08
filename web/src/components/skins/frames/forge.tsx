@@ -1,86 +1,104 @@
 import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { rrect } from "./kit";
-import { Mirror, STEEL, makeLuxe, type LuxeTheme } from "./luxe";
+import { FULL, Layer, Stops, Win, fit, rankTxt } from "./kit";
+import "./forge.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Forge » (id graffiti), refaite en cadre luxe le 2026-12-07
-// (avis 1/5 et 1/5). Acier noir et braise : pentures de fer rivetees
-// sur les montants, enclume et marteau au fronton d'ou jaillissent des
-// etincelles, lingots rougeoyants pour le jour.
+// Semaine « Forge » (id graffiti), version du 2026-12-08.
+// L'atelier du forgeron : l'image cerclee de fer rivete, eclairee par
+// dessous par le feu. En bas, l'enclume : le nom est grave sur sa table,
+// un marteau frappe la barre posee dessus et fait jaillir des etincelles,
+// des braises montent. Le jour : la barre chauffe, du rouge sombre au
+// blanc.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
 
-const EMBER = "#ff7a1a";
-const STRAPS = [76, 150, 224];
-const SPARKS = [[-14, -6], [12, -8], [-6, -14], [18, -2], [-20, 0], [6, -16]];
-
-function Anvil({ m }: { m: string }) {
-  return (
-    <g>
-      <path d="M-14 -3 H10 C14 -3 16 -5 18 -6 C16 -1 13 1 8 1 L6 4 H10 V7 H-10 V4 H-6 L-8 1 C-12 1 -14 0 -14 -3 Z" fill={m} stroke="#000" strokeWidth="0.4" />
-    </g>
-  );
-}
-
-function Hammer({ m }: { m: string }) {
-  return (
-    <g transform="rotate(-35)">
-      <rect x="-1.2" y="-2" width="2.4" height="14" rx="0.8" fill="#6a4020" />
-      <rect x="-6" y="-7" width="12" height="5.4" rx="0.8" fill={m} />
-    </g>
-  );
-}
-
-const THEME: LuxeTheme = {
-  id: "yp",
-  pal: { top: "#1c1a1a", bot: "#020202", glow: EMBER, glowAt: ["50%", "0%"], metal: STEEL, ink: "#ffe6cc", plate: "#100c0a" },
-  win: rrect(26, 34, 168, 200, 4),
-  box: { x: 26, y: 34, w: 168, h: 200 },
-  particle: "ember",
-  font: "Cinzel",
-  dayWord: "coulee",
-  deco: (m) => (
-    <>
-      {/* Pentures rivetees qui mordent sur l'image */}
-      <Mirror>
-        {STRAPS.map((y) => (
-          <g key={y}>
-            <path d={`M4 ${y - 4} H34 L40 ${y} L34 ${y + 4} H4 Z`} fill="#16181a" stroke={m} strokeWidth="0.8" />
-            {[10, 22].map((x) => (
-              <g key={x}>
-                <circle cx={x} cy={y} r="1.6" fill={m} />
-                <circle cx={x - 0.4} cy={y - 0.4} r="0.5" fill="#fff" opacity="0.7" />
-              </g>
-            ))}
-          </g>
-        ))}
-      </Mirror>
-      <g transform="translate(110 22)">
-        <Anvil m={m} />
-      </g>
-    </>
-  ),
-  emblem: (m) => <Hammer m={m} />,
-  pip: (on, m) => <path d="M-5 3 L-3.4 -3 H3.4 L5 3 Z" fill={on ? EMBER : "#000"} opacity={on ? 1 : 0.5} stroke={on ? "#ffd2a0" : m} strokeWidth="0.5" />,
-  live: () => (
-    <g transform="translate(112 18)">
-      {SPARKS.map(([x, y], i) => (
-        <g key={i} transform={`translate(${x} ${y})`}>
-          <path className="lx-fx lx-pop" style={{ "--i": i } as CSSProperties} d="M0 -3 Q0.4 -0.4 3 0 Q0.4 0.4 0 3 Q-0.4 0.4 -3 0 Q-0.4 -0.4 0 -3 Z" fill="#ffd27a" />
-        </g>
-      ))}
-    </g>
-  ),
-};
-
-const X = makeLuxe(THEME);
+const ANVIL = "M6 212 Q24 206 40 208 H190 V226 H160 Q150 232 148 246 L150 256 H172 L180 272 H40 L48 256 H70 L72 246 Q70 232 60 226 H40 Q24 226 6 212 Z";
+const HEAT = ["#5a1408", "#8a1e0a", "#b8300c", "#e05a10", "#ff8a20", "#ffc050", "#fff4c8"];
+const SPARKS = Array.from({ length: 10 }, (_, i) => {
+  const a = (-170 + i * 18) * (Math.PI / 180);
+  return { x2: Math.cos(a) * (14 + (i % 3) * 6), y2: Math.sin(a) * (14 + (i % 3) * 6) };
+});
+const EMBERS = Array.from({ length: 7 }, (_, i) => ({ x: 70 + i * 13, dl: (i * 0.7) % 4 }));
+const RIVETS = [
+  ...Array.from({ length: 7 }, (_, i) => [24 + i * 29, 12]),
+  ...Array.from({ length: 7 }, (_, i) => [24 + i * 29, 188]),
+];
 
 export function ForgeDefs(): ReactElement {
-  return <X.Defs />;
+  return (
+    <>
+      <radialGradient id="jf-fire" cx="50%" cy="90%" r="70%">
+        <Stops s={[[0, "#6a2208"], [0.5, "#2a0e06"], [1, "#0e0806"]]} />
+      </radialGradient>
+      <linearGradient id="jf-iron" x1="0" y1="0" x2="0" y2="1">
+        <Stops s={[[0, "#5a5a62"], [0.3, "#2a2a30"], [1, "#141418"]]} />
+      </linearGradient>
+      <linearGradient id="jf-face" x1="0" y1="0" x2="0" y2="1">
+        <Stops s={[[0, "#9a9aa4"], [0.4, "#3a3a42"], [1, "#1a1a20"]]} />
+      </linearGradient>
+      <filter id="jf-glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="2.5" />
+      </filter>
+      <symbol id="jf-shop" viewBox="0 0 220 307">
+        <path d={`${FULL} M14 14 H206 V186 H14 Z`} fillRule="evenodd" fill="url(#jf-fire)" />
+        {/* Cerclage de fer */}
+        <path d="M8 8 H212 V192 H8 Z M14 14 V186 H206 V14 Z" fillRule="evenodd" fill="url(#jf-iron)" />
+        {RIVETS.map(([x, y], i) => (
+          <circle key={i} cx={x} cy={y} r="1.8" fill="#7a7a84" stroke="#141418" strokeWidth="0.4" />
+        ))}
+        {/* Sol de pierre */}
+        <path d="M0 272 H220 V307 H0 Z" fill="#1a120e" />
+        <path d="M0 272 H220 M30 272 L22 307 M90 272 L86 307 M150 272 L156 307 M200 272 L210 307" stroke="#3a2a20" strokeWidth="0.6" />
+        <ellipse cx="110" cy="274" rx="80" ry="5" fill="#000" opacity="0.5" />
+        {/* Enclume */}
+        <path d={ANVIL} fill="url(#jf-iron)" stroke="#0a0a0c" strokeWidth="0.8" />
+        <path d="M40 208 H190 V214 H40 Q24 214 12 210 Q24 206 40 208 Z" fill="url(#jf-face)" />
+        <path d="M40 226 H190" stroke="#ff7a30" strokeWidth="0.6" opacity="0.5" />
+      </symbol>
+    </>
+  );
 }
 
-export function Forge({ card, day, seed }: P) {
-  return <X.Card card={card} day={day} seed={seed} />;
+export function Forge({ card, day }: P) {
+  const d = Math.max(1, Math.min(7, day || 1));
+  const heat = HEAT[d - 1];
+  return (
+    <div className="sk sk-jf">
+      <Win x={14} y={14} w={192} h={172}>
+        <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
+        <div className="jf-firelight" />
+      </Win>
+      <Layer>
+        <use href="#jf-shop" />
+      </Layer>
+      <Layer className="jf-live">
+        {/* Barre chauffee */}
+        <rect x="94" y="202" width="34" height="6" rx="1.5" fill={heat} filter="url(#jf-glow)" opacity={0.4 + d * 0.08} />
+        <rect x="94" y="202" width="34" height="6" rx="1.5" fill={heat} />
+        {/* Etincelles au moment du coup */}
+        <g className="jf-sparks" transform="translate(112 202)">
+          {SPARKS.map((s, i) => (
+            <path key={i} d={`M0 0 L${s.x2.toFixed(1)} ${s.y2.toFixed(1)}`} stroke="#ffd060" strokeWidth="0.9" strokeLinecap="round" />
+          ))}
+        </g>
+        {/* Marteau */}
+        <g className="jf-hammer">
+          <path d="M126 196 L204 238" stroke="#6a3a1a" strokeWidth="4" strokeLinecap="round" />
+          <rect x="104" y="186" width="26" height="14" rx="2" fill="url(#jf-face)" stroke="#0a0a0c" strokeWidth="0.6" transform="rotate(28 117 193)" />
+        </g>
+        {EMBERS.map((e, i) => (
+          <circle key={i} className="jf-ember" style={{ "--dl": `${e.dl}s` } as CSSProperties} cx={e.x} cy="206" r="0.9" fill="#ffb040" />
+        ))}
+      </Layer>
+      <div className="jf-name fr-line" style={{ fontSize: fit(card.name, 1.05, 16, 0.7) }}>
+        {card.name}
+      </div>
+      <div className="jf-anime fr-line">{card.anime || "—"}</div>
+      <div className="jf-rank">
+        Poinçon {rankTxt(card.rank)} · chauffe {d}/7
+      </div>
+    </div>
+  );
 }

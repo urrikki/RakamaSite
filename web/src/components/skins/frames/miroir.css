@@ -1,0 +1,85 @@
+/* ═══════════════ Miroir (semaine « photomaton ») : voir miroir.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-jg {
+  background: #103a3a;
+  color: #3a2004;
+}
+/* Eclat de lumiere qui glisse sur la glace */
+.sk-jg .jg-gleam {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(125deg, transparent 38%, rgba(255, 255, 255, 0.4) 46%, rgba(255, 255, 255, 0.1) 50%, transparent 56%);
+  background-size: 300% 100%;
+  animation: jg-gleam 7s ease-in-out infinite;
+}
+@keyframes jg-gleam {
+  0%,
+  40% {
+    background-position: 100% 0;
+  }
+  80%,
+  100% {
+    background-position: 0 0;
+  }
+}
+.sk-jg .jg-flame {
+  animation: jg-flame 0.9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.4s);
+}
+@keyframes jg-flame {
+  from {
+    transform: scale(1, 1) rotate(-3deg);
+  }
+  to {
+    transform: scale(0.9, 1.1) rotate(3deg);
+  }
+}
+.sk-jg .jg-pearl.on {
+  filter: drop-shadow(0 0 1.5px #fff6d0);
+}
+.tcg[data-lite] .sk-jg :is(.jg-gleam, .jg-flame) {
+  animation: none;
+}
+.sk-jg .jg-name {
+  position: absolute;
+  left: 26%;
+  right: 26%;
+  top: 84.4%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.2;
+  color: #3a2004;
+}
+.sk-jg .jg-anime {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 97.2%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 0.48em;
+  color: #d8c890;
+}
+.sk-jg .jg-rank {
+  position: absolute;
+  left: 50%;
+  top: 6.2%;
+  translate: -50% -50%;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: 0.5em;
+  color: #4a2c04;
+}
+@container (max-width: 279px) {
+  .sk-jg .jg-anime,
+  .sk-jg .jg-rank {
+    font-size: 0.64em;
+  }
+}

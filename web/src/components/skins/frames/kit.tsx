@@ -64,13 +64,14 @@ export function frameMask(windowPath: string): string {
 }
 
 /** Fenetre de l'image, placee dans le repere (unites) */
-export function Win({ x, y, w, h, r = 0, className = "", children }: { x: number; y: number; w: number; h: number; r?: number; className?: string; children: ReactNode }) {
+export function Win({ x, y, w, h, r = 0, className = "", style: extra, children }: { x: number; y: number; w: number; h: number; r?: number; className?: string; style?: CSSProperties; children: ReactNode }) {
   const style = {
     left: `${(x / 220) * 100}%`,
     top: `${(y / 307) * 100}%`,
     width: `${(w / 220) * 100}%`,
     height: `${(h / 307) * 100}%`,
     borderRadius: r ? `${r / 10}em` : undefined,
+    ...extra,
   } as CSSProperties;
   return (
     <div className={`fr-win ${className}`} style={style}>
