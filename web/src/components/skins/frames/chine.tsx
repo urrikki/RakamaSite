@@ -84,7 +84,7 @@ export function Chine({ card, day }: P) {
           [26, 110, 200],
           [36, 30, -60],
         ].map(([x, y, a], i) => (
-          <g key={i} transform={}>
+          <g key={i} transform={`translate(${x} ${y}) rotate(${a})`}>
             <path d="M0 0 L12 0" stroke="url(#jm-scales)" strokeWidth="4" strokeLinecap="round" />
             <path d="M12 0 l5 -4 M12 0 l6 0 M12 0 l5 4" stroke="#fff0a0" strokeWidth="1.3" strokeLinecap="round" />
           </g>
