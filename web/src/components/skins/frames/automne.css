@@ -1,34 +1,45 @@
 /* ═══════════════ Foret d'automne (semaine « thanksgiving ») : voir automne.tsx ═══════════════
-   Scene de sous-bois construite dans l'image plein cadre. Positions en % du repere
+   Lumiere doree d'octobre sur l'image plein cadre. Positions en % du repere
    220 x 307 : x % = x / 2.2, y % = y / 3.07. */
 .sk.sk-ta {
   background: #2a1406;
-  color: #3a210c;
+  color: #fff1d8;
 }
 .sk-ta .ta-img > img {
-  filter: saturate(1.05) sepia(0.06);
+  filter: saturate(1.08) sepia(0.14) hue-rotate(-6deg);
 }
 
-/* Etalonnage d'automne : lumiere chaude en haut a droite, bords assombris */
+/* Etalonnage de fin d'apres-midi : chaleur en haut a droite, bords cuivres */
 .sk-ta .ta-grade {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 70% 50% at 88% 0%, rgba(255, 170, 70, 0.55), transparent 70%),
-    radial-gradient(ellipse 72% 66% at 55% 40%, transparent 52%, rgba(60, 22, 2, 0.75) 100%);
+    radial-gradient(ellipse 85% 60% at 92% 0%, rgba(255, 176, 70, 0.75), transparent 72%),
+    radial-gradient(ellipse 72% 66% at 52% 42%, transparent 48%, rgba(150, 56, 8, 0.85) 100%),
+    linear-gradient(rgba(255, 150, 50, 0.35), rgba(255, 150, 50, 0.35));
   mix-blend-mode: soft-light;
 }
 
-/* Rais de soleil en contre-jour, depuis le haut a droite, jamais sur le visage */
+/* Vignette ambree : les bords prennent la couleur des feuilles */
+.sk-ta .ta-amber {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 62% at 50% 40%, transparent 52%, rgba(214, 120, 40, 0.55) 82%, rgba(150, 60, 12, 0.8) 100%);
+  mix-blend-mode: multiply;
+}
+
+/* Soleil bas et rais de lumiere, depuis le haut a droite, jamais sur le visage */
 .sk-ta .ta-sun {
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(242deg, transparent 12%, rgba(255, 200, 120, 0.34) 17%, transparent 25%),
-    linear-gradient(242deg, transparent 33%, rgba(255, 214, 150, 0.24) 38%, transparent 44%),
-    linear-gradient(242deg, transparent 55%, rgba(255, 190, 100, 0.2) 59%, transparent 65%);
+    radial-gradient(circle at 96% 2%, rgba(255, 226, 160, 0.55), rgba(255, 190, 100, 0.18) 22%, transparent 40%),
+    linear-gradient(242deg, transparent 14%, rgba(255, 206, 128, 0.3) 19%, transparent 26%),
+    linear-gradient(242deg, transparent 34%, rgba(255, 214, 150, 0.2) 39%, transparent 45%),
+    linear-gradient(242deg, transparent 56%, rgba(255, 196, 110, 0.16) 60%, transparent 66%);
   mix-blend-mode: screen;
   -webkit-mask-image: radial-gradient(ellipse 30% 22% at 52% 32%, transparent 50%, #000 100%);
   mask-image: radial-gradient(ellipse 30% 22% at 52% 32%, transparent 50%, #000 100%);
@@ -36,45 +47,42 @@
 }
 @keyframes ta-sun {
   from {
-    opacity: 0.45;
+    opacity: 0.55;
   }
   to {
-    opacity: 0.95;
+    opacity: 1;
   }
 }
 
-/* Profondeur : le chene et ses feuilles glissent un peu avec la souris, le flou de premier plan davantage */
-.sk-ta .ta-depth {
-  transform: translate(calc((var(--mx) - 50%) * -0.02), calc((var(--my) - 50%) * -0.012));
-}
+/* Bokeh du contre-jour : respire lentement */
 .sk-ta .ta-bokeh {
-  filter: blur(0.16em);
-  opacity: 0.88;
-  transform: translate(calc((var(--mx) - 50%) * -0.06), calc((var(--my) - 50%) * -0.04));
+  mix-blend-mode: screen;
+  animation: ta-bokeh 6s ease-in-out var(--d) infinite alternate;
 }
-/* Apparition : les feuilles de la branche s'ouvrent une a une */
-.sk-ta .ta-pop {
-  animation: ta-pop 0.7s cubic-bezier(0.3, 1.6, 0.5, 1) backwards;
-  animation-delay: calc(var(--i) * 70ms);
-}
-@keyframes ta-pop {
+@keyframes ta-bokeh {
   from {
-    transform: scale(0.2) rotate(-40deg);
-    opacity: 0;
+    opacity: 0.25;
+  }
+  to {
+    opacity: 0.8;
   }
 }
-/* Puis elles frissonnent dans le vent */
-.sk-ta .ta-shiver {
-  animation: ta-shiver 3.6s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -0.41s);
+
+/* Poussieres dorees qui montent lentement et scintillent */
+.sk-ta .ta-mote {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ta-mote var(--t) ease-in-out var(--d) infinite;
 }
-@keyframes ta-shiver {
+@keyframes ta-mote {
   0%,
   100% {
-    transform: rotate(-4deg);
+    transform: translate(0, 0) scale(0.6);
+    opacity: 0.25;
   }
   50% {
-    transform: rotate(7deg);
+    transform: translate(3px, -14px) scale(1.1);
+    opacity: 1;
   }
 }
 /* Feuilles qui tombent en tournoyant ; au repos (mode leger), suspendues en l'air */
@@ -97,46 +105,63 @@
     transform: translate(0, 150px) rotate(calc(var(--a0) + 220deg)) scaleX(-1);
   }
   75% {
-    transform: translate(calc(var(--dx) * -0.6), 235px) rotate(calc(var(--a0) + 320deg)) scaleX(0.4);
+    transform: translate(calc(var(--dx) * -0.6), 225px) rotate(calc(var(--a0) + 320deg)) scaleX(0.4);
   }
-  92% {
+  88% {
     opacity: 1;
   }
   100% {
-    transform: translate(0, 330px) rotate(calc(var(--a0) + 420deg)) scaleX(1);
+    transform: translate(0, 290px) rotate(calc(var(--a0) + 420deg)) scaleX(1);
     opacity: 0;
   }
 }
-.tcg[data-lite] .sk-ta :is(.ta-sun, .ta-pop, .ta-shiver, .ta-fall) {
+/* Les feuilles-medaillons se balancent au bout de leur tige */
+.sk-ta .ta-sway {
+  transform-origin: 0 10px;
+  animation: ta-sway 4.2s ease-in-out infinite alternate;
+}
+.sk-ta .ta-sway.r {
+  animation-delay: -2.1s;
+}
+@keyframes ta-sway {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+.tcg[data-lite] .sk-ta :is(.ta-sun, .ta-bokeh, .ta-mote, .ta-fall, .ta-sway) {
   animation: none;
 }
 .sk-ta .ta-sheen {
-  opacity: calc(0.2 + var(--hyp) * 0.5);
+  opacity: calc(0.15 + var(--hyp) * 0.4);
 }
 
 /* ── Textes */
-/* Rang grave dans le noeud du chene (16, 150) ; jour au coeur de la coupe (196.6, 276.4) */
+/* Rang dans la feuille pourpre (29, 32), jour dans la feuille doree (191, 32) */
 .sk-ta .ta-rank,
 .sk-ta .ta-day {
   position: absolute;
+  top: 10.6%;
   translate: -50% -50%;
   display: flex;
   flex-direction: column;
   align-items: center;
   font-family: "IM Fell English SC", "Cinzel", serif;
   line-height: 1;
-  color: #2e1606;
-  text-shadow: 0 0.06em 0 rgba(255, 236, 200, 0.7);
   white-space: nowrap;
 }
 .sk-ta .ta-rank {
-  left: 7.27%;
-  top: 48.86%;
+  left: 13.18%;
+  color: #fff3dc;
   letter-spacing: -0.03em;
+  text-shadow: 0 0.06em 0.1em rgba(40, 6, 0, 0.9);
 }
 .sk-ta .ta-day {
-  left: 89.36%;
-  top: 90.03%;
+  left: 86.82%;
+  color: #ffd98a;
+  text-shadow: 0 0.06em 0.1em rgba(40, 6, 0, 0.9);
 }
 .sk-ta .ta-day b {
   font-size: 1.3em;
@@ -147,33 +172,34 @@
   letter-spacing: 0.08em;
   margin-top: 0.05em;
 }
-/* Nom grave au couteau dans l'entaille du tronc couche (y 254-299) */
+/* Nom dans la brume chaude du bas */
 .sk-ta .ta-name {
   position: absolute;
-  left: 19%;
-  right: 26%;
-  top: 87%;
+  left: 10%;
+  right: 10%;
+  top: 85.3%;
   translate: 0 -50%;
   text-align: center;
   font-family: "IM Fell English SC", "Cinzel", serif;
   line-height: 1.15;
-  color: #3a1d08;
+  letter-spacing: 0.03em;
+  color: #fff1d8;
   text-shadow:
-    0 0.06em 0 rgba(255, 240, 210, 0.75),
-    0 -0.04em 0 rgba(70, 34, 8, 0.35);
+    0 0.06em 0.12em rgba(30, 8, 0, 0.9),
+    0 0 0.5em rgba(255, 170, 70, 0.35);
 }
 .sk-ta .ta-anime {
   position: absolute;
-  left: 20%;
-  right: 27%;
-  top: 93.4%;
+  left: 14%;
+  right: 14%;
+  top: 94%;
   translate: 0 -50%;
   text-align: center;
   font-family: "IM Fell English", serif;
   font-style: italic;
-  font-size: 0.66em;
-  color: #5a3316;
-  text-shadow: 0 0.05em 0 rgba(255, 240, 210, 0.6);
+  font-size: 0.68em;
+  color: #f0c98c;
+  text-shadow: 0 0.05em 0.1em rgba(30, 8, 0, 0.9);
 }
 @container (max-width: 279px) {
   .sk-ta .ta-anime {
