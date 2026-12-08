@@ -142,6 +142,23 @@ once("ratings-reset-redone-2026-12-07", () => {
   ).run(Date.now(), ...REDONE_2026_12_07);
   db.prepare(`DELETE FROM ratings WHERE item_id IN (${marks})`).run(...REDONE_2026_12_07);
 });
+// 2026-12-08 : refonte totale, chaque carte a sa propre composition. Seules restent
+// Palais de glace, Borne d'arcade, Noel, Tresor des rois et Art nouveau ; les 47 autres
+// cartes d'evenement (dont les 4 qui reprennent les anciens styles Neon, Celeste,
+// gothique et Mignon) sont a noter de nouveau.
+const KEPT_2026_12_08 = new Set(["givre-2026", "pixel-2026", "noel-2026", "epiphanie-2027", "tarot-2027"]);
+once("ratings-reset-redone-2026-12-08", () => {
+  const ids = (db.prepare("SELECT DISTINCT item_id FROM ratings").all() as { item_id: string }[])
+    .map((r) => r.item_id)
+    .filter((id) => /-20\d\d$/.test(id) && !KEPT_2026_12_08.has(id));
+  if (!ids.length) return;
+  const marks = ids.map(() => "?").join(", ");
+  db.prepare(
+    `INSERT INTO ratings_archive (user_id, item_id, stars, comment, updated_at, archived_at, reason)
+     SELECT user_id, item_id, stars, comment, updated_at, ?, 'carte refaite 2026-12-08' FROM ratings WHERE item_id IN (${marks})`,
+  ).run(Date.now(), ...ids);
+  db.prepare(`DELETE FROM ratings WHERE item_id IN (${marks})`).run(...ids);
+});
 
 export interface UserRow {
   id: string;

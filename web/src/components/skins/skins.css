@@ -19,20 +19,6 @@
   object-fit: cover;
   object-position: center 18%;
 }
-/* Textes sur une ligne, coupes proprement */
-.pol-caption b, .pol-caption span, .gv-text b, .gv-text span, .px-hud span, .px-anime, .es-caption, .tk-title b, .tk-title span,
-.ne-name, .ne-anime, .mg-caption span, .pe-label b, .pe-label span, .ta-title, .ta-anime, .bp-block b, .aq-name, .aq-anime,
-.vs-name, .vs-anime, .tb-name, .tb-country, .th-name, .th-anime, .jn-caption, .ki-name, .ki-anime, .co-name, .co-anime,
-.hb-name, .hb-anime, .bu-title span, .bu-status span, .bu-task, .wa-name, .wa-anime, .vi-tracks li, .at-name, .at-meta,
-.ca-name, .ca-anime, .sy-name, .sy-anime, .pa-fields dd, .cj-band b, .cj-band span, .ra-name, .ra-anime, .ra-label, .gr-tag,
-.gr-anime, .ph-stamp, .ph-meta span, .ri-title, .ri-meta, .rp-tab, .rp-box p span, .cs-label b, .cs-label span, .tn-name,
-.tn-anime, .me-station b, .me-station span:not(.me-badge), .en-anime, .fi-fields dd, .vt-name, .vt-anime, .az-banner b,
-.az-banner span, .or-name, .or-anime, .bi-name, .bi-anime, .br-name, .br-anime, .af-meta {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
 /* Dans les grilles (lite) : pas d'animation continue */
 .tcg[data-lite] .sk *,
 .tcg[data-lite] .sk *::before,
@@ -48,49 +34,8 @@
   border-radius: 0.9em 0.9em 3.4em 0.9em;
 }
 
-/* ── Lisibilite (audit design) : les mentions decoratives disparaissent sur les
-   petites cartes plutot que de tomber sous 7 px ; le texte utile reste a 0.8em. */
+/* Requetes de conteneur : chaque skin adapte ses textes sous 279 px de large */
 .sk {
   container-type: inline-size;
-}
-@container (max-width: 279px) {
-  .sk .fi-stamps,
-  .sk .pa-stamp,
-  .sk .pa-mrz,
-  .sk .vs-timer,
-  .sk .tk-head,
-  .sk .tk-stub span,
-  .sk .bp-dim span,
-  .sk .bp-block i,
-  .sk .vs-p1,
-  .sk .vs-power,
-  .sk .tb-value small,
-  .sk .tb-cancel span,
-  .sk .th-rec,
-  .sk .th-scale span,
-  .sk .bu-title span,
-  .sk .bu-title i,
-  .sk .bu-menu,
-  .sk .bu-dialog,
-  .sk .bu-start,
-  .sk .bu-clock,
-  .sk .vi-label small,
-  .sk .pa-head,
-  .sk .pa-fields dt,
-  .sk .rp-tab,
-  .sk .rp-arrow,
-  .sk .me-badge,
-  .sk .fi-head,
-  .sk .fi-fields dt,
-  .sk .bi-serial {
-    visibility: hidden;
-  }
-}
-
-/* Textes rendus lisibles sur les petites cartes : une seule ligne, coupee proprement */
-.sk :is(.px-hud, .ph-stamp, .tb-country, .jn-meta, .vi-sticker, .gr-sticker, .bu-status span, .bu-task) {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
