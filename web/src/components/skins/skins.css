@@ -30,9 +30,6 @@
 .tcg[data-skin] .tcg-front {
   background: transparent;
 }
-.tcg[data-skin="pixel"] .tcg-front {
-  border-radius: 0.9em 0.9em 3.4em 0.9em;
-}
 
 /* Requetes de conteneur : chaque skin adapte ses textes sous 279 px de large */
 .sk {

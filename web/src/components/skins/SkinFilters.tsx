@@ -34,7 +34,7 @@ import { CirqueDefs } from "./frames/cirque";
 import { SamouraiDefs } from "./frames/samourai";
 import { TheatreDefs } from "./frames/theatre";
 import { GrimoireDefs } from "./frames/grimoire";
-import { ArcadeDefs } from "./frames/arcade";
+import { VaporwaveDefs } from "./frames/vaporwave";
 import { RarityDefs } from "../rarity/skins";
 import { AutomneDefs } from "./frames/automne";
 import { LutherieDefs } from "./frames/lutherie";
@@ -56,7 +56,7 @@ export function SkinFilters() {
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
       <defs>
-        <ArcadeDefs />
+        <VaporwaveDefs />
         <RarityDefs />
         <AutomneDefs />
         <NouvelAnDefs />

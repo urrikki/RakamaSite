@@ -20,7 +20,7 @@ export const EVENTS: GameEvent[] = [
   { id: "thanksgiving-2026", name: "Forêt d'automne", start: "2026-11-23", blurb: "Une page d'herbier : étiquette manuscrite et feuille d'érable séchée, scotchée sur le portrait." },
   { id: "polaroid-2026", name: "Grimoire", start: "2026-11-30", blurb: "La carte est un livre de sorts relié de cuir, fermoirs de laiton et runes qui luisent." },
   { id: "givre-2026", name: "Palais de glace", start: "2026-12-07", blurb: "Un miroir de cristal facetté, serti d'argent, où la lumière se diffracte." },
-  { id: "pixel-2026", name: "Borne d'arcade", start: "2026-12-14", blurb: "Le perso passe sur l'écran d'une borne : fronton à ampoules, manette et crédits." },
+  { id: "pixel-2026", name: "Vaporwave", start: "2026-12-14", blurb: "Le perso s'invite sur une cassette VHS au coucher du soleil : grille néon, palmiers et soleil rayé." },
   { id: "noel-2026", name: "Noël", start: "2026-12-21", blurb: "Neige, sapin et cadeaux." },
   { id: "nouvel-an-2027", name: "Nouvel An 2027", start: "2026-12-28", blurb: "Feux d'artifice pour la nouvelle année." },
   { id: "epiphanie-2027", name: "Trésor des rois", start: "2027-01-04", blurb: "Un reliquaire d'or martelé serti de pierres, sous la couronne des rois." },

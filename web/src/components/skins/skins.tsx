@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 import type { Card as CardT } from "../../types";
 import { HOLIDAY_SKINS } from "./holidays";
-import { Arcade } from "./frames/arcade";
+import { Vaporwave } from "./frames/vaporwave";
 import { Orient } from "./frames/orient";
 import { Azteque } from "./frames/azteque";
 import { Venise } from "./frames/venise";
@@ -55,7 +55,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 
 // ── 1. Grimoire : voir frames/grimoire.tsx
 // ── 2. Palais de glace : voir frames/glace.tsx
-// ── 3. Borne d'arcade : voir frames/arcade.tsx
+// ── 3. Vaporwave : voir frames/vaporwave.tsx
 
 // ── 4. Laque japonaise : voir frames/laque.tsx
 // ── 5. Theatre : voir frames/theatre.tsx
@@ -99,7 +99,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   polaroid: Grimoire,
   givre: Glace,
-  pixel: Arcade,
+  pixel: Vaporwave,
   estampe: Laque,
   ticket: Theatre,
   neon: EvNeon,

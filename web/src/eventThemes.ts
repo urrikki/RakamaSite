@@ -31,7 +31,7 @@ const T: Record<string, EventTheme> = {
   // ── Semaines a concept (id de l'evenement = nom du skin)
   "polaroid": { skin: "polaroid", deep: "#2a2018", a: "#f2ead8", b: "#e86f4a", glow: "#ffd6a8", motifs: ["camera", "star"], fx: "twinkle" },
   "givre": { skin: "givre", deep: "#0c1a2b", a: "#dff3ff", b: "#8fc9ff", glow: "#bfe6ff", motifs: ["snow", "sparkle"], fx: "fall" },
-  "pixel": { skin: "pixel", deep: "#0f2a12", a: "#9bbc0f", b: "#306230", glow: "#c5e86c", motifs: ["gamepad", "star"], fx: "twinkle" },
+  "pixel": { skin: "pixel", deep: "#1a0530", a: "#ff71ce", b: "#01cdfe", glow: "#b967ff", motifs: ["sun", "star"], fx: "float" },
   "estampe": { skin: "estampe", deep: "#14213d", a: "#e94f37", b: "#f3e9d2", glow: "#ffb38a", motifs: ["wave", "sun"], fx: "float" },
   "ticket": { skin: "ticket", deep: "#2a0b0e", a: "#e23b3b", b: "#f3e7cf", glow: "#ff9a8a", motifs: ["ticket", "film"], fx: "float" },
   "neon": { skin: "neon", deep: "#10051e", a: "#ff2bd6", b: "#2ee8ff", glow: "#ff7cf0", motifs: ["bolt", "eye"], fx: "twinkle" },

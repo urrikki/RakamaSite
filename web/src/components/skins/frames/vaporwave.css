@@ -1,0 +1,250 @@
+/* ═══════════════ Vaporwave (semaine « pixel ») : voir vaporwave.tsx ═══════════════
+   Cassette VHS d'un coucher de soleil retro. Horizon a y 212 (69.06 %). */
+
+/* Fond qui apparait si le joueur reduit l'image : le meme coucher de soleil */
+.sk.sk-vw {
+  background:
+    radial-gradient(circle at 50% 69%, #ffe08a 0 12%, #ff71ce 19%, transparent 34%),
+    linear-gradient(to bottom, #2a0b4e 0%, #7a2a9c 38%, #ff71ce 66%, #1a0530 69.2%, #0e0219 100%);
+}
+
+/* ── Ciel pastel sur l'image */
+.sk-vw .vw-tint,
+.sk-vw .vw-dusk,
+.sk-vw .vw-scan,
+.sk-vw .vw-track,
+.sk-vw .vw-horizon {
+  position: absolute;
+  pointer-events: none;
+}
+.sk-vw .vw-tint {
+  inset: 0;
+  background: linear-gradient(to bottom, #b967ff 0%, #ff71ce 50%, #ffb38a 68%, #01cdfe 100%);
+  mix-blend-mode: soft-light;
+  opacity: 0.6;
+}
+.sk-vw .vw-dusk {
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(42, 11, 78, 0.55) 0%, rgba(42, 11, 78, 0) 24%),
+    linear-gradient(to top, rgba(255, 113, 206, 0.35) 30%, rgba(255, 113, 206, 0) 46%);
+}
+
+/* ── Soleil : ecran, il eclaire l'image au lieu de la cacher */
+.sk-vw .vw-sky {
+  mix-blend-mode: screen;
+}
+/* Disque du soleil en clair, a peine transparent : il se pose sur l'horizon */
+.sk-vw .vw-sun {
+  opacity: 0.92;
+}
+.sk-vw .vw-halo {
+  transform-origin: 110px 200px;
+  animation: vw-breathe 4.5s ease-in-out infinite alternate;
+}
+@keyframes vw-breathe {
+  from {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+/* ── Sol : grille en perspective, plus opaque vers nous */
+.sk-vw .vw-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 69.06%;
+  bottom: 0;
+  overflow: hidden;
+  perspective: 5em;
+  perspective-origin: 50% 0;
+  background: linear-gradient(to bottom, rgba(58, 12, 96, 0.55) 0%, rgba(30, 6, 56, 0.86) 40%, rgba(14, 2, 26, 0.95) 100%);
+}
+.sk-vw .vw-grid {
+  position: absolute;
+  left: -150%;
+  width: 400%;
+  top: 0;
+  height: 400%;
+  transform-origin: 50% 0;
+  transform: rotateX(76deg);
+  background-image:
+    linear-gradient(90deg, rgba(255, 113, 206, 0.9) 0.09em, transparent 0.09em),
+    linear-gradient(0deg, rgba(255, 140, 220, 0.9) 0.09em, transparent 0.09em);
+  background-size: 2.2em 2.2em;
+  background-position: 50% 0;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%);
+  animation: vw-run 1.4s linear infinite;
+}
+@keyframes vw-run {
+  to {
+    background-position: 50% 2.2em;
+  }
+}
+.sk-vw .vw-horizon {
+  left: 0;
+  right: 0;
+  top: 69.06%;
+  height: 0.14em;
+  translate: 0 -50%;
+  background: #ffe2f6;
+  box-shadow:
+    0 0 0.4em 0.1em #ff71ce,
+    0 0 1.2em 0.2em rgba(185, 103, 255, 0.6);
+}
+
+/* ── Palmiers : balancement lent, parallaxe avec la souris */
+.sk-vw .vw-palms {
+  transform: translateX(calc((var(--mx, 50%) - 50%) * -0.02));
+}
+.sk-vw .vw-sway {
+  animation: vw-sway 6s ease-in-out infinite alternate;
+}
+.sk-vw .vw-sway-r {
+  animation-duration: 7.5s;
+  animation-delay: -3s;
+}
+@keyframes vw-sway {
+  from {
+    transform: rotate(-1deg);
+  }
+  to {
+    transform: rotate(1.2deg);
+  }
+}
+
+/* ── Bande video */
+.sk-vw .vw-scan {
+  inset: 0;
+  background: repeating-linear-gradient(to bottom, rgba(10, 0, 20, 0.12) 0 0.05em, transparent 0.05em 0.22em);
+}
+.sk-vw .vw-track {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 5%;
+  background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, 0.16) 40%, rgba(1, 205, 254, 0.12) 60%, transparent);
+  mix-blend-mode: screen;
+  animation: vw-track 9s linear infinite;
+}
+@keyframes vw-track {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(2000%);
+  }
+}
+
+/* ── Incrustations du magnetoscope : blanc, frange rose et cyan */
+.sk-vw .vw-osd {
+  position: absolute;
+  top: 3.6%;
+  font-family: "VT323", monospace;
+  font-size: 1.35em;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow:
+    -0.06em 0 0 rgba(255, 113, 206, 0.9),
+    0.06em 0 0 rgba(1, 205, 254, 0.9),
+    0 0.05em 0.2em rgba(20, 0, 40, 0.8);
+  white-space: nowrap;
+}
+.sk-vw .vw-play {
+  left: 6%;
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+}
+.sk-vw .vw-tri {
+  width: 0;
+  height: 0;
+  border-top: 0.32em solid transparent;
+  border-bottom: 0.32em solid transparent;
+  border-left: 0.5em solid #ffffff;
+  filter: drop-shadow(-0.06em 0 0 #ff71ce) drop-shadow(0.06em 0 0 #01cdfe);
+  animation: vw-blink 1.6s steps(1) infinite;
+}
+@keyframes vw-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.sk-vw .vw-ch {
+  right: 6%;
+}
+.sk-vw .vw-ch small {
+  font-size: 0.7em;
+}
+.sk-vw .vw-kana {
+  position: absolute;
+  right: 4.2%;
+  top: 14%;
+  writing-mode: vertical-rl;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+  font-size: 0.82em;
+  letter-spacing: 0.12em;
+  color: transparent;
+  -webkit-text-stroke: 0.05em #ff9ade;
+  opacity: 0.85;
+}
+
+/* ── Nom chrome sur le sol, anime espace dessous */
+.sk-vw .vw-txt {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 76%;
+  text-align: center;
+}
+.sk-vw .vw-name {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  transform: skewX(-8deg);
+  color: transparent;
+  background:
+    linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.95) 50%, transparent 60%) calc(100% - var(--mx, 50%)) 0 / 300% 100% no-repeat,
+    linear-gradient(to bottom, #f4fbff 0%, #a8dcff 46%, #2c1a64 50%, #ff8fd0 64%, #fff0fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0.07em 0 #3a0a5e) drop-shadow(0 0 0.3em rgba(255, 113, 206, 0.75));
+}
+.sk-vw .vw-anime {
+  margin-top: 0.35em;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #7ee8ff;
+  text-shadow: 0 0 0.4em rgba(1, 205, 254, 0.7);
+}
+
+@container (max-width: 279px) {
+  .sk-vw .vw-kana {
+    display: none;
+  }
+}
+
+/* ── Grilles (data-lite) : tout fige */
+.tcg[data-lite] .sk-vw .vw-grid,
+.tcg[data-lite] .sk-vw .vw-halo,
+.tcg[data-lite] .sk-vw .vw-sway,
+.tcg[data-lite] .sk-vw .vw-tri {
+  animation: none;
+}
+.tcg[data-lite] .sk-vw .vw-track {
+  display: none;
+}
+.tcg[data-lite] .sk-vw .vw-name {
+  filter: drop-shadow(0 0.07em 0 #3a0a5e);
+}
