@@ -1,94 +1,231 @@
 /* ═══════════════ Foret d'automne (semaine « thanksgiving ») : voir automne.tsx ═══════════════
-   Version herbier : image nue, etiquette en papier en bas a gauche, feuille
-   sechee scotchee a cote. Positions en % du repere 220 x 307. */
+   Apres-midi dore sous les branches. Positions en % du repere 220 x 307. */
+
+/* Fond qui apparait si le joueur reduit l'image : sous-bois dore et flou */
 .sk.sk-ta {
-  background: #2a1406;
-}
-
-/* ── Etiquette d'herbier (x 12 a 146, y 236), legerement penchee */
-.sk-ta .ta-label {
-  position: absolute;
-  left: 5.45%;
-  top: 77%;
-  width: 13.4em;
-  box-sizing: border-box;
-  padding: 0.62em 0.85em 0.55em;
-  rotate: -2.5deg;
-  transform-origin: 0 0;
-  color: #2a1a0e;
   background:
-    radial-gradient(circle at 86% 22%, rgba(150, 96, 40, 0.14) 0 0.5em, transparent 0.9em),
-    radial-gradient(circle at 12% 84%, rgba(150, 96, 40, 0.1) 0 0.4em, transparent 0.8em),
-    linear-gradient(172deg, #f5ecd3 0%, #ecdfbd 60%, #e2d0a6 100%);
-  box-shadow:
-    inset 0 0 0 0.32em transparent,
-    inset 0 0 0 0.4em rgba(110, 70, 30, 0.55),
-    inset 0 0 1.2em rgba(150, 100, 40, 0.18),
-    0 0.06em 0.12em rgba(0, 0, 0, 0.45),
-    0 0.3em 0.7em rgba(0, 0, 0, 0.45);
-}
-.sk-ta .ta-head {
-  display: flex;
-  justify-content: space-between;
-  font-family: "IM Fell English SC", "Cinzel", serif;
-  font-size: 0.6em;
-  letter-spacing: 0.12em;
-  color: #7a4a22;
-  padding-bottom: 0.25em;
-  margin-bottom: 0.35em;
-  border-bottom: 0.1em solid rgba(110, 70, 30, 0.55);
-}
-.sk-ta .ta-name {
-  font-family: "Kalam", "Caveat", cursive;
-  font-weight: 700;
-  line-height: 1.12;
-  color: #24140a;
-}
-.sk-ta .ta-anime {
-  font-family: "IM Fell English", serif;
-  font-style: italic;
-  font-size: 0.6em;
-  line-height: 1.2;
-  color: #5a3a1e;
-}
-.sk-ta .ta-foot {
-  margin-top: 0.45em;
-  text-align: right;
-  font-family: "Special Elite", "Courier New", monospace;
-  font-size: 0.5em;
-  letter-spacing: 0.04em;
-  color: #6a4422;
+    radial-gradient(circle at 84% 13%, #fff0b8 0 4%, #ffc85a 9%, transparent 30%),
+    radial-gradient(circle at 22% 38%, rgba(255, 170, 70, 0.55) 0 5%, transparent 11%),
+    radial-gradient(circle at 64% 62%, rgba(255, 196, 96, 0.4) 0 6%, transparent 13%),
+    radial-gradient(circle at 36% 80%, rgba(230, 110, 40, 0.45) 0 7%, transparent 15%),
+    linear-gradient(200deg, #d9862e 0%, #8a3c12 45%, #3a1606 100%);
 }
 
-/* ── Feuille sechee : un courant d'air la souleve autour de sa tige scotchee */
-.sk-ta .ta-flutter {
-  transform-origin: 0 9px;
-  animation: ta-flutter 5.5s ease-in-out infinite alternate;
+/* ── Etalonnage */
+.sk-ta .ta-warm,
+.sk-ta .ta-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
-@keyframes ta-flutter {
-  0% {
-    transform: rotate(-1.5deg) scale(1);
+.sk-ta .ta-warm {
+  background: linear-gradient(205deg, #ffd27a 0%, #f0a040 35%, #c25e1c 70%, #6a2a0a 100%);
+  mix-blend-mode: soft-light;
+  opacity: 0.68;
+}
+.sk-ta .ta-shade {
+  background:
+    linear-gradient(to top, rgba(30, 12, 3, 0.95) 0%, rgba(30, 12, 3, 0.8) 11%, rgba(30, 12, 3, 0.35) 22%, transparent 33%),
+        radial-gradient(130% 95% at 62% 38%, transparent 50%, rgba(48, 16, 3, 0.6) 100%);
+}
+
+/* ── Lumiere : rais et halo en mode ecran */
+.sk-ta .ta-light {
+  mix-blend-mode: screen;
+}
+.sk-ta .ta-shafts {
+  animation: ta-breathe 7s ease-in-out infinite alternate;
+}
+@keyframes ta-breathe {
+  from {
+    opacity: 0.5;
   }
-  60% {
-    transform: rotate(2.5deg) scale(1.02, 0.99);
+  to {
+    opacity: 0.95;
+  }
+}
+.sk-ta .ta-halo {
+  transform-origin: 184px 40px;
+  animation: ta-halo 5s ease-in-out infinite alternate;
+}
+@keyframes ta-halo {
+  from {
+    transform: scale(0.94);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.sk-ta .ta-rays {
+  transform-origin: 184px 40px;
+  animation: ta-turn 80s linear infinite;
+}
+@keyframes ta-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Canopee : ombre portee sur l'image, les masses bruissent autour de leur attache */
+.sk-ta .ta-canopy {
+  filter: drop-shadow(0.05em 0.14em 0.16em rgba(34, 10, 0, 0.6));
+}
+.sk-ta .ta-back {
+  opacity: 0.9;
+}
+.sk-ta .ta-rustle {
+  animation: ta-rustle var(--t, 6s) ease-in-out var(--d, 0s) infinite alternate;
+}
+@keyframes ta-rustle {
+  from {
+    transform: rotate(-1.4deg);
+  }
+  to {
+    transform: rotate(1.6deg);
+  }
+}
+
+/* ── Feuilles qui tombent en tournoyant, poussieres qui flottent */
+.sk-ta .ta-fall {
+  opacity: 0;
+  animation: ta-fall var(--t) linear var(--d) infinite;
+}
+@keyframes ta-fall {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  25% {
+    transform: translate(var(--sx), 60px);
+  }
+  50% {
+    transform: translate(calc(var(--sx) * -0.7), 125px);
+  }
+  75% {
+    transform: translate(var(--sx), 190px);
+  }
+  90% {
+    opacity: 1;
   }
   100% {
-    transform: rotate(0.5deg) scale(1);
+    transform: translate(0, 250px);
+    opacity: 0;
   }
 }
-.tcg[data-lite] .sk-ta .ta-flutter {
-  animation: none;
+.sk-ta .ta-tumble {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ta-tumble var(--t) ease-in-out infinite;
 }
-.sk-ta .ta-sheen {
-  opacity: calc(0.12 + var(--hyp) * 0.35);
+@keyframes ta-tumble {
+  0% {
+    transform: rotate(0deg) scaleX(1);
+  }
+  25% {
+    transform: rotate(70deg) scaleX(0.35);
+  }
+  50% {
+    transform: rotate(150deg) scaleX(-1);
+  }
+  75% {
+    transform: rotate(250deg) scaleX(-0.35);
+  }
+  100% {
+    transform: rotate(360deg) scaleX(1);
+  }
+}
+.sk-ta .ta-mote {
+  opacity: 0;
+  animation: ta-mote 7s ease-in-out calc(var(--i) * -0.73s) infinite;
+}
+@keyframes ta-mote {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  30%,
+  70% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(4px, -16px);
+    opacity: 0;
+  }
 }
 
-@container (max-width: 279px) {
-  .sk-ta .ta-anime {
-    font-size: 0.72em;
-  }
-  .sk-ta .ta-head,
-  .sk-ta .ta-foot {
-    font-size: 0.62em;
-  }
+/* ── Premier plan flou, en parallaxe avec la souris */
+.sk-ta .ta-front {
+  filter: blur(0.1em);
+  opacity: 0.92;
+  transform: translate(calc((var(--mx, 50%) - 50%) * -0.03), calc((var(--my, 50%) - 50%) * -0.02));
+}
+
+/* ── Rang ecrit sur le disque du soleil (184, 40) */
+.sk-ta .ta-rank {
+  position: absolute;
+  left: 83.64%;
+  top: 13.03%;
+  translate: -50% -50%;
+  font-family: "Cinzel", serif;
+  font-weight: 800;
+  line-height: 1;
+  color: #6a3006;
+  text-shadow: 0 0 0.3em rgba(255, 250, 220, 0.9);
+  white-space: nowrap;
+}
+
+/* ── Nom et anime dans l'ombre du sous-bois, en bas a gauche */
+.sk-ta .ta-txt {
+  position: absolute;
+  left: 6.4%;
+  right: 24%;
+  bottom: 5.2%;
+}
+.sk-ta .ta-name {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #fff1d2;
+  text-shadow:
+    0 0.06em 0 #3a1404,
+    0 0 0.5em rgba(255, 170, 70, 0.45);
+}
+.sk-ta .ta-anime {
+  margin-top: 0.3em;
+  padding-top: 0.3em;
+  border-top: 0.08em solid rgba(242, 196, 112, 0.7);
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 0.8em;
+  color: #f2c880;
+}
+
+.sk-ta .ta-sheen {
+  opacity: calc(0.15 + var(--hyp) * 0.4);
+}
+
+/* ── Grilles (data-lite) : tout est fige, sans flou ni elements volants */
+.tcg[data-lite] .sk-ta .ta-shafts,
+.tcg[data-lite] .sk-ta .ta-halo,
+.tcg[data-lite] .sk-ta .ta-rustle,
+.tcg[data-lite] .sk-ta .ta-rays {
+  animation: none;
+}
+.tcg[data-lite] .sk-ta .ta-shafts {
+  opacity: 0.75;
+}
+.tcg[data-lite] .sk-ta .ta-air {
+  display: none;
+}
+.tcg[data-lite] .sk-ta .ta-canopy {
+  filter: none;
+}
+.tcg[data-lite] .sk-ta .ta-front {
+  filter: none;
+  transform: none;
 }
