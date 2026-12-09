@@ -1,130 +1,284 @@
 /* ═══════════════ Nouvel An (fete) : voir nouvelan.tsx ═══════════════
-   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
-.sk.sk-kb {
-  background: #05041a;
-  color: #fff3c4;
+   Le reveillon Art deco. Positions en % du repere 220 x 307 :
+   x % = x / 2.2, y % = y / 3.07. */
+
+/* Fond si le joueur reduit l'image : nuit, soleil deco qui monte du bas */
+.sk.sk-ny {
+  background:
+    repeating-conic-gradient(from -90deg at 50% 86%, rgba(242, 196, 80, 0.13) 0 1.6deg, transparent 1.6deg 7deg),
+    radial-gradient(ellipse 90% 70% at 50% 86%, #2a2238 0%, #100d1c 55%, #06050b 100%);
+  color: #f2c450;
 }
-/* Annee : trait de cierge magique qui se dessine, puis qui scintille */
-.sk-kb .kb-year {
-  font-family: "Limelight", "Playfair Display", serif;
-  font-size: 46px;
-  letter-spacing: 3px;
-  fill: none;
-  stroke: #ffe9a0;
-  stroke-width: 1.3;
-  stroke-dasharray: 1;
-  filter: drop-shadow(0 0 2px #ffd36b) drop-shadow(0 0 5px #ff9a2e);
-  animation:
-    kb-write 3.2s ease-out both,
-    kb-spark 1.4s ease-in-out 3.2s infinite;
+
+/* ── Etalonnage : nuit en haut, lumiere de champagne en bas */
+.sk-ny .ny-night,
+.sk-ny .ny-warm {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }
-@keyframes kb-write {
-  from {
-    stroke-dashoffset: 1;
-  }
+.sk-ny .ny-night {
+  background:
+    linear-gradient(to bottom, rgba(8, 6, 22, 0.62) 0%, rgba(8, 6, 22, 0.25) 22%, rgba(8, 6, 22, 0) 38%),
+    radial-gradient(130% 90% at 50% 45%, transparent 60%, rgba(6, 4, 14, 0.5) 100%);
 }
-@keyframes kb-spark {
-  50% {
-    stroke: #fffbe8;
-    filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #ffb84a);
-  }
+.sk-ny .ny-warm {
+  background: radial-gradient(80% 40% at 50% 100%, rgba(255, 196, 110, 0.55) 0%, rgba(255, 196, 110, 0) 70%);
+  mix-blend-mode: soft-light;
 }
-/* Feux d'artifice : ils grandissent, eclatent et s'eteignent, chacun son tour */
-.sk-kb .kb-burst {
-  transform-box: fill-box;
-  transform-origin: center;
+
+/* ── Feux d'artifice par-dessus l'image, avec un halo de leur couleur
+   (pas de mode ecran : ils disparaitraient sur les images claires) */
+.sk-ny .ny-fw {
+  filter: drop-shadow(0 0 0.12em rgba(255, 210, 120, 0.9)) drop-shadow(0 0 0.04em rgba(40, 20, 0, 0.8));
+}
+.sk-ny .ny-b {
+  --T: 5.2s;
+}
+.sk-ny .ny-rk {
   opacity: 0;
-  animation: kb-burst 3.6s ease-out infinite;
-  animation-delay: calc(var(--i) * 0.9s);
+  animation: ny-rocket var(--T) ease-out var(--d) infinite;
 }
-@keyframes kb-burst {
+@keyframes ny-rocket {
   0% {
-    transform: scale(0.1);
+    transform: translateY(64px);
     opacity: 0;
   }
-  10% {
+  3% {
     opacity: 1;
   }
-  45% {
-    transform: scale(1.15);
-    opacity: 0.9;
+  16% {
+    transform: translateY(0);
+    opacity: 1;
   }
-  70%,
+  19%,
   100% {
-    transform: scale(1.3);
+    transform: translateY(0);
     opacity: 0;
   }
 }
-.sk-kb .kb-conf {
-  animation: kb-conf var(--t) linear var(--d) infinite;
+.sk-ny .ny-fl {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ny-flash var(--T) ease-out var(--d) infinite;
 }
-@keyframes kb-conf {
-  from {
-    transform: translateY(40px) rotate(var(--a));
+@keyframes ny-flash {
+  0%,
+  16% {
+    transform: scale(0.15);
+    opacity: 0;
   }
+  20% {
+    opacity: 0.6;
+  }
+  42%,
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+/* Gerbes : un trait qui file du centre vers le bord */
+.sk-ny .ny-tr {
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 0.32 2;
+  stroke-dashoffset: 0.32;
+  animation: ny-trail var(--T) cubic-bezier(0.2, 0.7, 0.3, 1) var(--d) infinite;
+}
+@keyframes ny-trail {
+  0%,
+  17% {
+    stroke-dashoffset: 0.32;
+    opacity: 1;
+  }
+  46% {
+    stroke-dashoffset: -0.68;
+    opacity: 1;
+  }
+  58%,
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+.sk-ny .ny-in {
+  stroke: #fffbe8;
+  stroke-width: 0.9;
+}
+/* Braises : elles s'allument au bout des gerbes, scintillent et tombent */
+.sk-ny .ny-em {
+  fill: currentColor;
+  opacity: 0;
+  animation: ny-ember var(--T) ease-in var(--d) infinite;
+}
+@keyframes ny-ember {
+  0%,
+  40% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.45;
+  }
+  62% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.5;
+  }
+  88%,
+  100% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+
+/* ── Confettis d'or : ils tombent en tournoyant */
+.sk-ny .ny-cf {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ny-fall var(--t) linear var(--d) infinite;
+}
+@keyframes ny-fall {
+  0% {
+    transform: translate(0, -12px) rotate(var(--a)) scaleY(1);
+    opacity: 0.95;
+  }
+  25% {
+    transform: translate(6px, 68px) rotate(calc(var(--a) + 120deg)) scaleY(-0.3);
+  }
+  50% {
+    transform: translate(-4px, 150px) rotate(calc(var(--a) + 240deg)) scaleY(1);
+  }
+  75% {
+    transform: translate(5px, 232px) rotate(calc(var(--a) + 360deg)) scaleY(-0.3);
+  }
+  100% {
+    transform: translate(0, 318px) rotate(calc(var(--a) + 480deg)) scaleY(1);
+    opacity: 0.95;
+  }
+}
+
+/* ── Bulles de champagne */
+.sk-ny .ny-bub {
+  fill: rgba(255, 244, 214, 0.18);
+  stroke: rgba(255, 240, 200, 0.85);
+  stroke-width: 0.35;
+  opacity: 0;
+  animation: ny-rise var(--t) linear var(--d) infinite;
+}
+@keyframes ny-rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.95;
+  }
+  50% {
+    transform: translate(var(--w), -48px);
+  }
+  85% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(0, -96px);
+    opacity: 0;
+  }
+}
+
+/* ── Eclat de lumiere qui fait le tour du filet d'or */
+.sk-ny .ny-shine {
+  mix-blend-mode: screen;
+}
+.sk-ny .ny-glint {
+  fill: none;
+  stroke: #fffbe8;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.03 0.97;
+  animation: ny-glint 7s linear infinite;
+}
+.sk-ny .ny-glint-halo {
+  stroke: #ffd36b;
+  stroke-width: 3.4;
+  opacity: 0.4;
+}
+@keyframes ny-glint {
   to {
-    transform: translateY(320px) rotate(calc(var(--a) + 720deg));
+    stroke-dashoffset: -1;
   }
-}
-.tcg[data-lite] .sk-kb :is(.kb-year, .kb-burst, .kb-conf) {
-  animation: none;
-}
-.tcg[data-lite] .sk-kb .kb-burst {
-  opacity: 0.8;
 }
 
 /* ── Textes */
-.sk-kb .kb-name {
+.sk-ny .ny-year,
+.sk-ny .ny-rank,
+.sk-ny .ny-name {
+  font-family: "Limelight", "Playfair Display", serif;
+  line-height: 1.1;
+  color: transparent;
+  background: linear-gradient(180deg, #fff6d0 0%, #f6d06a 42%, #a8741c 54%, #f8dc84 78%, #c8922e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0.05em 0 #000);
+}
+.sk-ny .ny-year {
   position: absolute;
-  left: 22%;
-  right: 22%;
-  top: 9.6%;
+  left: 50%;
+  top: 3.75%;
+  translate: -50% -50%;
+  font-size: 1.2em;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+}
+.sk-ny .ny-rank {
+  position: absolute;
+  left: 50%;
+  top: 82.7%;
+  translate: -50% -50%;
+  font-size: 0.95em;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.sk-ny .ny-name {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 89.9%;
   translate: 0 -50%;
   text-align: center;
-  font-family: "Limelight", serif;
-  line-height: 1.2;
-  color: #fff3c4;
-  text-shadow: 0 0 0.4em rgba(255, 200, 90, 0.6);
+  letter-spacing: 0.02em;
 }
-.sk-kb .kb-anime {
+.sk-ny .ny-anime {
   position: absolute;
-  left: 10%;
-  right: 10%;
-  top: 97%;
+  left: 18%;
+  right: 18%;
+  top: 95.3%;
   translate: 0 -50%;
   text-align: center;
   font-family: "Josefin Sans", sans-serif;
   font-weight: 600;
-  font-size: 0.56em;
+  font-size: 0.8em;
   letter-spacing: 0.08em;
-  color: #c9c3ff;
+  color: #e8d6a8;
 }
-.sk-kb .kb-rank {
-  position: absolute;
-  left: 4%;
-  top: 6.5%;
-  font-family: "Josefin Sans", sans-serif;
-  font-weight: 600;
-  font-size: 0.7em;
-  color: #f2c450;
+
+/* ── Grilles (data-lite) : feux figes en plein eclat, sans bulles ni eclat */
+.tcg[data-lite] .sk-ny .ny-tr {
+  stroke-dashoffset: -0.5;
 }
-.sk-kb .kb-day {
-  position: absolute;
-  left: 89%;
-  top: 13.8%;
-  translate: -50% 0;
-  font-family: "Josefin Sans", sans-serif;
-  font-weight: 600;
-  font-size: 0.66em;
-  color: #ff9ade;
-  text-shadow: 0 0 0.3em #000;
+.tcg[data-lite] .sk-ny .ny-em {
+  opacity: 0.9;
 }
-@container (max-width: 279px) {
-  .sk-kb .kb-anime {
-    font-size: 0.75em;
-  }
-  .sk-kb .kb-rank,
-  .sk-kb .kb-day {
-    font-size: 0.8em;
-  }
+.tcg[data-lite] .sk-ny .ny-fw {
+  filter: none;
+}
+.tcg[data-lite] .sk-ny :is(.ny-bubbles, .ny-shine, .ny-conf) {
+  display: none;
 }

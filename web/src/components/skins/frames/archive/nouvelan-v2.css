@@ -1,0 +1,130 @@
+/* ═══════════════ Nouvel An (fete) : voir nouvelan.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-kb {
+  background: #05041a;
+  color: #fff3c4;
+}
+/* Annee : trait de cierge magique qui se dessine, puis qui scintille */
+.sk-kb .kb-year {
+  font-family: "Limelight", "Playfair Display", serif;
+  font-size: 46px;
+  letter-spacing: 3px;
+  fill: none;
+  stroke: #ffe9a0;
+  stroke-width: 1.3;
+  stroke-dasharray: 1;
+  filter: drop-shadow(0 0 2px #ffd36b) drop-shadow(0 0 5px #ff9a2e);
+  animation:
+    kb-write 3.2s ease-out both,
+    kb-spark 1.4s ease-in-out 3.2s infinite;
+}
+@keyframes kb-write {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes kb-spark {
+  50% {
+    stroke: #fffbe8;
+    filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #ffb84a);
+  }
+}
+/* Feux d'artifice : ils grandissent, eclatent et s'eteignent, chacun son tour */
+.sk-kb .kb-burst {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: kb-burst 3.6s ease-out infinite;
+  animation-delay: calc(var(--i) * 0.9s);
+}
+@keyframes kb-burst {
+  0% {
+    transform: scale(0.1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  45% {
+    transform: scale(1.15);
+    opacity: 0.9;
+  }
+  70%,
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+.sk-kb .kb-conf {
+  animation: kb-conf var(--t) linear var(--d) infinite;
+}
+@keyframes kb-conf {
+  from {
+    transform: translateY(40px) rotate(var(--a));
+  }
+  to {
+    transform: translateY(320px) rotate(calc(var(--a) + 720deg));
+  }
+}
+.tcg[data-lite] .sk-kb :is(.kb-year, .kb-burst, .kb-conf) {
+  animation: none;
+}
+.tcg[data-lite] .sk-kb .kb-burst {
+  opacity: 0.8;
+}
+
+/* ── Textes */
+.sk-kb .kb-name {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 9.6%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Limelight", serif;
+  line-height: 1.2;
+  color: #fff3c4;
+  text-shadow: 0 0 0.4em rgba(255, 200, 90, 0.6);
+}
+.sk-kb .kb-anime {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 97%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.56em;
+  letter-spacing: 0.08em;
+  color: #c9c3ff;
+}
+.sk-kb .kb-rank {
+  position: absolute;
+  left: 4%;
+  top: 6.5%;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.7em;
+  color: #f2c450;
+}
+.sk-kb .kb-day {
+  position: absolute;
+  left: 89%;
+  top: 13.8%;
+  translate: -50% 0;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.66em;
+  color: #ff9ade;
+  text-shadow: 0 0 0.3em #000;
+}
+@container (max-width: 279px) {
+  .sk-kb .kb-anime {
+    font-size: 0.75em;
+  }
+  .sk-kb .kb-rank,
+  .sk-kb .kb-day {
+    font-size: 0.8em;
+  }
+}
