@@ -16,13 +16,12 @@ import "./tresor.css";
 //     serties, croix et fleurs de lys, arches perlees, globe et croix, sur
 //     un bonnet de velours rouge. Le rang est sur la plaque emaillee ;
 //   - les lambrequins rouges et or qui ondulent de part et d'autre ;
-//   - deux tas de tresor dans les coins du bas : pieces frappees d'un lys
-//     (tranche cannelee, rebord, relief), piles, pieces debout, pierres
-//     taillees et rang de perles. Une poussiere d'or en monte ;
+//   - une poussiere d'or qui monte du bas de la carte ;
 //   - la banderole cramoisie qui porte le nom et l'anime.
-// Animation : lumiere sur les lys, eclats sur les pierres et les pieces,
+// Animation : lumiere sur les lys, eclats sur les pierres de la couronne,
 // poussiere d'or qui monte, lambrequins qui ondulent, reflet de l'or qui
 // suit la souris.
+// Les tas de pieces d'or ont ete retires a la demande d'Urrikki (2026-12-09).
 // Ancienne version : frames/archive/tresor-v3.tsx (image dans l'ecu fixe).
 // ─────────────────────────────────────────────────────────────
 
@@ -51,11 +50,6 @@ function cubic(p0: Pt, p1: Pt, p2: Pt, p3: Pt, t: number): Pt {
     u * u * u * p0[0] + 3 * u * u * t * p1[0] + 3 * u * t * t * p2[0] + t * t * t * p3[0],
     u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1],
   ];
-}
-/** Point d'une courbe de Bezier quadratique */
-function quad(a: Pt, c: Pt, b: Pt, t: number): Pt {
-  const u = 1 - t;
-  return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]];
 }
 /** Octogone inscrit dans une ellipse (taille d'une pierre) */
 const octo = (rx: number, ry: number) =>
@@ -106,63 +100,14 @@ const ARCH_PEARLS: Pt[] = [
 ];
 const CAP = "M48 47 C48 25 78 17 110 17 C142 17 172 25 172 47 Z";
 
-// ── Tresor ──────────────────────────────────────────────────
-/** Cannelures de la tranche d'une piece (rayon 10, vue a 42 %) */
-const REEDS = Array.from({ length: 21 }, (_, i) => {
-  const x = -9.2 + i * 0.92;
-  const y = 4.2 * Math.sqrt(1 - (x / 10) ** 2);
-  return `M${f2(x)} ${f2(y)} V${f2(y + 2.4)}`;
-}).join(" ");
-const EDGE = "M-10 0 V2.4 A10 4.2 0 0 0 10 2.4 V0 A10 4.2 0 0 1 -10 0 Z";
-/** Grenetis d'une piece vue de face */
-const BEADS = Array.from({ length: 24 }, (_, i) => {
-  const a = (i / 24) * Math.PI * 2;
-  return `M${f2(Math.cos(a) * 7.6 - 0.45)} ${f2(Math.sin(a) * 7.6)} a0.45 0.45 0 1 0 0.9 0 a0.45 0.45 0 1 0 -0.9 0`;
-}).join(" ");
-
-type Piece = { k: "a" | "b" | "c" | "gem"; x: number; y: number; s: number; tilt: number; gem?: string; key: number };
-const GEM_IDS = ["ze-ruby", "ze-emer", "ze-sapph"];
-/** Un tas : pieces du fond, pile, pieces du devant, pieces debout, pierres */
-function pile(cx: number, dir: 1 | -1, seed: number, stack: Pt, n: number): Piece[] {
-  const r = rng(seed);
-  const out: Piece[] = [];
-  for (let i = 0; i < 20; i++) {
-    const h = r();
-    const y = 260 + h * 30;
-    out.push({ k: "b", x: cx + dir * r() * (10 + h * 30) - dir * 4, y, s: 0.42 + r() * 0.14, tilt: (r() - 0.5) * 44, key: y });
-  }
-  for (let i = 0; i < 12; i++) {
-    const h = r();
-    const y = 286 + h * 20;
-    out.push({ k: "a", x: cx + dir * r() * (18 + h * 34) - dir * 6, y, s: 0.6 + r() * 0.2, tilt: (r() - 0.5) * 36, key: y });
-  }
-  for (let i = 0; i < n; i++) {
-    out.push({ k: i === n - 1 ? "a" : "b", x: stack[0] + (r() - 0.5) * 1.2, y: stack[1] - i * 2.1, s: 0.56, tilt: (r() - 0.5) * 4, key: stack[1] + i * 0.01 });
-  }
-  out.push({ k: "c", x: cx + dir * 12, y: 266, s: 0.68, tilt: dir * -14, key: 271 });
-  out.push({ k: "c", x: cx + dir * 32, y: 288, s: 0.52, tilt: dir * 12, key: 292 });
-  for (let i = 0; i < 3; i++) {
-    const y = 272 + r() * 24;
-    out.push({ k: "gem", x: cx + dir * r() * 36, y, s: 0.8 + r() * 0.4, tilt: (r() - 0.5) * 40, gem: GEM_IDS[(i + seed) % 3], key: y + 0.5 });
-  }
-  return out.sort((a, b) => a.key - b.key);
-}
-const PILE_X = [8, 212];
-const PILES = [pile(8, 1, 61, [44, 304], 7), pile(212, -1, 1066, [178, 302], 8)];
-/** Rang de perles qui deborde de chaque tas */
-const STRANDS: Pt[][] = [
-  Array.from({ length: 19 }, (_, i) => quad([-2, 266], [10, 292], [40, 296], i / 18)),
-  Array.from({ length: 17 }, (_, i) => quad([222, 272], [210, 296], [184, 298], i / 16)),
-];
-/** Eclats : pierres de la couronne, globe, puis pieces du devant */
+/** Eclats : pierres de la couronne, globe et croix du devant */
 const GLINTS: Pt[] = [
   ...BAND_GEMS.map(([x]) => [x + 1.5, bandTop(x) + 5] as Pt),
   [ORB[0] - 2, ORB[1] - 2],
   [110, bandTop(110) - 7],
-  ...PILES.flatMap((p) => p.filter((c) => c.k === "a" && c.y > 290).slice(-3).map((c) => [c.x - 2, c.y - 1] as Pt)),
 ];
 
-/** Poussiere d'or qui monte des tas */
+/** Poussiere d'or qui monte du bas */
 const MOTES = (() => {
   const r = rng(1066);
   return Array.from({ length: 16 }, (_, i) => ({
@@ -224,9 +169,6 @@ export function TresorDefs(): ReactElement {
       <radialGradient id="ze-sapph" cx="0.5" cy="0.55" r="0.6">
         <Stops s={[[0, "#8ab4ff"], [0.45, "#2a52e0"], [0.85, "#0e1e6a"], [1, "#040a2a"]]} />
       </radialGradient>
-      <radialGradient id="ze-emer" cx="0.5" cy="0.55" r="0.6">
-        <Stops s={[[0, "#8af0b0"], [0.45, "#1a9a52"], [0.85, "#06401e"], [1, "#021a0a"]]} />
-      </radialGradient>
       <radialGradient id="ze-red" cx="0.35" cy="0.3" r="0.9">
         <Stops s={[[0, "#f0384c"], [0.45, "#b0122a"], [0.8, "#6e0616"], [1, "#40020c"]]} />
       </radialGradient>
@@ -235,16 +177,6 @@ export function TresorDefs(): ReactElement {
       </radialGradient>
       <radialGradient id="ze-puff" cx="0.4" cy="0.35" r="0.6">
         <Stops s={[[0, "rgba(255,120,140,0.55)"], [1, "rgba(255,120,140,0)"]]} />
-      </radialGradient>
-      {/* Pieces : tranche (cylindre), face eclairee en haut a gauche */}
-      <linearGradient id="ze-edge" x1="0" y1="0" x2="1" y2="0">
-        <Stops s={[[0, "#3a2204"], [0.18, "#a8741c"], [0.36, "#f0c75a"], [0.55, "#b07a18"], [0.8, "#6a420a"], [1, "#3a2204"]]} />
-      </linearGradient>
-      <radialGradient id="ze-face" cx="0.38" cy="0.32" r="0.78">
-        <Stops s={[[0, "#fff8d8"], [0.25, "#f6d26a"], [0.62, "#d29a2c"], [1, "#8a5a10"]]} />
-      </radialGradient>
-      <radialGradient id="ze-heap" cx="0.5" cy="0.62" r="0.5">
-        <Stops s={[[0, "#c8902a"], [0.55, "#7a4c0e"], [0.82, "rgba(58,34,4,0.85)"], [1, "rgba(58,34,4,0)"]]} />
       </radialGradient>
       <pattern id="ze-lys" width="22" height="24" patternUnits="userSpaceOnUse">
         <path d={FLEUR} transform="translate(11 12) scale(0.9)" fill="#f0c75a" />
@@ -260,36 +192,6 @@ export function TresorDefs(): ReactElement {
         <path d={`${FULL} ${SHIELD}`} clipRule="evenodd" />
       </clipPath>
 
-      {/* Piece couchee, vue a 42 % : tranche cannelee, face, rebord en relief, lys frappe */}
-      <g id="ze-ca">
-        <path d={EDGE} fill="url(#ze-edge)" />
-        <path d={REEDS} stroke="#3a2204" strokeWidth="0.3" opacity="0.5" />
-        <ellipse rx="10" ry="4.2" fill="url(#ze-face)" stroke="#6a420a" strokeWidth="0.3" />
-        <ellipse rx="8.4" ry="3.5" fill="none" stroke="#7a4c0e" strokeWidth="0.6" />
-        <ellipse rx="8.4" ry="3.5" fill="none" stroke="#fff4c2" strokeWidth="0.35" opacity="0.7" transform="translate(0 0.45)" />
-        <path d={FLEUR} transform="translate(0.3 0.35) scale(0.8 0.34)" fill="#7a4c0e" />
-        <path d={FLEUR} transform="scale(0.8 0.34)" fill="#ffe8a8" />
-        <path d="M-7.4 -1.4 A9 3.7 0 0 1 -1.6 -3.6" stroke="#fff" strokeWidth="0.55" fill="none" opacity="0.75" strokeLinecap="round" />
-      </g>
-      {/* Piece couchee simplifiee, pour le fond des tas et les piles */}
-      <g id="ze-cb">
-        <path d={EDGE} fill="url(#ze-edge)" />
-        <ellipse rx="10" ry="4.2" fill="url(#ze-face)" stroke="#6a420a" strokeWidth="0.35" />
-        <ellipse rx="8.2" ry="3.4" fill="none" stroke="#8a5a10" strokeWidth="0.6" />
-        <path d={FLEUR} transform="scale(0.75 0.32)" fill="#a8741c" />
-      </g>
-      {/* Piece debout, vue de face : tranche a droite, grenetis, grand lys */}
-      <g id="ze-cc">
-        <circle cx="2.4" r="10" fill="url(#ze-edge)" />
-        <circle r="10" fill="url(#ze-face)" stroke="#6a420a" strokeWidth="0.35" />
-        <circle r="8.6" fill="none" stroke="#7a4c0e" strokeWidth="0.7" />
-        <circle r="8.6" fill="none" stroke="#fff4c2" strokeWidth="0.4" opacity="0.6" transform="translate(-0.4 -0.4)" />
-        <path d={BEADS} fill="#a8741c" />
-        <path d={FLEUR} transform="translate(0.4 0.5) scale(0.9)" fill="#7a4c0e" />
-        <path d={FLEUR} transform="scale(0.9)" fill="#ffe8a8" />
-        <path d="M-8 -3 A9 9 0 0 1 -3 -8" stroke="#fff" strokeWidth="0.7" fill="none" opacity="0.75" strokeLinecap="round" />
-      </g>
-
       {/* Velours seme de lys autour de l'ecu */}
       <symbol id="ze-field" viewBox="0 0 220 307">
         <path d={`${FULL} ${SHIELD}`} fillRule="evenodd" fill="url(#ze-velvet)" />
@@ -303,7 +205,7 @@ export function TresorDefs(): ReactElement {
         <path d={MANTLE} fill="none" stroke="#ff8a96" strokeWidth="0.5" opacity="0.35" transform="translate(-0.7 -0.7)" />
       </symbol>
 
-      {/* Ecu, tresor, couronne et banderole */}
+      {/* Ecu, couronne et banderole */}
       <symbol id="ze-arms" viewBox="0 0 220 307">
         {/* Ombre interieure de l'ecu */}
         <g clipPath="url(#ze-clip)" fill="none" stroke="#000">
@@ -386,27 +288,6 @@ export function TresorDefs(): ReactElement {
         <path d={RIBBON} fill="url(#ze-red)" stroke="url(#ze-gold)" strokeWidth="1.1" strokeLinejoin="round" />
         <path d="M38 252 L44 266 M182 252 L176 266 M38 282 L44 270 M182 282 L176 270" stroke="#3a0208" strokeWidth="0.8" opacity="0.6" />
         <path d="M44 257.8 Q110 274 176 257.8 M44 279.4 Q110 295.4 176 279.4" fill="none" stroke="url(#ze-gold)" strokeWidth="0.4" opacity="0.7" />
-
-        {/* Tresor, devant les bouts de la banderole */}
-        {PILES.map((p, k) => (
-          <g key={k}>
-            <ellipse cx={PILE_X[k]} cy="311" rx="50" ry="58" fill="url(#ze-heap)" />
-            {p.map((c, i) =>
-              c.k === "gem" ? (
-                <Gem key={i} x={c.x} y={c.y} rx={3.4 * c.s} ry={2.6 * c.s} fill={c.gem ?? "ze-ruby"} tilt={c.tilt} />
-              ) : (
-                <g key={i}>
-                  <ellipse cx={f2(c.x + 0.8)} cy={f2(c.y + (c.k === "c" ? 5.6 : 2.8))} rx={f2(10 * c.s)} ry={f2(2.2 * c.s)} fill="#2a1602" opacity="0.45" />
-                  <use href={`#ze-c${c.k}`} transform={`translate(${f2(c.x)} ${f2(c.y)}) rotate(${f2(c.tilt)}) scale(${f2(c.s)})`} />
-                </g>
-              ),
-            )}
-            {STRANDS[k].map(([x, y], i) => (
-              <circle key={`p${i}`} cx={f2(x)} cy={f2(y)} r="1.4" fill="url(#ze-pearl)" stroke="#4a3a28" strokeWidth="0.2" />
-            ))}
-          </g>
-        ))}
-
       </symbol>
     </>
   );
@@ -442,7 +323,7 @@ export function Tresor({ card }: P) {
       </Layer>
 
       <Layer className="ze-live">
-        {/* Eclats sur les pierres, le globe et les pieces */}
+        {/* Eclats sur les pierres et le globe */}
         {GLINTS.map(([x, y], i) => (
           <path key={i} className="ze-glint" style={{ "--i": i } as CSSProperties} transform={`translate(${f2(x)} ${f2(y)})`} d={GLINT} fill="#fff" />
         ))}
