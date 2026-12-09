@@ -12,7 +12,7 @@ import "./vaporwave.css";
 //     sur l'horizon, sol de grille neon en perspective qui defile vers
 //     nous, deux palmiers en silhouette au liseré rose ;
 //   - la bande video : lignes de balayage, bande de « tracking » qui
-//     descend, incrustations de l'ecran du magnetoscope (PLAY, CH = rang) ;
+//     descend, numero de chaine du magnetoscope (CH = rang) ;
 //   - le nom en lettres chromees sur le sol, l'anime espace dessous, et
 //     « vaporwave » en katakana sur le bord droit.
 // Animation : la grille avance, les palmiers se balancent, le tracking
@@ -190,9 +190,6 @@ export function Vaporwave({ card }: P) {
       <i className="vw-track" />
 
       {/* Incrustations du magnetoscope */}
-      <div className="vw-osd vw-play">
-        PLAY <i className="vw-tri" />
-      </div>
       <div className="vw-osd vw-ch" title="Rang de favori AniList">
         <small>CH</small> {ch}
       </div>

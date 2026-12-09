@@ -156,26 +156,6 @@
     0 0.05em 0.2em rgba(20, 0, 40, 0.8);
   white-space: nowrap;
 }
-.sk-vw .vw-play {
-  left: 6%;
-  display: flex;
-  align-items: center;
-  gap: 0.25em;
-}
-.sk-vw .vw-tri {
-  width: 0;
-  height: 0;
-  border-top: 0.32em solid transparent;
-  border-bottom: 0.32em solid transparent;
-  border-left: 0.5em solid #ffffff;
-  filter: drop-shadow(-0.06em 0 0 #ff71ce) drop-shadow(0.06em 0 0 #01cdfe);
-  animation: vw-blink 1.6s steps(1) infinite;
-}
-@keyframes vw-blink {
-  50% {
-    opacity: 0;
-  }
-}
 .sk-vw .vw-ch {
   right: 6%;
 }
@@ -238,8 +218,7 @@
 /* ── Grilles (data-lite) : tout fige */
 .tcg[data-lite] .sk-vw .vw-grid,
 .tcg[data-lite] .sk-vw .vw-halo,
-.tcg[data-lite] .sk-vw .vw-sway,
-.tcg[data-lite] .sk-vw .vw-tri {
+.tcg[data-lite] .sk-vw .vw-sway {
   animation: none;
 }
 .tcg[data-lite] .sk-vw .vw-track {
