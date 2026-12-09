@@ -1,0 +1,78 @@
+/* ═══════════════ Tresor des rois (semaine « epiphanie ») : voir tresor.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-ze {
+  background: #10205e;
+  color: #fff4c2;
+  font-family: "Cinzel", serif;
+}
+.sk-ze .ze-pearl.on {
+  animation: ze-pearl 3s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.2s);
+}
+@keyframes ze-pearl {
+  50% {
+    filter: drop-shadow(0 0 2px #fff6c8);
+  }
+}
+.sk-ze .ze-glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: ze-glint 3.8s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.76s);
+}
+@keyframes ze-glint {
+  0%,
+  82%,
+  100% {
+    transform: scale(0.2) rotate(0deg);
+    opacity: 0;
+  }
+  90% {
+    transform: scale(1.1) rotate(45deg);
+    opacity: 1;
+  }
+}
+.tcg[data-lite] .sk-ze :is(.ze-pearl, .ze-glint) {
+  animation: none;
+}
+
+/* ── Banderole du nom, oeuvre et rang sous l'ecu */
+.sk-ze .ze-name {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  top: 85.3%;
+  translate: 0 -50%;
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  color: #fff4c2;
+  text-shadow: 0 0.08em 0 #3a0208;
+}
+.sk-ze .ze-anime {
+  position: absolute;
+  left: 12%;
+  right: 26%;
+  top: 95.2%;
+  translate: 0 -50%;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.64em;
+  color: #f0c75a;
+}
+.sk-ze .ze-rank {
+  position: absolute;
+  right: 8%;
+  top: 95.2%;
+  translate: 0 -50%;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.64em;
+  color: #fff4c2;
+}
+@container (max-width: 279px) {
+  .sk-ze .ze-anime,
+  .sk-ze .ze-rank {
+    font-size: 0.8em;
+  }
+}

@@ -1,10 +1,53 @@
 /* ═══════════════ Tresor des rois (semaine « epiphanie ») : voir tresor.tsx ═══════════════
    Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+
+/* Fond si le joueur reduit l'image : champ d'azur losange d'or */
 .sk.sk-ze {
-  background: #10205e;
+  background:
+    repeating-linear-gradient(45deg, rgba(240, 199, 90, 0.16) 0 0.06em, transparent 0.06em 1.4em),
+    repeating-linear-gradient(-45deg, rgba(240, 199, 90, 0.16) 0 0.06em, transparent 0.06em 1.4em),
+    radial-gradient(ellipse at 50% 40%, #1f3a9a 0%, #0c1850 60%, #050b26 100%);
   color: #fff4c2;
   font-family: "Cinzel", serif;
 }
+
+/* ── Vague de lumiere qui passe sur les lys */
+.sk-ze .ze-wave {
+  opacity: 0.75;
+  -webkit-mask: linear-gradient(110deg, transparent 42%, #000 50%, transparent 58%) 100% 0 / 300% 100% no-repeat;
+  mask: linear-gradient(110deg, transparent 42%, #000 50%, transparent 58%) 100% 0 / 300% 100% no-repeat;
+  animation: ze-wave 7s ease-in-out infinite;
+}
+@keyframes ze-wave {
+  0% {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  65%,
+  100% {
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+  }
+}
+
+/* ── Lambrequins : ils ondulent depuis le haut de l'ecu */
+.sk-ze .ze-mantle {
+  transform-origin: 46px 48px;
+  animation: ze-mantle 6s ease-in-out infinite alternate;
+}
+.sk-ze .ze-mantle-r {
+  animation-delay: -3s;
+}
+@keyframes ze-mantle {
+  from {
+    transform: rotate(-1.6deg) skewY(0.8deg);
+  }
+  to {
+    transform: rotate(1.4deg) skewY(-0.8deg);
+  }
+}
+
+/* ── Perles des fleurons (jours) et eclats */
 .sk-ze .ze-pearl.on {
   animation: ze-pearl 3s ease-in-out infinite;
   animation-delay: calc(var(--i) * 0.2s);
@@ -18,31 +61,67 @@
   transform-box: fill-box;
   transform-origin: center;
   opacity: 0;
-  animation: ze-glint 3.8s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 0.76s);
+  animation: ze-glint 4.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 0.53s);
 }
 @keyframes ze-glint {
   0%,
-  82%,
+  80%,
   100% {
     transform: scale(0.2) rotate(0deg);
     opacity: 0;
   }
-  90% {
+  89% {
     transform: scale(1.1) rotate(45deg);
     opacity: 1;
   }
 }
-.tcg[data-lite] .sk-ze :is(.ze-pearl, .ze-glint) {
-  animation: none;
+
+/* ── Poussiere d'or qui monte du tresor */
+.sk-ze .ze-mote {
+  fill: #ffe9a0;
+  opacity: 0;
+  filter: drop-shadow(0 0 0.06em #ffd36b);
+  animation: ze-mote var(--t) ease-out var(--d) infinite;
+}
+@keyframes ze-mote {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  40% {
+    opacity: 0.4;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--w), -120px);
+    opacity: 0;
+  }
 }
 
-/* ── Banderole du nom, oeuvre et rang sous l'ecu */
+/* ── Textes : rang sur la plaque de la couronne, nom et anime sur la banderole */
+.sk-ze .ze-rank {
+  position: absolute;
+  left: 50%;
+  top: 16.6%;
+  translate: -50% -50%;
+  font-weight: 800;
+  font-size: 0.8em;
+  line-height: 1;
+  color: #fff4c2;
+  text-shadow: 0 0.06em 0 #2a0206;
+  white-space: nowrap;
+}
 .sk-ze .ze-name {
   position: absolute;
-  left: 18%;
-  right: 18%;
-  top: 85.3%;
+  left: 16%;
+  right: 16%;
+  top: 87.5%;
   translate: 0 -50%;
   text-align: center;
   font-weight: 800;
@@ -53,26 +132,18 @@
 }
 .sk-ze .ze-anime {
   position: absolute;
-  left: 12%;
+  left: 26%;
   right: 26%;
-  top: 95.2%;
+  top: 91.8%;
   translate: 0 -50%;
+  text-align: center;
   font-family: "Marcellus SC", serif;
-  font-size: 0.64em;
+  font-size: 0.8em;
   color: #f0c75a;
+  text-shadow: 0 0.06em 0 #3a0208;
 }
-.sk-ze .ze-rank {
-  position: absolute;
-  right: 8%;
-  top: 95.2%;
-  translate: 0 -50%;
-  font-family: "Marcellus SC", serif;
-  font-size: 0.64em;
-  color: #fff4c2;
-}
-@container (max-width: 279px) {
-  .sk-ze .ze-anime,
-  .sk-ze .ze-rank {
-    font-size: 0.8em;
-  }
+
+/* ── Grilles (data-lite) : tout fige, sans vague ni poussiere */
+.tcg[data-lite] .sk-ze :is(.ze-wave, .ze-mote) {
+  display: none;
 }
