@@ -47,22 +47,13 @@
   }
 }
 
-/* ── Perles des fleurons (jours) et eclats */
-.sk-ze .ze-pearl.on {
-  animation: ze-pearl 3s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 0.2s);
-}
-@keyframes ze-pearl {
-  50% {
-    filter: drop-shadow(0 0 2px #fff6c8);
-  }
-}
+/* ── Eclats sur les pierres et les pieces */
 .sk-ze .ze-glint {
   transform-box: fill-box;
   transform-origin: center;
   opacity: 0;
   animation: ze-glint 4.2s ease-in-out infinite;
-  animation-delay: calc(var(--i) * 0.53s);
+  animation-delay: calc(var(--i) * 0.47s);
 }
 @keyframes ze-glint {
   0%,
@@ -108,7 +99,7 @@
 .sk-ze .ze-rank {
   position: absolute;
   left: 50%;
-  top: 16.6%;
+  top: 18.65%;
   translate: -50% -50%;
   font-weight: 800;
   font-size: 0.8em;
