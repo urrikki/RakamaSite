@@ -1,109 +1,178 @@
 /* ═══════════════ Steampunk (semaine « blueprint ») : voir steampunk.tsx ═══════════════
    Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
-.sk.sk-ko {
-  background: #1e140e;
-  color: #2a1608;
+
+/* Le papier aquarelle */
+.sk.sk-sp {
+  background: #efe9dc;
 }
-.sk-ko .ko-gear {
-  transform-box: fill-box;
-  transform-origin: center;
+
+/* ── La plaque de cyanotype : bleu de Prusse, bords du pinceau */
+.sk-sp .sp-plate {
+  -webkit-mask: var(--sp-brush) 0 0 / 100% 100% no-repeat;
+  mask: var(--sp-brush) 0 0 / 100% 100% no-repeat;
 }
-.sk-ko .ko-g1 {
-  animation: ko-spin 14s linear infinite;
+.sk-sp .sp-plate > img {
+  filter: url(#sp-cyan);
+  animation: sp-reveal 2.4s ease-out backwards;
 }
-.sk-ko .ko-g2 {
-  animation: ko-spin 8s linear infinite reverse;
-}
-@keyframes ko-spin {
-  to {
-    transform: rotate(360deg);
+/* A l'apparition, le tirage se revele dans le papier, comme au lavage */
+@keyframes sp-reveal {
+  from {
+    opacity: 0.12;
   }
 }
-/* Vapeur : bouffees qui montent et s'effacent */
-.sk-ko .ko-puff {
-  opacity: 0;
+.sk-sp .sp-mottle,
+.sk-sp .sp-expo,
+.sk-sp .sp-sun,
+.sk-sp .sp-fibers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* Inegalites de la chimie */
+.sk-sp .sp-mottle {
+  background: var(--sp-mottle) 0 0 / 70% auto repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+/* Bords plus exposes, plus sombres : le haut et le bas portent le texte */
+.sk-sp .sp-expo {
+  background:
+    linear-gradient(rgba(6, 22, 52, 0.8) 0%, rgba(6, 22, 52, 0.35) 16%, rgba(6, 22, 52, 0) 28%, rgba(6, 22, 52, 0) 62%, rgba(6, 22, 52, 0.62) 78%, rgba(6, 22, 52, 0.9) 100%),
+    radial-gradient(ellipse at 50% 45%, rgba(6, 22, 52, 0) 60%, rgba(6, 22, 52, 0.3) 100%);
+}
+/* Le soleil qui insole la plaque suit la souris */
+.sk-sp .sp-sun {
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 40%), rgba(170, 210, 255, 0.45), rgba(170, 210, 255, 0) 45%);
+  mix-blend-mode: screen;
+  opacity: calc(0.2 + var(--hyp, 0) * 0.6);
+}
+/* Fibres du papier, sur toute la carte */
+.sk-sp .sp-fibers {
+  background: var(--sp-fibers) 0 0 / 40% auto repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+}
+
+/* ── Le trace blanc : il se dessine a l'apparition */
+.sk-sp .sp-ink {
+  fill: none;
+  stroke: #eef4f7;
+  stroke-width: 0.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sk-sp .sp-ln {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: sp-draw 1.8s ease-out backwards;
+}
+@keyframes sp-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.sk-sp .sp-fig {
+  fill: #e8f0f5;
+  stroke: none;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 7.5px;
+  letter-spacing: 0.04em;
+}
+.sk-sp .sp-glint {
+  stroke: #ffffff;
+  stroke-width: 0.6;
+  opacity: 0.8;
+}
+
+/* ── Le regulateur tourne : les bras se replient, les boules passent l'axe */
+.sk-sp .sp-arms {
   transform-box: fill-box;
   transform-origin: center;
-  animation: ko-puff 3.2s ease-out infinite;
-  animation-delay: calc(var(--i) * -0.8s);
+  animation: sp-swing 1.4s ease-in-out infinite;
 }
-@keyframes ko-puff {
-  0% {
-    opacity: 0.7;
-    transform: translate(0, 0) scale(0.4);
-  }
+@keyframes sp-swing {
+  0%,
   100% {
-    opacity: 0;
-    transform: translate(-6px, -52px) scale(2);
+    transform: scaleX(1);
   }
-}
-/* Aiguille : posee sur le jour, elle tremble sous la pression */
-.sk-ko .ko-needle {
-  transform-box: view-box;
-  transform-origin: 184px 262px;
-  transform: rotate(calc(var(--a) * 1deg));
-  animation: ko-needle 1.6s ease-in-out infinite;
-}
-@keyframes ko-needle {
   50% {
-    transform: rotate(calc(var(--a) * 1deg + 4deg));
+    transform: scaleX(-1);
   }
 }
-.tcg[data-lite] .sk-ko :is(.ko-gear, .ko-puff, .ko-needle) {
-  animation: none;
+.sk-sp .sp-ball-a {
+  transform: translateX(14px);
+  animation: sp-ball-a 1.4s ease-in-out infinite;
 }
-.tcg[data-lite] .sk-ko .ko-puff {
-  display: none;
+.sk-sp .sp-ball-b {
+  transform: translateX(-14px);
+  animation: sp-ball-b 1.4s ease-in-out infinite;
 }
-.sk-ko .ko-name {
+@keyframes sp-ball-a {
+  0%,
+  100% {
+    transform: translateX(14px);
+  }
+  50% {
+    transform: translateX(-14px);
+  }
+}
+@keyframes sp-ball-b {
+  0%,
+  100% {
+    transform: translateX(-14px);
+  }
+  50% {
+    transform: translateX(14px);
+  }
+}
+
+/* ── Le numero du brevet (le rang), le titre (le nom) et l'anime */
+.sk-sp .sp-patent {
   position: absolute;
   left: 8%;
-  right: 28%;
-  top: 80.4%;
+  top: 6.4%;
   translate: 0 -50%;
-  text-align: center;
-  font-family: "Cinzel", serif;
-  font-weight: 800;
-  line-height: 1.2;
-  color: #3a1e06;
-  text-shadow: 0 0.06em 0 rgba(255, 244, 200, 0.6);
-}
-.sk-ko .ko-anime {
-  position: absolute;
-  left: 8%;
-  right: 28%;
-  top: 87.6%;
-  translate: 0 -50%;
-  text-align: center;
-  font-family: "Special Elite", monospace;
-  font-size: 0.52em;
-  color: #4a2c0a;
-}
-.sk-ko .ko-rank {
-  position: absolute;
-  left: 5%;
-  top: 96.2%;
-  translate: 0 -50%;
-  font-family: "Special Elite", monospace;
-  font-size: 0.6em;
-  color: #e8c070;
-}
-.sk-ko .ko-day {
-  position: absolute;
-  left: 83.6%;
-  top: 96.6%;
-  translate: -50% -50%;
-  font-family: "Special Elite", monospace;
-  font-size: 0.55em;
-  color: #e8c070;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.9em;
+  line-height: 1;
+  letter-spacing: 0.1em;
   white-space: nowrap;
+  color: #eef4f7;
+  text-shadow: 0 0 0.4em rgba(6, 22, 52, 0.85);
 }
+.sk-sp .sp-name {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 86.4%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Bodoni Moda", serif;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  color: #f4f7f9;
+  text-shadow: 0 0 0.4em rgba(6, 22, 52, 0.85);
+}
+.sk-sp .sp-anime {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 94.4%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.8em;
+  line-height: 1.2;
+  letter-spacing: 0.14em;
+  color: #cddcea;
+}
+
+/* ── Petites cartes : sans les legendes des figures */
 @container (max-width: 279px) {
-  .sk-ko .ko-anime {
-    font-size: 0.68em;
-  }
-  .sk-ko .ko-rank,
-  .sk-ko .ko-day {
-    font-size: 0.72em;
+  .sk-sp .sp-fig {
+    display: none;
   }
 }

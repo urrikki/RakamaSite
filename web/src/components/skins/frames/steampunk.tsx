@@ -1,141 +1,147 @@
 import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rrect } from "./kit";
+import { Layer, Win, fit, rankTxt } from "./kit";
 import "./steampunk.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Steampunk » (id blueprint), version du 2026-12-08.
-// Une machine a vapeur : l'image sous un cadre de laiton rivete, deux
-// engrenages qui tournent en haut a droite, un tuyau de cuivre qui crache
-// de la vapeur, une plaque gravee pour le nom. Le manometre en bas a droite
-// donne le jour : l'aiguille monte d'un cran chaque jour, rouge au 7e.
+// Semaine « Steampunk » (id blueprint), version 2 du 2026-12-10.
+// La version 1 (cadre de laiton rivete, engrenages, tuyau, manometre) a
+// ete jugee « horrible, des elements ajoutes au pif » :
+// frames/archive/steampunk-v1.tsx.
+// Theme : le brevet d'invention d'une machine a vapeur, tire en
+// cyanotype comme les plans des ingenieurs du XIXe siecle. Le perso est la
+// « Fig. 1 » de la planche. Emotion : le genie de l'inventeur, l'epoque
+// de la vapeur.
+// Elements qui vont ensemble :
+//   - l'image tiree en bleu de Prusse (filtre SVG global) sur papier
+//     aquarelle, avec les bords irreguliers du pinceau qui a passe la
+//     solution, des inegalites de chimie et des bords plus exposes ;
+//   - le trace blanc de l'ingenieur : la cote verticale de la Fig. 1 le
+//     long du bord gauche, et en haut a droite la Fig. 2, un regulateur a
+//     boules de Watt, l'embleme de la machine a vapeur ;
+//   - le titre du brevet en bas (le nom), souligne d'un double trait,
+//     l'anime en petites capitales, le numero du brevet (le rang) en haut.
+// Animation : a l'apparition, le tirage se revele dans le papier (comme
+// au lavage du cyanotype) et les traits blancs se dessinent ; puis le
+// regulateur tourne (les boules passent d'un cote a l'autre de l'axe) ;
+// la lumiere du soleil qui insole la plaque suit la souris.
+// L'image couvre toute la carte, jusqu'aux bords du pinceau.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
+type Rgb = readonly [number, number, number];
 
-/** Engrenage centre en (cx, cy) : dents carrees, trou au milieu */
-function gear(cx: number, cy: number, r: number, teeth: number, depth: number, hole: number): string {
-  const n = teeth * 4;
-  const pts: string[] = [];
-  for (let i = 0; i < n; i++) {
-    const a = (i / n) * Math.PI * 2;
-    const rr = i % 4 < 2 ? r : r - depth;
-    pts.push(`${(cx + rr * Math.cos(a)).toFixed(1)},${(cy + rr * Math.sin(a)).toFixed(1)}`);
-  }
-  return `M${pts.join(" L")} Z M${cx + hole} ${cy} A${hole} ${hole} 0 1 0 ${cx - hole} ${cy} A${hole} ${hole} 0 1 0 ${cx + hole} ${cy} Z`;
-}
+/** Bleu de Prusse profond et blanc du papier insole */
+const DEEP: Rgb = [0.043, 0.145, 0.314];
+const PALE: Rgb = [0.875, 0.914, 0.933];
+const LUM = "0.3 0.59 0.11 0 0";
+/** Pose la couleur : v = 0 donne le bleu profond, v = 1 le blanc */
+const CYAN_MAP = `${[0, 1, 2].map((i) => `${(PALE[i] - DEEP[i]).toFixed(3)} 0 0 0 ${DEEP[i].toFixed(3)}`).join(" ")} 0 0 0 1 0`;
 
-const FRAME_OUT = rrect(8, 8, 184, 222, 6);
-const FRAME_IN = "M16 16 H184 V222 H16 Z";
-const RIVETS = [
-  ...Array.from({ length: 8 }, (_, i) => [24 + i * 22, 12]),
-  ...Array.from({ length: 8 }, (_, i) => [24 + i * 22, 226]),
-  ...Array.from({ length: 9 }, (_, i) => [12, 30 + i * 22]),
-  ...Array.from({ length: 9 }, (_, i) => [188, 30 + i * 22]),
+/** Image SVG en data: (rendue une seule fois par le navigateur) */
+const dataSvg = (svg: string) => `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+
+/** Bords du pinceau : un rectangle dont les bords sont effiloches dans le sens du trait */
+const BRUSH = dataSvg(
+  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 307' preserveAspectRatio='none'>" +
+    "<filter id='b' x='-5%' y='-5%' width='110%' height='110%'>" +
+    "<feTurbulence type='fractalNoise' baseFrequency='0.012 0.24' numOctaves='3' seed='5' result='n'/>" +
+    "<feDisplacementMap in='SourceGraphic' in2='n' scale='9' xChannelSelector='R' yChannelSelector='G'/>" +
+    "</filter><rect x='5' y='5.5' width='210' height='296' fill='#fff' filter='url(#b)'/></svg>",
+);
+/** Inegalites de la chimie : grandes taches douces */
+const MOTTLE = dataSvg(
+  "<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'>" +
+    "<filter id='m' x='0' y='0' width='100%' height='100%'>" +
+    "<feTurbulence type='fractalNoise' baseFrequency='0.008 0.012' numOctaves='3' seed='9'/>" +
+    "<feColorMatrix values='0 0 0 0 0.1  0 0 0 0 0.22  0 0 0 0 0.45  0 0 0 -2.4 1.6'/>" +
+    "</filter><rect width='300' height='300' filter='url(#m)'/></svg>",
+);
+/** Fibres du papier */
+const FIBERS = dataSvg(
+  "<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'>" +
+    "<filter id='f' x='0' y='0' width='100%' height='100%'>" +
+    "<feTurbulence type='fractalNoise' baseFrequency='0.9 0.35' numOctaves='2' seed='3'/>" +
+    "<feColorMatrix values='0 0 0 0 0.45  0 0 0 0 0.42  0 0 0 0 0.36  -3 0 0 0 1.75'/>" +
+    "</filter><rect width='180' height='180' filter='url(#f)'/></svg>",
+);
+
+/** Regulateur a boules de Watt, pivot en (0, 0) : axe, bras, biellettes, manchon, socle */
+const GOV = { x: 184, y: 22 };
+const GOV_FIXED = [
+  "M0 -6 V50", // axe
+  "M-2.6 29.5 H2.6 V34.5 H-2.6 Z", // manchon
+  "M-11 54 H11 M-8 54 L-6 47 H6 L8 54", // socle et pignon conique
+  "M6 50.5 H18 M18 46.5 A4 4 0 1 1 18 54.5 A4 4 0 1 1 18 46.5", // arbre et poulie
+  "M-3 -6 H3", // chapeau
 ];
-const GAUGE = { x: 184, y: 262, r: 25 };
-const PUFFS = [0, 1, 2, 3];
+/** Bras et biellettes : symetriques autour de l'axe, ils se replient avec la rotation */
+const GOV_ARMS = "M0 0 L14 22 M0 0 L-14 22 M7 11 L0 30 M-7 11 L0 30";
+
+/** Cote verticale de la Fig. 1, le long du bord gauche */
+const DIM = "M14 44 V122 M14 152 V232 M9 40 H19 M9 236 H19 M14 40 L12 46 M14 40 L16 46 M14 236 L12 230 M14 236 L16 230";
 
 export function SteampunkDefs(): ReactElement {
   return (
-    <>
-      <linearGradient id="ko-brass" x1="0" y1="0" x2="1" y2="1">
-        <Stops s={[[0, "#f6dc8c"], [0.25, "#c8962e"], [0.5, "#f0cc6a"], [0.75, "#9a6a1c"], [1, "#d8a840"]]} />
-      </linearGradient>
-      <linearGradient id="ko-copper" x1="0" y1="0" x2="1" y2="0">
-        <Stops s={[[0, "#5a2410"], [0.35, "#d0703a"], [0.55, "#f4a070"], [1, "#6a2a12"]]} />
-      </linearGradient>
-      <radialGradient id="ko-rivet" cx="35%" cy="35%" r="65%">
-        <Stops s={[[0, "#fff4c0"], [0.5, "#c8962e"], [1, "#5a3a10"]]} />
-      </radialGradient>
-      <radialGradient id="ko-dial" cx="50%" cy="45%" r="60%">
-        <Stops s={[[0, "#fbf4e0"], [0.85, "#e8dcbc"], [1, "#b8a47a"]]} />
-      </radialGradient>
-      <radialGradient id="ko-iron" cx="50%" cy="30%" r="90%">
-        <Stops s={[[0, "#3a2c22"], [1, "#160e0a"]]} />
-      </radialGradient>
-      <symbol id="ko-machine" viewBox="0 0 220 307">
-        <path d={`M0 0 H220 V307 H0 Z ${FRAME_IN}`} fillRule="evenodd" fill="url(#ko-iron)" />
-        {/* Tuyau de cuivre, coude en haut, joints */}
-        <rect x="198" y="88" width="12" height="150" fill="url(#ko-copper)" />
-        <path d="M198 92 Q198 76 214 76 V88 Q210 88 210 92 Z" fill="url(#ko-copper)" />
-        {[100, 150, 200].map((y) => (
-          <rect key={y} x="195" y={y} width="18" height="7" rx="1.5" fill="url(#ko-brass)" />
-        ))}
-        {/* Volant de vanne */}
-        <circle cx="204" cy="128" r="9" fill="none" stroke="#9a1a12" strokeWidth="2.4" />
-        <path d="M195 128 H213 M204 119 V137" stroke="#9a1a12" strokeWidth="1.6" />
-        <circle cx="204" cy="128" r="2.4" fill="url(#ko-brass)" />
-        {/* Cadre de laiton rivete */}
-        <path d={`${FRAME_OUT} ${FRAME_IN}`} fillRule="evenodd" fill="url(#ko-brass)" />
-        <path d={FRAME_IN} fill="none" stroke="#4a2c0a" strokeWidth="1.4" />
-        <path d={FRAME_OUT} fill="none" stroke="#4a2c0a" strokeWidth="0.8" />
-        {RIVETS.map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r="1.9" fill="url(#ko-rivet)" />
-        ))}
-        {/* Plaque gravee */}
-        <path d={rrect(10, 234, 152, 48, 4)} fill="url(#ko-brass)" stroke="#4a2c0a" strokeWidth="1" />
-        <path d={rrect(15, 239, 142, 38, 2)} fill="none" stroke="#6a4410" strokeWidth="0.6" />
-        {[[15, 239], [157, 239], [15, 277], [157, 277]].map(([x, y], i) => (
-          <circle key={i} cx={x} cy={y} r="2.2" fill="url(#ko-rivet)" />
-        ))}
-        {/* Manometre */}
-        <circle cx={GAUGE.x} cy={GAUGE.y} r={GAUGE.r + 4} fill="url(#ko-brass)" stroke="#4a2c0a" strokeWidth="1" />
-        <circle cx={GAUGE.x} cy={GAUGE.y} r={GAUGE.r} fill="url(#ko-dial)" />
-        <path
-          d={`M${GAUGE.x + 20 * Math.cos((60 * Math.PI) / 180 - Math.PI / 2)} ${GAUGE.y + 20 * Math.sin((60 * Math.PI) / 180 - Math.PI / 2)} A20 20 0 0 1 ${GAUGE.x + 20 * Math.cos((120 * Math.PI) / 180 - Math.PI / 2)} ${GAUGE.y + 20 * Math.sin((120 * Math.PI) / 180 - Math.PI / 2)}`}
-          fill="none"
-          stroke="#c41e14"
-          strokeWidth="3.4"
-        />
-        {Array.from({ length: 7 }, (_, i) => {
-          const a = ((-120 + i * 40) * Math.PI) / 180 - Math.PI / 2;
-          return (
-            <line
-              key={i}
-              x1={GAUGE.x + 16 * Math.cos(a)}
-              y1={GAUGE.y + 16 * Math.sin(a)}
-              x2={GAUGE.x + 22 * Math.cos(a)}
-              y2={GAUGE.y + 22 * Math.sin(a)}
-              stroke="#2a1a0c"
-              strokeWidth="1.3"
-            />
-          );
-        })}
-      </symbol>
-    </>
+    <filter id="sp-cyan" colorInterpolationFilters="sRGB" x="0" y="0" width="1" height="1">
+      <feColorMatrix type="matrix" values={`${LUM} ${LUM} ${LUM} 0 0 0 1 0`} />
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0 0.14 0.36 0.6 0.8 0.93 1" />
+      </feComponentTransfer>
+      <feColorMatrix type="matrix" values={CYAN_MAP} />
+    </filter>
   );
 }
 
-export function Steampunk({ card, day }: P) {
-  const d = Math.max(1, Math.min(7, day || 1));
+export function Steampunk({ card }: P) {
   return (
-    <div className="sk sk-ko">
-      <Win x={16} y={16} w={168} h={206}>
+    <div className="sk sk-sp" style={{ "--sp-brush": BRUSH, "--sp-mottle": MOTTLE, "--sp-fibers": FIBERS } as CSSProperties}>
+      {/* La plaque de cyanotype, aux bords du pinceau */}
+      <Win x={0} y={0} w={220} h={307} className="sp-plate">
         <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
+        <div className="sp-mottle" />
+        <div className="sp-expo" />
+        <div className="sp-sun" />
       </Win>
-      <Layer>
-        <use href="#ko-machine" />
-      </Layer>
-      <Layer className="ko-live">
-        <path className="ko-gear ko-g1" d={gear(204, 28, 26, 14, 5, 7)} fill="url(#ko-brass)" stroke="#4a2c0a" strokeWidth="0.8" fillRule="evenodd" />
-        <path className="ko-gear ko-g2" d={gear(206, 66, 13, 9, 3.5, 3.5)} fill="url(#ko-copper)" stroke="#4a1a08" strokeWidth="0.6" fillRule="evenodd" />
-      </Layer>
-      <Layer className="ko-live">
-        {PUFFS.map((i) => (
-          <circle key={i} className="ko-puff" style={{ "--i": i } as CSSProperties} cx="214" cy="72" r="6" fill="#f4f0ea" />
-        ))}
-        <g className="ko-needle" style={{ "--a": -120 + (d - 1) * 40 } as CSSProperties}>
-          <path d={`M${GAUGE.x - 1.6} ${GAUGE.y} L${GAUGE.x} ${GAUGE.y - 20} L${GAUGE.x + 1.6} ${GAUGE.y} Z`} fill={d >= 6 ? "#c41e14" : "#1a120c"} />
+      <div className="sp-fibers" />
+
+      {/* Le trace blanc de l'ingenieur */}
+      <Layer className="sp-ink">
+        <path className="sp-ln" d={DIM} pathLength={1} />
+        <text className="sp-fig" x="14" y="137" textAnchor="middle" dominantBaseline="central" transform="rotate(-90 14 137)">
+          Fig. 1
+        </text>
+
+        <g transform={`translate(${GOV.x} ${GOV.y}) scale(1.25)`}>
+          {GOV_FIXED.map((d, i) => (
+            <path key={i} className="sp-ln" d={d} pathLength={1} />
+          ))}
+          <circle className="sp-ln" cx="0" cy="-8" r="1.6" pathLength={1} />
+          <g className="sp-arms">
+            <path className="sp-ln" d={GOV_ARMS} pathLength={1} />
+          </g>
+          <g className="sp-ball sp-ball-a">
+            <circle className="sp-ln" cx="0" cy="22" r="4.4" pathLength={1} />
+            <path className="sp-glint" d="M-2.6 20.4 A3 3 0 0 1 -0.4 18.8" />
+          </g>
+          <g className="sp-ball sp-ball-b">
+            <circle className="sp-ln" cx="0" cy="22" r="4.4" pathLength={1} />
+            <path className="sp-glint" d="M-2.6 20.4 A3 3 0 0 1 -0.4 18.8" />
+          </g>
+          <text className="sp-fig" x="0" y="68" textAnchor="middle">
+            Fig. 2
+          </text>
         </g>
-        <circle cx={GAUGE.x} cy={GAUGE.y} r="2.6" fill="url(#ko-rivet)" />
+
+        {/* Double trait sous le titre */}
+        <path className="sp-ln" d="M46 278.6 H174 M58 281.4 H162" pathLength={1} />
       </Layer>
-      <div className="ko-name fr-line" style={{ fontSize: fit(card.name, 1.25, 14, 0.8) }}>
+
+      <div className="sp-patent">Brevet n° {rankTxt(card.rank).replace("#", "")}</div>
+      <div className="sp-name fr-line" style={{ fontSize: fit(card.name, 1.95, 11, 0.95) }}>
         {card.name}
       </div>
-      <div className="ko-anime fr-line">{card.anime || "—"}</div>
-      <div className="ko-rank">Brevet {rankTxt(card.rank)}</div>
-      <div className="ko-day">Jour {d}/7</div>
+      <div className="sp-anime fr-line">{card.anime || "—"}</div>
     </div>
   );
 }
