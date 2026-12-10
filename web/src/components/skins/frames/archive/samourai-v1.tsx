@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { FULL, Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import "./samourai.css";
+import type { Card as CardT } from "../../../../types";
+import { FULL, Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import "./samourai-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Samourai » (id manga), version du 2026-12-08.

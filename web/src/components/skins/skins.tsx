@@ -34,7 +34,7 @@ import { Serre } from "./frames/serre";
 import { Steampunk } from "./frames/steampunk";
 import { ArtNouveau } from "./frames/artnouveau";
 import { Cirque } from "./frames/cirque";
-import { Samourai } from "./frames/samourai";
+import { FilmNoir } from "./frames/filmnoir";
 import { Planche } from "./frames/planche";
 import { Grimoire } from "./frames/grimoire";
 import { Glace } from "./frames/glace";
@@ -60,7 +60,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 4. Laque japonaise : voir frames/laque.tsx
 // ── 5. Planche de manga : voir frames/planche.tsx
 // ── 6. Neon : voir frames/reused.tsx (ancien style des UR / MYTH)
-// ── 7. Samourai : voir frames/samourai.tsx
+// ── 7. Film noir : voir frames/filmnoir.tsx
 // ── 8. Cirque : voir frames/cirque.tsx
 // ── 9. ArtNouveau : voir frames/artnouveau.tsx
 // ── 10. Steampunk : voir frames/steampunk.tsx
@@ -103,7 +103,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   estampe: Laque,
   ticket: Planche,
   neon: EvNeon,
-  manga: Samourai,
+  manga: FilmNoir,
   pellicule: Cirque,
   tarot: ArtNouveau,
   blueprint: Steampunk,

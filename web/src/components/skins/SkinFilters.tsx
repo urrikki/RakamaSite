@@ -31,7 +31,7 @@ import { SteampunkDefs } from "./frames/steampunk";
 import { ArtNouveauDefs } from "./frames/artnouveau";
 import { ClairObscurDefs } from "./frames/clairobscur";
 import { CirqueDefs } from "./frames/cirque";
-import { SamouraiDefs } from "./frames/samourai";
+import { FilmNoirDefs } from "./frames/filmnoir";
 import { PlancheDefs } from "./frames/planche";
 import { GrimoireDefs } from "./frames/grimoire";
 import { VaporwaveDefs } from "./frames/vaporwave";
@@ -97,7 +97,7 @@ export function SkinFilters() {
         <ArtNouveauDefs />
         <ClairObscurDefs />
         <CirqueDefs />
-        <SamouraiDefs />
+        <FilmNoirDefs />
         <PlancheDefs />
         <GrimoireDefs />
         <GlaceDefs />
