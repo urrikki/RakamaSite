@@ -1,0 +1,232 @@
+/* ═══════════════ Clair-obscur (semaine « chandeleur ») : voir clairobscur.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07.
+   Flamme : pied en (38.4, 205). */
+
+/* Fond si le joueur reduit l'image : la piece dans le noir, lueur a gauche */
+.sk.sk-co {
+  background: radial-gradient(circle at 18% 66%, #5a3414 0%, #2a170a 28%, #120a05 58%, #060302 100%);
+}
+
+/* ── La peinture : teinte chaude, craquelures, ombre */
+.sk-co .co-tint {
+  mix-blend-mode: multiply;
+  opacity: 0.62;
+}
+.sk-co .co-crack {
+  mix-blend-mode: multiply;
+  opacity: 0.3;
+}
+.sk-co .co-light {
+  mix-blend-mode: overlay;
+}
+
+/* ── Vacillement : flamme et lumiere bougent ensemble */
+.sk-co .co-flick {
+  animation: co-flick 1.9s linear infinite;
+}
+@keyframes co-flick {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  12% {
+    opacity: 0.86;
+  }
+  21% {
+    opacity: 0.97;
+  }
+  34% {
+    opacity: 0.8;
+  }
+  46% {
+    opacity: 0.95;
+  }
+  58% {
+    opacity: 0.88;
+  }
+  71% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 0.84;
+  }
+}
+.sk-co .co-flame {
+  transform-origin: 38.4px 205px;
+  animation: co-flame 1.9s ease-in-out infinite;
+}
+@keyframes co-flame {
+  0%,
+  100% {
+    transform: scale(1, 1) skewX(0deg);
+  }
+  12% {
+    transform: scale(0.95, 1.05) skewX(2deg);
+  }
+  21% {
+    transform: scale(1.02, 0.97) skewX(-1deg);
+  }
+  34% {
+    transform: scale(0.93, 1.08) skewX(3deg);
+  }
+  46% {
+    transform: scale(1.03, 0.96) skewX(-2deg);
+  }
+  58% {
+    transform: scale(0.97, 1.03) skewX(1deg);
+  }
+  71% {
+    transform: scale(1.01, 0.99) skewX(-0.5deg);
+  }
+  84% {
+    transform: scale(0.95, 1.06) skewX(2.4deg);
+  }
+}
+
+/* ── Courant d'air toutes les 9 s : la flamme se couche, la piece s'assombrit */
+.sk-co .co-gust {
+  transform-origin: 38.4px 205px;
+  animation: co-gust 9s ease-in-out infinite;
+}
+@keyframes co-gust {
+  0%,
+  80%,
+  100% {
+    transform: skewX(0deg) scale(1, 1);
+  }
+  84% {
+    transform: skewX(-16deg) scale(0.9, 0.82);
+  }
+  87% {
+    transform: skewX(9deg) scale(0.96, 0.9);
+  }
+  90% {
+    transform: skewX(-5deg) scale(1, 0.96);
+  }
+  94% {
+    transform: skewX(2deg) scale(1, 1);
+  }
+}
+.sk-co .co-gustlight {
+  animation: co-gustlight 9s ease-in-out infinite;
+}
+@keyframes co-gustlight {
+  0%,
+  80%,
+  100% {
+    opacity: 1;
+  }
+  84% {
+    opacity: 0.45;
+  }
+  87% {
+    opacity: 0.75;
+  }
+  90% {
+    opacity: 0.6;
+  }
+  95% {
+    opacity: 1;
+  }
+}
+
+/* ── Fumee qui monte et ondule */
+.sk-co .co-smoke {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: co-smoke 5.2s ease-in-out infinite;
+}
+@keyframes co-smoke {
+  0% {
+    opacity: 0;
+    transform: translate(0, 2px) scaleX(0.7);
+  }
+  25% {
+    opacity: 0.8;
+  }
+  70% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(1.5px, -12px) scaleX(1.5);
+  }
+}
+
+/* ── Poussieres dans la lumiere */
+.sk-co .co-mote {
+  opacity: 0.5;
+  animation: co-mote 9s linear infinite;
+}
+@keyframes co-mote {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  20% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 0.35;
+  }
+  75% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), -26px);
+  }
+}
+
+/* ── Cartellino : le nom ecrit a la plume, l'anime en petites capitales */
+.sk-co .co-name {
+  position: absolute;
+  left: 26.4%;
+  right: 23.6%;
+  top: 89.9%;
+  translate: 0 -50%;
+  rotate: -2.5deg;
+  text-align: center;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  line-height: 1.15;
+  color: #2a180a;
+  text-shadow: 0 0 0.04em rgba(42, 24, 10, 0.4);
+}
+.sk-co .co-anime {
+  position: absolute;
+  left: 28%;
+  right: 25%;
+  top: 94.9%;
+  translate: 0 -50%;
+  rotate: -2.5deg;
+  text-align: center;
+  font-family: "IM Fell English SC", serif;
+  font-size: 0.8em;
+  line-height: 1.2;
+  color: #55381c;
+}
+
+/* ── Rang : lettres gravees et dorees dans la pierre */
+.sk-co .co-rank {
+  position: absolute;
+  left: 80.6%;
+  width: 16.8%;
+  top: 91.7%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 800;
+  font-size: 0.88em;
+  line-height: 1;
+  white-space: nowrap;
+  color: #e7c27a;
+  text-shadow:
+    0 -0.06em 0 rgba(0, 0, 0, 0.85),
+    0 0.05em 0 rgba(255, 214, 150, 0.25);
+}
+
+/* ── Grilles (data-lite) : flamme droite, sans fumee ni poussiere */
+.tcg[data-lite] .sk-co :is(.co-smoke, .co-mote) {
+  display: none;
+}

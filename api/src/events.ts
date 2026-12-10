@@ -27,7 +27,7 @@ export const EVENTS: GameEvent[] = [
   { id: "estampe-2027", name: "Laque japonaise", start: "2027-01-11", blurb: "Laque noire semée d'or, cerisier en maki-e et sceau vermillon." },
   { id: "ticket-2027", name: "Planche de manga", start: "2027-01-18", blurb: "Le perso devient le héros d'une planche : traits de vitesse, trames et onomatopée qui claque." },
   { id: "neon-2027", name: "Néon", start: "2027-01-25", blurb: "L'écran d'un cockpit holographique : tube de néon, règles graduées et jauge d'énergie." },
-  { id: "chandeleur-2027", name: "Phare", start: "2027-02-01", blurb: "La lanterne d'un phare de laiton, sa lentille et son faisceau qui balaie la nuit." },
+  { id: "chandeleur-2027", name: "Clair-obscur", start: "2027-02-01", blurb: "Chandeleur : à la lueur d'une chandelle, le perso devient un portrait de maître ancien." },
   { id: "saint-valentin-2027", name: "Saint-Valentin", start: "2027-02-08", blurb: "Cœurs et chocolats." },
   { id: "manga-2027", name: "Samouraï", start: "2027-02-15", blurb: "Une armure de plaques laquées, lacée de soie, sous les fleurs de cerisier." },
   { id: "pellicule-2027", name: "Cirque", start: "2027-02-22", blurb: "Sous le chapiteau rayé, les ampoules et les étoiles de la piste." },

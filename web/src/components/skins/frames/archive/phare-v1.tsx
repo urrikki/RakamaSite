@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { FULL, Layer, Stops, Win, fit, rankTxt } from "./kit";
-import "./phare.css";
+import type { Card as CardT } from "../../../../types";
+import { FULL, Layer, Stops, Win, fit, rankTxt } from "../kit";
+import "./phare-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Phare » (id chandeleur), version du 2026-12-08.
