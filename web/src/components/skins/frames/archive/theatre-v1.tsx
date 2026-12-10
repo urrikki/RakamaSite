@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import "./theatre.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import "./theatre-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Theatre » (id ticket), version du 2026-12-08.

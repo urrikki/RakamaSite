@@ -1,0 +1,186 @@
+/* ═══════════════ Planche de manga (semaine « ticket ») : voir planche.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+
+/* Fond si le joueur reduit l'image : papier tramé */
+.sk.sk-pm {
+  background:
+    radial-gradient(circle, rgba(21, 19, 18, 0.7) 0.05em, transparent 0.065em) 0 0 / 0.34em 0.34em,
+    #f2ebdc;
+}
+
+/* ── Impression : grain et trames en multiplication sur l'image */
+.sk-pm .pm-print {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+.sk-pm .pm-tone {
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+}
+
+/* ── Le choc, toutes les 3.2 s : traits qui clignotent, onomatopee qui frappe */
+.sk-pm .pm-burst {
+  transform-origin: 110px 132px;
+  animation: pm-burst 3.2s ease-out infinite;
+}
+@keyframes pm-burst {
+  0% {
+    transform: scale(1.07);
+  }
+  14%,
+  100% {
+    transform: scale(1);
+  }
+}
+.sk-pm .pm-la {
+  opacity: 0.85;
+  animation: pm-flick-a 3.2s steps(1, end) infinite;
+}
+.sk-pm .pm-lb {
+  opacity: 0;
+  animation: pm-flick-b 3.2s steps(1, end) infinite;
+}
+@keyframes pm-flick-a {
+  0% {
+    opacity: 0.95;
+  }
+  3% {
+    opacity: 0;
+  }
+  6% {
+    opacity: 0.95;
+  }
+  9% {
+    opacity: 0;
+  }
+  12%,
+  100% {
+    opacity: 0.85;
+  }
+}
+@keyframes pm-flick-b {
+  0% {
+    opacity: 0;
+  }
+  3% {
+    opacity: 0.95;
+  }
+  6% {
+    opacity: 0;
+  }
+  9% {
+    opacity: 0.95;
+  }
+  12%,
+  100% {
+    opacity: 0;
+  }
+}
+.sk-pm .pm-hit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pm-hit 3.2s ease-out infinite;
+}
+@keyframes pm-hit {
+  0% {
+    transform: scale(1.4) rotate(-5deg);
+  }
+  5% {
+    transform: scale(0.92) rotate(2deg);
+  }
+  9% {
+    transform: scale(1.04) rotate(-1deg);
+  }
+  13%,
+  100% {
+    transform: scale(1) rotate(0deg);
+  }
+}
+.sk-pm .pm-jolt {
+  transform-box: fill-box;
+  transform-origin: 60% 100%;
+  animation: pm-jolt 3.2s ease-out infinite;
+}
+@keyframes pm-jolt {
+  0%,
+  14%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  4% {
+    transform: translate(0, -1.6px) scale(1.025);
+  }
+  8% {
+    transform: translate(0, 0.6px) scale(0.995);
+  }
+}
+
+/* ── Onomatopee : katakana noirs cernes de blanc puis de noir */
+.sk-pm .pm-k {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+  fill: #151312;
+  stroke: #fffdf6;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.sk-pm .pm-k-out {
+  stroke: #151312;
+  stroke-width: 5.6;
+}
+
+/* ── Cartouche de narration : l'anime */
+.sk-pm .pm-narr {
+  position: absolute;
+  left: 5.5%;
+  top: 4.6%;
+  max-width: 56%;
+  box-sizing: border-box;
+  padding: 0.22em 0.6em 0.26em;
+  background: #fffdf6;
+  border: 0.13em solid #151312;
+  font-family: "Kalam", cursive;
+  font-weight: 700;
+  font-size: 0.8em;
+  line-height: 1.25;
+  color: #151312;
+  rotate: -2deg;
+  transform-origin: 0 0;
+}
+
+/* ── Bulle : le nom, en lettrage au feutre */
+.sk-pm .pm-name {
+  position: absolute;
+  left: 14.5%;
+  width: 58.2%;
+  top: 88.9%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Permanent Marker", cursive;
+  line-height: 1.15;
+  color: #151312;
+}
+
+/* ── Tampon hanko : le rang, encre rouge irreguliere */
+.sk-pm .pm-rank {
+  position: absolute;
+  right: 3%;
+  top: 89.6%;
+  translate: 0 -50%;
+  rotate: -8deg;
+  padding: 0.28em 0.5em 0.3em;
+  border-radius: 0.22em;
+  background: #c4122c;
+  box-shadow:
+    inset 0 0 0 0.14em #c4122c,
+    inset 0 0 0 0.22em #fbf4ea;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 800;
+  font-size: 1.05em;
+  line-height: 1;
+  color: #fbf4ea;
+  white-space: nowrap;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3'/></filter><rect width='60' height='60' filter='url(%23n)'/></svg>") 0 0 / 3em 3em;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 3'/></filter><rect width='60' height='60' filter='url(%23n)'/></svg>") 0 0 / 3em 3em;
+}

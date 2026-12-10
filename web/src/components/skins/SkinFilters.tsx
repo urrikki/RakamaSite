@@ -32,7 +32,7 @@ import { ArtNouveauDefs } from "./frames/artnouveau";
 import { PhareDefs } from "./frames/phare";
 import { CirqueDefs } from "./frames/cirque";
 import { SamouraiDefs } from "./frames/samourai";
-import { TheatreDefs } from "./frames/theatre";
+import { PlancheDefs } from "./frames/planche";
 import { GrimoireDefs } from "./frames/grimoire";
 import { VaporwaveDefs } from "./frames/vaporwave";
 import { RarityDefs } from "../rarity/skins";
@@ -98,7 +98,7 @@ export function SkinFilters() {
         <PhareDefs />
         <CirqueDefs />
         <SamouraiDefs />
-        <TheatreDefs />
+        <PlancheDefs />
         <GrimoireDefs />
         <GlaceDefs />
         <LaqueDefs />

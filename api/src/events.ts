@@ -25,7 +25,7 @@ export const EVENTS: GameEvent[] = [
   { id: "nouvel-an-2027", name: "Nouvel An 2027", start: "2026-12-28", blurb: "Feux d'artifice pour la nouvelle année." },
   { id: "epiphanie-2027", name: "Trésor des rois", start: "2027-01-04", blurb: "Un reliquaire d'or martelé serti de pierres, sous la couronne des rois." },
   { id: "estampe-2027", name: "Laque japonaise", start: "2027-01-11", blurb: "Laque noire semée d'or, cerisier en maki-e et sceau vermillon." },
-  { id: "ticket-2027", name: "Théâtre", start: "2027-01-18", blurb: "Rideau de velours, avant-scène dorée : le perso entre en scène." },
+  { id: "ticket-2027", name: "Planche de manga", start: "2027-01-18", blurb: "Le perso devient le héros d'une planche : traits de vitesse, trames et onomatopée qui claque." },
   { id: "neon-2027", name: "Néon", start: "2027-01-25", blurb: "L'écran d'un cockpit holographique : tube de néon, règles graduées et jauge d'énergie." },
   { id: "chandeleur-2027", name: "Phare", start: "2027-02-01", blurb: "La lanterne d'un phare de laiton, sa lentille et son faisceau qui balaie la nuit." },
   { id: "saint-valentin-2027", name: "Saint-Valentin", start: "2027-02-08", blurb: "Cœurs et chocolats." },
