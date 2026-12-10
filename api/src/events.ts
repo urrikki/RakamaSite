@@ -31,7 +31,7 @@ export const EVENTS: GameEvent[] = [
   { id: "saint-valentin-2027", name: "Saint-Valentin", start: "2027-02-08", blurb: "Cœurs et chocolats." },
   { id: "manga-2027", name: "Film noir", start: "2027-02-15", blurb: "Une nuit de pluie en noir et blanc : les stores barrent le perso de lumière, la fumée monte, le titre s'affiche." },
   { id: "pellicule-2027", name: "Risographie", start: "2027-02-22", blurb: "Le perso imprimé en deux encres, orange fluo et bleu, sur papier grenu, numéroté au crayon : les deux passages ne tombent jamais tout à fait juste." },
-  { id: "tarot-2027", name: "Art nouveau", start: "2027-03-01", blurb: "Une affiche 1900 façon Mucha : deux iris en coup de fouet poussent du cartouche doré, sous les rayons de l’affiche." },
+  { id: "tarot-2027", name: "Art nouveau", start: "2027-03-01", blurb: "Un halo doré, des arabesques en coup de fouet et une mosaïque, façon affiche 1900." },
   { id: "blueprint-2027", name: "Steampunk", start: "2027-03-08", blurb: "Le brevet d’une machine à vapeur tiré en cyanotype : bleu de Prusse, trait blanc de l’ingénieur et régulateur de Watt qui tourne." },
   { id: "aquarelle-2027", name: "Serre botanique", start: "2027-03-15", blurb: "Une serre de fer forgé et de verre où poussent les fougères." },
   { id: "paques-2027", name: "Pâques", start: "2027-03-22", blurb: "Œufs peints et cloches volantes." },
