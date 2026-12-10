@@ -1,60 +1,141 @@
-/* ═══════════════ Art nouveau (semaine « tarot ») ═══════════════ */
-.sk-artnouveau {
-  background: #e8d9b4;
+/* ═══════════════ Art nouveau (semaine « tarot ») : voir artnouveau.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+
+.sk.sk-nv {
+  background: #ecd7aa;
 }
-/* Rayons du halo qui tournent lentement (sur le decor seulement) */
-.sk-artnouveau .an-rays {
+
+/* ── L'image en lithographie : couleurs adoucies, papier chaud, grain */
+.sk-nv .nv-litho > img {
+  filter: saturate(0.78) sepia(0.16) contrast(1.04);
+}
+.sk-nv .nv-paper {
+  mix-blend-mode: multiply;
+  opacity: 0.26;
+}
+.sk-nv .nv-grain {
+  opacity: 0.16;
+}
+
+/* ── Les rayons dores de l'affiche tombent du haut et tournent lentement */
+.sk-nv .nv-rays {
   position: absolute;
   inset: 0;
   overflow: hidden;
   pointer-events: none;
   mix-blend-mode: soft-light;
-  -webkit-mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
-  mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
-  animation: an-open 1.6s ease-out both;
+  -webkit-mask: linear-gradient(#000 0%, rgba(0, 0, 0, 0.5) 32%, transparent 64%);
+  mask: linear-gradient(#000 0%, rgba(0, 0, 0, 0.5) 32%, transparent 64%);
 }
-.sk-artnouveau .an-rays::before {
+.sk-nv .nv-rays::before {
   content: "";
   position: absolute;
   left: 50%;
-  top: 39.7%;
-  width: 40em;
-  height: 40em;
-  margin: -20em 0 0 -20em;
-  background: repeating-conic-gradient(from 0deg, rgba(255, 250, 230, 0.9) 0deg 3deg, transparent 3deg 12deg);
-  animation: an-turn 40s linear infinite;
+  top: -8%;
+  width: 60em;
+  height: 60em;
+  margin: -30em 0 0 -30em;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 244, 214, 0.5) 0deg 2.5deg, transparent 2.5deg 10deg);
+  animation: nv-turn 80s linear infinite;
 }
-@keyframes an-turn {
+@keyframes nv-turn {
   to {
     transform: rotate(360deg);
   }
 }
-@keyframes an-open {
+
+/* ── Les iris poussent, la fleur s'ouvre, puis ils se balancent */
+.sk-nv .nv-iris {
+  overflow: visible;
+}
+.sk-nv .nv-sway {
+  transform-box: fill-box;
+  transform-origin: 44% 100%;
+  animation: nv-sway 7s ease-in-out infinite alternate;
+}
+@keyframes nv-sway {
   from {
-    opacity: 0;
-    transform: scale(0.85);
+    transform: rotate(-1.1deg);
+  }
+  to {
+    transform: rotate(1deg);
   }
 }
-.sk-artnouveau .an-name {
-  position: absolute;
-  left: 13%;
-  right: 13%;
-  top: 82.1%;
-  transform: translateY(-50%);
-  text-align: center;
-  font-family: "Marcellus SC", serif;
-  line-height: 1.1;
-  letter-spacing: 0.04em;
-  color: #f4ead2;
+.sk-nv .nv-grow {
+  transform-box: fill-box;
+  transform-origin: 44% 100%;
+  animation: nv-grow 1.5s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
 }
-.sk-artnouveau .an-meta {
+@keyframes nv-grow {
+  from {
+    transform: scaleY(0.1);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+.sk-nv .nv-bloom {
+  transform-box: fill-box;
+  transform-origin: 50% 70%;
+  animation: nv-bloom 1s 1s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+}
+@keyframes nv-bloom {
+  from {
+    transform: scale(0.15);
+    opacity: 0;
+  }
+}
+.sk-nv .nv-cartouche {
+  animation: nv-fade 0.8s ease-out backwards;
+}
+@keyframes nv-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── Le rang dans le medaillon, le nom et l'anime dans le cartouche */
+.sk-nv .nv-rank {
   position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 92.4%;
-  transform: translateY(-50%);
+  left: 40%;
+  right: 40%;
+  top: 81.5%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Della Respira", serif;
+  font-size: 0.8em;
+  line-height: 1;
+  white-space: nowrap;
+  color: #3b2a1a;
+}
+.sk-nv .nv-name {
+  position: absolute;
+  left: 11%;
+  right: 11%;
+  top: 89.4%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Della Respira", serif;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: #3b2a1a;
+}
+.sk-nv .nv-anime {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 95.3%;
+  translate: 0 -50%;
   text-align: center;
   font-family: "Marcellus SC", serif;
-  font-size: 0.82em;
-  color: #3a2410;
+  font-size: 0.8em;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  color: #6b4f2a;
+}
+
+/* ── Grilles (data-lite) : sans les rayons */
+.tcg[data-lite] .sk-nv .nv-rays {
+  display: none;
 }

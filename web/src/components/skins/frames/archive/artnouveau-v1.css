@@ -1,0 +1,60 @@
+/* ═══════════════ Art nouveau (semaine « tarot ») ═══════════════ */
+.sk-artnouveau {
+  background: #e8d9b4;
+}
+/* Rayons du halo qui tournent lentement (sur le decor seulement) */
+.sk-artnouveau .an-rays {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+  -webkit-mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+  mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
+  animation: an-open 1.6s ease-out both;
+}
+.sk-artnouveau .an-rays::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 39.7%;
+  width: 40em;
+  height: 40em;
+  margin: -20em 0 0 -20em;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 250, 230, 0.9) 0deg 3deg, transparent 3deg 12deg);
+  animation: an-turn 40s linear infinite;
+}
+@keyframes an-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes an-open {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+.sk-artnouveau .an-name {
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  top: 82.1%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: #f4ead2;
+}
+.sk-artnouveau .an-meta {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 92.4%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.82em;
+  color: #3a2410;
+}
