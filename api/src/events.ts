@@ -30,7 +30,7 @@ export const EVENTS: GameEvent[] = [
   { id: "chandeleur-2027", name: "Clair-obscur", start: "2027-02-01", blurb: "Chandeleur : à la lueur d'une chandelle, le perso devient un portrait de maître ancien." },
   { id: "saint-valentin-2027", name: "Saint-Valentin", start: "2027-02-08", blurb: "Cœurs et chocolats." },
   { id: "manga-2027", name: "Film noir", start: "2027-02-15", blurb: "Une nuit de pluie en noir et blanc : les stores barrent le perso de lumière, la fumée monte, le titre s'affiche." },
-  { id: "pellicule-2027", name: "Cirque", start: "2027-02-22", blurb: "Sous le chapiteau rayé, les ampoules et les étoiles de la piste." },
+  { id: "pellicule-2027", name: "Ciel de papier", start: "2027-02-22", blurb: "Une boîte lumineuse de papier découpé : nuages bleus en couches, étoiles pliées et lune dorée au bout de leurs fils." },
   { id: "tarot-2027", name: "Art nouveau", start: "2027-03-01", blurb: "Un halo doré, des arabesques en coup de fouet et une mosaïque, façon affiche 1900." },
   { id: "blueprint-2027", name: "Steampunk", start: "2027-03-08", blurb: "Laiton, cuivre et engrenages qui tournent, manomètre et vapeur." },
   { id: "aquarelle-2027", name: "Serre botanique", start: "2027-03-15", blurb: "Une serre de fer forgé et de verre où poussent les fougères." },

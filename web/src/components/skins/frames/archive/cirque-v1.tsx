@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, starPts } from "./kit";
-import "./cirque.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, starPts } from "../kit";
+import "./cirque-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Cirque » (id pellicule), version du 2026-12-08.

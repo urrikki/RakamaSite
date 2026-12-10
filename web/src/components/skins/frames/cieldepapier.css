@@ -1,0 +1,153 @@
+/* ═══════════════ Ciel de papier (semaine « pellicule ») : voir cieldepapier.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+
+/* Fond si le joueur reduit l'image : le fond lumineux de la boite */
+.sk.sk-pc {
+  background: radial-gradient(circle at 80% 14%, #e8f2ff 0%, #8fb6ea 18%, #3b5fae 52%, #121d48 100%);
+}
+
+/* ── Lumiere bleue de la nuit posee sur l'image */
+.sk-pc .pc-dusk {
+  mix-blend-mode: multiply;
+  opacity: 0.38;
+}
+
+/* ── Relief de la boite : chaque profondeur suit la souris a sa vitesse */
+.sk-pc .pc-depth {
+  overflow: visible;
+  transition: translate 0.35s ease-out;
+}
+.sk-pc .pc-d1 {
+  translate: calc((50% - var(--mx, 50%)) * 0.012) calc((50% - var(--my, 50%)) * 0.008);
+}
+.sk-pc .pc-d2 {
+  translate: calc((50% - var(--mx, 50%)) * 0.026) calc((50% - var(--my, 50%)) * 0.016);
+}
+.sk-pc .pc-d3,
+.sk-pc .pc-front {
+  translate: calc((50% - var(--mx, 50%)) * 0.042) calc((50% - var(--my, 50%)) * 0.026);
+}
+.sk-pc .pc-d4 {
+  translate: calc((50% - var(--mx, 50%)) * 0.06) calc((50% - var(--my, 50%)) * 0.036);
+}
+
+/* ── Les nuages ondulent doucement */
+.sk-pc .pc-bob {
+  animation: pc-bob 8s ease-in-out infinite alternate;
+}
+.sk-pc .pc-bob-b {
+  animation-name: pc-bob-b;
+  animation-duration: 9.5s;
+}
+@keyframes pc-bob {
+  from {
+    transform: translate(-1.6px, 0);
+  }
+  to {
+    transform: translate(1.6px, 0.8px);
+  }
+}
+@keyframes pc-bob-b {
+  from {
+    transform: translate(1.4px, 0.6px);
+  }
+  to {
+    transform: translate(-1.4px, -0.4px);
+  }
+}
+
+/* ── Etoiles et lune au bout de leurs fils */
+.sk-pc .pc-swing {
+  animation: pc-swing 4.4s ease-in-out infinite alternate;
+}
+.sk-pc .pc-moon {
+  animation-duration: 5.6s;
+  animation-delay: -1.8s;
+}
+@keyframes pc-swing {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+.sk-pc .pc-glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: pc-glint 4.2s ease-in-out infinite;
+}
+@keyframes pc-glint {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.sk-pc .pc-hole {
+  animation: pc-twinkle 3.6s ease-in-out infinite;
+}
+@keyframes pc-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+.sk-pc .pc-rk {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  fill: #6a3410;
+  letter-spacing: 0.02em;
+}
+
+/* ── Nom decoupe dans le papier clair, anime dessous */
+.sk-pc .pc-front {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sk-pc .pc-name {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 91.4%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: #f4f8ff;
+  text-shadow:
+    0 0 0.35em rgba(160, 205, 255, 0.75),
+    0 0.06em 0.1em rgba(4, 8, 30, 0.6);
+}
+.sk-pc .pc-anime {
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: 96.6%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.8em;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #b9d2f6;
+}
+
+/* ── Grilles (data-lite) : sans eclats */
+.tcg[data-lite] .sk-pc .pc-glint {
+  display: none;
+}
