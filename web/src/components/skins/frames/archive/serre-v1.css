@@ -1,0 +1,95 @@
+/* ═══════════════ Serre (semaine « aquarelle ») : voir serre.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-kp {
+  background: #f6f0e2;
+  color: #3a2a1a;
+}
+.sk-kp .kp-oval {
+  border-radius: 50%;
+}
+/* Tiges qui se balancent depuis leur pied */
+.sk-kp .kp-stem {
+  transform-box: view-box;
+  animation: kp-sway 5s ease-in-out infinite;
+}
+.sk-kp .kp-l {
+  transform-origin: 24px 268px;
+}
+.sk-kp .kp-r {
+  transform-origin: 198px 266px;
+  animation-delay: -2.2s;
+}
+@keyframes kp-sway {
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+/* Ailes du papillon qui battent */
+.sk-kp .kp-wing {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: kp-flap 2.6s ease-in-out infinite;
+}
+@keyframes kp-flap {
+  0%,
+  70%,
+  100% {
+    transform: scaleX(1);
+  }
+  78%,
+  92% {
+    transform: scaleX(0.25);
+  }
+  85% {
+    transform: scaleX(0.9);
+  }
+}
+.tcg[data-lite] .sk-kp :is(.kp-stem, .kp-wing) {
+  animation: none;
+}
+.sk-kp .kp-name {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 79.6%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  line-height: 1.2;
+  color: #3a2a1a;
+}
+.sk-kp .kp-anime {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 87.6%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "IM Fell English SC", serif;
+  font-size: 0.55em;
+  color: #6a5238;
+}
+.sk-kp .kp-rank,
+.sk-kp .kp-day {
+  position: absolute;
+  top: 95.4%;
+  translate: 0 -50%;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 0.55em;
+  color: #6a5238;
+}
+.sk-kp .kp-rank {
+  left: 5%;
+}
+.sk-kp .kp-day {
+  right: 5%;
+}
+@container (max-width: 279px) {
+  .sk-kp .kp-anime,
+  .sk-kp .kp-rank,
+  .sk-kp .kp-day {
+    font-size: 0.72em;
+  }
+}

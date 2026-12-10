@@ -1,95 +1,295 @@
-/* ═══════════════ Serre (semaine « aquarelle ») : voir serre.tsx ═══════════════
+/* ═══════════════ Serre botanique (semaine « aquarelle ») : voir serre.tsx ═══════════════
    Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
-.sk.sk-kp {
-  background: #f6f0e2;
-  color: #3a2a1a;
+
+.sk.sk-sb {
+  background: #17241a;
 }
-.sk-kp .kp-oval {
-  border-radius: 50%;
+
+/* ── La lumiere de la verriere : chaude en haut a gauche, sous-bois vert en bas */
+.sk-sb .sb-photo > img {
+  filter: saturate(1.06) contrast(1.03);
 }
-/* Tiges qui se balancent depuis leur pied */
-.sk-kp .kp-stem {
-  transform-box: view-box;
-  animation: kp-sway 5s ease-in-out infinite;
-}
-.sk-kp .kp-l {
-  transform-origin: 24px 268px;
-}
-.sk-kp .kp-r {
-  transform-origin: 198px 266px;
-  animation-delay: -2.2s;
-}
-@keyframes kp-sway {
-  50% {
-    transform: rotate(2.5deg);
-  }
-}
-/* Ailes du papillon qui battent */
-.sk-kp .kp-wing {
-  transform-box: view-box;
-  transform-origin: 0 0;
-  animation: kp-flap 2.6s ease-in-out infinite;
-}
-@keyframes kp-flap {
-  0%,
-  70%,
-  100% {
-    transform: scaleX(1);
-  }
-  78%,
-  92% {
-    transform: scaleX(0.25);
-  }
-  85% {
-    transform: scaleX(0.9);
-  }
-}
-.tcg[data-lite] .sk-kp :is(.kp-stem, .kp-wing) {
-  animation: none;
-}
-.sk-kp .kp-name {
+.sk-sb .sb-air,
+.sk-sb .sb-air::before,
+.sk-sb .sb-sun {
   position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 79.6%;
-  translate: 0 -50%;
-  text-align: center;
-  font-family: "IM Fell English", serif;
-  font-style: italic;
-  line-height: 1.2;
-  color: #3a2a1a;
+  inset: 0;
+  pointer-events: none;
 }
-.sk-kp .kp-anime {
+.sk-sb .sb-air {
+  background:
+    linear-gradient(180deg, transparent 48%, rgba(26, 58, 30, 0.34) 74%, rgba(10, 30, 16, 0.72) 100%),
+    linear-gradient(rgba(196, 226, 188, 0.14), rgba(196, 226, 188, 0.14));
+  mix-blend-mode: multiply;
+}
+.sk-sb .sb-air::before {
+  content: "";
+  background: radial-gradient(ellipse 90% 60% at 14% 0%, rgba(255, 238, 196, 0.7), rgba(255, 238, 196, 0.18) 50%, transparent 75%);
+  mix-blend-mode: soft-light;
+}
+/* La lumiere suit la souris */
+.sk-sb .sb-sun {
+  background: radial-gradient(circle at var(--mx, 30%) var(--my, 20%), rgba(255, 246, 222, 0.42), transparent 46%);
+  mix-blend-mode: soft-light;
+  opacity: calc(0.35 + var(--hyp, 0) * 0.65);
+}
+
+/* ── Brume basse qui derive entre le perso et les fougeres */
+.sk-sb .sb-mist {
   position: absolute;
-  left: 14%;
-  right: 14%;
-  top: 87.6%;
-  translate: 0 -50%;
-  text-align: center;
+  left: -12%;
+  right: -12%;
+  bottom: -4%;
+  height: 46%;
+  pointer-events: none;
+}
+.sk-sb .sb-mist i {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 34% 36% at 26% 72%, rgba(232, 242, 230, 0.55), transparent 72%),
+    radial-gradient(ellipse 30% 28% at 70% 60%, rgba(232, 242, 230, 0.4), transparent 72%);
+  opacity: 0.5;
+  animation: sb-drift 22s ease-in-out infinite alternate;
+}
+.sk-sb .sb-mist i + i {
+  background:
+    radial-gradient(ellipse 28% 30% at 52% 82%, rgba(232, 242, 230, 0.5), transparent 72%),
+    radial-gradient(ellipse 24% 22% at 88% 78%, rgba(232, 242, 230, 0.4), transparent 72%);
+  opacity: 0.42;
+  animation-duration: 29s;
+  animation-direction: alternate-reverse;
+}
+@keyframes sb-drift {
+  from {
+    transform: translateX(-6%);
+  }
+  to {
+    transform: translateX(6%);
+  }
+}
+
+/* ── Les fougeres : elles poussent a l'apparition, puis se balancent */
+.sk-sb .sb-rise,
+.sk-sb .sb-sway,
+.sk-sb .sb-croz {
+  transform-box: view-box;
+}
+.sk-sb .sb-rise {
+  animation: sb-rise 1.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes sb-rise {
+  from {
+    opacity: 0;
+    transform: rotate(var(--sb-r, 10deg)) scale(0.86);
+  }
+}
+.sk-sb .sb-sway {
+  animation: sb-sway 7s ease-in-out infinite alternate;
+}
+@keyframes sb-sway {
+  from {
+    transform: rotate(-1.1deg);
+  }
+  to {
+    transform: rotate(1.1deg);
+  }
+}
+/* La crosse se deroule un peu a l'apparition, puis respire */
+.sk-sb .sb-croz-in {
+  --sb-r: -40deg;
+  animation-duration: 2.2s;
+  animation-delay: 0.5s;
+}
+.sk-sb .sb-croz {
+  animation: sb-croz 6.4s ease-in-out infinite alternate;
+}
+@keyframes sb-croz {
+  from {
+    transform: rotate(-2deg);
+  }
+  to {
+    transform: rotate(2.4deg);
+  }
+}
+
+/* ── L'etiquette : famille (l'anime), numero d'inventaire (le rang), nom en italique */
+.sk-sb .sb-label {
+  position: absolute;
+  left: 22.727%;
+  top: 83.388%;
+  width: 54.545%;
+  height: 10.423%;
+  transform: rotate(-2.5deg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.12em;
+  padding: 0 0.8em;
+  box-sizing: border-box;
+  color: #eef2e6;
+  text-align: left;
+}
+.sk-sb .sb-fam {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6em;
   font-family: "IM Fell English SC", serif;
-  font-size: 0.55em;
-  color: #6a5238;
+  font-size: 0.8em;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: #b8c7ae;
 }
-.sk-kp .kp-rank,
-.sk-kp .kp-day {
-  position: absolute;
-  top: 95.4%;
-  translate: 0 -50%;
+.sk-sb .sb-fam span {
+  white-space: nowrap;
+}
+.sk-sb .sb-fam span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sk-sb .sb-name {
   font-family: "IM Fell English", serif;
   font-style: italic;
-  font-size: 0.55em;
-  color: #6a5238;
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.sk-kp .kp-rank {
-  left: 5%;
+
+/* ── La suspension oscille doucement sur ses chaines */
+.sk-sb .sb-swing {
+  transform-box: view-box;
+  animation: sb-swing 6s ease-in-out infinite alternate;
 }
-.sk-kp .kp-day {
-  right: 5%;
+@keyframes sb-swing {
+  from {
+    transform: rotate(-1.4deg);
+  }
+  to {
+    transform: rotate(1.4deg);
+  }
 }
-@container (max-width: 279px) {
-  .sk-kp .kp-anime,
-  .sk-kp .kp-rank,
-  .sk-kp .kp-day {
-    font-size: 0.72em;
+/* Apres la brume, trois gouttes tombent du panier */
+.sk-sb .sb-drip {
+  fill: #e6f2ea;
+  stroke: #5d7a66;
+  stroke-width: 0.2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: sb-drip 9s cubic-bezier(0.5, 0, 0.9, 0.6) infinite;
+}
+@keyframes sb-drip {
+  0%,
+  10% {
+    opacity: 0;
+    transform: translateY(0) scale(0.3);
+  }
+  16% {
+    opacity: 0.95;
+    transform: translateY(0) scale(1);
+  }
+  22% {
+    opacity: 0.9;
+    transform: translateY(70px) scale(0.9, 1.3);
+  }
+  23%,
+  100% {
+    opacity: 0;
+    transform: translateY(78px) scale(0.9, 1.3);
+  }
+}
+
+/* ── Le brumisateur, hors champ : toutes les 9 s, un voile de brume tombe sur le panier */
+.sk-sb .sb-spray {
+  position: absolute;
+  left: 85.455%;
+  top: -3%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.sk-sb .sb-spray i {
+  position: absolute;
+  left: -3.5em;
+  top: 0;
+  width: 7em;
+  height: 15em;
+  transform-origin: 50% 0;
+  opacity: 0;
+  -webkit-mask: conic-gradient(from 163deg at 50% 0%, transparent, #000 6deg, #000 28deg, transparent 34deg, transparent);
+  mask: conic-gradient(from 163deg at 50% 0%, transparent, #000 6deg, #000 28deg, transparent 34deg, transparent);
+  animation: sb-spray 9s ease-out infinite;
+}
+.sk-sb .sb-spray .sb-fog {
+  background: linear-gradient(180deg, rgba(250, 253, 250, 1), rgba(238, 247, 240, 0.7) 34%, rgba(236, 246, 238, 0) 92%);
+  filter: blur(0.24em);
+}
+/* Gouttelettes semees au hasard (pas de trame reguliere, qui faisait similigravure) */
+.sk-sb .sb-spray .sb-drops {
+  background: var(--sb-drops) 0 0 / 3em 3em repeat;
+  -webkit-mask: conic-gradient(from 163deg at 50% 0%, transparent, #000 6deg, #000 28deg, transparent 34deg, transparent), linear-gradient(180deg, #000 30%, transparent 95%);
+  -webkit-mask-composite: source-in;
+  mask: conic-gradient(from 163deg at 50% 0%, transparent, #000 6deg, #000 28deg, transparent 34deg, transparent), linear-gradient(180deg, #000 30%, transparent 95%);
+  mask-composite: intersect;
+  animation:
+    sb-spray 9s ease-out infinite,
+    sb-rain 0.9s linear infinite;
+}
+@keyframes sb-spray {
+  0% {
+    opacity: 0;
+    transform: scale(0.35, 0.25);
+  }
+  3% {
+    opacity: 1;
+    transform: scale(0.75, 0.6);
+  }
+  12% {
+    opacity: 0.75;
+    transform: scale(1, 1);
+  }
+  26%,
+  100% {
+    opacity: 0;
+    transform: scale(1.12, 1.15);
+  }
+}
+@keyframes sb-rain {
+  to {
+    background-position: 0 3em;
+  }
+}
+/* Puis la rosee s'allume sur la fougere de droite */
+.sk-sb .sb-glint {
+  fill: #fbfff2;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sb-glint 9s ease-out infinite;
+}
+@keyframes sb-glint {
+  0%,
+  13% {
+    opacity: 0;
+    transform: scale(0.2) rotate(0deg);
+  }
+  19% {
+    opacity: 1;
+    transform: scale(1) rotate(20deg);
+  }
+  27% {
+    opacity: 0.35;
+    transform: scale(0.55) rotate(35deg);
+  }
+  33% {
+    opacity: 0.9;
+    transform: scale(0.85) rotate(45deg);
+  }
+  46%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(60deg);
   }
 }
