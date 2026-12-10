@@ -30,7 +30,7 @@ import { SerreDefs } from "./frames/serre";
 import { SteampunkDefs } from "./frames/steampunk";
 import { ArtNouveauDefs } from "./frames/artnouveau";
 import { ClairObscurDefs } from "./frames/clairobscur";
-import { CielDePapierDefs } from "./frames/cieldepapier";
+import { RisoDefs } from "./frames/riso";
 import { FilmNoirDefs } from "./frames/filmnoir";
 import { PlancheDefs } from "./frames/planche";
 import { GrimoireDefs } from "./frames/grimoire";
@@ -96,7 +96,7 @@ export function SkinFilters() {
         <SteampunkDefs />
         <ArtNouveauDefs />
         <ClairObscurDefs />
-        <CielDePapierDefs />
+        <RisoDefs />
         <FilmNoirDefs />
         <PlancheDefs />
         <GrimoireDefs />

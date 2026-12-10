@@ -1,0 +1,125 @@
+/* ═══════════════ Risographie (semaine « pellicule ») : voir riso.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+
+/* Le papier creme */
+.sk.sk-rz {
+  background: #f4eee1;
+  isolation: isolate;
+}
+
+/* ── Les deux plaques s'impriment l'une sur l'autre (encre = multiplication) */
+.sk-rz .rz-plate {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.sk-rz .rz-orange .fr-win > img {
+  filter: url(#rz-a);
+}
+.sk-rz .rz-blue .fr-win > img {
+  filter: url(#rz-b);
+}
+/* Le bas de l'image s'efface dans le papier, pour le titre ; les coins du haut
+   aussi, pour les croix de reperage */
+.sk-rz .rz-print {
+  -webkit-mask:
+    linear-gradient(#000 62%, rgba(0, 0, 0, 0.4) 76%, transparent 86%),
+    radial-gradient(circle at 1.6em 1.6em, transparent 1.05em, #000 1.45em),
+    radial-gradient(circle at calc(100% - 1.6em) 1.6em, transparent 1.05em, #000 1.45em);
+  -webkit-mask-composite: source-in, source-in;
+  mask:
+    linear-gradient(#000 62%, rgba(0, 0, 0, 0.4) 76%, transparent 86%),
+    radial-gradient(circle at 1.6em 1.6em, transparent 1.05em, #000 1.45em),
+    radial-gradient(circle at calc(100% - 1.6em) 1.6em, transparent 1.05em, #000 1.45em);
+  mask-composite: intersect;
+}
+
+/* ── La plaque bleue suit la souris et, de temps en temps, le tambour patine */
+.sk-rz .rz-blue {
+  translate: calc((var(--mx, 50%) - 50%) * 0.035) calc((var(--my, 50%) - 50%) * 0.025);
+  animation: rz-slip 7s ease-in-out infinite;
+}
+@keyframes rz-slip {
+  0%,
+  78%,
+  100% {
+    transform: translate(0.45%, -0.3%);
+  }
+  82% {
+    transform: translate(1.6%, 0.6%);
+  }
+  86% {
+    transform: translate(-0.3%, -0.7%);
+  }
+  90% {
+    transform: translate(0.6%, -0.2%);
+  }
+}
+
+/* ── Croix de reperage */
+.sk-rz .rz-orange .rz-marks {
+  fill: #ff6c2f;
+  stroke: #ff6c2f;
+}
+.sk-rz .rz-blue .rz-marks {
+  fill: #3255a4;
+  stroke: #3255a4;
+}
+
+/* ── Le nom : bleu, surligne d'orange sur la plaque orange */
+.sk-rz .rz-name {
+  position: absolute;
+  left: 6.5%;
+  right: 6.5%;
+  top: 86.2%;
+  translate: 0 -50%;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-variation-settings: "opsz" 96;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: #3255a4;
+}
+.sk-rz .rz-hl {
+  color: transparent;
+}
+.sk-rz .rz-hl > span {
+  background: linear-gradient(transparent 52%, #ff6c2f 52%, #ff6c2f 88%, transparent 88%);
+  padding: 0 0.12em 0 0.3em;
+  margin-left: -0.18em;
+}
+.sk-rz .rz-anime {
+  position: absolute;
+  left: 6.5%;
+  right: 30%;
+  top: 94%;
+  translate: 0 -50%;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ff6c2f;
+}
+
+/* ── Grain de l'encre : le papier apparait par endroits */
+.sk-rz .rz-grain {
+  opacity: 0.32;
+}
+
+/* ── Le numero du tirage, au crayon */
+.sk-rz .rz-rank {
+  position: absolute;
+  right: 6%;
+  top: 93.6%;
+  translate: 0 -50%;
+  rotate: -5deg;
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  font-size: 1.35em;
+  line-height: 1;
+  color: #55535c;
+  mix-blend-mode: multiply;
+}
