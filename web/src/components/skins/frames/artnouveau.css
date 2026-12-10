@@ -39,7 +39,7 @@
   position: absolute;
   left: 13%;
   right: 13%;
-  top: 82.1%;
+  top: 81.1%;
   transform: translateY(-50%);
   text-align: center;
   font-family: "Marcellus SC", serif;
@@ -51,10 +51,25 @@
   position: absolute;
   left: 8%;
   right: 8%;
-  top: 92.4%;
+  top: 89.6%;
   transform: translateY(-50%);
   text-align: center;
   font-family: "Marcellus SC", serif;
   font-size: 0.82em;
+  letter-spacing: 0.06em;
+  color: #3a2410;
+}
+/* Le rang, dans le medaillon au sommet du nimbe */
+.sk-artnouveau .an-rank {
+  position: absolute;
+  left: 38%;
+  right: 38%;
+  top: 9.8%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.8em;
+  line-height: 1;
+  white-space: nowrap;
   color: #3a2410;
 }
