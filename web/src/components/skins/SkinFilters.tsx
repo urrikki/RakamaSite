@@ -9,7 +9,7 @@ import { RucheDefs } from "./frames/ruche";
 import { VikingDefs } from "./frames/viking";
 import { EchiquierDefs } from "./frames/echiquier";
 import { ByzanceDefs } from "./frames/byzance";
-import { MiroirDefs } from "./frames/miroir";
+import { FilantesDefs } from "./frames/filantes";
 import { PochoirDefs } from "./frames/pochoir";
 import { JetableDefs } from "./frames/jetable";
 import { PlageDefs } from "./frames/plage";
@@ -75,7 +75,7 @@ export function SkinFilters() {
         <VikingDefs />
         <EchiquierDefs />
         <ByzanceDefs />
-        <MiroirDefs />
+        <FilantesDefs />
         <PochoirDefs />
         <JetableDefs />
         <PlageDefs />

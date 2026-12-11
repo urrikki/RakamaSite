@@ -1,0 +1,199 @@
+/* ═══════════════ Etoiles filantes (semaine « photomaton ») : voir filantes.tsx ═══════════════
+   Cycle de 9 s : quatre filantes decalees, puis le bolide a 60 % avec l'eclair. */
+
+.sk.sk-ef {
+  background: #060b24;
+  color: #eef2ff;
+}
+/* L'image passe au bleu de nuit */
+.sk-ef .ef-photo > img {
+  filter: saturate(0.8) brightness(0.86) contrast(1.05);
+}
+.sk-ef .ef-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #5a6fb4;
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+}
+.sk-ef :is(.ef-night, .ef-stars, .ef-flash) {
+  position: absolute;
+  pointer-events: none;
+}
+.sk-ef .ef-night {
+  inset: 0;
+  background: linear-gradient(180deg, rgba(5, 10, 34, 0.94), rgba(8, 18, 58, 0.6) 13%, rgba(18, 32, 86, 0.16) 32%, rgba(18, 32, 86, 0.08) 60%, rgba(6, 10, 32, 0.72) 82%, rgba(4, 8, 24, 0.94));
+  animation: ef-fall 1.8s ease-out backwards;
+}
+@keyframes ef-fall {
+  from {
+    opacity: 0;
+  }
+}
+/* Ciel etoile, surtout en haut, en parallaxe avec la souris */
+.sk-ef .ef-stars {
+  inset: -3%;
+  background: var(--ef-far) 0 0 / 100% 100% no-repeat;
+  -webkit-mask: linear-gradient(180deg, #000 0 20%, transparent 46%, transparent 78%, rgba(0, 0, 0, 0.5) 94%);
+  mask: linear-gradient(180deg, #000 0 20%, transparent 46%, transparent 78%, rgba(0, 0, 0, 0.5) 94%);
+  translate: calc((var(--mx, 50%) - 50%) * -0.04) calc((var(--my, 50%) - 50%) * -0.04);
+  animation: ef-fall 1.6s ease-out 0.7s backwards;
+}
+.sk-ef .ef-near {
+  background-image: var(--ef-near);
+  translate: calc((var(--mx, 50%) - 50%) * -0.09) calc((var(--my, 50%) - 50%) * -0.09);
+}
+/* Etoiles qui scintillent, a quatre branches */
+.sk-ef .ef-tw {
+  position: absolute;
+  width: 1em;
+  height: 1em;
+  margin: -0.5em 0 0 -0.5em;
+  background:
+    radial-gradient(circle, #fff 0 5%, rgba(190, 215, 255, 0.55) 11%, transparent 26%),
+    linear-gradient(0deg, transparent 48%, rgba(235, 242, 255, 0.75) 50%, transparent 52%),
+    linear-gradient(90deg, transparent 48%, rgba(235, 242, 255, 0.75) 50%, transparent 52%);
+  -webkit-mask: radial-gradient(circle, #000 10%, transparent 50%);
+  mask: radial-gradient(circle, #000 10%, transparent 50%);
+  animation: ef-tw 3.4s ease-in-out infinite;
+}
+@keyframes ef-tw {
+  50% {
+    opacity: 0.45;
+    transform: scale(0.7) rotate(12deg);
+  }
+}
+
+/* ── Les filantes partent toutes du radiant, en haut a droite */
+.sk-ef .ef-m {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.sk-ef .ef-m > i {
+  position: absolute;
+  left: 0;
+  top: -0.06em;
+  width: var(--len);
+  height: 0.12em;
+  border-radius: 0.1em;
+  background: linear-gradient(90deg, transparent, rgba(180, 210, 255, 0.45) 55%, #fff);
+  filter: drop-shadow(0 0 0.15em rgba(200, 225, 255, 0.9));
+  transform-origin: 100% 50%;
+  opacity: 0;
+  animation: ef-shoot 9s linear infinite;
+  animation-delay: inherit;
+}
+@keyframes ef-shoot {
+  0% {
+    opacity: 0;
+    transform: translateX(-30%) scaleX(0.2);
+  }
+  1.5% {
+    opacity: 1;
+  }
+  7%,
+  100% {
+    opacity: 0;
+    transform: translateX(130%) scaleX(1);
+  }
+}
+/* Le bolide : plus long, tete verte, il eclaire la carte */
+.sk-ef .ef-bolide > i {
+  top: -0.12em;
+  height: 0.24em;
+  background: linear-gradient(90deg, transparent, rgba(255, 210, 160, 0.4) 40%, rgba(200, 255, 220, 0.9) 85%, #fff);
+  filter: drop-shadow(0 0 0.35em rgba(190, 255, 220, 0.9));
+  animation: ef-bolide 9s linear infinite;
+}
+@keyframes ef-bolide {
+  0%,
+  60% {
+    opacity: 0;
+    transform: translateX(-30%) scaleX(0.2);
+  }
+  61% {
+    opacity: 1;
+  }
+  69%,
+  100% {
+    opacity: 0;
+    transform: translateX(110%) scaleX(1);
+  }
+}
+.sk-ef .ef-flash {
+  inset: 0;
+  background: radial-gradient(ellipse 90% 60% at 70% 20%, rgba(190, 230, 255, 0.5), transparent 70%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: ef-flash 9s ease-out infinite;
+}
+@keyframes ef-flash {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  63% {
+    opacity: 1;
+  }
+  72%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ── Le rang, annote comme sur une carte du ciel */
+.sk-ef .ef-label {
+  position: absolute;
+  left: 11.5%;
+  top: 13.4%;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+.sk-ef .ef-lead {
+  width: 1.4em;
+  height: 0.08em;
+  background: rgba(220, 232, 255, 0.7);
+}
+.sk-ef .ef-rank {
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.95em;
+  letter-spacing: 0.08em;
+  color: #e8eeff;
+  text-shadow: 0 0 0.4em rgba(120, 160, 255, 0.8);
+}
+/* ── Le nom, comme un voeu */
+.sk-ef .ef-wish {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 81%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3em;
+  text-align: center;
+}
+.sk-ef .ef-name {
+  max-width: 100%;
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #fff;
+  text-shadow:
+    0 0 0.3em rgba(150, 185, 255, 0.85),
+    0 0.04em 0.2em rgba(0, 0, 0, 0.8);
+}
+.sk-ef .ef-anime {
+  max-width: 100%;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.8em;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #bccbf2;
+}

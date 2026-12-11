@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt } from "./kit";
-import "./miroir.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt } from "../kit";
+import "./miroir-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Miroir » (id photomaton), version du 2026-12-08.
