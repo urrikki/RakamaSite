@@ -1,0 +1,147 @@
+/* ═══════════════ Pochoir (semaine « graffiti ») : voir pochoir.tsx ═══════════════
+   Le mur est le fond de la carte ; la peinture s'arrete vers 85 % de la hauteur. */
+
+.sk.sk-pc {
+  background:
+    linear-gradient(180deg, rgba(60, 50, 40, 0) 55%, rgba(60, 50, 40, 0.22)),
+    repeating-linear-gradient(90deg, rgba(70, 60, 50, 0.05) 0 0.2em, transparent 0.2em 3.1em),
+    var(--pc-wall) 0 0 / 12em 12em repeat;
+  color: #141414;
+}
+/* La peinture prend la texture du mur, et s'efface vers le bas */
+.sk-pc :is(.pc-art, .pc-mist) {
+  -webkit-mask-image: linear-gradient(180deg, #000 66%, transparent 86%), linear-gradient(100deg, #000 45%, transparent 55%);
+  mask-image: linear-gradient(180deg, #000 66%, transparent 86%), linear-gradient(100deg, #000 45%, transparent 55%);
+  -webkit-mask-size: 100% 100%, 300% 100%;
+  mask-size: 100% 100%, 300% 100%;
+  -webkit-mask-position: 0 0, 0% 0;
+  mask-position: 0 0, 0% 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  mix-blend-mode: multiply;
+  animation: pc-spray 1.6s cubic-bezier(0.3, 0.6, 0.4, 1) backwards;
+}
+/* Halo de pulverisation autour de la peinture */
+.sk-pc .pc-mist {
+  opacity: 0.4;
+  filter: blur(0.3em);
+}
+@keyframes pc-spray {
+  from {
+    -webkit-mask-position: 0 0, 100% 0;
+    mask-position: 0 0, 100% 0;
+  }
+}
+
+/* Lumiere rasante sur le mur, qui suit la souris */
+.sk-pc .pc-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 30%), rgba(255, 250, 235, 0.35), transparent 55%);
+  mix-blend-mode: soft-light;
+  opacity: calc(0.4 + var(--hyp, 0) * 0.6);
+}
+
+/* ── Le nom bombe au pochoir sur une tache de couleur */
+.sk-pc .pc-tag {
+  position: absolute;
+  left: 6%;
+  right: 24%;
+  top: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15em;
+  rotate: -2deg;
+}
+.sk-pc .pc-splash {
+  position: absolute;
+  left: -14%;
+  right: 2%;
+  top: -34%;
+  bottom: -22%;
+  background: var(--pc-splash) 0 0 / 100% 100% no-repeat;
+  opacity: 0.9;
+  mix-blend-mode: multiply;
+}
+.sk-pc .pc-name {
+  position: relative;
+  max-width: 100%;
+  font-family: "Saira Stencil One", sans-serif;
+  line-height: 1;
+  color: #141414;
+  text-transform: uppercase;
+  text-shadow: 0 0 0.08em rgba(20, 20, 20, 0.6);
+}
+.sk-pc .pc-anime {
+  position: relative;
+  max-width: 100%;
+  font-family: "Saira Stencil One", sans-serif;
+  font-size: 0.82em;
+  letter-spacing: 0.04em;
+  color: #141414;
+  text-transform: uppercase;
+}
+.sk-pc .pc-rank {
+  position: absolute;
+  right: 5%;
+  bottom: 5%;
+  min-width: 2.6em;
+  padding: 0.55em 0.3em;
+  border-radius: 50%;
+  text-align: center;
+  font-family: "Saira Stencil One", sans-serif;
+  font-size: 1em;
+  color: #f4efe4;
+  background: var(--pc-dot) 0 0 / 100% 100% no-repeat;
+}
+
+/* ── Coulures sous la tache : elles descendent a l'apparition, une repart toutes les 8 s */
+.sk-pc .pc-drip {
+  position: absolute;
+  top: 96%;
+  width: 0.16em;
+  border-radius: 0 0 0.1em 0.1em;
+  background: var(--pc-ink);
+  mix-blend-mode: multiply;
+  transform-origin: 50% 0;
+  animation: pc-drip 1.4s ease-in backwards;
+}
+.sk-pc .pc-drip::after {
+  content: "";
+  position: absolute;
+  left: -0.04em;
+  bottom: -0.08em;
+  width: 0.24em;
+  height: 0.26em;
+  border-radius: 50%;
+  background: inherit;
+}
+.sk-pc .pc-drip.pc-dark {
+  background: #141414;
+}
+.sk-pc .pc-drip:nth-of-type(4) {
+  animation:
+    pc-drip 1.4s ease-in backwards,
+    pc-run 8s ease-in 3s infinite;
+}
+@keyframes pc-drip {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes pc-run {
+  0%,
+  70% {
+    transform: scaleY(1);
+  }
+  71% {
+    transform: scaleY(0.15);
+  }
+  100% {
+    transform: scaleY(1);
+  }
+}
