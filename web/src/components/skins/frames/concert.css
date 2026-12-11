@@ -1,0 +1,231 @@
+/* ═══════════════ Concert (Fete de la musique) : voir concert.tsx ═══════════════
+   Positions en % de la carte. Le beat tombe toutes les 6 s. */
+
+.sk.sk-ct {
+  background: #08040e;
+  color: #fff;
+}
+.sk-ct .ct-photo > img {
+  filter: contrast(1.15) saturate(1.15);
+}
+/* La lumiere de la scene sur l'image : bords teintes, haut et bas dans le noir */
+.sk-ct .ct-stage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(255, 40, 180, 0.55), transparent 30%, transparent 70%, rgba(40, 120, 255, 0.55)),
+    linear-gradient(180deg, rgba(10, 4, 20, 0.7), transparent 22%, transparent 62%, rgba(10, 4, 20, 0.85) 84%);
+  mix-blend-mode: multiply;
+}
+
+/* ── Faisceaux des projecteurs */
+.sk-ct .ct-beams {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: ct-hue 6s steps(1, end) infinite;
+}
+@keyframes ct-hue {
+  0% {
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    filter: hue-rotate(70deg);
+  }
+}
+.sk-ct .ct-beams i {
+  position: absolute;
+  top: -4%;
+  width: 46%;
+  height: 112%;
+  translate: -50% 0;
+  transform-origin: 50% 0;
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  background: radial-gradient(ellipse 50% 100% at 50% 0%, var(--ct-c), transparent 92%);
+  opacity: 0.55;
+  animation: ct-sweep 5s ease-in-out infinite alternate;
+}
+.sk-ct .ct-b1 {
+  left: 6%;
+  --ct-c: rgba(255, 60, 200, 0.85);
+  --ct-a: -28deg;
+  --ct-b: 8deg;
+}
+.sk-ct .ct-b2 {
+  left: 34%;
+  --ct-c: rgba(80, 200, 255, 0.8);
+  --ct-a: 18deg;
+  --ct-b: -14deg;
+  animation-delay: -2s;
+}
+.sk-ct .ct-b3 {
+  left: 66%;
+  --ct-c: rgba(255, 190, 60, 0.75);
+  --ct-a: -16deg;
+  --ct-b: 16deg;
+  animation-delay: -1s;
+  margin-left: calc((var(--mx, 50%) - 50%) * 0.4);
+}
+.sk-ct .ct-b4 {
+  left: 94%;
+  --ct-c: rgba(160, 90, 255, 0.85);
+  --ct-a: 28deg;
+  --ct-b: -6deg;
+  animation-delay: -3s;
+}
+@keyframes ct-sweep {
+  from {
+    rotate: var(--ct-a, -20deg);
+  }
+  to {
+    rotate: var(--ct-b, 20deg);
+  }
+}
+/* Fumee de scene */
+.sk-ct .ct-smoke {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 18% at 30% 70%, rgba(220, 200, 255, 0.18), transparent 70%),
+    radial-gradient(ellipse 45% 16% at 75% 64%, rgba(200, 230, 255, 0.15), transparent 70%);
+  mix-blend-mode: screen;
+  animation: ct-smoke 12s ease-in-out infinite alternate;
+}
+@keyframes ct-smoke {
+  to {
+    translate: -8% -2%;
+  }
+}
+
+/* ── La foule, qui saute quand le beat tombe */
+.sk-ct .ct-back {
+  animation: ct-jump 6s ease-out 0.12s infinite;
+}
+.sk-ct .ct-front {
+  animation: ct-jump 6s ease-out infinite;
+}
+@keyframes ct-jump {
+  0% {
+    transform: translateY(0);
+  }
+  2% {
+    transform: translateY(-2.6%);
+  }
+  5% {
+    transform: translateY(0);
+  }
+  8% {
+    transform: translateY(-1.6%);
+  }
+  11%,
+  100% {
+    transform: translateY(0);
+  }
+}
+.sk-ct .ct-phone {
+  fill: #e6f6ff;
+  filter: drop-shadow(0 0 1.5px #8fd8ff);
+  animation: ct-phone 3s ease-in-out infinite alternate;
+}
+@keyframes ct-phone {
+  to {
+    opacity: 0.55;
+  }
+}
+.sk-ct .ct-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 60% at 50% 30%, #fff, rgba(255, 255, 255, 0.4));
+  opacity: 0;
+  mix-blend-mode: overlay;
+  animation: ct-flash 6s ease-out infinite;
+}
+@keyframes ct-flash {
+  0% {
+    opacity: 0;
+  }
+  1% {
+    opacity: 0.85;
+  }
+  7%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ── Textes */
+.sk-ct .ct-live {
+  position: absolute;
+  left: 5.5%;
+  top: 3.6%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25em;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  line-height: 1;
+}
+.sk-ct .ct-live span {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.18em 0.45em;
+  border-radius: 0.25em;
+  background: #e8162e;
+  font-size: 0.8em;
+  letter-spacing: 0.1em;
+}
+.sk-ct .ct-live span i {
+  width: 0.45em;
+  height: 0.45em;
+  border-radius: 50%;
+  background: #fff;
+  animation: ct-blink 1.2s steps(2, jump-none) infinite;
+}
+@keyframes ct-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+.sk-ct .ct-live b {
+  font-size: 1.15em;
+  text-shadow: 0 0 0.4em rgba(0, 0, 0, 0.9);
+}
+.sk-ct .ct-title {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 85%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25em;
+  text-align: center;
+}
+.sk-ct .ct-name {
+  max-width: 100%;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.95;
+  color: #fff;
+  text-shadow:
+    0 0 0.3em rgba(255, 80, 210, 0.8),
+    0 0 0.9em rgba(80, 180, 255, 0.55);
+}
+.sk-ct .ct-anime {
+  max-width: 100%;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffd6f4;
+}
