@@ -38,7 +38,7 @@ export const EVENTS: GameEvent[] = [
   { id: "versus-2027", name: "Arène", start: "2027-03-29", blurb: "L’écran de sélection d’un jeu de combat : le perso est le combattant choisi, avec sa fiche et sa barre de vie." },
   { id: "timbre-2027", name: "Relevé topographique", start: "2027-04-05", blurb: "Le perso devient une feuille de carte d’état-major : courbes de niveau, teinte d’altitude, sentier balisé et cartouche de la feuille." },
   { id: "thermique-2027", name: "Caméra thermique", start: "2027-04-12", blurb: "Le perso vu par une caméra infrarouge : palette de chaleur, échelle des températures, et la caméra qui bascule sur l’arc-en-ciel." },
-  { id: "journal-2027", name: "Enluminure", start: "2027-04-19", blurb: "Une page de manuscrit : vélin, lettrine à la feuille d'or et entrelacs." },
+  { id: "journal-2027", name: "Une de magazine", start: "2027-04-19", blurb: "Le perso fait la couverture d’un magazine d’anime : titre, dossier spécial, gros titre, pastille collector et code-barres." },
   { id: "kintsugi-2027", name: "Joaillerie", start: "2027-04-26", blurb: "Un écrin de filigrane d'or serti de pierres qui s'allument." },
   { id: "comics-2027", name: "Jukebox", start: "2027-05-03", blurb: "Chromes, néons et disques : le perso sort du juke-box." },
   { id: "hublot-2027", name: "Nacre et corail", start: "2027-05-10", blurb: "Une coquille de nacre irisée, perles et branches de corail." },

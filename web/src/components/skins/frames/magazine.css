@@ -1,0 +1,187 @@
+/* ═══════════════ Une de magazine (semaine « journal ») : voir magazine.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+
+.sk.sk-mz {
+  background: #f4f0ea;
+  color: #fff;
+}
+.sk-mz .mz-photo > img {
+  filter: saturate(1.08) contrast(1.04);
+}
+.sk-mz .mz-shade,
+.sk-mz .mz-gloss {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sk-mz .mz-shade {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.28), transparent 24%, transparent 62%, rgba(0, 0, 0, 0.6));
+}
+/* Couche brillante de la couverture */
+.sk-mz .mz-gloss {
+  background: linear-gradient(118deg, transparent 30%, rgba(255, 255, 255, 0.5) 46%, transparent 60%) calc(100% - var(--mx, 50%)) 0 / 260% 100% no-repeat;
+  mix-blend-mode: soft-light;
+  opacity: calc(0.3 + var(--hyp, 0) * 0.7);
+}
+.sk-mz :is(.mz-mast, .mz-issue, .mz-vert, .mz-badge, .mz-lines, .mz-cover) {
+  position: absolute;
+}
+.sk-mz .mz-mast {
+  left: 4%;
+  right: 4%;
+  top: 1.2%;
+  text-align: center;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 4.7em;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  color: var(--mz-mast);
+  text-shadow: 0 0.03em 0.08em rgba(0, 0, 0, 0.35);
+  animation: mz-drop 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes mz-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-25%);
+  }
+}
+.sk-mz .mz-issue {
+  left: 6%;
+  right: 6%;
+  top: 17.4%;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6em;
+  padding-top: 0.2em;
+  border-top: 0.08em solid #fff;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-shadow: 0 0 0.3em rgba(0, 0, 0, 0.6);
+}
+.sk-mz .mz-vert {
+  right: 4.5%;
+  top: 24%;
+  writing-mode: vertical-rl;
+  padding: 0.3em 0.12em;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+  font-size: 1.45em;
+  letter-spacing: 0.06em;
+  background: var(--mz-tag);
+  color: var(--mz-tag-ink);
+  box-shadow: 0.12em 0.12em 0 rgba(0, 0, 0, 0.35);
+  animation: mz-slide-r 0.5s ease-out 0.25s backwards;
+}
+.sk-mz .mz-badge {
+  left: 5%;
+  top: 23.5%;
+  width: 3.9em;
+  height: 3.9em;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #e8202a;
+  border: 0.12em solid #fff;
+  box-shadow: 0.1em 0.12em 0 rgba(0, 0, 0, 0.3);
+  rotate: -12deg;
+  animation:
+    mz-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) 0.5s backwards,
+    mz-sway 5s ease-in-out 1s infinite alternate;
+}
+.sk-mz .mz-badge b {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+  font-size: 1.05em;
+  line-height: 1.1;
+}
+.sk-mz .mz-badge small {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.46em;
+  letter-spacing: 0.08em;
+}
+@keyframes mz-pop {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes mz-sway {
+  to {
+    transform: rotate(8deg);
+  }
+}
+.sk-mz .mz-lines {
+  left: 6%;
+  top: 41%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+  font-size: 0.82em;
+  text-shadow:
+    0 0 0.25em rgba(0, 0, 0, 0.75),
+    0.06em 0.06em 0 rgba(0, 0, 0, 0.6);
+  animation: mz-slide-l 0.5s ease-out 0.4s backwards;
+}
+.sk-mz .mz-l1 {
+  color: var(--mz-tag);
+}
+@keyframes mz-slide-l {
+  from {
+    opacity: 0;
+    transform: translateX(-30%);
+  }
+}
+@keyframes mz-slide-r {
+  from {
+    opacity: 0;
+    transform: translateX(40%);
+  }
+}
+.sk-mz .mz-cover {
+  left: 5.5%;
+  right: 20%;
+  top: 74.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25em;
+  animation: mz-slide-l 0.55s ease-out 0.15s backwards;
+}
+.sk-mz .mz-tag {
+  max-width: 100%;
+  padding: 0.12em 0.45em;
+  font-family: "Noto Sans JP", "Space Grotesk", sans-serif;
+  font-weight: 900;
+  font-size: 0.85em;
+  background: var(--mz-tag);
+  color: var(--mz-tag-ink);
+  box-shadow: 0.1em 0.1em 0 rgba(0, 0, 0, 0.35);
+}
+.sk-mz .mz-name {
+  max-width: 100%;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  text-shadow:
+    0 0 0.2em rgba(0, 0, 0, 0.55),
+    0.05em 0.05em 0 rgba(0, 0, 0, 0.5);
+}
+.sk-mz .mz-price {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  fill: #111;
+}
+@container (max-width: 279px) {
+  .sk-mz :is(.mz-lines, .mz-badge small) {
+    display: none;
+  }
+}
