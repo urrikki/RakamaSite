@@ -39,7 +39,7 @@ export const EVENTS: GameEvent[] = [
   { id: "timbre-2027", name: "Relevé topographique", start: "2027-04-05", blurb: "Le perso devient une feuille de carte d’état-major : courbes de niveau, teinte d’altitude, sentier balisé et cartouche de la feuille." },
   { id: "thermique-2027", name: "Caméra thermique", start: "2027-04-12", blurb: "Le perso vu par une caméra infrarouge : palette de chaleur, échelle des températures, et la caméra qui bascule sur l’arc-en-ciel." },
   { id: "journal-2027", name: "Une de magazine", start: "2027-04-19", blurb: "Le perso fait la couverture d’un magazine d’anime : titre, dossier spécial, gros titre, pastille collector et code-barres." },
-  { id: "kintsugi-2027", name: "Joaillerie", start: "2027-04-26", blurb: "Un écrin de filigrane d'or serti de pierres qui s'allument." },
+  { id: "kintsugi-2027", name: "Fête des couleurs", start: "2027-04-26", blurb: "Le perso pris dans une bataille de poudres colorées : les nuages éclatent des bords, le nom est écrit au pinceau dans la poudre rose." },
   { id: "comics-2027", name: "Jukebox", start: "2027-05-03", blurb: "Chromes, néons et disques : le perso sort du juke-box." },
   { id: "hublot-2027", name: "Nacre et corail", start: "2027-05-10", blurb: "Une coquille de nacre irisée, perles et branches de corail." },
   { id: "bureau-2027", name: "Robot en fer-blanc", start: "2027-05-17", blurb: "Un jouet mécanique en tôle peinte, clé de remontage et antennes." },

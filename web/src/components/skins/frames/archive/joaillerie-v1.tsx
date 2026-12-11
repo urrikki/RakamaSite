@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { FULL, Layer, Stops, Win, chamfer, fit, rankTxt, rrect, starPts } from "./kit";
-import "./joaillerie.css";
+import type { Card as CardT } from "../../../../types";
+import { FULL, Layer, Stops, Win, chamfer, fit, rankTxt, rrect, starPts } from "../kit";
+import "./joaillerie-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Joaillerie » (id kintsugi), version du 2026-12-08.

@@ -25,7 +25,7 @@ import { Sablier } from "./frames/sablier";
 import { Robot } from "./frames/robot";
 import { Nacre } from "./frames/nacre";
 import { Jukebox } from "./frames/jukebox";
-import { Joaillerie } from "./frames/joaillerie";
+import { Holi } from "./frames/holi";
 import { Magazine } from "./frames/magazine";
 import { Thermique } from "./frames/thermique";
 import { Topo } from "./frames/topo";
@@ -69,7 +69,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 13. TresorMap : voir frames/topo.tsx
 // ── 14. Volcan : voir frames/thermique.tsx
 // ── 15. Enluminure : voir frames/magazine.tsx
-// ── 16. Joaillerie : voir frames/joaillerie.tsx
+// ── 16. Joaillerie : voir frames/holi.tsx
 // ── 17. Jukebox : voir frames/jukebox.tsx
 // ── 18. Nacre : voir frames/nacre.tsx
 // ── 19. Robot : voir frames/robot.tsx
@@ -112,7 +112,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   timbre: Topo,
   thermique: Thermique,
   journal: Magazine,
-  kintsugi: Joaillerie,
+  kintsugi: Holi,
   comics: Jukebox,
   hublot: Nacre,
   bureau: Robot,
