@@ -7,6 +7,66 @@
 }
 .sk-kq .kq-win {
   clip-path: polygon(0 0, 100% 0, 100% 58%, 0 78.2%);
+  animation: kq-enter 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+/* Le portrait entre en glissant, puis l'ecran flashe : le choix est valide */
+@keyframes kq-enter {
+  from {
+    transform: translateX(-14%);
+    opacity: 0;
+  }
+}
+.sk-kq .kq-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #fff;
+  opacity: 0;
+  animation: kq-confirm 0.6s ease-out 0.55s backwards;
+}
+@keyframes kq-confirm {
+  from {
+    opacity: 0.85;
+  }
+}
+/* La case du perso dans la grille */
+.sk-kq .kq-pick {
+  position: absolute;
+  overflow: hidden;
+  clip-path: polygon(13.6% 0, 100% 0, 86.4% 100%, 0 100%);
+}
+.sk-kq .kq-pick > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+.sk-kq .kq-cursor {
+  animation: kq-blink 0.9s steps(2, jump-none) infinite;
+}
+@keyframes kq-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+.sk-kq .kq-1p,
+.sk-kq .kq-stat {
+  font-family: "Bangers", sans-serif;
+  letter-spacing: 0.04em;
+}
+.sk-kq .kq-1p {
+  fill: #12040a;
+}
+.sk-kq .kq-stat {
+  fill: #ffc8c8;
+}
+.sk-kq .kq-seg.on {
+  animation: kq-fill 0.25s ease-out backwards;
+}
+@keyframes kq-fill {
+  from {
+    opacity: 0;
+  }
 }
 /* Lignes de vitesse qui filent sous la coupe */
 .sk-kq .kq-speed {
@@ -36,37 +96,14 @@
     opacity: 1;
   }
 }
-.sk-kq .kq-seg.on {
-  filter: drop-shadow(0 0 1.5px #3ad0ff);
-}
-.sk-kq .kq-vs {
-  position: absolute;
-  left: 84%;
-  top: 63%;
-  translate: -50% -50%;
-  rotate: -12deg;
-  font-family: "Bangers", sans-serif;
-  font-size: 3.4em;
-  line-height: 1;
-  color: #ffe040;
-  -webkit-text-stroke: 0.06em #b4000c;
-  paint-order: stroke fill;
-  text-shadow: 0.05em 0.05em 0 #1a0408;
-  animation: kq-vs 1.2s ease-in-out infinite;
-}
-@keyframes kq-vs {
-  50% {
-    transform: scale(1.08);
-  }
-}
-.tcg[data-lite] .sk-kq :is(.kq-speed, .kq-slash, .kq-vs) {
+.tcg[data-lite] .sk-kq :is(.kq-speed, .kq-slash) {
   animation: none;
 }
 .sk-kq .kq-name {
   position: absolute;
   left: 5%;
   right: 5%;
-  top: 84.5%;
+  top: 89.2%;
   translate: 0 -50%;
   rotate: -4deg;
   font-family: "Bangers", sans-serif;
@@ -81,16 +118,16 @@
   position: absolute;
   left: 6%;
   right: 6%;
-  top: 91.4%;
+  top: 96.2%;
   translate: 0 -50%;
   font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
-  font-size: 0.5em;
+  font-size: 0.8em;
   color: #ffc8c8;
 }
 .sk-kq .kq-rank {
   position: absolute;
-  left: 3%;
+  left: 5.5%;
   top: 4.9%;
   translate: 0 -50%;
   font-family: "Bangers", sans-serif;
@@ -116,22 +153,8 @@
   letter-spacing: 0.08em;
   color: #fff;
 }
-.sk-kq .kq-super {
-  position: absolute;
-  left: 72%;
-  top: 96.7%;
-  translate: 0 -50%;
-  font-family: "Bangers", sans-serif;
-  font-size: 0.7em;
-  letter-spacing: 0.06em;
-  color: #3ad0ff;
-}
 @container (max-width: 279px) {
-  .sk-kq .kq-anime {
-    font-size: 0.68em;
-  }
-  .sk-kq .kq-rank,
-  .sk-kq .kq-super {
+  .sk-kq .kq-rank {
     font-size: 0.8em;
   }
 }
