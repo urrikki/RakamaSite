@@ -34,7 +34,7 @@ export const EVENTS: GameEvent[] = [
   { id: "tarot-2027", name: "Art nouveau", start: "2027-03-01", blurb: "Un halo doré, des arabesques en coup de fouet et une mosaïque, façon affiche 1900." },
   { id: "blueprint-2027", name: "Steampunk", start: "2027-03-08", blurb: "Le brevet d’une machine à vapeur tiré en cyanotype : bleu de Prusse, trait blanc de l’ingénieur et régulateur de Watt qui tourne." },
   { id: "aquarelle-2027", name: "Serre botanique", start: "2027-03-15", blurb: "Le perso pousse sous la verrière parmi les fougères, étiqueté comme une plante de la collection ; le brumisateur arrose la suspension." },
-  { id: "paques-2027", name: "Pâques", start: "2027-03-22", blurb: "Œufs peints et cloches volantes." },
+  { id: "paques-2027", name: "Pâques", start: "2027-03-22", blurb: "Le perso éclôt d'un grand œuf peint façon pysanka : la coquille se fend et s'envole, le nom reste écrit sur la bande noire." },
   { id: "versus-2027", name: "Arène", start: "2027-03-29", blurb: "Pierre, braseros et bannières : l'arène attend son champion." },
   { id: "timbre-2027", name: "Carte au trésor", start: "2027-04-05", blurb: "Un parchemin de pirate, une rose des vents et le chemin vers le trésor." },
   { id: "thermique-2027", name: "Volcan", start: "2027-04-12", blurb: "Un cadre d'obsidienne fendu, où la lave pulse dans les fissures." },

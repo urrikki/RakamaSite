@@ -46,7 +46,7 @@ import { NoelDefs } from "./frames/noel";
 import { HalloweenDefs } from "./frames/halloween";
 import { NouvelAnDefs } from "./frames/nouvelan";
 import { ValentinDefs } from "./frames/valentin";
-import { PaquesDefs } from "./frames/paques";
+import { EclosionDefs } from "./frames/eclosion";
 // Filtres SVG partages par les skins de cartes (rendus une seule fois dans la page).
 // Utilises en CSS : filter: url(#sk-thermal), etc.
 
@@ -61,7 +61,7 @@ export function SkinFilters() {
         <AutomneDefs />
         <NouvelAnDefs />
         <ValentinDefs />
-        <PaquesDefs />
+        <EclosionDefs />
         <LutherieDefs />
         <MedailleDefs />
         <OrientDefs />

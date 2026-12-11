@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import "./paques.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import "./paques-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Fete de Paques, version du 2026-12-08.

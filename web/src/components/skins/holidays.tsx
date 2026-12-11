@@ -9,7 +9,7 @@ import { Lutherie } from "./frames/lutherie";
 import { Medaille } from "./frames/medaille";
 import { NouvelAn } from "./frames/nouvelan";
 import { Valentin } from "./frames/valentin";
-import { Paques } from "./frames/paques";
+import { Eclosion } from "./frames/eclosion";
 
 // ─────────────────────────────────────────────────────────────
 // Cartes des fetes populaires : une composition propre a chacune (voir
@@ -26,7 +26,7 @@ export const HOLIDAY_SKINS: Record<string, (p: P) => ReactElement> = {
   epiphanie: Tresor,
   chandeleur: ClairObscur,
   "saint-valentin": Valentin,
-  paques: Paques,
+  paques: Eclosion,
   "fete-de-la-musique": Lutherie,
   "14-juillet": Medaille,
   halloween: Halloween,
