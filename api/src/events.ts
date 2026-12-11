@@ -58,7 +58,7 @@ export const EVENTS: GameEvent[] = [
   { id: "riso-2027", name: "Lucioles", start: "2027-08-16", blurb: "Un soir d’été à l’heure bleue : les lucioles flottent autour du perso et, de temps en temps, s’allument toutes ensemble." },
   { id: "rpg-2027", name: "Matsuri", start: "2027-08-23", blurb: "Une fête d’été japonaise : les lanternes de papier s’allument au-dessus du perso et se balancent quand le vent passe." },
   { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Une page de fanzine punk faite à la photocopieuse : le perso en noir sur papier jaune fluo, le nom en lettres découpées." },
-  { id: "tableau-2027", name: "Ruche", start: "2027-09-06", blurb: "Alvéoles de cire dorée et miel qui coule." },
+  { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "La semaine de la rentrée : le perso dessiné à la craie sur le tableau, son nom écrit dessous et son rang entouré comme une note." },
   { id: "metro-2027", name: "Arabesque", start: "2027-09-13", blurb: "Zellige, stuc ciselé et arc outrepassé." },
   { id: "encre-2027", name: "Chine impériale", start: "2027-09-20", blurb: "Laque rouge, dragon d'or et lanternes." },
   { id: "fiche-2027", name: "Alchimie", start: "2027-09-27", blurb: "Des cercles de transmutation qui tournent autour du perso." },

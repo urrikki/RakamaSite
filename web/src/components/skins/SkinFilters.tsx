@@ -5,7 +5,7 @@ import { AuroreDefs } from "./frames/aurore";
 import { AlchimieDefs } from "./frames/alchimie";
 import { ChineDefs } from "./frames/chine";
 import { ArabesqueDefs } from "./frames/arabesque";
-import { RucheDefs } from "./frames/ruche";
+import { TableauNoirDefs } from "./frames/tableaunoir";
 import { FanzineDefs } from "./frames/fanzine";
 import { MatsuriDefs } from "./frames/matsuri";
 import { LuciolesDefs } from "./frames/lucioles";
@@ -71,7 +71,7 @@ export function SkinFilters() {
         <AlchimieDefs />
         <ChineDefs />
         <ArabesqueDefs />
-        <RucheDefs />
+        <TableauNoirDefs />
         <FanzineDefs />
         <MatsuriDefs />
         <LuciolesDefs />
