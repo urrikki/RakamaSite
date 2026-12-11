@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt } from "./kit";
-import "./echiquier.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt } from "../kit";
+import "./echiquier-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Echiquier » (id rpg), version du 2026-12-08.

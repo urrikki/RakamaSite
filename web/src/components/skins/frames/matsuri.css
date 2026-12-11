@@ -1,0 +1,167 @@
+/* ═══════════════ Matsuri (semaine « rpg ») : voir matsuri.tsx ═══════════════
+   Guirlande en haut (y 6 a 40 u), eventail centre en (184, 262). Coup de vent toutes les 9 s. */
+
+.sk.sk-ms {
+  background: #140a10;
+  color: #fff3e0;
+}
+.sk-ms .ms-photo > img {
+  filter: saturate(1.06) contrast(1.05);
+}
+/* Eclairage chaud des lanternes, nuit bleue en haut */
+.sk-ms .ms-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #3a4486, #b08aa8 24%, #f4b080 55%, #d07050);
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+}
+.sk-ms .ms-night {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 120% 30% at 50% 2%, rgba(255, 140, 60, 0.22), transparent 70%),
+    linear-gradient(180deg, rgba(10, 12, 42, 0.82), rgba(20, 20, 62, 0.3) 13%, transparent 28%, transparent 62%, rgba(44, 12, 6, 0.62) 80%, rgba(22, 6, 4, 0.93));
+}
+
+/* ── Lumieres floues des stands, en parallaxe */
+.sk-ms .ms-bokeh {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  translate: calc((var(--mx, 50%) - 50%) * -0.06) calc((var(--my, 50%) - 50%) * -0.06);
+}
+.sk-ms .ms-bokeh > i {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(var(--c), 0.2) 0 50%, rgba(var(--c), 0.42) 60%, rgba(var(--c), 0) 68%);
+  mix-blend-mode: screen;
+  animation: ms-bk 6s ease-in-out infinite alternate;
+}
+@keyframes ms-bk {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 1;
+    translate: 0.3em -0.5em;
+  }
+}
+
+/* ── La guirlande : balancement doux, coup de vent qui passe de gauche a droite */
+.sk-ms :is(.ms-hang, .ms-gust) {
+  transform-box: view-box;
+}
+.sk-ms .ms-hang {
+  animation: ms-idle 3.2s ease-in-out infinite alternate;
+}
+@keyframes ms-idle {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 3deg;
+  }
+}
+.sk-ms .ms-gust {
+  animation: ms-gust 9s ease-in-out 1.5s infinite;
+}
+@keyframes ms-gust {
+  0%,
+  66% {
+    rotate: 0deg;
+  }
+  72% {
+    rotate: 15deg;
+  }
+  78% {
+    rotate: -9deg;
+  }
+  84% {
+    rotate: 5deg;
+  }
+  90% {
+    rotate: -2deg;
+  }
+  96%,
+  100% {
+    rotate: 0deg;
+  }
+}
+.sk-ms .ms-glow {
+  mix-blend-mode: screen;
+  animation:
+    ms-on 0.6s ease-out backwards,
+    ms-flick 2.4s ease-in-out infinite alternate;
+}
+.sk-ms .ms-lantern {
+  animation: ms-on 0.6s ease-out backwards;
+}
+@keyframes ms-on {
+  from {
+    opacity: 0.15;
+  }
+}
+@keyframes ms-flick {
+  50% {
+    opacity: 0.75;
+  }
+}
+
+/* ── Textes */
+.sk-ms .ms-title {
+  position: absolute;
+  left: 6%;
+  right: 27%;
+  top: 78.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15em;
+}
+.sk-ms .ms-kicker {
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+  font-size: 0.8em;
+  letter-spacing: 0.25em;
+  color: #ff6a46;
+  text-shadow: 0 0 0.4em rgba(255, 90, 40, 0.6);
+}
+.sk-ms .ms-name {
+  max-width: 100%;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+  line-height: 1.05;
+  color: #fff3e0;
+  text-shadow:
+    0 0.06em 0 #a81c10,
+    0 0 0.45em rgba(255, 120, 60, 0.5),
+    0 0.1em 0.25em rgba(0, 0, 0, 0.9);
+}
+.sk-ms .ms-anime {
+  max-width: 100%;
+  font-family: "Sora", sans-serif;
+  font-weight: 600;
+  font-size: 0.8em;
+  color: #ffd9b8;
+  text-shadow: 0 0 0.3em rgba(0, 0, 0, 0.9);
+}
+.sk-ms .ms-rank {
+  position: absolute;
+  left: 83.6%;
+  top: 85.6%;
+  translate: -50% -50%;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+  font-size: 0.95em;
+  color: #1d1410;
+  text-shadow:
+    0 0 0.12em #f6ecd4,
+    0 0 0.12em #f6ecd4,
+    0 0 0.2em #f6ecd4;
+}
