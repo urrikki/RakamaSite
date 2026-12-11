@@ -1,0 +1,190 @@
+/* ═══════════════ Lucioles (semaine « riso ») : voir lucioles.tsx ═══════════════
+   Les herbes occupent le bas (36 % et 26 %) ; l'essaim s'allume ensemble toutes les 10 s. */
+
+.sk.sk-lc {
+  background: #0b1410;
+  color: #fff6d8;
+}
+/* Couleurs du crepuscule */
+.sk-lc .lc-photo > img {
+  filter: saturate(0.85) brightness(0.86) contrast(1.04);
+}
+.sk-lc .lc-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #7a68b8, #9da0c4 40%, #8aa890 70%, #3c5a48);
+  mix-blend-mode: multiply;
+  opacity: 0.6;
+}
+.sk-lc .lc-dusk {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 80% 18% at 50% 76%, rgba(255, 150, 80, 0.28), transparent 70%),
+    linear-gradient(180deg, rgba(40, 24, 84, 0.6), rgba(60, 40, 110, 0.15) 22%, transparent 40%, transparent 62%, rgba(8, 16, 12, 0.6) 82%, rgba(5, 10, 8, 0.9));
+}
+
+/* ── Herbes hautes, en ombre chinoise, qui ondulent */
+.sk-lc .lc-grass {
+  position: absolute;
+  left: -3%;
+  right: -3%;
+  bottom: 0;
+  pointer-events: none;
+  background: var(--lc-back) 0 0 / 100% 100% no-repeat;
+  transform-origin: 50% 100%;
+  animation: lc-sway 7s ease-in-out infinite alternate;
+}
+.sk-lc .lc-back {
+  height: 36%;
+}
+.sk-lc .lc-front {
+  height: 26%;
+  background-image: var(--lc-front);
+  animation-duration: 5.5s;
+  animation-delay: -2s;
+}
+@keyframes lc-sway {
+  from {
+    transform: skewX(-2.5deg);
+  }
+  to {
+    transform: skewX(2.5deg);
+  }
+}
+
+/* ── L'essaim : chaque luciole derive et clignote a son rythme */
+.sk-lc .lc-swarm {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  translate: calc((var(--mx, 50%) - 50%) * 0.05) calc((var(--my, 50%) - 50%) * 0.05);
+}
+.sk-lc .lc-ff {
+  position: absolute;
+  width: 0;
+  height: 0;
+  animation:
+    lc-drift 8s ease-in-out infinite alternate,
+    lc-on 1s ease-out backwards;
+}
+@keyframes lc-drift {
+  to {
+    translate: var(--dx) var(--dy);
+  }
+}
+@keyframes lc-on {
+  from {
+    opacity: 0;
+  }
+}
+.sk-lc .lc-ff > i,
+.sk-lc .lc-ff::after {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fbffd6 0 10%, rgba(214, 255, 96, 0.85) 20%, rgba(150, 230, 60, 0.32) 44%, transparent 70%);
+}
+.sk-lc .lc-ff > i {
+  animation: lc-blink 3s ease-in-out infinite;
+}
+@keyframes lc-blink {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.55);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  62% {
+    opacity: 0.85;
+  }
+}
+/* Toutes ensemble, toutes les 10 s */
+.sk-lc .lc-ff::after {
+  content: "";
+  opacity: 0;
+  transform: scale(1.3);
+  animation: lc-sync 10s ease-out 4s infinite;
+}
+@keyframes lc-sync {
+  0%,
+  86% {
+    opacity: 0;
+  }
+  89% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* Lucioles floues tout pres */
+.sk-lc .lc-bokeh {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(225, 255, 130, 0.42), rgba(190, 240, 90, 0.2) 45%, transparent 70%);
+  animation: lc-bokeh 10s ease-in-out infinite alternate;
+}
+@keyframes lc-bokeh {
+  0% {
+    opacity: 0.3;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0.9;
+    translate: 0.8em -1.2em;
+  }
+}
+
+/* ── Le nom, dans les herbes */
+.sk-lc .lc-title {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 81%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+}
+.sk-lc .lc-name {
+  max-width: 100%;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 800;
+  line-height: 1.05;
+  color: #fff6d8;
+  text-shadow:
+    0 0 0.45em rgba(205, 255, 120, 0.55),
+    0 0.05em 0.2em rgba(0, 0, 0, 0.9);
+}
+.sk-lc .lc-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.8em;
+}
+.sk-lc .lc-anime {
+  min-width: 0;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+  font-size: 0.82em;
+  color: #dbe8c4;
+  text-shadow: 0 0 0.3em rgba(0, 0, 0, 0.9);
+}
+.sk-lc .lc-rank {
+  font-family: "Shippori Mincho", serif;
+  font-weight: 800;
+  font-size: 0.95em;
+  color: #eaff9c;
+  text-shadow: 0 0 0.4em rgba(190, 255, 90, 0.75);
+}

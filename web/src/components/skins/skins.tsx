@@ -12,7 +12,7 @@ import { Arabesque } from "./frames/arabesque";
 import { Ruche } from "./frames/ruche";
 import { Viking } from "./frames/viking";
 import { Echiquier } from "./frames/echiquier";
-import { Byzance } from "./frames/byzance";
+import { Lucioles } from "./frames/lucioles";
 import { Filantes } from "./frames/filantes";
 import { Pochoir } from "./frames/pochoir";
 import { Jetable } from "./frames/jetable";
@@ -83,7 +83,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 27. Horlogerie : voir frames/jetable.tsx
 // ── 28. Forge : voir frames/pochoir.tsx
 // ── 29. Miroir : voir frames/filantes.tsx
-// ── 30. Byzance : voir frames/byzance.tsx
+// ── 30. Byzance : voir frames/lucioles.tsx
 // ── 31. Echiquier : voir frames/echiquier.tsx
 // ── 32. Viking : voir frames/viking.tsx
 // ── 33. Ruche : voir frames/ruche.tsx
@@ -126,7 +126,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   radio: Jetable,
   graffiti: Pochoir,
   photomaton: Filantes,
-  riso: Byzance,
+  riso: Lucioles,
   rpg: Echiquier,
   cassette: Viking,
   tableau: Ruche,

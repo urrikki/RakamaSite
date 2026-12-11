@@ -8,7 +8,7 @@ import { ArabesqueDefs } from "./frames/arabesque";
 import { RucheDefs } from "./frames/ruche";
 import { VikingDefs } from "./frames/viking";
 import { EchiquierDefs } from "./frames/echiquier";
-import { ByzanceDefs } from "./frames/byzance";
+import { LuciolesDefs } from "./frames/lucioles";
 import { FilantesDefs } from "./frames/filantes";
 import { PochoirDefs } from "./frames/pochoir";
 import { JetableDefs } from "./frames/jetable";
@@ -74,7 +74,7 @@ export function SkinFilters() {
         <RucheDefs />
         <VikingDefs />
         <EchiquierDefs />
-        <ByzanceDefs />
+        <LuciolesDefs />
         <FilantesDefs />
         <PochoirDefs />
         <JetableDefs />

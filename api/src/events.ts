@@ -55,7 +55,7 @@ export const EVENTS: GameEvent[] = [
   { id: "radio-2027", name: "Appareil jetable", start: "2027-07-26", blurb: "Le perso pris au flash d’un appareil jetable de vacances : couleurs de pellicule, voiles de lumière orange, et le dateur qui affiche le rang." },
   { id: "graffiti-2027", name: "Pochoir", start: "2027-08-02", blurb: "Le perso bombé au pochoir sur un mur de béton, en noir et une couleur de bombe, avec ses coulures." },
   { id: "photomaton-2027", name: "Étoiles filantes", start: "2027-08-09", blurb: "Le perso sous une nuit d’août, au pic des Perséides : les étoiles filantes jaillissent toutes du même point du ciel." },
-  { id: "riso-2027", name: "Byzance", start: "2027-08-16", blurb: "Une mosaïque de tesselles d'or autour d'un halo." },
+  { id: "riso-2027", name: "Lucioles", start: "2027-08-16", blurb: "Un soir d’été à l’heure bleue : les lucioles flottent autour du perso et, de temps en temps, s’allument toutes ensemble." },
   { id: "rpg-2027", name: "Échiquier", start: "2027-08-23", blurb: "Ébène et ivoire : le perso devient la pièce maîtresse." },
   { id: "cassette-2027", name: "Viking", start: "2027-08-30", blurb: "Bois sculpté d'entrelacs, fer et runes qui s'allument." },
   { id: "tableau-2027", name: "Ruche", start: "2027-09-06", blurb: "Alvéoles de cire dorée et miel qui coule." },
