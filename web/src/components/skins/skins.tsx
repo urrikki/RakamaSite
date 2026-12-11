@@ -22,7 +22,7 @@ import { Tempete } from "./frames/tempete";
 import { Egypte } from "./frames/egypte";
 import { Montgolfiere } from "./frames/montgolfiere";
 import { Sablier } from "./frames/sablier";
-import { Robot } from "./frames/robot";
+import { Glitch } from "./frames/glitch";
 import { GrandBleu } from "./frames/grandbleu";
 import { Genga } from "./frames/genga";
 import { Holi } from "./frames/holi";
@@ -72,7 +72,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 16. Joaillerie : voir frames/holi.tsx
 // ── 17. Jukebox : voir frames/genga.tsx
 // ── 18. Nacre : voir frames/grandbleu.tsx
-// ── 19. Robot : voir frames/robot.tsx
+// ── 19. Robot : voir frames/glitch.tsx
 // ── 20. Sablier : voir frames/sablier.tsx
 // ── 21. Montgolfiere : voir frames/montgolfiere.tsx
 // ── 22. Celeste : voir frames/reused.tsx (ancien style des UR / MYTH)
@@ -115,7 +115,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   kintsugi: Holi,
   comics: Genga,
   hublot: GrandBleu,
-  bureau: Robot,
+  bureau: Glitch,
   wanted: Sablier,
   vinyle: Montgolfiere,
   atlas: EvCeleste,

@@ -1,0 +1,268 @@
+/* ═══════════════ Glitch (semaine « bureau ») : voir glitch.tsx ═══════════════
+   Positions en % de la carte. */
+
+.sk.sk-gl {
+  background: #000;
+  color: #f2f6ff;
+}
+/* L'image recomposee : couche rouge + couche cyan en ecran, decalees par la souris */
+.sk-gl .gl-rgb {
+  position: absolute;
+  inset: 0;
+  animation: gl-boot 0.9s steps(6, end) backwards;
+}
+.sk-gl .gl-r > img {
+  filter: url(#gl-red);
+}
+.sk-gl .gl-c {
+  mix-blend-mode: screen;
+}
+.sk-gl .gl-c > img {
+  filter: url(#gl-cyan);
+}
+.sk-gl .gl-r {
+  translate: calc(-0.08em - (var(--mx, 50%) - 50%) * 0.012) 0;
+  animation: gl-split 4.5s steps(1, end) infinite;
+}
+.sk-gl .gl-c {
+  translate: calc(0.08em + (var(--mx, 50%) - 50%) * 0.012) 0;
+  animation: gl-split 4.5s steps(1, end) infinite reverse;
+}
+@keyframes gl-split {
+  86% {
+    transform: none;
+  }
+  87% {
+    transform: translateX(-0.5em);
+  }
+  89% {
+    transform: translateX(0.3em) translateY(0.1em);
+  }
+  91% {
+    transform: translateX(-0.15em);
+  }
+  93% {
+    transform: none;
+  }
+}
+@keyframes gl-boot {
+  0% {
+    transform: translateX(-8%) skewX(-6deg);
+    filter: hue-rotate(90deg) contrast(2);
+  }
+  33% {
+    transform: translateX(5%);
+  }
+  66% {
+    transform: translateX(-2%);
+    filter: none;
+  }
+}
+
+/* ── Tranches qui sautent pendant la rafale */
+.sk-gl .gl-slice {
+  opacity: 0;
+  animation: gl-slice 4.5s steps(1, end) infinite;
+}
+.sk-gl .gl-s2 {
+  --gl-dx: 9%;
+  animation-delay: 0.05s;
+}
+.sk-gl .gl-s3 {
+  --gl-dx: -12%;
+  animation-delay: 0.1s;
+}
+.sk-gl .gl-s4 {
+  --gl-dx: 6%;
+  animation-delay: 0.02s;
+}
+@keyframes gl-slice {
+  86% {
+    opacity: 0;
+    transform: none;
+  }
+  87% {
+    opacity: 1;
+    transform: translateX(var(--gl-dx, -7%));
+  }
+  89% {
+    transform: translateX(calc(var(--gl-dx, -7%) * -0.6));
+    filter: hue-rotate(120deg) saturate(2);
+  }
+  91% {
+    transform: translateX(calc(var(--gl-dx, -7%) * 0.3));
+    filter: none;
+  }
+  93% {
+    opacity: 0;
+    transform: none;
+  }
+}
+.tcg[data-lite] .sk-gl .gl-slice {
+  display: none;
+}
+
+/* ── Blocs de compression, pendant la rafale */
+.sk-gl .gl-blocks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    linear-gradient(#ff2a6d, #ff2a6d) 8% 22% / 12% 3% no-repeat,
+    linear-gradient(#05d9e8, #05d9e8) 84% 30% / 9% 4% no-repeat,
+    linear-gradient(#d1f7ff, #d1f7ff) 70% 64% / 16% 1.5% no-repeat,
+    linear-gradient(#ff2a6d, #ff2a6d) 18% 72% / 7% 2% no-repeat,
+    linear-gradient(#05d9e8, #05d9e8) 4% 48% / 6% 6% no-repeat,
+    linear-gradient(#ffd166, #ffd166) 92% 12% / 5% 2.5% no-repeat;
+  mix-blend-mode: difference;
+  animation: gl-blocks 4.5s steps(1, end) infinite;
+}
+@keyframes gl-blocks {
+  87% {
+    opacity: 0;
+  }
+  88% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 0;
+  }
+  91% {
+    opacity: 1;
+    background-position:
+      12% 26%,
+      80% 34%,
+      66% 60%,
+      22% 76%,
+      8% 44%,
+      88% 16%;
+  }
+  93% {
+    opacity: 0;
+  }
+}
+
+/* ── Lignes de balayage et bande qui roule */
+.sk-gl .gl-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.07) 48%, transparent 56%) 0 0 / 100% 300% no-repeat,
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.13) 0 0.08em, transparent 0.08em 0.28em),
+    linear-gradient(180deg, transparent 60%, rgba(0, 0, 0, 0.78));
+  animation: gl-roll 6s linear infinite;
+}
+@keyframes gl-roll {
+  from {
+    background-position: 0 100%, 0 0, 0 0;
+  }
+  to {
+    background-position: 0 -200%, 0 0, 0 0;
+  }
+}
+
+/* ── Textes */
+.sk-gl .gl-addr {
+  position: absolute;
+  right: 5%;
+  top: 3.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-family: "VT323", monospace;
+  line-height: 0.95;
+  text-shadow:
+    -0.06em 0 0 #ff2a6d,
+    0.06em 0 0 #05d9e8,
+    0 0 0.3em rgba(0, 0, 0, 0.9);
+}
+.sk-gl .gl-addr b {
+  font-weight: 400;
+  font-size: 1.6em;
+}
+.sk-gl .gl-addr span {
+  font-size: 0.95em;
+  color: #05d9e8;
+}
+.sk-gl .gl-title {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 82.5%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+}
+.sk-gl .gl-anime {
+  font-family: "VT323", monospace;
+  font-size: 1em;
+  color: #05d9e8;
+  text-shadow: 0 0 0.3em rgba(0, 0, 0, 0.9);
+}
+.sk-gl .gl-name {
+  position: relative;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-shadow: 0 0 0.3em rgba(0, 0, 0, 0.8);
+}
+/* Le nom se dedouble en rouge et cyan pendant la rafale */
+.sk-gl .gl-name::before,
+.sk-gl .gl-name::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0;
+  text-shadow: none;
+}
+.sk-gl .gl-name::before {
+  color: #ff2a6d;
+  clip-path: inset(0 0 55% 0);
+  animation: gl-name-a 4.5s steps(1, end) infinite;
+}
+.sk-gl .gl-name::after {
+  color: #05d9e8;
+  clip-path: inset(50% 0 0 0);
+  animation: gl-name-b 4.5s steps(1, end) infinite;
+}
+@keyframes gl-name-a {
+  86% {
+    opacity: 0;
+    transform: none;
+  }
+  87% {
+    opacity: 1;
+    transform: translateX(-0.12em);
+  }
+  90% {
+    transform: translateX(0.08em);
+  }
+  93% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes gl-name-b {
+  86% {
+    opacity: 0;
+    transform: none;
+  }
+  87% {
+    opacity: 1;
+    transform: translateX(0.14em);
+  }
+  90% {
+    transform: translateX(-0.1em);
+  }
+  93% {
+    opacity: 0;
+    transform: none;
+  }
+}

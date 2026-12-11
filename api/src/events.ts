@@ -42,7 +42,7 @@ export const EVENTS: GameEvent[] = [
   { id: "kintsugi-2027", name: "Fête des couleurs", start: "2027-04-26", blurb: "Le perso pris dans une bataille de poudres colorées : les nuages éclatent des bords, le nom est écrit au pinceau dans la poudre rose." },
   { id: "comics-2027", name: "Genga", start: "2027-05-03", blurb: "Le perso sur une feuille de production d’animation : dessin clé au crayon d’un côté, couleurs finales de l’autre, et la frontière qui glisse." },
   { id: "hublot-2027", name: "Grand bleu", start: "2027-05-10", blurb: "Le perso sous l’eau en pleine mer : rais de lumière, caustiques qui dansent, bulles, et la profondeur affichée comme sur un ordinateur de plongée." },
-  { id: "bureau-2027", name: "Robot en fer-blanc", start: "2027-05-17", blurb: "Un jouet mécanique en tôle peinte, clé de remontage et antennes." },
+  { id: "bureau-2027", name: "Glitch", start: "2027-05-17", blurb: "Le perso comme une vidéo qui se corrompt : aberration chromatique qui suit la souris, et toutes les quelques secondes une rafale de tranches qui sautent." },
   { id: "wanted-2027", name: "Sablier", start: "2027-05-24", blurb: "Le sable doré s'écoule dans un sablier de bois et de laiton." },
   { id: "vinyle-2027", name: "Montgolfière", start: "2027-05-31", blurb: "La toile rayée d'un ballon et sa nacelle d'osier, au-dessus des nuages." },
   { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "Un ciel de nuit sous un arc d'or : constellations, anneau zodiacal et phases de lune." },
