@@ -11,16 +11,21 @@ import "./celeste.css";
 // banderole pour le nom et phases de lune (5 ou 6) jusqu'a la pleine lune.
 // UR : nuit bleue et or. MYTH : nebuleuse pourpre et or rose.
 // Animation : les etoiles scintillent, l'anneau tourne, une etoile filante.
+// Ameliore le 2026-12-11 (semaine atlas) : voie lactee et seconde nebuleuse
+// dans le ciel, la nuit qui descend dans le haut de la fenetre avec trois
+// etoiles, etoiles aux bouts de la banderole, textes a 0.8em minimum ; a
+// l'apparition, la fenetre s'ouvre de bas en haut et l'anneau s'allume.
 // ─────────────────────────────────────────────────────────────
 
 const WIN = "M28 230 V112 A82 82 0 0 1 192 112 V230 Z";
 const RING = "M14 112 A96 96 0 0 1 206 112";
 
-const PAL: Record<RTier, { top: string; bot: string; neb: string; metal: [number, string][]; ink: string; plate: string }> = {
+const PAL: Record<RTier, { top: string; bot: string; neb: string; neb2: string; metal: [number, string][]; ink: string; plate: string }> = {
   UR: {
     top: "#13235e",
     bot: "#040822",
     neb: "#4f6cff",
+    neb2: "#8a5cff",
     metal: [[0, "#7a5410"], [0.3, "#fff1b0"], [0.55, "#d9a93a"], [0.8, "#fff6d0"], [1, "#8a6014"]],
     ink: "#ffe9a6",
     plate: "#0a1238",
@@ -29,6 +34,7 @@ const PAL: Record<RTier, { top: string; bot: string; neb: string; metal: [number
     top: "#45103f",
     bot: "#120310",
     neb: "#ff3f7f",
+    neb2: "#ff9a5c",
     metal: [[0, "#7a2a2a"], [0.3, "#ffd8c8"], [0.55, "#e8938a"], [0.8, "#fff0e8"], [1, "#8a3434"]],
     ink: "#ffdccf",
     plate: "#2a0624",
@@ -48,7 +54,29 @@ const STARS = (() => {
   }
   return out;
 })();
-const TWINKLE = STARS.filter((_, i) => i % 6 === 0);
+const TWINKLE = [
+  ...STARS.filter((_, i) => i % 6 === 0),
+  /* Trois etoiles dans la nuit du haut de la fenetre, au-dessus de la tete */
+  { x: 84, y: 42, s: 1 },
+  { x: 139, y: 40, s: 1 },
+  { x: 111, y: 34, s: 1 },
+];
+
+/** Voie lactee : poussiere d'etoiles le long de l'anti-diagonale, hors fenetre et banderole */
+const MILKY = (() => {
+  const r = rng(29);
+  const out: { x: number; y: number; s: number }[] = [];
+  while (out.length < 90) {
+    const k = r();
+    const off = (r() + r() + r() - 1.5) * 34;
+    const x = k * 220 + off * 0.81;
+    const y = 307 - k * 307 + off * 0.58;
+    const inArch = x > 22 && x < 198 && y < 236 && (y > 112 || Math.hypot(x - 110, y - 112) < 106);
+    const inPlate = y > 236 && y < 284;
+    if (x > 2 && x < 218 && y > 2 && y < 305 && !inArch && !inPlate) out.push({ x, y, s: 0.25 + r() * 0.45 });
+  }
+  return out;
+})();
 
 /** Phase de lune eclairee a la fraction f (0 a 1) */
 function moon(cx: number, cy: number, r: number, f: number): string {
@@ -74,10 +102,28 @@ export function CelesteDefs(): ReactElement {
             <radialGradient id={`cl-neb-${t}`} cx="22%" cy="78%" r="60%">
               <Stops s={[[0, p.neb], [1, "transparent"]]} />
             </radialGradient>
+            <radialGradient id={`cl-neb2-${t}`} cx="84%" cy="20%" r="48%">
+              <Stops s={[[0, p.neb2], [1, "transparent"]]} />
+            </radialGradient>
+            <linearGradient id={`cl-milky-${t}`} x1="0" y1="0" x2="1" y2="1">
+              <Stops s={[[0.36, "rgba(190, 210, 255, 0)"], [0.47, "rgba(190, 210, 255, 0.16)"], [0.5, "rgba(230, 236, 255, 0.26)"], [0.53, "rgba(190, 210, 255, 0.16)"], [0.64, "rgba(190, 210, 255, 0)"]]} />
+            </linearGradient>
+            <linearGradient id={`cl-dusk-${t}`} gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="74">
+              <Stops s={[[0, p.top], [1, "transparent"]]} />
+            </linearGradient>
             <Mat id={`cl-metal-${t}`} s={p.metal} />
             <symbol id={`cl-${t}`} viewBox="0 0 220 307">
               <path d={`${FULL} ${WIN}`} fillRule="evenodd" fill={`url(#cl-sky-${t})`} />
               <path d={`${FULL} ${WIN}`} fillRule="evenodd" fill={`url(#cl-neb-${t})`} opacity="0.35" />
+              <path d={`${FULL} ${WIN}`} fillRule="evenodd" fill={`url(#cl-neb2-${t})`} opacity="0.3" />
+              <path d={`${FULL} ${WIN}`} fillRule="evenodd" fill={`url(#cl-milky-${t})`} />
+              <g fill="#e8eeff">
+                {MILKY.map((s, i) => (
+                  <circle key={i} cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r={s.s.toFixed(2)} opacity={0.35 + (i % 5) * 0.12} />
+                ))}
+              </g>
+              {/* La nuit descend dans le haut de la fenetre */}
+              <path d={WIN} fill={`url(#cl-dusk-${t})`} opacity="0.6" />
               <g fill="#fff">
                 {STARS.map((s, i) => (
                   <circle key={i} cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r={s.s.toFixed(2)} opacity={0.4 + (i % 4) * 0.15} />
@@ -104,6 +150,9 @@ export function CelesteDefs(): ReactElement {
               {/* Banderole du nom */}
               <path d="M18 240 H202 L193 261 L202 282 H18 L27 261 Z" fill={p.plate} stroke={metal} strokeWidth="1.2" />
               <path d="M32 244 H188 M32 278 H188" stroke={metal} strokeWidth="0.5" opacity="0.7" />
+              {/* Etoiles aux bouts de la banderole */}
+              <polygon points={starPts(38, 261, 4, 4.6, 1.2)} fill={metal} />
+              <polygon points={starPts(182, 261, 4, 4.6, 1.2)} fill={metal} />
               {/* Phases de lune jusqu'a la pleine lune */}
               {Array.from({ length: n }, (_, i) => {
                 const x = 110 + (i - (n - 1) / 2) * 18;
@@ -163,7 +212,7 @@ export function Celeste({ card, day }: { card: CardT; day?: number }) {
       <div className="cl-tier" title={day ? `Jour ${day} sur 7` : label}>
         {day ? `J${day}` : tier === "MYTH" ? "MY" : tier}
       </div>
-      <div className="cl-name fr-line" style={{ fontSize: fit(card.name, 1.12, 14, 0.75) }}>
+      <div className="cl-name fr-line" style={{ fontSize: fit(card.name, 1.12, 14, 0.82) }}>
         {card.name}
       </div>
       <div className="cl-anime fr-line">{card.anime || "—"}</div>

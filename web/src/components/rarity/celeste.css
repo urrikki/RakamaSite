@@ -9,11 +9,31 @@
   background: #120310;
 }
 .sk-celeste .cl-ticks {
-  animation: cl-turn 48s linear infinite;
+  animation:
+    cl-light 1.2s ease-out 0.6s backwards,
+    cl-turn 48s linear infinite;
+}
+/* A l'apparition, la fenetre s'ouvre de bas en haut, puis l'anneau s'allume */
+.sk-celeste .cl-win {
+  animation: cl-open 1.1s cubic-bezier(0.3, 0.7, 0.2, 1) backwards;
+}
+@keyframes cl-open {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes cl-light {
+  from {
+    opacity: 0;
+  }
 }
 .sk-celeste .cl-ticks.slow {
-  animation-duration: 80s;
-  animation-direction: reverse;
+  animation:
+    cl-light 1.2s ease-out 0.8s backwards,
+    cl-turn 80s linear infinite reverse;
 }
 @keyframes cl-turn {
   to {
@@ -72,7 +92,7 @@
 }
 .sk-celeste .cl-rank {
   left: 11.36%;
-  font-size: 0.7em;
+  font-size: 0.8em;
 }
 .sk-celeste .cl-rank small {
   font-size: 0.6em;
@@ -81,7 +101,7 @@
 }
 .sk-celeste .cl-tier {
   left: 88.64%;
-  font-size: 0.74em;
+  font-size: 0.8em;
 }
 .sk-celeste .cl-name {
   position: absolute;
@@ -101,9 +121,9 @@
   top: 86.4%;
   text-align: center;
   font-family: "Marcellus SC", "Cinzel", serif;
-  font-size: 0.58em;
-  letter-spacing: 0.06em;
-  opacity: 0.8;
+  font-size: 0.8em;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
 }
 .tcg[data-lite] .sk-celeste .cl-shoot {
   opacity: 0;
