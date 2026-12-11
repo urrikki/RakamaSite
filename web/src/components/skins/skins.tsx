@@ -17,7 +17,7 @@ import { Miroir } from "./frames/miroir";
 import { Forge } from "./frames/forge";
 import { Horlogerie } from "./frames/horlogerie";
 import { Casino } from "./frames/casino";
-import { Station } from "./frames/station";
+import { Daguerreotype } from "./frames/daguerreotype";
 import { Orage } from "./frames/orage";
 import { Mirage } from "./frames/mirage";
 import { Bulles } from "./frames/bulles";
@@ -78,7 +78,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 22. Celeste : voir frames/reused.tsx (ancien style des UR / MYTH)
 // ── 23. Egypte : voir frames/mirage.tsx
 // ── 24. Tempete : voir frames/orage.tsx
-// ── 25. Station : voir frames/station.tsx
+// ── 25. Station : voir frames/daguerreotype.tsx
 // ── 26. Casino : voir frames/casino.tsx
 // ── 27. Horlogerie : voir frames/horlogerie.tsx
 // ── 28. Forge : voir frames/forge.tsx
@@ -121,7 +121,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   atlas: EvCeleste,
   cahier: Mirage,
   synthwave: Orage,
-  passeport: Station,
+  passeport: Daguerreotype,
   "carte-a-jouer": Casino,
   radio: Horlogerie,
   graffiti: Forge,

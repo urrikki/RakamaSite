@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { FULL, Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import "./station.css";
+import type { Card as CardT } from "../../../../types";
+import { FULL, Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import "./station-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Station » (id passeport), version du 2026-12-08.

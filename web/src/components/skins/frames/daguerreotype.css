@@ -1,0 +1,110 @@
+/* ═══════════════ Daguerreotype (semaine « passeport ») : voir daguerreotype.tsx ═══════════════
+   Positions en % de la carte. */
+
+.sk.sk-dg {
+  background: #b8bcc0;
+  color: #eef1f4;
+}
+/* L'image sur la plaque : monochrome au ton d'argent froid, elle se developpe a l'apparition */
+.sk-dg .dg-plate > img {
+  filter: grayscale(1) sepia(0.25) hue-rotate(175deg) saturate(0.55) contrast(1.12) brightness(1.04);
+}
+.sk-dg .dg-plate {
+  animation: dg-develop 2.4s ease-out backwards;
+}
+@keyframes dg-develop {
+  0% {
+    opacity: 0;
+    filter: blur(0.15em) contrast(0.4);
+  }
+  60% {
+    opacity: 0.8;
+    filter: blur(0.03em) contrast(0.8);
+  }
+}
+/* Le miroir : le negatif apparait sous le reflet de la souris */
+.sk-dg .dg-neg {
+  opacity: calc(var(--hyp, 0) * 0.92);
+  -webkit-mask: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), #000 0, rgba(0, 0, 0, 0.6) 22%, transparent 48%);
+  mask: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), #000 0, rgba(0, 0, 0, 0.6) 22%, transparent 48%);
+}
+.sk-dg .dg-neg > img {
+  filter: grayscale(1) invert(1) sepia(0.2) hue-rotate(175deg) saturate(0.6) contrast(1.15);
+}
+.sk-dg :is(.dg-tarnish, .dg-edge, .dg-spots, .dg-sheen) {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* Ternissure irisee : bleu, magenta, or, puis brun sur les bords */
+.sk-dg .dg-tarnish {
+  background: radial-gradient(ellipse 66% 58% at 50% 46%, transparent 62%, rgba(70, 110, 255, 0.55) 72%, rgba(210, 70, 190, 0.5) 80%, rgba(240, 180, 60, 0.6) 88%, rgba(120, 70, 20, 0.7) 96%);
+  mix-blend-mode: color;
+}
+.sk-dg .dg-edge {
+  background:
+    linear-gradient(180deg, rgba(30, 18, 8, 0.45), transparent 12%, transparent 66%, rgba(30, 18, 8, 0.6) 80%, rgba(22, 13, 6, 0.88) 94%),
+    radial-gradient(ellipse 72% 64% at 50% 44%, transparent 60%, rgba(60, 40, 20, 0.4) 82%, rgba(30, 18, 8, 0.85) 100%);
+}
+.sk-dg .dg-spots {
+  background: var(--dg-spots) 0 0 / 100% 100% no-repeat;
+  -webkit-mask: radial-gradient(ellipse 60% 52% at 50% 44%, rgba(0, 0, 0, 0.25) 50%, #000 85%);
+  mask: radial-gradient(ellipse 60% 52% at 50% 44%, rgba(0, 0, 0, 0.25) 50%, #000 85%);
+}
+/* Un reflet passe en biais sur la plaque */
+.sk-dg .dg-sheen {
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.35) 48%, rgba(255, 255, 255, 0.05) 54%, transparent 62%) 0 0 / 300% 100% no-repeat;
+  mix-blend-mode: soft-light;
+  animation: dg-sheen 8s ease-in-out 2.4s infinite;
+}
+@keyframes dg-sheen {
+  0% {
+    background-position: 100% 0;
+  }
+  40%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+/* ── Textes graves */
+.sk-dg .dg-no {
+  position: absolute;
+  left: 50%;
+  top: 3.4%;
+  translate: -50% 0;
+  font-family: "IM Fell English SC", serif;
+  font-size: 0.85em;
+  letter-spacing: 0.12em;
+  color: #f2e6c8;
+  text-shadow: 0 0.06em 0.2em rgba(30, 18, 8, 0.95);
+}
+.sk-dg .dg-title {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 84%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15em;
+  text-align: center;
+}
+.sk-dg .dg-name {
+  max-width: 100%;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  line-height: 1.05;
+  color: #f6ecd2;
+  text-shadow:
+    0 0.05em 0.15em rgba(30, 18, 8, 0.95),
+    0 0 0.5em rgba(30, 18, 8, 0.7);
+}
+.sk-dg .dg-anime {
+  max-width: 100%;
+  font-family: "IM Fell English SC", serif;
+  font-size: 0.85em;
+  letter-spacing: 0.1em;
+  color: #e6d6b0;
+  text-shadow: 0 0 0.4em rgba(30, 18, 8, 0.95);
+}
