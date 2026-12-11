@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt } from "./kit";
-import "./nacre.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt } from "../kit";
+import "./nacre-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Nacre » (id hublot), version du 2026-12-08.

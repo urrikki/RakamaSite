@@ -19,7 +19,7 @@ import { EgypteDefs } from "./frames/egypte";
 import { MontgolfiereDefs } from "./frames/montgolfiere";
 import { SablierDefs } from "./frames/sablier";
 import { RobotDefs } from "./frames/robot";
-import { NacreDefs } from "./frames/nacre";
+import { GrandBleuDefs } from "./frames/grandbleu";
 import { GengaDefs } from "./frames/genga";
 import { HoliDefs } from "./frames/holi";
 import { MagazineDefs } from "./frames/magazine";
@@ -85,7 +85,7 @@ export function SkinFilters() {
         <MontgolfiereDefs />
         <SablierDefs />
         <RobotDefs />
-        <NacreDefs />
+        <GrandBleuDefs />
         <GengaDefs />
         <HoliDefs />
         <MagazineDefs />
