@@ -57,7 +57,7 @@ export const EVENTS: GameEvent[] = [
   { id: "photomaton-2027", name: "Étoiles filantes", start: "2027-08-09", blurb: "Le perso sous une nuit d’août, au pic des Perséides : les étoiles filantes jaillissent toutes du même point du ciel." },
   { id: "riso-2027", name: "Lucioles", start: "2027-08-16", blurb: "Un soir d’été à l’heure bleue : les lucioles flottent autour du perso et, de temps en temps, s’allument toutes ensemble." },
   { id: "rpg-2027", name: "Matsuri", start: "2027-08-23", blurb: "Une fête d’été japonaise : les lanternes de papier s’allument au-dessus du perso et se balancent quand le vent passe." },
-  { id: "cassette-2027", name: "Viking", start: "2027-08-30", blurb: "Bois sculpté d'entrelacs, fer et runes qui s'allument." },
+  { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Une page de fanzine punk faite à la photocopieuse : le perso en noir sur papier jaune fluo, le nom en lettres découpées." },
   { id: "tableau-2027", name: "Ruche", start: "2027-09-06", blurb: "Alvéoles de cire dorée et miel qui coule." },
   { id: "metro-2027", name: "Arabesque", start: "2027-09-13", blurb: "Zellige, stuc ciselé et arc outrepassé." },
   { id: "encre-2027", name: "Chine impériale", start: "2027-09-20", blurb: "Laque rouge, dragon d'or et lanternes." },

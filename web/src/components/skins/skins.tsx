@@ -10,7 +10,7 @@ import { Alchimie } from "./frames/alchimie";
 import { Chine } from "./frames/chine";
 import { Arabesque } from "./frames/arabesque";
 import { Ruche } from "./frames/ruche";
-import { Viking } from "./frames/viking";
+import { Fanzine } from "./frames/fanzine";
 import { Matsuri } from "./frames/matsuri";
 import { Lucioles } from "./frames/lucioles";
 import { Filantes } from "./frames/filantes";
@@ -85,7 +85,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 29. Miroir : voir frames/filantes.tsx
 // ── 30. Byzance : voir frames/lucioles.tsx
 // ── 31. Echiquier : voir frames/matsuri.tsx
-// ── 32. Viking : voir frames/viking.tsx
+// ── 32. Viking : voir frames/fanzine.tsx
 // ── 33. Ruche : voir frames/ruche.tsx
 // ── 34. Arabesque : voir frames/arabesque.tsx
 // ── 35. Chine : voir frames/chine.tsx
@@ -128,7 +128,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   photomaton: Filantes,
   riso: Lucioles,
   rpg: Matsuri,
-  cassette: Viking,
+  cassette: Fanzine,
   tableau: Ruche,
   metro: Arabesque,
   encre: Chine,

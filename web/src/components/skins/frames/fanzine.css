@@ -1,0 +1,163 @@
+/* ═══════════════ Fanzine punk (semaine « cassette ») : voir fanzine.tsx ═══════════════
+   Papier jaune fluo, photocopie en multiply. Bande rose du nom vers 77 %, etiquette vers 92 %. */
+
+.sk.sk-fz {
+  background:
+    var(--fz-paper) 0 0 / 9em 9em repeat,
+    linear-gradient(170deg, #fbea10, #f0d800);
+  color: #111;
+}
+/* La photocopie : noir de toner sur le jaune, revelee par la lumiere de la machine */
+.sk-fz .fz-photo {
+  mix-blend-mode: multiply;
+  animation: fz-copy 1.3s linear backwards;
+}
+.sk-fz .fz-photo > img {
+  filter: url(#fz-xerox);
+}
+@keyframes fz-copy {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* Traces de la machine : bords sales, trainee de toner, pli, reflet a la souris */
+.sk-fz .fz-marks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 40%), rgba(255, 255, 255, calc(var(--hyp, 0) * 0.3)), transparent 50%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.5), transparent 2.5%, transparent 97.5%, rgba(0, 0, 0, 0.35)),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.4), transparent 2%),
+    linear-gradient(90deg, transparent 13.2%, rgba(0, 0, 0, 0.2) 13.4%, transparent 13.8%),
+    linear-gradient(115deg, transparent 49%, rgba(255, 255, 255, 0.16) 49.8%, rgba(0, 0, 0, 0.12) 50.2%, transparent 51%);
+}
+.sk-fz .fz-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6%;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(225, 255, 240, 0.9) 50%, transparent);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation:
+    fz-scan 1.3s linear backwards,
+    fz-pass 10s linear 4s infinite;
+}
+@keyframes fz-scan {
+  from {
+    opacity: 1;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(1700%);
+  }
+}
+@keyframes fz-pass {
+  0%,
+  86% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  87% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0.8;
+    transform: translateY(1700%);
+  }
+}
+
+/* ── Les papiers colles : rang au marqueur, bande rose, etiquette tapee */
+.sk-fz :is(.fz-rank, .fz-strip, .fz-label) {
+  animation: fz-slap 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) backwards;
+}
+@keyframes fz-slap {
+  from {
+    opacity: 0;
+    scale: 1.25;
+  }
+}
+.sk-fz .fz-rank {
+  position: absolute;
+  left: 5%;
+  top: 4.5%;
+  padding: 0.2em 0.5em 0.1em;
+  background: #fbfbf6;
+  font-family: "Permanent Marker", cursive;
+  font-size: 1.15em;
+  color: #111;
+  rotate: -6deg;
+  clip-path: polygon(0 6%, 22% 0, 48% 5%, 76% 0, 100% 4%, 97% 50%, 100% 96%, 70% 100%, 40% 95%, 12% 100%, 2% 94%, 4% 50%);
+  animation-delay: 1.5s;
+}
+.sk-fz .fz-strip {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  top: 76.5%;
+  padding: 0.55em 7% 0.5em;
+  background: #ff2d8a;
+  rotate: -4deg;
+  clip-path: polygon(0 8%, 9% 2%, 18% 9%, 31% 0, 44% 7%, 57% 1%, 70% 8%, 83% 0, 92% 6%, 100% 2%, 100% 94%, 88% 100%, 76% 93%, 62% 99%, 49% 92%, 35% 100%, 22% 94%, 10% 100%, 0 95%);
+  animation-delay: 1.3s;
+}
+.sk-fz .fz-name {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.06em;
+  line-height: 1;
+}
+.sk-fz .fz-l {
+  display: inline-block;
+  padding: 0.08em 0.14em 0.03em;
+  font-weight: 700;
+  line-height: 1.05;
+  animation: fz-jit 6s steps(1) infinite;
+}
+.sk-fz .fz-gap {
+  width: 0.35em;
+}
+/* Image par image : les lettres sautillent toutes les 6 s */
+@keyframes fz-jit {
+  0%,
+  82% {
+    translate: 0 0;
+  }
+  84% {
+    translate: 0 -0.09em;
+  }
+  86% {
+    translate: 0.05em 0.03em;
+  }
+  88% {
+    translate: -0.04em -0.05em;
+  }
+  90%,
+  100% {
+    translate: 0 0;
+  }
+}
+.sk-fz .fz-label {
+  position: absolute;
+  left: 50%;
+  top: 91.5%;
+  translate: -50% 0;
+  max-width: 82%;
+  padding: 0.15em 0.55em;
+  background: #fbfbf6;
+  font-family: "Special Elite", monospace;
+  font-size: 0.85em;
+  color: #111;
+  rotate: 2deg;
+  box-shadow: 0.06em 0.08em 0 rgba(0, 0, 0, 0.3);
+  animation-delay: 1.6s;
+}
