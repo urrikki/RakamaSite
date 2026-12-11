@@ -21,7 +21,7 @@ import { Station } from "./frames/station";
 import { Tempete } from "./frames/tempete";
 import { Egypte } from "./frames/egypte";
 import { Montgolfiere } from "./frames/montgolfiere";
-import { Sablier } from "./frames/sablier";
+import { PoseLongue } from "./frames/poselongue";
 import { Glitch } from "./frames/glitch";
 import { GrandBleu } from "./frames/grandbleu";
 import { Genga } from "./frames/genga";
@@ -73,7 +73,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 17. Jukebox : voir frames/genga.tsx
 // ── 18. Nacre : voir frames/grandbleu.tsx
 // ── 19. Robot : voir frames/glitch.tsx
-// ── 20. Sablier : voir frames/sablier.tsx
+// ── 20. Sablier : voir frames/poselongue.tsx
 // ── 21. Montgolfiere : voir frames/montgolfiere.tsx
 // ── 22. Celeste : voir frames/reused.tsx (ancien style des UR / MYTH)
 // ── 23. Egypte : voir frames/egypte.tsx
@@ -116,7 +116,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   comics: Genga,
   hublot: GrandBleu,
   bureau: Glitch,
-  wanted: Sablier,
+  wanted: PoseLongue,
   vinyle: Montgolfiere,
   atlas: EvCeleste,
   cahier: Egypte,

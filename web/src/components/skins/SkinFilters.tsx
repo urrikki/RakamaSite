@@ -17,7 +17,7 @@ import { StationDefs } from "./frames/station";
 import { TempeteDefs } from "./frames/tempete";
 import { EgypteDefs } from "./frames/egypte";
 import { MontgolfiereDefs } from "./frames/montgolfiere";
-import { SablierDefs } from "./frames/sablier";
+import { PoseLongueDefs } from "./frames/poselongue";
 import { GlitchDefs } from "./frames/glitch";
 import { GrandBleuDefs } from "./frames/grandbleu";
 import { GengaDefs } from "./frames/genga";
@@ -83,7 +83,7 @@ export function SkinFilters() {
         <TempeteDefs />
         <EgypteDefs />
         <MontgolfiereDefs />
-        <SablierDefs />
+        <PoseLongueDefs />
         <GlitchDefs />
         <GrandBleuDefs />
         <GengaDefs />
