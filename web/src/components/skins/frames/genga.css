@@ -1,0 +1,139 @@
+/* ═══════════════ Genga (semaine « comics ») : voir genga.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+
+.sk.sk-gn {
+  background: #f5f2e9;
+  color: #2e2e36;
+}
+.sk-gn .gn-line > img {
+  filter: url(#gn-pencil);
+}
+/* La couleur finale : elle entre depuis la droite, puis la frontiere va et vient */
+.sk-gn .gn-color {
+  clip-path: inset(0 0 0 46%);
+  animation:
+    gn-in 1.3s cubic-bezier(0.3, 0.7, 0.2, 1) 0.3s backwards,
+    gn-wipe 9s ease-in-out 1.6s infinite alternate;
+}
+.sk-gn .gn-edge {
+  position: absolute;
+  top: 0;
+  bottom: 14.7%;
+  left: 46%;
+  width: 0.12em;
+  translate: -50% 0;
+  pointer-events: none;
+  background: #2e2e36;
+  box-shadow: 0.25em 0 0.5em rgba(0, 0, 0, 0.28);
+  animation:
+    gn-in-edge 1.3s cubic-bezier(0.3, 0.7, 0.2, 1) 0.3s backwards,
+    gn-wipe-edge 9s ease-in-out 1.6s infinite alternate;
+}
+@keyframes gn-in {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+@keyframes gn-wipe {
+  0% {
+    clip-path: inset(0 0 0 46%);
+  }
+  50% {
+    clip-path: inset(0 0 0 24%);
+  }
+  100% {
+    clip-path: inset(0 0 0 68%);
+  }
+}
+@keyframes gn-in-edge {
+  from {
+    left: 100%;
+  }
+}
+@keyframes gn-wipe-edge {
+  0% {
+    left: 46%;
+  }
+  50% {
+    left: 24%;
+  }
+  100% {
+    left: 68%;
+  }
+}
+/* Le papier capte la lumiere de la souris */
+.sk-gn .gn-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 40%), rgba(255, 255, 255, 0.4), transparent 45%);
+  mix-blend-mode: soft-light;
+  opacity: var(--hyp, 0);
+}
+.sk-gn .gn-red {
+  font-family: "Kalam", cursive;
+  font-weight: 700;
+  fill: #d2343c;
+}
+
+/* ── Cartouche */
+.sk-gn :is(.gn-lab, .gn-title, .gn-name, .gn-cut) {
+  position: absolute;
+  line-height: 1;
+}
+.sk-gn .gn-lab {
+  top: 85.7%;
+  font-family: "Space Grotesk", "Noto Sans JP", sans-serif;
+  font-weight: 700;
+  font-size: 0.4em;
+  letter-spacing: 0.06em;
+  color: #4f86c6;
+}
+.sk-gn .gn-lab-t {
+  left: 5.6%;
+}
+.sk-gn .gn-lab-c {
+  left: 5.6%;
+  top: 89.8%;
+}
+.sk-gn .gn-lab-n {
+  left: 74%;
+}
+.sk-gn .gn-title {
+  left: 22%;
+  right: 28.4%;
+  top: 87.3%;
+  translate: 0 -50%;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  color: #1f2a44;
+}
+.sk-gn .gn-name {
+  left: 5.6%;
+  right: 28.4%;
+  top: 94.6%;
+  translate: 0 -50%;
+  font-family: "Kalam", cursive;
+  font-weight: 700;
+  color: #2e2e36;
+}
+.sk-gn .gn-cut {
+  left: 72.7%;
+  right: 4.5%;
+  top: 94%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Kalam", cursive;
+  font-weight: 700;
+  font-size: 1.5em;
+  color: #2e2e36;
+}
+@container (max-width: 279px) {
+  .sk-gn .gn-lab {
+    display: none;
+  }
+  .sk-gn .gn-title {
+    left: 5.6%;
+  }
+}

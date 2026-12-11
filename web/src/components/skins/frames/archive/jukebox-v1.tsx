@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { FULL, Layer, Stops, Win, fit, rankTxt, rrect } from "./kit";
-import "./jukebox.css";
+import type { Card as CardT } from "../../../../types";
+import { FULL, Layer, Stops, Win, fit, rankTxt, rrect } from "../kit";
+import "./jukebox-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Jukebox » (id comics), version du 2026-12-08.
