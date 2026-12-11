@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt } from "./kit";
-import "./tempete.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt } from "../kit";
+import "./tempete-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Tempete » (id synthwave), version du 2026-12-08.

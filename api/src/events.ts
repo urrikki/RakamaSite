@@ -48,7 +48,7 @@ export const EVENTS: GameEvent[] = [
   { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "Un ciel de nuit sous un arc d'or : constellations, anneau zodiacal et phases de lune." },
   { id: "cahier-2027", name: "Mirage", start: "2027-06-14", blurb: "Le perso en plein désert à midi : sous l’horizon brûlant, son reflet tremble comme une fausse étendue d’eau, et le sable file en rafales." },
   { id: "fete-de-la-musique-2027", name: "Fête de la musique", start: "2027-06-21", blurb: "Le perso est l’artiste sur scène, vu depuis la fosse : faisceaux de couleur, fumée, et la foule qui saute quand le beat tombe." },
-  { id: "synthwave-2027", name: "Tempête", start: "2027-06-28", blurb: "Un orage électrique : bobines de Tesla et éclairs qui claquent." },
+  { id: "synthwave-2027", name: "Orage", start: "2027-06-28", blurb: "Le perso sous un orage de nuit : la pluie tombe en biais, et à chaque éclair l’image s’illumine d’un coup et la carte tremble." },
   { id: "passeport-2027", name: "Station spatiale", start: "2027-07-05", blurb: "Un hublot de station orbitale, panneaux et voyants." },
   { id: "14-juillet-2027", name: "Médaille", start: "2027-07-12", blurb: "Une médaille émaillée sur son ruban moiré, laurier de bronze." },
   { id: "carte-a-jouer-2027", name: "Casino Belle Époque", start: "2027-07-19", blurb: "Feutre vert, laiton et jetons d'ivoire." },

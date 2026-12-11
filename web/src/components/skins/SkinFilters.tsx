@@ -14,7 +14,7 @@ import { ForgeDefs } from "./frames/forge";
 import { HorlogerieDefs } from "./frames/horlogerie";
 import { CasinoDefs } from "./frames/casino";
 import { StationDefs } from "./frames/station";
-import { TempeteDefs } from "./frames/tempete";
+import { OrageDefs } from "./frames/orage";
 import { MirageDefs } from "./frames/mirage";
 import { BullesDefs } from "./frames/bulles";
 import { PoseLongueDefs } from "./frames/poselongue";
@@ -80,7 +80,7 @@ export function SkinFilters() {
         <HorlogerieDefs />
         <CasinoDefs />
         <StationDefs />
-        <TempeteDefs />
+        <OrageDefs />
         <MirageDefs />
         <BullesDefs />
         <PoseLongueDefs />

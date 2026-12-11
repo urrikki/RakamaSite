@@ -1,0 +1,263 @@
+/* ═══════════════ Orage (semaine « synthwave ») : voir orage.tsx ═══════════════
+   Cycle de 12 s : eclair a gauche a 25 %, eclair a droite a 75 %. */
+
+.sk.sk-og {
+  background: #050a18;
+  color: #eef4ff;
+}
+.sk-og .og-shake {
+  position: absolute;
+  inset: 0;
+  animation: og-shake 12s linear infinite;
+}
+@keyframes og-shake {
+  0%,
+  27%,
+  31%,
+  77%,
+  81%,
+  100% {
+    transform: none;
+  }
+  28%,
+  78% {
+    transform: translate(0.08em, -0.05em);
+  }
+  29%,
+  79% {
+    transform: translate(-0.1em, 0.06em);
+  }
+  30%,
+  80% {
+    transform: translate(0.05em, 0.04em);
+  }
+}
+.sk-og .og-photo > img {
+  filter: saturate(0.7) contrast(1.15);
+}
+.sk-og :is(.og-dark, .og-clouds, .og-glow, .og-flash, .og-rain) {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* La nuit d'orage : un bleu d'encre qui se leve quand l'eclair frappe */
+.sk-og .og-dark {
+  background: linear-gradient(180deg, #0b1838, #16264a 50%, #070e22);
+  mix-blend-mode: multiply;
+  opacity: 0.66;
+  animation: og-dark 12s linear infinite;
+}
+@keyframes og-dark {
+  0%,
+  24.5% {
+    opacity: 0.66;
+  }
+  25% {
+    opacity: 0;
+  }
+  26% {
+    opacity: 0.45;
+  }
+  27% {
+    opacity: 0;
+  }
+  32%,
+  74.5% {
+    opacity: 0.66;
+  }
+  75% {
+    opacity: 0;
+  }
+  76% {
+    opacity: 0.45;
+  }
+  77% {
+    opacity: 0;
+  }
+  82%,
+  100% {
+    opacity: 0.66;
+  }
+}
+.sk-og .og-clouds {
+  background: var(--og-clouds) 0 0 / 30em 16em repeat-x;
+  -webkit-mask: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.75) 16%, transparent 34%);
+  mask: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.75) 16%, transparent 34%);
+  animation: og-clouds 50s linear infinite;
+}
+@keyframes og-clouds {
+  to {
+    background-position: -30em 0;
+  }
+}
+/* Les nuages s'allument autour de l'eclair */
+.sk-og .og-glow {
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+.sk-og .og-glow-l {
+  background: radial-gradient(ellipse 45% 30% at 12% 6%, rgba(190, 215, 255, 0.85), transparent 70%);
+  animation: og-hit-l 12s linear infinite;
+}
+.sk-og .og-glow-r {
+  background: radial-gradient(ellipse 45% 30% at 90% 6%, rgba(190, 215, 255, 0.85), transparent 70%);
+  animation: og-hit-r 12s linear infinite;
+}
+.sk-og .og-bolts {
+  pointer-events: none;
+}
+.sk-og .og-bolt path {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sk-og .og-bolt {
+  opacity: 0;
+}
+.sk-og .og-l {
+  animation: og-hit-l 12s linear infinite;
+}
+.sk-og .og-r {
+  animation: og-hit-r 12s linear infinite;
+}
+@keyframes og-hit-l {
+  0%,
+  24.5% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  26% {
+    opacity: 0.25;
+  }
+  27% {
+    opacity: 1;
+  }
+  31%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes og-hit-r {
+  0%,
+  74.5% {
+    opacity: 0;
+  }
+  75% {
+    opacity: 1;
+  }
+  76% {
+    opacity: 0.25;
+  }
+  77% {
+    opacity: 1;
+  }
+  81%,
+  100% {
+    opacity: 0;
+  }
+}
+.sk-og .og-flash {
+  background: #dfe9ff;
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  animation: og-flash 12s linear infinite;
+}
+@keyframes og-flash {
+  0%,
+  24.5%,
+  31%,
+  74.5%,
+  81%,
+  100% {
+    opacity: 0;
+  }
+  25%,
+  75% {
+    opacity: 0.8;
+  }
+  26%,
+  76% {
+    opacity: 0.15;
+  }
+  27%,
+  77% {
+    opacity: 0.6;
+  }
+}
+/* Pluie en biais, deux plans */
+.sk-og .og-rain1 {
+  background: var(--og-rain1) 0 0 / 6em 6em repeat;
+  animation: og-rain1 0.45s linear infinite;
+}
+.sk-og .og-rain2 {
+  background: var(--og-rain2) 0 0 / 9em 9em repeat;
+  opacity: 0.8;
+  animation: og-rain2 0.6s linear infinite;
+}
+@keyframes og-rain1 {
+  to {
+    background-position: -1.68em 6em;
+  }
+}
+@keyframes og-rain2 {
+  to {
+    background-position: -2.52em 9em;
+  }
+}
+
+/* ── Textes */
+.sk-og .og-alert {
+  position: absolute;
+  right: 5%;
+  top: 3.6%;
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.25em 0.5em;
+  border: 0.1em solid #ffd23f;
+  border-radius: 0.3em;
+  background: rgba(6, 12, 28, 0.72);
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  line-height: 1;
+}
+.sk-og .og-alert svg {
+  width: 0.7em;
+  height: 1em;
+  fill: #ffd23f;
+}
+.sk-og .og-alert b {
+  font-size: 1em;
+}
+.sk-og .og-title {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 82%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25em;
+}
+.sk-og .og-name {
+  max-width: 100%;
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1;
+  color: #f4f8ff;
+  text-shadow:
+    0 0.04em 0.2em rgba(0, 0, 0, 0.9),
+    0 0 0.6em rgba(120, 160, 255, 0.45);
+}
+.sk-og .og-anime {
+  max-width: 100%;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #b9ccef;
+  text-shadow: 0 0 0.4em rgba(0, 0, 0, 0.95);
+}
