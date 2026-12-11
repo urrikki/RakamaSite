@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rrect } from "./kit";
-import "./horlogerie.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rrect } from "../kit";
+import "./horlogerie-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Horlogerie » (id radio), version du 2026-12-08.

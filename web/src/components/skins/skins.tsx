@@ -15,7 +15,7 @@ import { Echiquier } from "./frames/echiquier";
 import { Byzance } from "./frames/byzance";
 import { Miroir } from "./frames/miroir";
 import { Forge } from "./frames/forge";
-import { Horlogerie } from "./frames/horlogerie";
+import { Jetable } from "./frames/jetable";
 import { Plage } from "./frames/plage";
 import { Daguerreotype } from "./frames/daguerreotype";
 import { Orage } from "./frames/orage";
@@ -80,7 +80,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 24. Tempete : voir frames/orage.tsx
 // ── 25. Station : voir frames/daguerreotype.tsx
 // ── 26. Casino : voir frames/plage.tsx
-// ── 27. Horlogerie : voir frames/horlogerie.tsx
+// ── 27. Horlogerie : voir frames/jetable.tsx
 // ── 28. Forge : voir frames/forge.tsx
 // ── 29. Miroir : voir frames/miroir.tsx
 // ── 30. Byzance : voir frames/byzance.tsx
@@ -123,7 +123,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   synthwave: Orage,
   passeport: Daguerreotype,
   "carte-a-jouer": Plage,
-  radio: Horlogerie,
+  radio: Jetable,
   graffiti: Forge,
   photomaton: Miroir,
   riso: Byzance,

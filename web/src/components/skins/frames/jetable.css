@@ -1,0 +1,117 @@
+/* ═══════════════ Appareil jetable (semaine « radio ») : voir jetable.tsx ═══════════════
+   Positions en % de la carte. Le flash repart toutes les 10 s. */
+
+.sk.sk-aj {
+  background: #120c08;
+  color: #fff;
+}
+/* Couleurs de pellicule grand public */
+.sk-aj .aj-photo > img {
+  filter: contrast(1.14) saturate(1.3) sepia(0.12) brightness(1.04);
+}
+.sk-aj :is(.aj-tone, .aj-falloff, .aj-leak, .aj-grain, .aj-flash) {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sk-aj .aj-tone {
+  background: linear-gradient(180deg, rgba(60, 110, 70, 0.22), rgba(255, 170, 80, 0.18));
+  mix-blend-mode: soft-light;
+}
+/* Flash de face : point chaud au centre, coins qui tombent dans le noir */
+.sk-aj .aj-falloff {
+  background:
+    radial-gradient(ellipse 50% 42% at 50% 40%, rgba(255, 255, 255, 0.22), transparent 70%),
+    radial-gradient(ellipse 78% 70% at 50% 42%, transparent 52%, rgba(10, 6, 2, 0.55) 88%, rgba(6, 3, 1, 0.82));
+}
+/* Voiles de lumiere qui fuient par le bord */
+.sk-aj .aj-leak {
+  background:
+    radial-gradient(ellipse 40% 70% at calc(-6% + (var(--mx, 50%) - 50%) * 0.06) 34%, rgba(255, 120, 30, 0.95), rgba(255, 50, 40, 0.45) 45%, transparent 75%),
+    radial-gradient(ellipse 46% 30% at 100% 0%, rgba(255, 190, 70, 0.75), transparent 70%);
+  mix-blend-mode: screen;
+  animation: aj-leak 7s ease-in-out infinite alternate;
+}
+@keyframes aj-leak {
+  0% {
+    opacity: 0.65;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 4%;
+  }
+}
+.sk-aj .aj-grain {
+  background: var(--aj-grain) 0 0 / 6em 6em repeat;
+  mix-blend-mode: overlay;
+  opacity: 0.32;
+}
+/* Le flash : a l'apparition, puis toutes les 10 s */
+.sk-aj .aj-flash {
+  background: radial-gradient(ellipse 70% 60% at 50% 42%, #fff, rgba(255, 255, 255, 0.85) 50%, rgba(255, 255, 255, 0.5));
+  opacity: 0;
+  animation:
+    aj-pop 1.2s ease-out backwards,
+    aj-flash 10s ease-out 1.2s infinite;
+}
+@keyframes aj-pop {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes aj-flash {
+  0%,
+  89% {
+    opacity: 0;
+  }
+  90% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ── Le nom au feutre, le dateur orange */
+.sk-aj .aj-title {
+  position: absolute;
+  left: 6%;
+  right: 30%;
+  top: 80%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+  rotate: -4deg;
+}
+.sk-aj .aj-name {
+  font-family: "Permanent Marker", cursive;
+  line-height: 1.05;
+  color: #fff;
+  text-shadow:
+    0 0.04em 0.06em rgba(0, 0, 0, 0.7),
+    0 0 0.4em rgba(0, 0, 0, 0.5);
+}
+.sk-aj .aj-anime {
+  font-family: "Permanent Marker", cursive;
+  font-size: 0.8em;
+  color: #fff3d6;
+  text-shadow: 0 0.04em 0.06em rgba(0, 0, 0, 0.8);
+}
+.sk-aj .aj-stamp {
+  position: absolute;
+  right: 6%;
+  bottom: 4.5%;
+  font-family: "VT323", monospace;
+  font-size: 1.7em;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: #ff9a2e;
+  text-shadow:
+    0 0 0.12em #ff6a00,
+    0 0 0.35em rgba(255, 90, 0, 0.7);
+  opacity: 0.92;
+}

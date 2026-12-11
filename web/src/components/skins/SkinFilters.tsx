@@ -11,7 +11,7 @@ import { EchiquierDefs } from "./frames/echiquier";
 import { ByzanceDefs } from "./frames/byzance";
 import { MiroirDefs } from "./frames/miroir";
 import { ForgeDefs } from "./frames/forge";
-import { HorlogerieDefs } from "./frames/horlogerie";
+import { JetableDefs } from "./frames/jetable";
 import { PlageDefs } from "./frames/plage";
 import { DaguerreotypeDefs } from "./frames/daguerreotype";
 import { OrageDefs } from "./frames/orage";
@@ -77,7 +77,7 @@ export function SkinFilters() {
         <ByzanceDefs />
         <MiroirDefs />
         <ForgeDefs />
-        <HorlogerieDefs />
+        <JetableDefs />
         <PlageDefs />
         <DaguerreotypeDefs />
         <OrageDefs />
