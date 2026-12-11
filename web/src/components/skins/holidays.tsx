@@ -6,7 +6,7 @@ import { Halloween } from "./frames/halloween";
 import { ClairObscur } from "./frames/clairobscur";
 import { Automne } from "./frames/automne";
 import { Concert } from "./frames/concert";
-import { Medaille } from "./frames/medaille";
+import { Patrouille } from "./frames/patrouille";
 import { NouvelAn } from "./frames/nouvelan";
 import { Valentin } from "./frames/valentin";
 import { Eclosion } from "./frames/eclosion";
@@ -28,6 +28,6 @@ export const HOLIDAY_SKINS: Record<string, (p: P) => ReactElement> = {
   "saint-valentin": Valentin,
   paques: Eclosion,
   "fete-de-la-musique": Concert,
-  "14-juillet": Medaille,
+  "14-juillet": Patrouille,
   halloween: Halloween,
 };

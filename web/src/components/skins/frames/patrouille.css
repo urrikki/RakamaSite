@@ -1,0 +1,117 @@
+/* ═══════════════ 14 Juillet, patrouille (id 14-juillet) : voir patrouille.tsx ═══════════════
+   Passage toutes les 10 s : les avions traversent en 2,2 s, la fumee reste puis se dissipe. */
+
+.sk.sk-tj {
+  background: #8ec3ec;
+  color: #fff;
+}
+.sk-tj .tj-photo > img {
+  filter: saturate(1.08) brightness(1.03);
+}
+/* Ciel d'ete en haut de l'image */
+.sk-tj .tj-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(120, 180, 240, 0.55), rgba(150, 200, 245, 0.2) 22%, transparent 36%),
+    linear-gradient(180deg, transparent 68%, rgba(10, 18, 40, 0.55) 86%, rgba(8, 14, 34, 0.8));
+}
+
+/* ── Les fumees : devoilees au passage, puis elles s'etalent et se dissipent */
+.sk-tj .tj-smoke {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--tj-smoke) 0 0 / 100% 100% no-repeat;
+  transform-origin: 30% 10%;
+  animation: tj-smoke 10s linear infinite;
+}
+@keyframes tj-smoke {
+  0% {
+    clip-path: inset(0 100% 0 0);
+    opacity: 1;
+    transform: none;
+  }
+  22% {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: none;
+  }
+  70% {
+    clip-path: inset(0 0 0 0);
+    opacity: 0.75;
+    transform: translateY(1.5%) scaleY(1.25);
+  }
+  86%,
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 0;
+    transform: translateY(2.5%) scaleY(1.45);
+  }
+}
+/* Les avions suivent la courbe des fumees */
+.sk-tj .tj-jet {
+  transform-box: view-box;
+  offset-path: var(--tj-arc);
+  offset-anchor: 0 0;
+  offset-rotate: auto;
+  offset-distance: 100%;
+  animation: tj-fly 10s linear infinite;
+}
+@keyframes tj-fly {
+  0% {
+    offset-distance: 0%;
+  }
+  22%,
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+/* ── Textes */
+.sk-tj .tj-rank {
+  position: absolute;
+  right: 5.5%;
+  bottom: 4%;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 1em;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-shadow: 0 0 0.4em rgba(0, 0, 0, 0.9);
+}
+.sk-tj .tj-title {
+  position: absolute;
+  left: 6%;
+  right: 22%;
+  top: 80%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3em;
+}
+.sk-tj .tj-name {
+  max-width: 100%;
+  font-family: "Abril Fatface", serif;
+  line-height: 1;
+  color: #fff;
+  text-shadow: 0 0.04em 0.25em rgba(0, 0, 0, 0.75);
+}
+/* Souligne aux trois couleurs */
+.sk-tj .tj-flag {
+  width: 4.5em;
+  height: 0.28em;
+  background: linear-gradient(90deg, #2350d8 0 33.3%, #fbfbf8 33.3% 66.6%, #e2283a 66.6%);
+  box-shadow: 0 0.05em 0.2em rgba(0, 0, 0, 0.5);
+}
+.sk-tj .tj-anime {
+  max-width: 100%;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e6eeff;
+  text-shadow: 0 0 0.4em rgba(0, 0, 0, 0.95);
+}

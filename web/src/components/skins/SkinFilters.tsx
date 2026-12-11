@@ -38,7 +38,7 @@ import { VaporwaveDefs } from "./frames/vaporwave";
 import { RarityDefs } from "../rarity/skins";
 import { AutomneDefs } from "./frames/automne";
 import { ConcertDefs } from "./frames/concert";
-import { MedailleDefs } from "./frames/medaille";
+import { PatrouilleDefs } from "./frames/patrouille";
 import { GlaceDefs } from "./frames/glace";
 import { LaqueDefs } from "./frames/laque";
 import { TresorDefs } from "./frames/tresor";
@@ -63,7 +63,7 @@ export function SkinFilters() {
         <ValentinDefs />
         <EclosionDefs />
         <ConcertDefs />
-        <MedailleDefs />
+        <PatrouilleDefs />
         <OrientDefs />
         <AztequeDefs />
         <VeniseDefs />
