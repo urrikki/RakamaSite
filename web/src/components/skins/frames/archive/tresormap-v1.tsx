@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { FULL, Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import "./tresormap.css";
+import type { Card as CardT } from "../../../../types";
+import { FULL, Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import "./tresormap-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Carte au tresor » (id timbre), version du 2026-12-08.

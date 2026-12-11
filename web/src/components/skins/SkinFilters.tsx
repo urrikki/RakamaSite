@@ -24,7 +24,7 @@ import { JukeboxDefs } from "./frames/jukebox";
 import { JoaillerieDefs } from "./frames/joaillerie";
 import { EnluminureDefs } from "./frames/enluminure";
 import { VolcanDefs } from "./frames/volcan";
-import { TresorMapDefs } from "./frames/tresormap";
+import { TopoDefs } from "./frames/topo";
 import { AreneDefs } from "./frames/arene";
 import { SerreDefs } from "./frames/serre";
 import { SteampunkDefs } from "./frames/steampunk";
@@ -90,7 +90,7 @@ export function SkinFilters() {
         <JoaillerieDefs />
         <EnluminureDefs />
         <VolcanDefs />
-        <TresorMapDefs />
+        <TopoDefs />
         <AreneDefs />
         <SerreDefs />
         <SteampunkDefs />
