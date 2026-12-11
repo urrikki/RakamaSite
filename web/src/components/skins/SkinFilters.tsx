@@ -12,7 +12,7 @@ import { ByzanceDefs } from "./frames/byzance";
 import { MiroirDefs } from "./frames/miroir";
 import { ForgeDefs } from "./frames/forge";
 import { HorlogerieDefs } from "./frames/horlogerie";
-import { CasinoDefs } from "./frames/casino";
+import { PlageDefs } from "./frames/plage";
 import { DaguerreotypeDefs } from "./frames/daguerreotype";
 import { OrageDefs } from "./frames/orage";
 import { MirageDefs } from "./frames/mirage";
@@ -78,7 +78,7 @@ export function SkinFilters() {
         <MiroirDefs />
         <ForgeDefs />
         <HorlogerieDefs />
-        <CasinoDefs />
+        <PlageDefs />
         <DaguerreotypeDefs />
         <OrageDefs />
         <MirageDefs />

@@ -51,7 +51,7 @@ export const EVENTS: GameEvent[] = [
   { id: "synthwave-2027", name: "Orage", start: "2027-06-28", blurb: "Le perso sous un orage de nuit : la pluie tombe en biais, et à chaque éclair l’image s’illumine d’un coup et la carte tremble." },
   { id: "passeport-2027", name: "Daguerréotype", start: "2027-07-05", blurb: "Le perso sur une plaque d’argent de 1840 : ternissure irisée sur les bords, et comme un vrai miroir l’image bascule en négatif sous la lumière." },
   { id: "14-juillet-2027", name: "14 Juillet", start: "2027-07-12", blurb: "Le défilé aérien : trois avions en formation passent au-dessus du perso et déroulent leurs fumées bleue, blanche et rouge." },
-  { id: "carte-a-jouer-2027", name: "Casino Belle Époque", start: "2027-07-19", blurb: "Feutre vert, laiton et jetons d'ivoire." },
+  { id: "carte-a-jouer-2027", name: "Plage", start: "2027-07-19", blurb: "Le perso à la plage en plein été : son nom est écrit du doigt dans le sable, une vague vient l’effacer et il se réécrit." },
   { id: "radio-2027", name: "Horlogerie", start: "2027-07-26", blurb: "Le mouvement d'une montre : rouages, rubis et balancier." },
   { id: "graffiti-2027", name: "Forge", start: "2027-08-02", blurb: "Le métal rougeoie sur l'enclume, étincelles et marteau." },
   { id: "photomaton-2027", name: "Miroir rococo", start: "2027-08-09", blurb: "Un miroir au cadre de bois doré sculpté de volutes." },

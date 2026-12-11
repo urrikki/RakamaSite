@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rrect } from "./kit";
-import "./casino.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rrect } from "../kit";
+import "./casino-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Casino » (id carte-a-jouer), version du 2026-12-08.

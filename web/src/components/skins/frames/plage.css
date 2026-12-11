@@ -1,0 +1,179 @@
+/* ═══════════════ Plage (semaine « carte-a-jouer ») : voir plage.tsx ═══════════════
+   Le sable occupe le bas de la carte (a partir de 66 %). Cycle de la vague : 9 s. */
+
+.sk.sk-pg {
+  background: #e9d3a6;
+  color: #6b4a26;
+}
+.sk-pg .pg-photo > img {
+  filter: sepia(0.08) saturate(1.12) brightness(1.05);
+}
+.sk-pg .pg-sun {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at calc(84% + (var(--mx, 50%) - 50%) * 0.1) 6%, rgba(255, 252, 235, 0.95) 0 3%, rgba(255, 240, 200, 0.5) 9%, rgba(255, 220, 160, 0.15) 26%, transparent 45%);
+  mix-blend-mode: screen;
+}
+
+/* ── La plage : sable sec en haut, mouille en bas */
+.sk-pg .pg-beach {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 64%;
+  bottom: 0;
+  overflow: hidden;
+  background:
+    var(--pg-ripples) 0 0 / 100% 100% no-repeat,
+    var(--pg-sand) 0 0 / 4.5em 4.5em repeat,
+    linear-gradient(180deg, #efdcb4, #e0c28e 45%, #b8936a);
+  -webkit-mask: var(--pg-edge) 0 0 / 100% 100% no-repeat;
+  mask: var(--pg-edge) 0 0 / 100% 100% no-repeat;
+}
+.sk-pg .pg-wet {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 55%, rgba(120, 86, 50, 0.35) 75%, rgba(100, 74, 46, 0.45));
+}
+
+/* ── Ecrit du doigt dans le sable */
+.sk-pg .pg-writing {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 30%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+  rotate: -2.5deg;
+  animation: pg-erase 9s linear infinite;
+}
+@keyframes pg-erase {
+  0%,
+  54% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    filter: none;
+  }
+  60% {
+    opacity: 0;
+    filter: blur(0.08em);
+  }
+  71% {
+    opacity: 0;
+    clip-path: inset(0 0 0 0);
+  }
+  72% {
+    opacity: 1;
+    clip-path: inset(0 100% 0 0);
+    filter: none;
+  }
+  92%,
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+.sk-pg :is(.pg-name, .pg-anime, .pg-rank) {
+  font-family: "Kalam", cursive;
+  font-weight: 700;
+  color: #5e3f1e;
+  text-shadow:
+    0 -0.035em 0 rgba(50, 28, 8, 0.55),
+    0 0.05em 0 rgba(255, 246, 224, 0.75);
+}
+.sk-pg .pg-name {
+  line-height: 1.05;
+}
+.sk-pg .pg-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.8em;
+}
+.sk-pg .pg-anime {
+  min-width: 0;
+  font-size: 0.85em;
+}
+.sk-pg .pg-rank {
+  font-size: 1.05em;
+}
+
+/* ── La vague : elle monte, efface, se retire */
+.sk-pg .pg-wave {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: 0;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(200, 240, 244, 0.5), rgba(90, 175, 200, 0.7));
+  transform: translateY(104%);
+  animation: pg-wave 9s infinite;
+}
+.sk-pg .pg-wave i,
+.sk-pg .pg-lap i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -0.7em;
+  height: 1.5em;
+  background: var(--pg-foam) 0 0 / 100% 100% no-repeat;
+}
+@keyframes pg-wave {
+  0%,
+  48% {
+    transform: translateY(104%);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  58% {
+    transform: translateY(24%);
+  }
+  62% {
+    transform: translateY(28%);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  74%,
+  100% {
+    transform: translateY(104%);
+  }
+}
+/* Le sable brille la ou l'eau vient de se retirer */
+.sk-pg .pg-shine {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0.1) 60%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  animation: pg-shine 9s linear infinite;
+}
+@keyframes pg-shine {
+  0%,
+  62% {
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  92%,
+  100% {
+    opacity: 0;
+  }
+}
+/* L'ecume lape le bas de la carte entre deux vagues */
+.sk-pg .pg-lap {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: 0;
+  height: 16%;
+  background: linear-gradient(180deg, rgba(190, 236, 240, 0.45), rgba(90, 175, 200, 0.6));
+  transform: translateY(55%);
+  animation: pg-lap 3s ease-in-out infinite alternate;
+}
+@keyframes pg-lap {
+  to {
+    transform: translateY(85%);
+  }
+}
