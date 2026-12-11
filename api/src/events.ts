@@ -37,7 +37,7 @@ export const EVENTS: GameEvent[] = [
   { id: "paques-2027", name: "Pâques", start: "2027-03-22", blurb: "Le perso éclôt d'un grand œuf peint façon pysanka : la coquille se fend et s'envole, le nom reste écrit sur la bande noire." },
   { id: "versus-2027", name: "Arène", start: "2027-03-29", blurb: "L’écran de sélection d’un jeu de combat : le perso est le combattant choisi, avec sa fiche et sa barre de vie." },
   { id: "timbre-2027", name: "Relevé topographique", start: "2027-04-05", blurb: "Le perso devient une feuille de carte d’état-major : courbes de niveau, teinte d’altitude, sentier balisé et cartouche de la feuille." },
-  { id: "thermique-2027", name: "Volcan", start: "2027-04-12", blurb: "Un cadre d'obsidienne fendu, où la lave pulse dans les fissures." },
+  { id: "thermique-2027", name: "Caméra thermique", start: "2027-04-12", blurb: "Le perso vu par une caméra infrarouge : palette de chaleur, échelle des températures, et la caméra qui bascule sur l’arc-en-ciel." },
   { id: "journal-2027", name: "Enluminure", start: "2027-04-19", blurb: "Une page de manuscrit : vélin, lettrine à la feuille d'or et entrelacs." },
   { id: "kintsugi-2027", name: "Joaillerie", start: "2027-04-26", blurb: "Un écrin de filigrane d'or serti de pierres qui s'allument." },
   { id: "comics-2027", name: "Jukebox", start: "2027-05-03", blurb: "Chromes, néons et disques : le perso sort du juke-box." },

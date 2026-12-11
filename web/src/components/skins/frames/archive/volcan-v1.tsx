@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { FULL, Layer, Stops, Win, fit, rankTxt } from "./kit";
-import "./volcan.css";
+import type { Card as CardT } from "../../../../types";
+import { FULL, Layer, Stops, Win, fit, rankTxt } from "../kit";
+import "./volcan-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Volcan » (id thermique), version du 2026-12-08.

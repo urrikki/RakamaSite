@@ -23,7 +23,7 @@ import { NacreDefs } from "./frames/nacre";
 import { JukeboxDefs } from "./frames/jukebox";
 import { JoaillerieDefs } from "./frames/joaillerie";
 import { EnluminureDefs } from "./frames/enluminure";
-import { VolcanDefs } from "./frames/volcan";
+import { ThermiqueDefs } from "./frames/thermique";
 import { TopoDefs } from "./frames/topo";
 import { AreneDefs } from "./frames/arene";
 import { SerreDefs } from "./frames/serre";
@@ -89,7 +89,7 @@ export function SkinFilters() {
         <JukeboxDefs />
         <JoaillerieDefs />
         <EnluminureDefs />
-        <VolcanDefs />
+        <ThermiqueDefs />
         <TopoDefs />
         <AreneDefs />
         <SerreDefs />

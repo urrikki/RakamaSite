@@ -1,0 +1,173 @@
+/* ═══════════════ Camera thermique (semaine « thermique ») : voir thermique.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+
+.sk.sk-th {
+  background: #0a0418;
+  color: #f4f8ff;
+}
+.sk-th .th-view > img {
+  position: absolute;
+  inset: 0;
+}
+.sk-th .th-view > .th-a {
+  filter: url(#th-iron);
+}
+/* Toutes les 12 s, la camera bascule sur l'arc-en-ciel puis revient au fer */
+.sk-th .th-view > .th-b {
+  filter: url(#th-rainbow);
+  opacity: 0;
+  animation: th-swap 12s steps(1, end) infinite;
+}
+@keyframes th-swap {
+  0%,
+  58% {
+    opacity: 0;
+  }
+  59% {
+    opacity: 1;
+  }
+  82%,
+  100% {
+    opacity: 0;
+  }
+}
+.sk-th .th-noise,
+.sk-th .th-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sk-th .th-noise {
+  background: var(--th-noise) 0 0 / 6em 6em repeat;
+  mix-blend-mode: overlay;
+  opacity: 0.35;
+}
+/* Le balayage du capteur */
+.sk-th .th-noise::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.sk-th .th-scan::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 8, 0.45), transparent 14%, transparent 74%, rgba(0, 0, 8, 0.7));
+}
+.sk-th .th-scan {
+  background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.16) 3%, transparent 6%) 0 0 / 100% 200% no-repeat;
+  mix-blend-mode: soft-light;
+  animation: th-scan 3.4s linear infinite;
+}
+@keyframes th-scan {
+  from {
+    background-position: 0 100%;
+  }
+  to {
+    background-position: 0 -100%;
+  }
+}
+
+/* ── Interface de la camera */
+.sk-th :is(.th-rec, .th-mode, .th-spot, .th-t, .th-target) {
+  position: absolute;
+  font-family: "VT323", monospace;
+  line-height: 1;
+  text-shadow:
+    0 0 0.15em rgba(0, 0, 0, 0.9),
+    0.06em 0.06em 0 rgba(0, 0, 0, 0.7);
+}
+.sk-th .th-rec {
+  left: 12.5%;
+  top: 3.3%;
+  font-size: 0.95em;
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+}
+.sk-th .th-rec i {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: #ff3030;
+  animation: th-blink 1s steps(2, jump-none) infinite;
+}
+@keyframes th-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.sk-th .th-mode {
+  left: 50%;
+  top: 3.3%;
+  translate: -50% 0;
+  font-size: 0.85em;
+  letter-spacing: 0.06em;
+}
+.sk-th .th-mode {
+  display: grid;
+  justify-items: center;
+}
+.sk-th .th-mode span {
+  grid-area: 1 / 1;
+}
+.sk-th .th-m-rain {
+  opacity: 0;
+  animation: th-swap 12s steps(1, end) infinite;
+}
+.sk-th .th-m-iron {
+  animation: th-swap-inv 12s steps(1, end) infinite;
+}
+@keyframes th-swap-inv {
+  59% {
+    opacity: 0;
+  }
+  82% {
+    opacity: 1;
+  }
+}
+.sk-th .th-spot {
+  left: 74.5%;
+  top: 33.2%;
+  font-size: 0.9em;
+}
+.sk-th .th-t {
+  left: 92.6%;
+  translate: -50% -50%;
+  font-size: 0.85em;
+}
+.sk-th .th-tmax {
+  top: 16.4%;
+}
+.sk-th .th-tmin {
+  top: 77.4%;
+}
+.sk-th .th-target {
+  left: 7%;
+  right: 7%;
+  top: 83.4%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+}
+.sk-th .th-name {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.sk-th .th-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1em;
+  font-size: 1em;
+  letter-spacing: 0.05em;
+}
+.sk-th .th-meta span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@container (max-width: 279px) {
+  .sk-th :is(.th-mode, .th-spot, .th-t) {
+    display: none;
+  }
+}
