@@ -1,0 +1,198 @@
+/* ═══════════════ Mirage (semaine « cahier ») : voir mirage.tsx ═══════════════
+   Positions en % de la carte ; l'horizon est a 74 %. */
+
+.sk.sk-mr {
+  background: #e9cf9a;
+  color: #fff8e8;
+}
+/* Midi au desert : image chauffee, blanchie, un peu voilee */
+.sk-mr .mr-photo > img {
+  filter: sepia(0.4) saturate(1.3) brightness(1.02) contrast(1);
+}
+.sk-mr .mr-heat {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 40% at 82% 6%, rgba(255, 250, 230, 0.7), transparent 70%),
+    linear-gradient(180deg, #ffcf8a 0%, #fff4e0 40%, #ffe2b8 60%, #f0a860 74%);
+  mix-blend-mode: multiply;
+}
+
+/* ── Le mirage */
+.sk-mr .mr-mirror {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(74% 0 0 0);
+  animation: mr-form 1.6s ease-out 0.4s backwards;
+}
+@keyframes mr-form {
+  from {
+    opacity: 0;
+    transform: scaleY(0.6);
+    transform-origin: 50% 74%;
+  }
+}
+.sk-mr .mr-flip {
+  position: absolute;
+  inset: 0;
+  transform: scaleY(-1);
+  transform-origin: 50% 74%;
+  filter: url(#mr-heat) blur(0.4px);
+  animation: mr-ripple 3.2s ease-in-out infinite alternate;
+}
+@keyframes mr-ripple {
+  0% {
+    translate: -0.15em 0;
+    scale: 1 1;
+  }
+  100% {
+    translate: 0.15em 0.1em;
+    scale: 1.01 1.04;
+  }
+}
+/* Le ciel que reflete le mirage : bleu pale qui monte vers l'horizon */
+.sk-mr .mr-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0 0.06em, transparent 0.06em 0.5em),
+    linear-gradient(180deg, transparent 72%, rgba(170, 214, 248, 0.75) 75%, rgba(130, 184, 230, 0.45) 86%, rgba(110, 70, 40, 0.6) 100%);
+  animation: mr-lines 4s linear infinite;
+}
+@keyframes mr-lines {
+  to {
+    background-position: 0 1em, 0 0;
+  }
+}
+/* Ligne d'horizon brulante */
+.sk-mr .mr-horizon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 74%;
+  height: 0.5em;
+  translate: 0 -50%;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(255, 250, 230, 0.85) 50%, transparent);
+  filter: blur(1px);
+}
+
+/* ── Le soleil blanc et son halo qui palpite */
+.sk-mr .mr-sun {
+  position: absolute;
+  left: 82%;
+  top: 9%;
+  width: 3.4em;
+  aspect-ratio: 1;
+  translate: calc(-50% + (var(--mx, 50%) - 50%) * -0.08) calc(-50% + (var(--my, 50%) - 50%) * -0.05);
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, #fff 0 30%, rgba(255, 250, 225, 0.85) 36%, rgba(255, 236, 190, 0.35) 55%, transparent 72%);
+  box-shadow: 0 0 3em 1.5em rgba(255, 238, 200, 0.4);
+  mix-blend-mode: screen;
+  animation: mr-pulse 4s ease-in-out infinite alternate;
+}
+@keyframes mr-pulse {
+  to {
+    scale: 1.12;
+    opacity: 0.85;
+  }
+}
+
+/* ── Rafales de sable au ras du sol */
+.sk-mr .mr-sand {
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  background: var(--mr-sand) 0 0 / 14em 7em repeat-x;
+}
+.sk-mr .mr-sand1 {
+  top: 58%;
+  height: 22%;
+  opacity: 0;
+  animation: mr-gust 6s linear infinite;
+}
+.sk-mr .mr-sand2 {
+  top: 70%;
+  height: 12%;
+  background-size: 9em 4.5em;
+  opacity: 0.5;
+  animation: mr-drift 5s linear infinite;
+}
+@keyframes mr-gust {
+  0% {
+    opacity: 0;
+    background-position: 0 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0;
+    background-position: 28em 0.6em;
+  }
+  100% {
+    opacity: 0;
+    background-position: 28em 0.6em;
+  }
+}
+@keyframes mr-drift {
+  to {
+    background-position: 9em 0;
+  }
+}
+
+/* ── Textes */
+.sk-mr .mr-rank {
+  position: absolute;
+  left: 6%;
+  top: 4%;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 1.15em;
+  letter-spacing: 0.06em;
+  color: #fff8e8;
+  text-shadow:
+    0 0.05em 0.2em rgba(90, 50, 10, 0.85),
+    0 0 0.6em rgba(90, 50, 10, 0.5);
+}
+.sk-mr .mr-title {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 83%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3em;
+  text-align: center;
+  animation: mr-appear 1.4s ease-out 1.2s backwards;
+}
+@keyframes mr-appear {
+  from {
+    opacity: 0;
+    filter: blur(0.15em);
+  }
+}
+.sk-mr .mr-name {
+  max-width: 100%;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding-left: 0.14em;
+  line-height: 1.05;
+  color: #fff8e8;
+  text-shadow:
+    0 0.04em 0.15em rgba(70, 36, 8, 0.95),
+    0 0 0.6em rgba(70, 36, 8, 0.6);
+}
+.sk-mr .mr-anime {
+  max-width: 100%;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.82em;
+  letter-spacing: 0.12em;
+  color: #ffe7b8;
+  text-shadow: 0 0 0.4em rgba(70, 36, 8, 0.95);
+}

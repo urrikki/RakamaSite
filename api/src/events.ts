@@ -46,7 +46,7 @@ export const EVENTS: GameEvent[] = [
   { id: "wanted-2027", name: "Pose longue", start: "2027-05-24", blurb: "Le perso photographié de nuit en pose longue : des traînées de lumière tournent autour de lui et son nom est écrit à la lampe." },
   { id: "vinyle-2027", name: "Bulles de savon", start: "2027-05-31", blurb: "Le perso dans un nuage de bulles de savon irisées qui dérivent, ondulent et éclatent ; la plus petite porte le rang." },
   { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "Un ciel de nuit sous un arc d'or : constellations, anneau zodiacal et phases de lune." },
-  { id: "cahier-2027", name: "Égypte", start: "2027-06-14", blurb: "Or et lapis-lazuli, cartouche et colonnes du temple." },
+  { id: "cahier-2027", name: "Mirage", start: "2027-06-14", blurb: "Le perso en plein désert à midi : sous l’horizon brûlant, son reflet tremble comme une fausse étendue d’eau, et le sable file en rafales." },
   { id: "fete-de-la-musique-2027", name: "Lutherie", start: "2027-06-21", blurb: "Le perso dans le bois verni d'un violon, cordes tendues." },
   { id: "synthwave-2027", name: "Tempête", start: "2027-06-28", blurb: "Un orage électrique : bobines de Tesla et éclairs qui claquent." },
   { id: "passeport-2027", name: "Station spatiale", start: "2027-07-05", blurb: "Un hublot de station orbitale, panneaux et voyants." },

@@ -19,7 +19,7 @@ import { Horlogerie } from "./frames/horlogerie";
 import { Casino } from "./frames/casino";
 import { Station } from "./frames/station";
 import { Tempete } from "./frames/tempete";
-import { Egypte } from "./frames/egypte";
+import { Mirage } from "./frames/mirage";
 import { Bulles } from "./frames/bulles";
 import { PoseLongue } from "./frames/poselongue";
 import { Glitch } from "./frames/glitch";
@@ -76,7 +76,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 20. Sablier : voir frames/poselongue.tsx
 // ── 21. Montgolfiere : voir frames/bulles.tsx
 // ── 22. Celeste : voir frames/reused.tsx (ancien style des UR / MYTH)
-// ── 23. Egypte : voir frames/egypte.tsx
+// ── 23. Egypte : voir frames/mirage.tsx
 // ── 24. Tempete : voir frames/tempete.tsx
 // ── 25. Station : voir frames/station.tsx
 // ── 26. Casino : voir frames/casino.tsx
@@ -119,7 +119,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   wanted: PoseLongue,
   vinyle: Bulles,
   atlas: EvCeleste,
-  cahier: Egypte,
+  cahier: Mirage,
   synthwave: Tempete,
   passeport: Station,
   "carte-a-jouer": Casino,
