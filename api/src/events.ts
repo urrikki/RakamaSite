@@ -59,7 +59,7 @@ export const EVENTS: GameEvent[] = [
   { id: "rpg-2027", name: "Matsuri", start: "2027-08-23", blurb: "Une fête d’été japonaise : les lanternes de papier s’allument au-dessus du perso et se balancent quand le vent passe." },
   { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Une page de fanzine punk faite à la photocopieuse : le perso en noir sur papier jaune fluo, le nom en lettres découpées." },
   { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "La semaine de la rentrée : le perso dessiné à la craie sur le tableau, son nom écrit dessous et son rang entouré comme une note." },
-  { id: "metro-2027", name: "Arabesque", start: "2027-09-13", blurb: "Zellige, stuc ciselé et arc outrepassé." },
+  { id: "metro-2027", name: "Miroir d'eau", start: "2027-09-13", blurb: "Le perso se reflète dans une nappe d’eau immobile, son nom posé sur la ligne d’eau ; des gouttes y ouvrent des ronds." },
   { id: "encre-2027", name: "Chine impériale", start: "2027-09-20", blurb: "Laque rouge, dragon d'or et lanternes." },
   { id: "fiche-2027", name: "Alchimie", start: "2027-09-27", blurb: "Des cercles de transmutation qui tournent autour du perso." },
   { id: "vitrail-2027", name: "Gothique", start: "2027-10-04", blurb: "Une niche gothique de fer noirci : arc brisé, roses d'améthyste et ronces d'argent." },

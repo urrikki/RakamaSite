@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { FULL, Layer, Stops, Win, fit, rankTxt, starPts } from "./kit";
-import "./arabesque.css";
+import type { Card as CardT } from "../../../../types";
+import { FULL, Layer, Stops, Win, fit, rankTxt, starPts } from "../kit";
+import "./arabesque-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Arabesque » (id metro), version du 2026-12-08.

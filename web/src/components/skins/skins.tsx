@@ -8,7 +8,7 @@ import { Venise } from "./frames/venise";
 import { Aurore } from "./frames/aurore";
 import { Alchimie } from "./frames/alchimie";
 import { Chine } from "./frames/chine";
-import { Arabesque } from "./frames/arabesque";
+import { MiroirDeau } from "./frames/miroirdeau";
 import { TableauNoir } from "./frames/tableaunoir";
 import { Fanzine } from "./frames/fanzine";
 import { Matsuri } from "./frames/matsuri";
@@ -87,7 +87,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 31. Echiquier : voir frames/matsuri.tsx
 // ── 32. Viking : voir frames/fanzine.tsx
 // ── 33. Ruche : voir frames/tableaunoir.tsx
-// ── 34. Arabesque : voir frames/arabesque.tsx
+// ── 34. Arabesque : voir frames/miroirdeau.tsx
 // ── 35. Chine : voir frames/chine.tsx
 // ── 36. Alchimie : voir frames/alchimie.tsx
 // ── 37. Cathedrale : voir frames/reused.tsx (ancien style gothique)
@@ -130,7 +130,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   rpg: Matsuri,
   cassette: Fanzine,
   tableau: TableauNoir,
-  metro: Arabesque,
+  metro: MiroirDeau,
   encre: Chine,
   fiche: Alchimie,
   vitrail: Cathedrale,
