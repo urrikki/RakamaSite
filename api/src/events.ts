@@ -44,7 +44,7 @@ export const EVENTS: GameEvent[] = [
   { id: "hublot-2027", name: "Grand bleu", start: "2027-05-10", blurb: "Le perso sous l’eau en pleine mer : rais de lumière, caustiques qui dansent, bulles, et la profondeur affichée comme sur un ordinateur de plongée." },
   { id: "bureau-2027", name: "Glitch", start: "2027-05-17", blurb: "Le perso comme une vidéo qui se corrompt : aberration chromatique qui suit la souris, et toutes les quelques secondes une rafale de tranches qui sautent." },
   { id: "wanted-2027", name: "Pose longue", start: "2027-05-24", blurb: "Le perso photographié de nuit en pose longue : des traînées de lumière tournent autour de lui et son nom est écrit à la lampe." },
-  { id: "vinyle-2027", name: "Montgolfière", start: "2027-05-31", blurb: "La toile rayée d'un ballon et sa nacelle d'osier, au-dessus des nuages." },
+  { id: "vinyle-2027", name: "Bulles de savon", start: "2027-05-31", blurb: "Le perso dans un nuage de bulles de savon irisées qui dérivent, ondulent et éclatent ; la plus petite porte le rang." },
   { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "Un ciel de nuit sous un arc d'or : constellations, anneau zodiacal et phases de lune." },
   { id: "cahier-2027", name: "Égypte", start: "2027-06-14", blurb: "Or et lapis-lazuli, cartouche et colonnes du temple." },
   { id: "fete-de-la-musique-2027", name: "Lutherie", start: "2027-06-21", blurb: "Le perso dans le bois verni d'un violon, cordes tendues." },

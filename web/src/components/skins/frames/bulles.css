@@ -1,0 +1,185 @@
+/* ═══════════════ Bulles de savon (semaine « vinyle ») : voir bulles.tsx ═══════════════
+   Positions en % de la carte. */
+
+.sk.sk-bs {
+  background: #f6efe6;
+  color: #fff;
+}
+.sk-bs .bs-photo > img {
+  filter: brightness(1.04) saturate(1.05);
+}
+/* Lumiere douce de fin d'ete, et un fond plus sombre en bas pour le nom */
+.sk-bs .bs-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 40% at 85% 0%, rgba(255, 236, 200, 0.45), transparent 70%),
+    linear-gradient(180deg, transparent 66%, rgba(40, 20, 60, 0.55) 86%, rgba(30, 14, 46, 0.75));
+}
+
+/* ── Une bulle : bord irise en anneau, reflets, centre presque vide */
+.sk-bs .bs-slot {
+  position: absolute;
+  width: var(--bs-s, 4em);
+  aspect-ratio: 1;
+  translate: calc(-50% + (var(--mx, 50%) - 50%) * var(--bs-z, 0.5) * -0.12) calc(-50% + (var(--my, 50%) - 50%) * var(--bs-z, 0.5) * -0.08);
+  animation: bs-blow 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2) var(--bs-i, 0s) backwards;
+}
+@keyframes bs-blow {
+  from {
+    opacity: 0;
+    transform: translate(-60%, 60%) scale(0.1);
+  }
+}
+.sk-bs .bs-b {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  animation: bs-drift 9s ease-in-out var(--bs-t, 0s) infinite alternate;
+  background:
+    radial-gradient(ellipse 22% 14% at 32% 24%, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(ellipse 10% 7% at 70% 78%, rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0) 70%),
+    radial-gradient(circle, rgba(255, 255, 255, 0.04) 55%, rgba(255, 255, 255, 0.28) 70%, rgba(255, 255, 255, 0.05) 72%);
+  box-shadow:
+    inset 0 0 0.04em rgba(255, 255, 255, 0.8),
+    0 0 0.25em rgba(255, 255, 255, 0.15);
+}
+/* Le film de savon : un degrade conique en anneau qui tourne */
+.sk-bs .bs-b::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #ff7ad9, #ffd36e, #9dff8a, #6ee8ff, #8a8dff, #ff7ad9);
+  -webkit-mask: radial-gradient(circle, rgba(0, 0, 0, 0.14) 40%, rgba(0, 0, 0, 0.5) 60%, #000 69%, transparent 71%);
+  mask: radial-gradient(circle, rgba(0, 0, 0, 0.14) 40%, rgba(0, 0, 0, 0.5) 60%, #000 69%, transparent 71%);
+  mix-blend-mode: screen;
+  opacity: 1;
+  animation: bs-swirl 7s linear infinite;
+}
+@keyframes bs-swirl {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes bs-drift {
+  0% {
+    transform: translate(0, 0) scale(1, 1);
+  }
+  33% {
+    transform: translate(0.12em, -0.3em) scale(1.03, 0.97);
+  }
+  66% {
+    transform: translate(-0.1em, -0.15em) scale(0.97, 1.03);
+  }
+  100% {
+    transform: translate(0.05em, -0.45em) scale(1.01, 0.99);
+  }
+}
+
+/* ── La bulle qui eclate toutes les 8 s, puis se reforme */
+.sk-bs .bs-pop .bs-b {
+  animation: bs-popb 8s ease-out 2s infinite;
+}
+@keyframes bs-popb {
+  0%,
+  70% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  73% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+  74% {
+    transform: scale(1.12);
+    opacity: 0;
+  }
+  88% {
+    transform: scale(0.2);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+.sk-bs .bs-drops {
+  position: absolute;
+  inset: 0;
+}
+.sk-bs .bs-drops i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.22em;
+  height: 0.22em;
+  margin: -0.11em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff, rgba(190, 240, 255, 0.6));
+  opacity: 0;
+  animation: bs-drop 8s ease-out 2s infinite;
+}
+@keyframes bs-drop {
+  0%,
+  73% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  74% {
+    opacity: 1;
+    transform: translateX(calc(var(--bs-s, 4em) * 0.5));
+  }
+  82% {
+    opacity: 0;
+    transform: translateX(calc(var(--bs-s, 4em) * 0.85)) translateY(0.6em);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ── Textes */
+.sk-bs .bs-rank b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 1.05em;
+  color: #fff;
+  text-shadow:
+    0 0 0.2em rgba(60, 20, 90, 0.9),
+    0 0.05em 0.1em rgba(60, 20, 90, 0.7);
+}
+.sk-bs .bs-title {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 85%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2em;
+  text-align: center;
+}
+.sk-bs .bs-name {
+  max-width: 100%;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  text-shadow:
+    0 0.05em 0.15em rgba(60, 20, 90, 0.8),
+    0 0 0.5em rgba(255, 150, 230, 0.45);
+}
+.sk-bs .bs-anime {
+  max-width: 100%;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 500;
+  font-size: 0.85em;
+  color: #ffe6fb;
+  text-shadow: 0 0 0.3em rgba(40, 10, 60, 0.9);
+}

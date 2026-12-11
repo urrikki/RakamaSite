@@ -16,7 +16,7 @@ import { CasinoDefs } from "./frames/casino";
 import { StationDefs } from "./frames/station";
 import { TempeteDefs } from "./frames/tempete";
 import { EgypteDefs } from "./frames/egypte";
-import { MontgolfiereDefs } from "./frames/montgolfiere";
+import { BullesDefs } from "./frames/bulles";
 import { PoseLongueDefs } from "./frames/poselongue";
 import { GlitchDefs } from "./frames/glitch";
 import { GrandBleuDefs } from "./frames/grandbleu";
@@ -82,7 +82,7 @@ export function SkinFilters() {
         <StationDefs />
         <TempeteDefs />
         <EgypteDefs />
-        <MontgolfiereDefs />
+        <BullesDefs />
         <PoseLongueDefs />
         <GlitchDefs />
         <GrandBleuDefs />
