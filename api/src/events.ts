@@ -60,7 +60,7 @@ export const EVENTS: GameEvent[] = [
   { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Une couverture collée à la main : papiers déchirés, crâne à crête, épingles à nourrice et la cassette qui tourne." },
   { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "Dernier jour d'école : la classe a couvert le tableau de dessins à la craie, et le perso est au milieu." },
   { id: "metro-2027", name: "Miroir d'eau", start: "2027-09-13", blurb: "Un étang sacré au crépuscule : le perso s'y reflète entre les saules, le torii, les lotus et les lanternes qui dérivent." },
-  { id: "encre-2027", name: "Encre et aquarelle", start: "2027-09-20", blurb: "Le perso peint à l’aquarelle et cerné à l’encre de Chine, signé au pinceau ; une goutte d’encre vient fleurir dans le coin." },
+  { id: "encre-2027", name: "Encre et aquarelle", start: "2027-09-20", blurb: "Un paysage à l'encre de Chine : bambous, prunier en fleurs, grues et montagnes autour du perso peint au lavis." },
   { id: "fiche-2027", name: "Impressionnisme", start: "2027-09-27", blurb: "Le perso peint à l’huile par touches de pinceau, signé par le peintre ; des taches de soleil passent à travers le feuillage." },
   { id: "vitrail-2027", name: "Gothique", start: "2027-10-04", blurb: "La galerie des gargouilles d'une cathédrale, la nuit. Arc brisé, vitraux en losanges, et deux bêtes de pierre qui se réveillent." },
   { id: "azulejo-2027", name: "Ambre", start: "2027-10-11", blurb: "Le perso pris dans l’ambre avec des bulles et un moustique fossile ; une lampe passe derrière la pierre et l’illumine." },
