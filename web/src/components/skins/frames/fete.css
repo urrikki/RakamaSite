@@ -1,0 +1,184 @@
+/* ═══════════════ Matsuri (semaine « rpg ») : voir fete.tsx ═══════════════ */
+.sk.sk-mt {
+  background: #5a1a5c;
+}
+.sk-mt .mt-dusk {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(70, 20, 100, 0.7), transparent 26%),
+    radial-gradient(ellipse 58% 52% at 50% 46%, transparent 60%, rgba(150, 40, 110, 0.4) 90%, rgba(60, 10, 70, 0.8) 114%),
+    linear-gradient(to top, rgba(255, 140, 60, 0.5) 14%, transparent 36%);
+}
+/* ── Lanternes : elles se balancent, la lumiere respire */
+.sk-mt .mt-lamp {
+  position: absolute;
+  width: calc(3.2em * var(--s));
+  height: calc(5.2em * var(--s));
+  margin-left: calc(-1.6em * var(--s));
+  transform-origin: 50% 0;
+  animation: mt-sway 3.6s ease-in-out calc(var(--i) * -0.8s) infinite alternate;
+}
+.sk-mt .mt-lamp svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+@keyframes mt-sway {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+.sk-mt .mt-lamp i {
+  position: absolute;
+  left: -75%;
+  right: -75%;
+  top: -35%;
+  bottom: -25%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, var(--c), transparent);
+  animation: mt-glow 2.4s ease-in-out calc(var(--i) * -0.6s) infinite alternate;
+}
+@keyframes mt-glow {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.75;
+  }
+}
+.sk-mt .mt-rank {
+  left: 86%;
+  top: 1.6%;
+}
+.sk-mt .mt-rank b {
+  position: absolute;
+  left: 50%;
+  top: 43%;
+  translate: -50% -50%;
+  font-family: "Kaushan Script", cursive;
+  font-weight: 400;
+  line-height: 1;
+  color: #fff;
+  -webkit-text-stroke: 0.22em #2a0a1e;
+  paint-order: stroke fill;
+  white-space: nowrap;
+}
+.sk-mt .mt-it {
+  position: absolute;
+}
+.sk-mt .mt-it svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-mt .mt-mask {
+  left: 10.5%;
+  top: 57%;
+  width: 5em;
+  height: 5.77em;
+  margin: -2.9em -2.5em;
+  rotate: -10deg;
+}
+.sk-mt .mt-mill {
+  left: 5.6%;
+  top: 70.5%;
+  width: 4.2em;
+  height: 8.8em;
+  margin: -2.1em;
+  rotate: 8deg;
+}
+.sk-mt .mt-spin {
+  animation: mt-spin 4s linear infinite;
+}
+@keyframes mt-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sk-mt .mt-fan {
+  left: 91%;
+  top: 73%;
+  width: 4.8em;
+  height: 7.2em;
+  margin: -2.4em;
+  rotate: -14deg;
+}
+.sk-mt .mt-bag {
+  left: 92%;
+  top: 45.5%;
+  width: 3.8em;
+  height: 6.12em;
+  margin-left: -1.9em;
+  transform-origin: 50% 0;
+  animation: mt-sway 4.4s ease-in-out infinite alternate;
+}
+.sk-mt .mt-koi {
+  animation: mt-koi 3.4s ease-in-out infinite alternate;
+}
+.sk-mt .mt-koi1 {
+  animation: mt-koi1 2.8s ease-in-out infinite alternate;
+}
+@keyframes mt-koi {
+  from {
+    transform: translate(-5px, 9px) rotate(-8deg);
+  }
+  to {
+    transform: translate(6px, 11px) rotate(8deg);
+  }
+}
+@keyframes mt-koi1 {
+  from {
+    transform: translate(5px, 17px) scale(-0.8, 0.8);
+  }
+  to {
+    transform: translate(-5px, 16px) scale(-0.8, 0.8);
+  }
+}
+.sk-mt .mt-petal {
+  position: absolute;
+  top: -4%;
+  overflow: visible;
+  animation: mt-petal var(--t) linear var(--d) infinite;
+}
+@keyframes mt-petal {
+  from {
+    transform: translate(0, 0) rotate(0);
+  }
+  50% {
+    transform: translate(1.2em, 13em) rotate(190deg);
+  }
+  to {
+    transform: translate(-0.6em, 27em) rotate(390deg);
+  }
+}
+.tcg[data-lite] .sk-mt .mt-petal {
+  display: none;
+}
+.sk-mt :is(.mt-name, .mt-anime) {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  translate: 0 -50%;
+  text-align: center;
+  line-height: 1.2;
+  color: #fff;
+  -webkit-text-stroke: 0.2em #0c1440;
+  paint-order: stroke fill;
+}
+.sk-mt .mt-name {
+  top: 92%;
+  font-family: "Kaushan Script", cursive;
+  color: #ffe9b0;
+}
+.sk-mt .mt-anime {
+  top: 97.6%;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.95em;
+}

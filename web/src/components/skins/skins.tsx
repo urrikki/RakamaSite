@@ -11,7 +11,7 @@ import { Encre } from "./frames/encre";
 import { MiroirDeau } from "./frames/miroirdeau";
 import { TableauNoir } from "./frames/tableaunoir";
 import { Fanzine } from "./frames/fanzine";
-import { Matsuri } from "./frames/matsuri";
+import { Fete } from "./frames/fete";
 import { Clairiere } from "./frames/clairiere";
 import { Persei } from "./frames/persei";
 import { Rue } from "./frames/rue";
@@ -87,7 +87,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 28. Forge : voir frames/rue.tsx
 // ── 29. Miroir : voir frames/persei.tsx
 // ── 30. Byzance : voir frames/clairiere.tsx
-// ── 31. Echiquier : voir frames/matsuri.tsx
+// ── 31. Echiquier : voir frames/fete.tsx
 // ── 32. Viking : voir frames/fanzine.tsx
 // ── 33. Ruche : voir frames/tableaunoir.tsx
 // ── 34. Arabesque : voir frames/miroirdeau.tsx
@@ -130,7 +130,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   graffiti: Rue,
   photomaton: Persei,
   riso: Clairiere,
-  rpg: Matsuri,
+  rpg: Fete,
   cassette: Fanzine,
   tableau: TableauNoir,
   metro: MiroirDeau,

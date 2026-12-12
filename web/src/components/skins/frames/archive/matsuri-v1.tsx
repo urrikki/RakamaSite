@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt } from "./kit";
-import "./matsuri.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt } from "../kit";
+import "./matsuri-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Matsuri » (id rpg), version du 2026-12-11.

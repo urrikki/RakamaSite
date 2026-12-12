@@ -56,7 +56,7 @@ export const EVENTS: GameEvent[] = [
   { id: "graffiti-2027", name: "Street art", start: "2027-08-02", blurb: "Le perso perce un mur de briques couvert de graffitis : couronne, taches de peinture qui coulent, bombes qui sifflent." },
   { id: "photomaton-2027", name: "Étoiles filantes", start: "2027-08-09", blurb: "La nuit d'août au bord du feu de camp : la Voie lactée, la tente allumée, le télescope, et un vœu à chaque étoile." },
   { id: "riso-2027", name: "Lucioles", start: "2027-08-16", blurb: "Une clairière enchantée : les vieux arbres, les champignons qui brillent et le bocal de lucioles pendu à sa branche." },
-  { id: "rpg-2027", name: "Matsuri", start: "2027-08-23", blurb: "Une fête d’été japonaise : les lanternes de papier s’allument au-dessus du perso et se balancent quand le vent passe." },
+  { id: "rpg-2027", name: "Matsuri", start: "2027-08-23", blurb: "La fête d'un soir d'été au Japon : les lanternes se balancent, le masque de renard, les poissons rouges et le stand de dangos." },
   { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Une page de fanzine punk faite à la photocopieuse : le perso en noir sur papier jaune fluo, le nom en lettres découpées." },
   { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "La semaine de la rentrée : le perso dessiné à la craie sur le tableau, son nom écrit dessous et son rang entouré comme une note." },
   { id: "metro-2027", name: "Miroir d'eau", start: "2027-09-13", blurb: "Le perso se reflète dans une nappe d’eau immobile, son nom posé sur la ligne d’eau ; des gouttes y ouvrent des ronds." },

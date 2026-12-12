@@ -8,7 +8,7 @@ import { EncreDefs } from "./frames/encre";
 import { MiroirDeauDefs } from "./frames/miroirdeau";
 import { TableauNoirDefs } from "./frames/tableaunoir";
 import { FanzineDefs } from "./frames/fanzine";
-import { MatsuriDefs } from "./frames/matsuri";
+import { FeteDefs } from "./frames/fete";
 import { ClairiereDefs } from "./frames/clairiere";
 import { PerseiDefs } from "./frames/persei";
 import { RueDefs } from "./frames/rue";
@@ -78,7 +78,7 @@ export function SkinFilters() {
         <MiroirDeauDefs />
         <TableauNoirDefs />
         <FanzineDefs />
-        <MatsuriDefs />
+        <FeteDefs />
         <ClairiereDefs />
         <PerseiDefs />
         <RueDefs />
