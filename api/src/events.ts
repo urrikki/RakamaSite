@@ -62,7 +62,7 @@ export const EVENTS: GameEvent[] = [
   { id: "metro-2027", name: "Miroir d'eau", start: "2027-09-13", blurb: "Le perso se reflète dans une nappe d’eau immobile, son nom posé sur la ligne d’eau ; des gouttes y ouvrent des ronds." },
   { id: "encre-2027", name: "Encre et aquarelle", start: "2027-09-20", blurb: "Le perso peint à l’aquarelle et cerné à l’encre de Chine, signé au pinceau ; une goutte d’encre vient fleurir dans le coin." },
   { id: "fiche-2027", name: "Impressionnisme", start: "2027-09-27", blurb: "Le perso peint à l’huile par touches de pinceau, signé par le peintre ; des taches de soleil passent à travers le feuillage." },
-  { id: "vitrail-2027", name: "Gothique", start: "2027-10-04", blurb: "Une niche gothique de fer noirci : arc brisé, roses d'améthyste et ronces d'argent." },
+  { id: "vitrail-2027", name: "Gothique", start: "2027-10-04", blurb: "La galerie des gargouilles d'une cathédrale, la nuit. Arc brisé, vitraux en losanges, et deux bêtes de pierre qui se réveillent." },
   { id: "azulejo-2027", name: "Ambre", start: "2027-10-11", blurb: "Le perso pris dans l’ambre avec des bulles et un moustique fossile ; une lampe passe derrière la pierre et l’illumine." },
   { id: "origami-2027", name: "Mignon", start: "2027-10-18", blurb: "Un chat-nuage couché au pied de la carte porte le nom sur son ventre ; caresse-le, il ronronne et des cœurs jaillissent." },
   { id: "halloween-2027", name: "Halloween", start: "2027-10-25", blurb: "Tout est dans le noir : ta souris est la lampe torche. Dans l’ombre, des yeux te regardent, et la pile va lâcher." },

@@ -1,118 +1,240 @@
 /* ═══════════════ Gothique (semaine « vitrail ») : voir gothique.tsx ═══════════════
-   Le cadre est dans gothic/gothic.css ; ici, seulement la lumiere et le nom de cette semaine. */
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
 
-.sk-cath .ca-niche {
+/* Fond si le joueur reduit l'image : nuit et treillis de losanges */
+.sk.sk-gq {
+  background:
+    linear-gradient(61deg, transparent 47%, rgba(141, 151, 171, 0.35) 49%, rgba(141, 151, 171, 0.35) 51%, transparent 53%) 0 0 / 1.1em 1.55em,
+    linear-gradient(-61deg, transparent 47%, rgba(141, 151, 171, 0.35) 49%, rgba(141, 151, 171, 0.35) 51%, transparent 53%) 0 0 / 1.1em 1.55em,
+    linear-gradient(#141823, #07080c);
+}
+
+/* ── Nuit : les bords s'assombrissent, le centre reste net */
+.sk-gq .gq-dusk {
   position: absolute;
-  z-index: 1;
-  left: 7.27%;
-  top: 5.21%;
-  width: 85.46%;
-  height: 72.96%;
-  overflow: hidden;
+  inset: 0;
   pointer-events: none;
+  background:
+    radial-gradient(ellipse 62% 56% at 50% 42%, transparent 52%, rgba(7, 10, 20, 0.5) 100%),
+    linear-gradient(0deg, rgba(5, 7, 13, 0.62) 16%, rgba(5, 7, 13, 0.34) 28%, transparent 42%);
 }
-.sk-cath .ca-niche i {
+.sk-gq .gq-fog {
   position: absolute;
-  display: block;
+  left: -30%;
+  right: -30%;
+  bottom: 16%;
+  height: 20%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 28% 60% at 22% 70%, rgba(176, 190, 216, 0.24), transparent 100%),
+    radial-gradient(ellipse 34% 52% at 55% 80%, rgba(160, 176, 206, 0.18), transparent 100%),
+    radial-gradient(ellipse 26% 64% at 82% 68%, rgba(176, 190, 216, 0.23), transparent 100%);
+  animation: gq-fog 16s ease-in-out infinite alternate;
 }
-/* Rayons de vitrail : un eventail conique dont la source est hors champ, en haut a gauche */
-.sk-cath .ca-beams {
-  left: -60%;
-  top: -60%;
-  width: 220%;
-  height: 220%;
-  background: conic-gradient(
-    from 104deg at 24% 20%,
-    transparent 0deg,
-    rgba(96, 120, 255, 0.9) 8deg,
-    transparent 15deg,
-    transparent 20deg,
-    rgba(160, 84, 255, 1) 27deg,
-    transparent 34deg,
-    transparent 41deg,
-    rgba(222, 92, 190, 0.8) 45deg,
-    transparent 50deg,
-    transparent 56deg,
-    rgba(150, 90, 255, 1) 63deg,
-    transparent 72deg
-  );
-  -webkit-mask: radial-gradient(circle at 24% 20%, #000 18%, rgba(0, 0, 0, 0.5) 46%, transparent 70%);
-  mask: radial-gradient(circle at 24% 20%, #000 18%, rgba(0, 0, 0, 0.5) 46%, transparent 70%);
-  mix-blend-mode: soft-light;
-  opacity: 0.55;
-  transform-origin: 24% 20%;
-  translate: calc((var(--mx, 50%) - 50%) * 0.05) 0;
-  animation:
-    ca-in 2.2s ease-out 1.1s backwards,
-    ca-sweep 15s ease-in-out infinite alternate;
-}
-.sk-cath .ca-beams.is-glow {
-  mix-blend-mode: screen;
-  opacity: 0.1;
-}
-@keyframes ca-in {
+@keyframes gq-fog {
   from {
-    opacity: 0;
-  }
-}
-@keyframes ca-sweep {
-  from {
-    transform: rotate(-7deg);
+    transform: translateX(-6%);
   }
   to {
-    transform: rotate(8deg);
+    transform: translateX(6%);
   }
 }
-.sk-cath .ca-dust {
-  border-radius: 50%;
-  background: #f3e9ff;
-  box-shadow: 0 0 0.3em 0.05em rgba(200, 160, 255, 0.7);
-  opacity: 0.5;
-  animation: ca-dust 8s ease-in-out infinite;
+
+/* ── La lune passe derriere la verriere, de gauche a droite */
+.sk-gq .gq-moon {
+  opacity: 0;
+  animation: gq-moon 9s ease-in-out infinite;
 }
-@keyframes ca-dust {
+@keyframes gq-moon {
   0%,
+  24%,
   100% {
     opacity: 0;
-    transform: translate(0, 0.8em);
+  }
+  11% {
+    opacity: 0.5;
+  }
+}
+
+/* ── Gargouilles : chaque partie mobile a son calque, rien n'est redessine pendant le mouvement.
+   Boite de 140 x 140 a l'echelle 0.46 ; epaule en (55, 50), nuque en (74, 50). */
+.sk-gq .gq-beast {
+  position: absolute;
+  left: -4.29%;
+  top: 61.94%;
+  width: 29.27%;
+  height: 20.98%;
+  pointer-events: none;
+}
+.sk-gq .gq-beast.is-right {
+  left: auto;
+  right: -4.29%;
+  transform: scaleX(-1);
+}
+.sk-gq :is(.gq-land, .gq-open, .gq-open2, .gq-head, .gq-part) {
+  position: absolute;
+  inset: 0;
+}
+.sk-gq .gq-part {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-gq :is(.gq-open, .gq-open2, .gq-flap) {
+  transform-origin: 49.3% 45.7%;
+}
+.sk-gq .gq-flap {
+  animation: gq-flap 6.5s ease-in-out infinite;
+}
+@keyframes gq-flap {
+  0%,
+  60%,
+  100% {
+    transform: rotate(0deg);
+  }
+  72% {
+    transform: rotate(6deg);
+  }
+  84% {
+    transform: rotate(-2deg);
+  }
+}
+.sk-gq .gq-head {
+  transform-origin: 62.9% 45.7%;
+  animation: gq-head 6.5s ease-in-out infinite;
+}
+@keyframes gq-head {
+  0%,
+  100% {
+    transform: rotate(-1deg);
   }
   50% {
-    opacity: 0.95;
-    transform: translate(0.9em, -0.7em);
+    transform: rotate(4deg);
   }
 }
-/* La niche sort de la nuit */
-.sk-cath .ca-night {
-  inset: 0;
-  background: #06030e;
-  opacity: 0;
-  animation: ca-dawn 2.1s ease-out backwards;
+/* Oeil en (93, 35.6) : braise et halo */
+.sk-gq .gq-eye {
+  position: absolute;
+  left: 76.4%;
+  top: 35.4%;
+  width: 24%;
+  height: 20%;
+  translate: -50% -50%;
+  background:
+    radial-gradient(ellipse 15% 11% at 50% 50%, #fff0e6 0%, #ffb08f 60%, transparent 100%),
+    radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 62, 30, 0.85) 0%, rgba(255, 42, 18, 0.35) 40%, transparent 100%);
+  animation: gq-eye 6.5s ease-in-out infinite;
 }
-@keyframes ca-dawn {
+@keyframes gq-eye {
   0%,
-  25% {
-    opacity: 0.88;
+  100% {
+    opacity: 0.6;
   }
-}
-/* Les deux rosaces du cadre s'allument l'une apres l'autre */
-.sk-cath .gth-pulse {
-  animation:
-    ca-ignite 0.8s ease-out 0.2s backwards,
-    gth-pulse 2.6s ease-in-out 1s infinite alternate;
-}
-.sk-cath .gth-pulse.r {
-  animation-delay: 0.55s, 1.35s;
-}
-@keyframes ca-ignite {
-  0% {
-    opacity: 0;
-  }
-  45% {
+  50% {
     opacity: 1;
-    transform: scale(1.5);
   }
 }
-/* Nom : plus grand dans sa plaque */
-.sk-cath .gth-name span {
-  zoom: 1.18;
+
+/* A l'apparition, elles arrivent en vol, se posent, replient les ailes */
+.sk-gq .gq-land {
+  animation: gq-land 1.15s cubic-bezier(0.2, 0.75, 0.3, 1) 0.15s backwards;
+}
+@keyframes gq-land {
+  from {
+    transform: translate(-6.4em, -8.8em) rotate(-16deg);
+  }
+  74% {
+    transform: translate(0, 0.1em) rotate(2deg);
+  }
+  to {
+    transform: none;
+  }
+}
+.sk-gq .gq-open {
+  --gq-from: rotate(26deg) scale(1.22);
+}
+.sk-gq .gq-open2 {
+  --gq-from: rotate(72deg) scale(1.22);
+  transform: rotate(14deg);
+}
+.sk-gq :is(.gq-open, .gq-open2) {
+  animation: gq-fold 1.1s cubic-bezier(0.4, 0, 0.2, 1) 0.85s backwards;
+  transition: transform 0.7s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes gq-fold {
+  from {
+    transform: var(--gq-from);
+  }
+}
+.sk-gq .is-right .gq-land {
+  animation-delay: 0.4s;
+}
+.sk-gq .is-right :is(.gq-open, .gq-open2) {
+  animation-delay: 1.1s;
+}
+.sk-gq .is-right :is(.gq-flap, .gq-head, .gq-eye) {
+  animation-delay: -2.9s;
+}
+/* Sous la souris, elles se reveillent */
+.tcg.is-active .sk-gq .gq-open {
+  transform: rotate(27deg) scale(1.3);
+}
+.tcg.is-active .sk-gq .gq-open2 {
+  transform: rotate(74deg) scale(1.3);
+}
+
+/* ── Textes */
+.sk-gq .gq-rank,
+.sk-gq .gq-day {
+  position: absolute;
+  top: 9.45%;
+  translate: -50% -50%;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #eef2fa;
+  text-shadow: 0 0.06em 0.12em #000;
+  white-space: nowrap;
+}
+.sk-gq .gq-rank {
+  left: 12.95%;
+}
+.sk-gq .gq-day {
+  left: 87.05%;
+  font-size: 1em;
+}
+.sk-gq .gq-name {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 90.1%;
+  translate: 0 -50%;
+  padding: 0.2em 0;
+  text-align: center;
+  font-family: "Manufacturing Consent", "Grenze Gotisch", serif;
+  font-weight: 400;
+  line-height: 1.1;
+  color: transparent;
+  background: linear-gradient(#ffffff 30%, #cdd5e4 48%, #8a94a9 58%, #e6ebf5 78%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 0.04em 0 #05060a) drop-shadow(0 0 0.12em #05060a);
+}
+.sk-gq .gq-anime {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 96.2%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 800;
+  font-size: 0.8em;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  color: #c9d1e1;
+  text-shadow:
+    0 0 0.3em #05060a,
+    0 0 0.5em #05060a;
 }
