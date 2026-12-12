@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt, rng } from "./kit";
-import "./ambre.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt, rng } from "../kit";
+import "./ambre-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Ambre » (id azulejo), version du 2026-12-12.

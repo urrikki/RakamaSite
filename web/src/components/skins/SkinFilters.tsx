@@ -1,9 +1,9 @@
 import { LaliqueDefs } from "./frames/lalique";
 import { CroixDefs } from "./frames/croix";
 import { BilletDefs } from "./frames/billet";
-import { AmbreDefs } from "./frames/ambre";
+import { ResineDefs } from "./frames/resine";
 import { ChatNuageDefs } from "./frames/chatnuage";
-import { ImpressionDefs } from "./frames/impression";
+import { VincentDefs } from "./frames/vincent";
 import { SumiDefs } from "./frames/sumi";
 import { LacDefs } from "./frames/lac";
 import { CraieDefs } from "./frames/craie";
@@ -71,9 +71,9 @@ export function SkinFilters() {
         <LaliqueDefs />
         <CroixDefs />
         <BilletDefs />
-        <AmbreDefs />
+        <ResineDefs />
         <ChatNuageDefs />
-        <ImpressionDefs />
+        <VincentDefs />
         <SumiDefs />
         <LacDefs />
         <CraieDefs />

@@ -5,8 +5,8 @@ import { Vaporwave } from "./frames/vaporwave";
 import { Lalique } from "./frames/lalique";
 import { Croix } from "./frames/croix";
 import { Billet } from "./frames/billet";
-import { Ambre } from "./frames/ambre";
-import { Impression } from "./frames/impression";
+import { Resine } from "./frames/resine";
+import { Vincent } from "./frames/vincent";
 import { Sumi } from "./frames/sumi";
 import { Lac } from "./frames/lac";
 import { Craie } from "./frames/craie";
@@ -92,9 +92,9 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 33. Ruche : voir frames/craie.tsx
 // ── 34. Arabesque : voir frames/lac.tsx
 // ── 35. Chine : voir frames/sumi.tsx
-// ── 36. Alchimie : voir frames/impression.tsx
+// ── 36. Alchimie : voir frames/vincent.tsx
 // ── 37. Gothique : voir frames/gothique.tsx
-// ── 38. Aurore : voir frames/ambre.tsx
+// ── 38. Aurore : voir frames/resine.tsx
 // ── 39. Mignon : voir frames/chatnuage.tsx
 // ── 40. Venise : voir frames/billet.tsx
 // ── 41. Azteque : voir frames/croix.tsx
@@ -135,9 +135,9 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   tableau: Craie,
   metro: Lac,
   encre: Sumi,
-  fiche: Impression,
+  fiche: Vincent,
   vitrail: Gothique,
-  azulejo: Ambre,
+  azulejo: Resine,
   origami: ChatNuage,
   billet: Billet,
   broderie: Croix,

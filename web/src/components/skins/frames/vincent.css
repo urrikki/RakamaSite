@@ -1,0 +1,97 @@
+/* ═══════════════ Impressionnisme (semaine « fiche ») : voir vincent.tsx ═══════════════
+   La tuile de relief est alignee sur celle du filtre : 160 px x 0,36. */
+.sk.sk-gm {
+  background: #16246c;
+}
+.sk-gm .gm-photo {
+  filter: url(#gm-oil);
+}
+.sk-gm .gm-relief {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--gm-relief) 0 0 / 57.6px 57.6px repeat;
+  mix-blend-mode: overlay;
+  opacity: 0.34;
+}
+/* ── Etoiles qui tournent */
+.sk-gm .gm-star {
+  position: absolute;
+  width: calc(4em * var(--s));
+  height: calc(4em * var(--s));
+  margin: calc(-2em * var(--s));
+  overflow: visible;
+  animation: gm-turn 16s linear calc(var(--i) * -3s) infinite;
+}
+@keyframes gm-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* ── Lune : le rang */
+.sk-gm .gm-moon {
+  position: absolute;
+  left: 84.1%;
+  top: 11.1%;
+  width: 5em;
+  height: 5em;
+  margin: -2.5em;
+  display: grid;
+  place-items: center;
+}
+.sk-gm .gm-moon svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: gm-turn 40s linear infinite;
+}
+.sk-gm .gm-moon b {
+  position: relative;
+  font-family: "Kaushan Script", cursive;
+  font-weight: 400;
+  line-height: 1;
+  color: #fff;
+  -webkit-text-stroke: 0.24em #10163e;
+  paint-order: stroke fill;
+  white-space: nowrap;
+}
+/* ── Tournesols */
+.sk-gm .gm-bloom {
+  position: absolute;
+  width: calc(4.8em * var(--s));
+  height: calc(4.8em * var(--s));
+  margin: calc(-2.4em * var(--s));
+  overflow: visible;
+  transform-origin: 50% 130%;
+  animation: gm-sway 4.2s ease-in-out calc(var(--i) * -1.1s) infinite alternate;
+}
+@keyframes gm-sway {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+.sk-gm :is(.gm-name, .gm-anime) {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Kaushan Script", cursive;
+  line-height: 1.25;
+  color: #fff;
+  -webkit-text-stroke: 0.24em #10163e;
+  paint-order: stroke fill;
+}
+.sk-gm .gm-name {
+  top: 89.4%;
+  color: #fff2a0;
+}
+.sk-gm .gm-anime {
+  top: 96.6%;
+  font-size: 1.1em;
+}

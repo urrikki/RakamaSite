@@ -61,7 +61,7 @@ export const EVENTS: GameEvent[] = [
   { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "Dernier jour d'école : la classe a couvert le tableau de dessins à la craie, et le perso est au milieu." },
   { id: "metro-2027", name: "Miroir d'eau", start: "2027-09-13", blurb: "Un étang sacré au crépuscule : le perso s'y reflète entre les saules, le torii, les lotus et les lanternes qui dérivent." },
   { id: "encre-2027", name: "Encre et aquarelle", start: "2027-09-20", blurb: "Un paysage à l'encre de Chine : bambous, prunier en fleurs, grues et montagnes autour du perso peint au lavis." },
-  { id: "fiche-2027", name: "Impressionnisme", start: "2027-09-27", blurb: "Le perso peint à l’huile par touches de pinceau, signé par le peintre ; des taches de soleil passent à travers le feuillage." },
+  { id: "fiche-2027", name: "Impressionnisme", start: "2027-09-27", blurb: "Le perso dans la nuit étoilée : les astres tournent, le cyprès monte en flamme et les tournesols se balancent." },
   { id: "vitrail-2027", name: "Gothique", start: "2027-10-04", blurb: "La galerie des gargouilles d'une cathédrale, la nuit. Arc brisé, vitraux en losanges, et deux bêtes de pierre qui se réveillent." },
   { id: "azulejo-2027", name: "Ambre", start: "2027-10-11", blurb: "Le perso pris dans l’ambre avec des bulles et un moustique fossile ; une lampe passe derrière la pierre et l’illumine." },
   { id: "origami-2027", name: "Mignon", start: "2027-10-18", blurb: "Un chat-nuage couché au pied de la carte porte le nom sur son ventre ; caresse-le, il ronronne et des cœurs jaillissent." },

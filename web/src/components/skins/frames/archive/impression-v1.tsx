@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt, rng } from "./kit";
-import "./impression.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt, rng } from "../kit";
+import "./impression-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Impressionnisme » (id fiche), version du 2026-12-12.
