@@ -1,0 +1,146 @@
+/* ═══════════════ Phenix (semaine « radio ») : voir phenix.tsx ═══════════════ */
+.sk.sk-nu {
+  background: #5a0a1c;
+}
+.sk-nu .nu-heat {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 56% 50% at 50% 48%, transparent 60%, rgba(200, 40, 20, 0.35) 88%, rgba(84, 6, 28, 0.85) 114%),
+    linear-gradient(to top, rgba(255, 110, 20, 0.6), transparent 34%);
+}
+/* ── Ailes : elles battent depuis l'epaule */
+.sk-nu :is(.nu-wing, .nu-tails, .nu-fire) {
+  overflow: visible;
+}
+.sk-nu .nu-wing {
+  transform-origin: 46% 11%;
+  animation: nu-wing 3.4s ease-in-out infinite alternate;
+}
+.sk-nu .nu-wing1 {
+  transform-origin: 54% 11%;
+  animation-name: nu-wing1;
+}
+@keyframes nu-wing {
+  from {
+    transform: rotate(3.4deg);
+  }
+  to {
+    transform: rotate(-3.4deg);
+  }
+}
+@keyframes nu-wing1 {
+  from {
+    transform: rotate(-3.4deg);
+  }
+  to {
+    transform: rotate(3.4deg);
+  }
+}
+.sk-nu .nu-tail {
+  animation: nu-tail 4.4s ease-in-out infinite alternate;
+}
+@keyframes nu-tail {
+  from {
+    transform: rotate(-2.4deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+/* ── Flammes */
+.sk-nu .nu-fire path {
+  transform-origin: 50% 100%;
+  animation: nu-fire 1.5s ease-in-out calc(var(--i) * -0.5s) infinite alternate;
+}
+@keyframes nu-fire {
+  from {
+    transform: scaleY(0.93) skewX(-1.6deg);
+  }
+  to {
+    transform: scaleY(1.07) skewX(2deg);
+  }
+}
+.sk-nu .nu-egg {
+  position: absolute;
+  left: 50%;
+  top: 81%;
+  width: 6.8em;
+  height: 5.1em;
+  margin: -2.55em -3.4em;
+}
+.sk-nu .nu-egg svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-nu .nu-egg b {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  translate: -50% -50%;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1;
+  color: #fff6c0;
+  white-space: nowrap;
+}
+.sk-nu .nu-ember {
+  position: absolute;
+  bottom: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbd0 22%, #ffb02a 50%, rgba(255, 90, 20, 0) 74%);
+  opacity: 0;
+  animation: nu-ember var(--t) ease-out var(--d) infinite;
+}
+@keyframes nu-ember {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--w), -24em) scale(0.3);
+    opacity: 0;
+  }
+}
+.sk-nu .nu-name {
+  position: absolute;
+  left: 50%;
+  top: 91.6%;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1;
+}
+.sk-nu .nu-name svg {
+  display: block;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  text-anchor: middle;
+}
+.sk-nu .nu-under {
+  fill: #3a0514;
+  stroke: #3a0514;
+  stroke-width: 0.26em;
+  stroke-linejoin: round;
+}
+.sk-nu .nu-anime {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 97.2%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 800;
+  font-size: 0.95em;
+  line-height: 1.2;
+  color: #fff;
+  -webkit-text-stroke: 0.26em #3a0514;
+  paint-order: stroke fill;
+}

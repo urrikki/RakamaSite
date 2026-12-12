@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import "./jetable.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import "./jetable-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Appareil jetable » (id radio), version du 2026-12-11.

@@ -34,7 +34,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string }> = {
   "passeport-2027": { name: "Temple perdu", since: "2026-12-12T18:51:00" },
   "14-juillet-2027": { name: "14 Juillet", since: "2026-12-12T18:51:00" },
   "carte-a-jouer-2027": { name: "Plage", since: "2026-12-12T18:53:00" },
-  "radio-2027": { name: "Appareil jetable", since: "2026-12-11" },
+  "radio-2027": { name: "Phénix", since: "2026-12-12T18:55:00" },
   "graffiti-2027": { name: "Pochoir", since: "2026-12-11" },
   "photomaton-2027": { name: "Étoiles filantes", since: "2026-12-11" },
   "riso-2027": { name: "Lucioles", since: "2026-12-11" },
