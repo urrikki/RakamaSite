@@ -33,7 +33,7 @@ export const EVENTS: GameEvent[] = [
   { id: "pellicule-2027", name: "Risographie", start: "2027-02-22", blurb: "Une affiche imprimée en deux encres, orange et bleu : des formes découpées tout autour, et le bleu qui se décale quand le tambour patine." },
   { id: "tarot-2027", name: "Art nouveau", start: "2027-03-01", blurb: "Une façade de 1900 couverte de mosaïque : des milliers de tesselles dorées s'allument quand on passe devant." },
   { id: "blueprint-2027", name: "Steampunk", start: "2027-03-08", blurb: "La salle des machines d'un dirigeable : les engrenages tournent, l'aiguille tremble, la vapeur s'échappe des tuyaux de cuivre." },
-  { id: "aquarelle-2027", name: "Serre botanique", start: "2027-03-15", blurb: "Le perso pousse sous la verrière parmi les fougères, étiqueté comme une plante de la collection ; le brumisateur arrose la suspension." },
+  { id: "aquarelle-2027", name: "Serre botanique", start: "2027-03-15", blurb: "Une serre tropicale au petit matin : monsteras, palmes, hibiscus et orchidées débordent des quatre coins, et deux papillons volettent." },
   { id: "paques-2027", name: "Pâques", start: "2027-03-22", blurb: "Le perso éclôt d'un grand œuf peint façon pysanka : la coquille se fend et s'envole, le nom reste écrit sur la bande noire." },
   { id: "versus-2027", name: "Arène", start: "2027-03-29", blurb: "L’écran de sélection d’un jeu de combat : le perso est le combattant choisi, avec sa fiche et sa barre de vie." },
   { id: "timbre-2027", name: "Relevé topographique", start: "2027-04-05", blurb: "Le perso devient une feuille de carte d’état-major : courbes de niveau, teinte d’altitude, sentier balisé et cartouche de la feuille." },

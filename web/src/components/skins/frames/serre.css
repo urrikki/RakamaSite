@@ -1,295 +1,149 @@
-/* ═══════════════ Serre botanique (semaine « aquarelle ») : voir serre.tsx ═══════════════
-   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
-
-.sk.sk-sb {
-  background: #17241a;
+/* ═══════════════ Serre botanique (semaine « aquarelle ») : voir serre.tsx ═══════════════ */
+.sk.sk-vg {
+  background: linear-gradient(#dff3e0, #7fb88e);
 }
-
-/* ── La lumiere de la verriere : chaude en haut a gauche, sous-bois vert en bas */
-.sk-sb .sb-photo > img {
-  filter: saturate(1.06) contrast(1.03);
-}
-.sk-sb .sb-air,
-.sk-sb .sb-air::before,
-.sk-sb .sb-sun {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.sk-sb .sb-air {
-  background:
-    linear-gradient(180deg, transparent 48%, rgba(26, 58, 30, 0.34) 74%, rgba(10, 30, 16, 0.72) 100%),
-    linear-gradient(rgba(196, 226, 188, 0.14), rgba(196, 226, 188, 0.14));
-  mix-blend-mode: multiply;
-}
-.sk-sb .sb-air::before {
-  content: "";
-  background: radial-gradient(ellipse 90% 60% at 14% 0%, rgba(255, 238, 196, 0.7), rgba(255, 238, 196, 0.18) 50%, transparent 75%);
-  mix-blend-mode: soft-light;
-}
-/* La lumiere suit la souris */
-.sk-sb .sb-sun {
-  background: radial-gradient(circle at var(--mx, 30%) var(--my, 20%), rgba(255, 246, 222, 0.42), transparent 46%);
-  mix-blend-mode: soft-light;
-  opacity: calc(0.35 + var(--hyp, 0) * 0.65);
-}
-
-/* ── Brume basse qui derive entre le perso et les fougeres */
-.sk-sb .sb-mist {
-  position: absolute;
-  left: -12%;
-  right: -12%;
-  bottom: -4%;
-  height: 46%;
-  pointer-events: none;
-}
-.sk-sb .sb-mist i {
+/* Lumiere du matin en haut, fraicheur verte sur les bords */
+.sk-vg .vg-air {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 34% 36% at 26% 72%, rgba(232, 242, 230, 0.55), transparent 72%),
-    radial-gradient(ellipse 30% 28% at 70% 60%, rgba(232, 242, 230, 0.4), transparent 72%);
-  opacity: 0.5;
-  animation: sb-drift 22s ease-in-out infinite alternate;
+    radial-gradient(ellipse 70% 30% at 50% 0%, rgba(255, 252, 214, 0.55), transparent 100%),
+    radial-gradient(ellipse 62% 52% at 50% 45%, transparent 56%, rgba(10, 56, 40, 0.5) 88%, rgba(4, 34, 26, 0.82) 112%);
 }
-.sk-sb .sb-mist i + i {
-  background:
-    radial-gradient(ellipse 28% 30% at 52% 82%, rgba(232, 242, 230, 0.5), transparent 72%),
-    radial-gradient(ellipse 24% 22% at 88% 78%, rgba(232, 242, 230, 0.4), transparent 72%);
-  opacity: 0.42;
-  animation-duration: 29s;
-  animation-direction: alternate-reverse;
+/* ── Chaque massif respire depuis son coin */
+.sk-vg .vg-bush {
+  overflow: visible;
+  filter: drop-shadow(0 0.18em 0.14em rgba(2, 24, 18, 0.45));
+  animation: vg-sway 6.4s ease-in-out infinite alternate;
 }
-@keyframes sb-drift {
+.sk-vg .vg-tl {
+  transform-origin: 0% 0%;
+}
+.sk-vg .vg-tr {
+  transform-origin: 100% 0%;
+  animation-delay: -2.2s;
+}
+.sk-vg .vg-bl {
+  transform-origin: 0% 100%;
+  animation-delay: -4s;
+}
+.sk-vg .vg-br {
+  transform-origin: 100% 100%;
+  animation-delay: -5.4s;
+}
+@keyframes vg-sway {
   from {
-    transform: translateX(-6%);
+    transform: rotate(-0.9deg);
   }
   to {
-    transform: translateX(6%);
+    transform: rotate(1.3deg);
   }
 }
-
-/* ── Les fougeres : elles poussent a l'apparition, puis se balancent */
-.sk-sb .sb-rise,
-.sk-sb .sb-sway,
-.sk-sb .sb-croz {
-  transform-box: view-box;
+.sk-vg .vg-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbd0, rgba(255, 240, 150, 0.5) 45%, transparent 72%);
+  opacity: 0;
+  animation: vg-mote var(--t) ease-in-out var(--d) infinite;
 }
-.sk-sb .sb-rise {
-  animation: sb-rise 1.7s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
-}
-@keyframes sb-rise {
-  from {
+@keyframes vg-mote {
+  0%,
+  100% {
     opacity: 0;
-    transform: rotate(var(--sb-r, 10deg)) scale(0.86);
+    transform: translateY(1em);
+  }
+  50% {
+    opacity: 1;
+    transform: translate(0.5em, -2.4em);
   }
 }
-.sk-sb .sb-sway {
-  animation: sb-sway 7s ease-in-out infinite alternate;
-}
-@keyframes sb-sway {
-  from {
-    transform: rotate(-1.1deg);
-  }
-  to {
-    transform: rotate(1.1deg);
-  }
-}
-/* La crosse se deroule un peu a l'apparition, puis respire */
-.sk-sb .sb-croz-in {
-  --sb-r: -40deg;
-  animation-duration: 2.2s;
-  animation-delay: 0.5s;
-}
-.sk-sb .sb-croz {
-  animation: sb-croz 6.4s ease-in-out infinite alternate;
-}
-@keyframes sb-croz {
-  from {
-    transform: rotate(-2deg);
-  }
-  to {
-    transform: rotate(2.4deg);
-  }
-}
-
-/* ── L'etiquette : famille (l'anime), numero d'inventaire (le rang), nom en italique */
-.sk-sb .sb-label {
+/* ── Papillons */
+.sk-vg .vg-fly {
   position: absolute;
-  left: 22.727%;
-  top: 83.388%;
-  width: 54.545%;
-  height: 10.423%;
-  transform: rotate(-2.5deg);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.12em;
-  padding: 0 0.8em;
-  box-sizing: border-box;
-  color: #eef2e6;
-  text-align: left;
+  left: 11%;
+  top: 50%;
+  width: 3em;
+  height: 2.5em;
+  margin: -1.25em -1.5em;
+  animation: vg-fly 13s ease-in-out infinite;
 }
-.sk-sb .sb-fam {
-  display: flex;
-  justify-content: space-between;
-  gap: 0.6em;
-  font-family: "IM Fell English SC", serif;
-  font-size: 0.8em;
-  line-height: 1.05;
-  letter-spacing: 0.04em;
-  color: #b8c7ae;
+.sk-vg .vg-fly.is-b {
+  left: 86%;
+  top: 40%;
+  scale: 0.72;
+  filter: hue-rotate(190deg);
+  animation-delay: -6s;
+  animation-direction: reverse;
 }
-.sk-sb .sb-fam span {
-  white-space: nowrap;
+.sk-vg .vg-fly svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
-.sk-sb .sb-fam span:first-child {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.sk-vg .vg-flap {
+  animation: vg-flap 0.5s ease-in-out infinite alternate;
 }
-.sk-sb .sb-name {
-  font-family: "IM Fell English", serif;
+@keyframes vg-flap {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0.3);
+  }
+}
+@keyframes vg-fly {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(18deg);
+  }
+  25% {
+    transform: translate(1em, -2.6em) rotate(-8deg);
+  }
+  50% {
+    transform: translate(-0.4em, -5em) rotate(24deg);
+  }
+  75% {
+    transform: translate(0.9em, -2em) rotate(2deg);
+  }
+}
+/* ── Etiquettes */
+.sk-vg .vg-rank {
+  position: absolute;
+  right: 5%;
+  top: 5.6%;
+  rotate: 5deg;
+  padding: 0.3em 0.5em;
+  background: linear-gradient(#1f7a52, #0e4a34);
+  border: 0.12em solid #f4ecd0;
+  border-radius: 0.35em;
+  box-shadow: 0 0.14em 0.3em rgba(0, 0, 0, 0.5);
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  line-height: 1;
+  color: #fffbe6;
+}
+.sk-vg .vg-name {
+  position: absolute;
+  left: 11%;
+  right: 11%;
+  top: 86.9%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Playfair Display", serif;
   font-style: italic;
-  line-height: 1.05;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #0e3a2a;
 }
-
-/* ── La suspension oscille doucement sur ses chaines */
-.sk-sb .sb-swing {
-  transform-box: view-box;
-  animation: sb-swing 6s ease-in-out infinite alternate;
-}
-@keyframes sb-swing {
-  from {
-    transform: rotate(-1.4deg);
-  }
-  to {
-    transform: rotate(1.4deg);
-  }
-}
-/* Apres la brume, trois gouttes tombent du panier */
-.sk-sb .sb-drip {
-  fill: #e6f2ea;
-  stroke: #5d7a66;
-  stroke-width: 0.2;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: 50% 0;
-  animation: sb-drip 9s cubic-bezier(0.5, 0, 0.9, 0.6) infinite;
-}
-@keyframes sb-drip {
-  0%,
-  10% {
-    opacity: 0;
-    transform: translateY(0) scale(0.3);
-  }
-  16% {
-    opacity: 0.95;
-    transform: translateY(0) scale(1);
-  }
-  22% {
-    opacity: 0.9;
-    transform: translateY(70px) scale(0.9, 1.3);
-  }
-  23%,
-  100% {
-    opacity: 0;
-    transform: translateY(78px) scale(0.9, 1.3);
-  }
-}
-
-/* ── Le brumisateur, hors champ : toutes les 9 s, un voile de brume tombe sur le panier */
-.sk-sb .sb-spray {
+.sk-vg .vg-anime {
   position: absolute;
-  left: 85.455%;
-  top: -3%;
-  width: 0;
-  height: 0;
-  pointer-events: none;
-}
-.sk-sb .sb-spray i {
-  position: absolute;
-  left: -3.5em;
-  top: 0;
-  width: 7em;
-  height: 15em;
-  transform-origin: 50% 0;
-  opacity: 0;
-  -webkit-mask: conic-gradient(from 163deg at 50% 0%, transparent, #000 6deg, #000 28deg, transparent 34deg, transparent);
-  mask: conic-gradient(from 163deg at 50% 0%, transparent, #000 6deg, #000 28deg, transparent 34deg, transparent);
-  animation: sb-spray 9s ease-out infinite;
-}
-.sk-sb .sb-spray .sb-fog {
-  background: linear-gradient(180deg, rgba(250, 253, 250, 1), rgba(238, 247, 240, 0.7) 34%, rgba(236, 246, 238, 0) 92%);
-  filter: blur(0.24em);
-}
-/* Gouttelettes semees au hasard (pas de trame reguliere, qui faisait similigravure) */
-.sk-sb .sb-spray .sb-drops {
-  background: var(--sb-drops) 0 0 / 3em 3em repeat;
-  -webkit-mask: conic-gradient(from 163deg at 50% 0%, transparent, #000 6deg, #000 28deg, transparent 34deg, transparent), linear-gradient(180deg, #000 30%, transparent 95%);
-  -webkit-mask-composite: source-in;
-  mask: conic-gradient(from 163deg at 50% 0%, transparent, #000 6deg, #000 28deg, transparent 34deg, transparent), linear-gradient(180deg, #000 30%, transparent 95%);
-  mask-composite: intersect;
-  animation:
-    sb-spray 9s ease-out infinite,
-    sb-rain 0.9s linear infinite;
-}
-@keyframes sb-spray {
-  0% {
-    opacity: 0;
-    transform: scale(0.35, 0.25);
-  }
-  3% {
-    opacity: 1;
-    transform: scale(0.75, 0.6);
-  }
-  12% {
-    opacity: 0.75;
-    transform: scale(1, 1);
-  }
-  26%,
-  100% {
-    opacity: 0;
-    transform: scale(1.12, 1.15);
-  }
-}
-@keyframes sb-rain {
-  to {
-    background-position: 0 3em;
-  }
-}
-/* Puis la rosee s'allume sur la fougere de droite */
-.sk-sb .sb-glint {
-  fill: #fbfff2;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: sb-glint 9s ease-out infinite;
-}
-@keyframes sb-glint {
-  0%,
-  13% {
-    opacity: 0;
-    transform: scale(0.2) rotate(0deg);
-  }
-  19% {
-    opacity: 1;
-    transform: scale(1) rotate(20deg);
-  }
-  27% {
-    opacity: 0.35;
-    transform: scale(0.55) rotate(35deg);
-  }
-  33% {
-    opacity: 0.9;
-    transform: scale(0.85) rotate(45deg);
-  }
-  46%,
-  100% {
-    opacity: 0;
-    transform: scale(0.2) rotate(60deg);
-  }
+  left: 13%;
+  right: 13%;
+  top: 93.2%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.92em;
+  letter-spacing: 0.05em;
+  color: #2c6a4c;
 }

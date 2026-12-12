@@ -1,332 +1,262 @@
 import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { Layer, Mat, Stops, Win, fit, rankTxt, rng } from "./kit";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
+import { bez, dir, f2, poly, taper, trace, type Pt } from "./trace";
 import "./serre.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Serre botanique » (id aquarelle), version 2 du 2026-12-10.
-// La v1 (planche aquarelle dans un ovale) ressemblait a l'Art nouveau
-// « en moins bien, elements au hasard » : archivee dans frames/archive/.
-// Idee : le perso pousse sous la verriere d'une serre victorienne, au
-// milieu des fougeres, et porte l'etiquette des plantes de la collection.
-// Tout vient de la serre, sur trois plans :
-//   - en haut a droite, une suspension victorienne : panier de fil de fer
-//     forge sur trois chaines, garni de mousse, d'ou retombent des frondes
-//     (une console de fonte au coin lisait comme un coin de cadre) ;
-//   - au milieu, le perso dans la lumiere chaude et humide de la verriere,
-//     une brume basse qui derive ;
-//   - au premier plan, deux touffes de fougeres calculees (rachis effile,
-//     pennes alternees, eclairees dessus), une crosse qui se deroule, et
-//     l'etiquette noire de jardin botanique plantee sur sa tige : famille
-//     (l'anime) et numero d'inventaire (le rang), nom en italique.
-// Animation : les fougeres poussent a l'apparition puis se balancent, la
-// suspension oscille sur ses chaines ; toutes les 9 s le brumisateur (hors
-// champ) lache un voile de brume sur le panier, la rosee s'allume sur les
-// frondes et trois gouttes tombent du panier. La lumiere suit la souris.
+// Semaine « Serre botanique » (id aquarelle), refaite le 2026-12-12.
+// Avant (1/2) : trois touffes et une etiquette qui cachaient le perso. Theme :
+// une serre tropicale au petit matin. Emotion : l'air chaud, la vie partout.
+//   - structure : la charpente de fer vert de la serre, deux montants et une
+//     arche vitree en haut ; toutes les plantes s'y accrochent ;
+//   - quatre coins : monsteras, palmes, feuilles de bananier, calculees ;
+//   - fleurs : hibiscus roses et orchidees blanches, par grappes ;
+//   - haut droite : l'etiquette d'email du jardinier (le rang) ;
+//   - bas : le nom sur la grande etiquette de la collection.
+// Animation : les feuillages respirent, deux papillons volettent, des poussieres
+// de lumiere montent.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
-type Pt = readonly [number, number];
 
-const f2 = (n: number) => n.toFixed(2);
-
-// ── Courbes ──
-function cub(p: readonly Pt[], t: number): [number, number] {
-  const u = 1 - t;
-  const a = u * u * u, b = 3 * u * u * t, c = 3 * u * t * t, d = t * t * t;
-  return [a * p[0][0] + b * p[1][0] + c * p[2][0] + d * p[3][0], a * p[0][1] + b * p[1][1] + c * p[2][1] + d * p[3][1]];
+// ── Feuilles, dessinees pointe vers la droite, attache en (0, 0)
+const HALF = [[0, 0], [0.04, 0.3], [0.2, 0.5], [0.42, 0.54], [0.64, 0.44], [0.84, 0.24], [1, 0]] as const;
+/** Monstera : coeur decoupe jusqu'a la nervure */
+function monstera(L: number) {
+  const side = (s: number) => {
+    const out: Pt[] = [];
+    const edge = bez([[0, 0], [-L * 0.16, s * L * 0.62], [L * 0.62, s * L * 0.66], [L, 0]], 46);
+    for (let i = 2; i < edge.length; i++) {
+      const u = i / 46;
+      const cut = u > 0.2 && u < 0.86 && i % 7 === 0;
+      const [x, y] = edge[i];
+      if (cut) {
+        const mx = x - L * 0.12;
+        out.push([x - 0.9, y, 1], [mx, y * 0.3, 1], [x + 0.9, y * 0.985, 1]);
+      } else out.push([x, y]);
+    }
+    return out;
+  };
+  const a = side(-1);
+  return { body: poly([[0, 0], ...a, ...side(1).reverse()]), dark: poly([[0, 0], ...side(1), [L, 0]]) };
 }
-/** Tangente unitaire d'une cubique */
-function tan(p: readonly Pt[], t: number): [number, number] {
-  const [x1, y1] = cub(p, Math.max(0, t - 0.005));
-  const [x2, y2] = cub(p, Math.min(1, t + 0.005));
-  const l = Math.hypot(x2 - x1, y2 - y1) || 1;
-  return [(x2 - x1) / l, (y2 - y1) / l];
-}
-/** Ruban d'epaisseur w0 -> w1 le long d'une suite de points */
-function ribbon(pts: readonly Pt[], w0: number, w1: number): string {
-  const l: string[] = [];
-  const r: string[] = [];
-  pts.forEach((q, i) => {
-    const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
-    const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-    const nx = -(b[1] - a[1]) / len, ny = (b[0] - a[0]) / len;
-    const w = (w0 + ((w1 - w0) * i) / (pts.length - 1)) / 2;
-    l.push(`${f2(q[0] + nx * w)} ${f2(q[1] + ny * w)}`);
-    r.push(`${f2(q[0] - nx * w)} ${f2(q[1] - ny * w)}`);
-  });
-  return `M${l.join(" L")} L${r.reverse().join(" L")} Z`;
-}
-const sample = (p: readonly Pt[], n: number): Pt[] => Array.from({ length: n + 1 }, (_, i) => cub(p, i / n));
-
-// ── Fougeres ──
-type Frond = { p: Pt[]; L: number; n: number; lit: 1 | -1; back?: boolean; rise: number; sway: number };
-
-/** Une fronde : pennes alternees, le cote tourne vers la lumiere separe de l'autre */
-function frond(f: Frond) {
-  let lit = "";
-  let dark = "";
-  for (let i = 0; i < f.n; i++) {
-    for (const s of [1, -1] as const) {
-      const t = 0.05 + 0.93 * ((i + (s < 0 ? 0.5 : 0)) / f.n);
-      if (t > 0.975) continue;
-      const [x, y] = cub(f.p, t);
-      const [tx, ty] = tan(f.p, t);
-      const a = Math.atan2(ty, tx) + (s * (64 - 26 * t) * Math.PI) / 180;
-      const L = f.L * Math.max(0.14, Math.sin(Math.PI * t ** 0.78) ** 0.65);
-      const dx = Math.cos(a), dy = Math.sin(a);
-      const nx = -dy, ny = dx;
-      const w = Math.max(0.7, L * 0.25);
-      const ex = x + dx * L + tx * L * 0.16, ey = y + dy * L + ty * L * 0.16;
-      const mx = x + dx * L * 0.48, my = y + dy * L * 0.48;
-      const d = `M${f2(x)} ${f2(y)} Q${f2(mx + nx * w * 1.1)} ${f2(my + ny * w * 1.1)} ${f2(ex)} ${f2(ey)} Q${f2(mx - nx * w * 0.9)} ${f2(my - ny * w * 0.9)} ${f2(x)} ${f2(y)} Z `;
-      if (s === f.lit) lit += d;
-      else dark += d;
+/** Palme : folioles de chaque cote d'une tige courbe */
+function palm(p: Pt[], n: number, len: number) {
+  const pts = bez(p, n * 2);
+  const lit: string[] = [];
+  const dark: string[] = [];
+  for (let i = 2; i < pts.length; i++) {
+    const u = i / pts.length;
+    const { t } = dir(pts, i);
+    const a = Math.atan2(t[1], t[0]);
+    const l = len * Math.sin(Math.PI * (0.16 + u * 0.8)) ** 0.7;
+    for (const s of [-1, 1]) {
+      const b = a + s * (1.12 - u * 0.5);
+      const tip: Pt = [pts[i][0] + Math.cos(b) * l, pts[i][1] + Math.sin(b) * l + l * 0.12];
+      const mid: Pt = [pts[i][0] + Math.cos(b - s * 0.22) * l * 0.5, pts[i][1] + Math.sin(b - s * 0.22) * l * 0.5];
+      (s < 0 ? lit : dark).push(taper(bez([pts[i], mid, tip], 7), (v) => Math.sin(Math.PI * Math.min(1, v * 0.9 + 0.1)) ** 0.8 * len * 0.13));
     }
   }
-  const stem = ribbon(sample(f.p, 24), f.back ? 1.6 : 2, 0.3);
-  const vein = `M${f.p[0].join(" ")} C${f.p[1].join(" ")} ${f.p[2].join(" ")} ${f.p[3].join(" ")}`;
-  return { lit, dark, stem, vein };
+  return { lit: lit.join(""), dark: dark.join(""), rib: taper(pts, (u) => 2 - u * 1.5) };
 }
+/** Bananier : longue lame nervuree, un peu dechiree */
+function banana(L: number, W: number, bend: number) {
+  const mid = bez([[0, 0], [L * 0.5, -bend * 0.3], [L, bend]], 30);
+  const r = rng(L * 7);
+  const side = (s: number) =>
+    mid.map((q, i) => {
+      const u = i / 30;
+      const w = Math.sin(Math.PI * Math.min(1, u * 0.92 + 0.06)) ** 0.6 * W * (i % 6 === 5 && u < 0.9 ? 0.55 + r() * 0.2 : 1);
+      const { n } = dir(mid, i);
+      return [q[0] + n[0] * w * s, q[1] + n[1] * w * s] as Pt;
+    });
+  const [a, b] = [side(-1), side(1)];
+  const veins = mid.map((q, i) => (i % 2 && i < 28 ? `M${f2(q[0])} ${f2(q[1])} L${f2((a[i + 1][0] * 0.92 + q[0] * 0.08))} ${f2(a[i + 1][1] * 0.92 + q[1] * 0.08)} M${f2(q[0])} ${f2(q[1])} L${f2(b[i + 1][0] * 0.92 + q[0] * 0.08)} ${f2(b[i + 1][1] * 0.92 + q[1] * 0.08)}` : "")).join(" ");
+  return { body: poly([...a, ...b.slice().reverse()]), dark: poly([...mid, ...b.slice().reverse()]), rib: taper(mid, (u) => 2.2 - u * 1.8), veins };
+}
+const MON = monstera(46);
+const BAN = banana(92, 12.5, 26);
+const PALM = palm([[0, 0], [36, -18], [76, 10]], 17, 25);
+const PALM2 = palm([[0, 0], [30, -6], [58, 22]], 15, 19);
 
-const FRONDS: Record<string, Frond> = {
-  // Derriere l'etiquette : frondes sombres qui s'arquent vers le centre
-  l2: { p: [[20, 316], [42, 262], [80, 236], [106, 252]], L: 13, n: 20, lit: 1, back: true, rise: -14, sway: 8.1 },
-  r2: { p: [[204, 316], [180, 266], [146, 242], [118, 254]], L: 13, n: 20, lit: -1, back: true, rise: 14, sway: 7.4 },
-  l5: { p: [[30, 318], [34, 280], [58, 262], [80, 270]], L: 10, n: 16, lit: 1, back: true, rise: -10, sway: 6.9 },
-  r5: { p: [[192, 318], [188, 282], [164, 262], [140, 268]], L: 10, n: 16, lit: -1, back: true, rise: 10, sway: 7.7 },
-  // Devant : les grandes frondes le long des bords, deux moyennes, deux basses
-  l1: { p: [[12, 314], [0, 250], [24, 176], [58, 184]], L: 16, n: 22, lit: -1, rise: -12, sway: 6.6 },
-  l4: { p: [[8, 316], [18, 272], [42, 242], [72, 238]], L: 13, n: 18, lit: -1, rise: -16, sway: 7.2 },
-  l3: { p: [[4, 312], [20, 292], [36, 284], [50, 296]], L: 9, n: 12, lit: 1, rise: -18, sway: 5.8 },
-  r1: { p: [[208, 314], [222, 252], [198, 180], [164, 172]], L: 16, n: 22, lit: 1, rise: 12, sway: 7 },
-  r4: { p: [[212, 316], [200, 272], [178, 246], [150, 240]], L: 13, n: 18, lit: 1, rise: 16, sway: 6.4 },
-  r3: { p: [[232, 318], [198, 302], [160, 298], [130, 308]], L: 9, n: 14, lit: -1, rise: 16, sway: 6.2 },
-  // La suspension : frondes qui retombent du panier (derriere puis devant)
-  b2: { p: [[180, 49], [166, 38], [156, 68], [162, 124]], L: 10, n: 18, lit: -1, back: true, rise: 0, sway: 0 },
-  b4: { p: [[204, 49], [220, 44], [230, 92], [224, 152]], L: 10, n: 18, lit: 1, back: true, rise: 0, sway: 0 },
-  b1: { p: [[170, 51], [158, 44], [148, 60], [150, 96]], L: 9, n: 16, lit: -1, rise: 0, sway: 0 },
-  b3: { p: [[199, 51], [216, 44], [224, 78], [214, 134]], L: 10, n: 18, lit: 1, rise: 0, sway: 0 },
-  b5: { p: [[189, 55], [196, 66], [197, 92], [186, 120]], L: 9, n: 16, lit: 1, rise: 0, sway: 0 },
-};
-const FRONDS_BACK = ["l2", "r2", "l5", "r5"];
-const FRONDS_FRONT = ["l1", "l4", "l3", "r1", "r4", "r3"];
-const FROND_PATHS = Object.fromEntries(Object.entries(FRONDS).map(([k, f]) => [k, frond(f)]));
+type Put = [k: "mon" | "ban" | "palm" | "fern" | "hib" | "orc", x: number, y: number, s: number, a: number, tone?: number];
+/** Quatre massifs ; chacun est un calque qui se balance depuis son coin */
+const TL: Put[] = [
+  ["ban", -6, 18, 0.95, 62, 2], ["palm", -4, 2, 0.9, 28, 1], ["ban", 22, -10, 0.86, 22, 2], ["palm", 6, -6, 0.72, 74, 0], ["mon", -4, 46, 0.72, 48, 1], ["mon", 10, -4, 0.96, 30, 0], ["mon", 40, -8, 0.6, 44, 1],
+  ["hib", 24, 18, 0.74, 10], ["orc", 8, 40, 0.62, -20], ["orc", 44, 8, 0.5, 30],
+];
+const TR: Put[] = [
+  ["ban", 226, 10, 0.95, 116, 2], ["palm", 222, 0, 0.92, 152, 1], ["ban", 196, -10, 0.72, 158, 2], ["palm", 214, 52, 0.66, 122, 0], ["mon", 226, 66, 0.66, 142, 1], ["mon", 178, -8, 0.6, 128, 1],
+];
+const BL: Put[] = [
+  ["palm", -4, 308, 1.1, -10, 2], ["ban", -6, 296, 1.1, -4, 1], ["palm", 60, 316, 0.8, -20, 1], ["palm", -4, 262, 1.05, -72, 2], ["ban", 4, 270, 0.96, -86, 2], ["palm", 6, 266, 1, -42, 1], ["fern", -2, 232, 0.9, -56, 0], ["ban", 20, 278, 0.74, -44, 1], ["mon", -6, 222, 0.8, -28, 1], ["mon", 4, 264, 1, -54, 0], ["fern", 30, 270, 0.8, -32, 0],
+  ["hib", 18, 232, 0.96, -14], ["hib", 46, 250, 0.7, 40], ["orc", 6, 208, 0.6, 12],
+];
+const BR: Put[] = [
+  ["palm", 224, 308, 1.1, -170, 2], ["ban", 226, 296, 1.1, -176, 1], ["palm", 160, 316, 0.8, -160, 1], ["palm", 224, 262, 1.05, -108, 2], ["ban", 216, 270, 0.96, -94, 2], ["palm", 214, 266, 0.95, -138, 1], ["fern", 222, 226, 0.9, -124, 0], ["ban", 200, 278, 0.74, -136, 1], ["mon", 226, 216, 0.74, -152, 1], ["mon", 214, 262, 1, -126, 0], ["fern", 190, 270, 0.8, -148, 0],
+  ["orc", 200, 226, 0.78, 8], ["orc", 212, 206, 0.6, -24], ["hib", 180, 251, 0.76, 60],
+];
+const MASSIFS: [string, Put[]][] = [["tl", TL], ["tr", TR], ["bl", BL], ["br", BR]];
+const REF: Record<string, [string, string]> = { mon: ["vg-mon", "-12 -34 72 68"], ban: ["vg-ban", "-4 -24 104 60"], palm: ["vg-palm", "-6 -44 100 84"], fern: ["vg-fern", "-6 -30 80 70"], hib: ["vg-hib", "-24 -24 48 48"], orc: ["vg-orc", "-24 -24 48 48"] };
 
-/** Crosse de fougere : spirale logarithmique au bout d'une tige */
-const CROZIER = { cx: 189, cy: 266, r0: 7.2 };
-const CROZIER_PATH = (() => {
-  const stalk = sample([[200, 314], [201, 296], [197, 280], [CROZIER.cx + CROZIER.r0, CROZIER.cy]], 12);
-  const spiral: Pt[] = Array.from({ length: 40 }, (_, i) => {
-    const th = ((i + 1) / 40) * Math.PI * 3.6;
-    const r = CROZIER.r0 * Math.exp(-0.21 * th);
-    return [CROZIER.cx + r * Math.cos(-th), CROZIER.cy + r * Math.sin(-th)];
-  });
-  return ribbon([...stalk, ...spiral], 2.4, 0.8);
-})();
-/** Petites pennes encore enroulees sur le tour exterieur */
-const CROZIER_BUDS = Array.from({ length: 9 }, (_, i) => {
-  const th = 0.3 + i * 0.42;
-  const r = CROZIER.r0 * Math.exp(-0.21 * th) + 1.6;
-  return [CROZIER.cx + r * Math.cos(-th), CROZIER.cy + r * Math.sin(-th)] as Pt;
-});
-
-// ── La suspension : panier hemispherique de fil de fer forge ──
-const BK = { x: 188, y: 50, rx: 24, ry: 4.8, d: 20 };
-/** Point de l'hemisphere : th = 0 au bord, pi/2 au fond ; ph = 0 a droite, pi devant a gauche */
-const bk = (th: number, ph: number): Pt => [BK.x + BK.rx * Math.cos(th) * Math.cos(ph), BK.y + BK.ry * Math.cos(th) * Math.sin(ph) + BK.d * Math.sin(th)];
-const line = (pts: Pt[]) => `M${pts.map((q) => `${f2(q[0])} ${f2(q[1])}`).join(" L")}`;
-const BK_BOWL = `M${BK.x - BK.rx} ${BK.y} A${BK.rx} ${BK.d} 0 0 0 ${BK.x + BK.rx} ${BK.y} A${BK.rx} ${BK.ry} 0 0 1 ${BK.x - BK.rx} ${BK.y} Z`;
-const BK_RIBS = Array.from({ length: 7 }, (_, i) => line(Array.from({ length: 11 }, (_, j) => bk((j / 10) * (Math.PI / 2), ((i + 1) / 8) * Math.PI)))).join(" ");
-const BK_RINGS = [0.45, 0.95].map((th) => line(Array.from({ length: 17 }, (_, j) => bk(th, (j / 16) * Math.PI)))).join(" ");
-const BK_RIM = line(Array.from({ length: 25 }, (_, j) => bk(0, (j / 24) * Math.PI)));
-const BK_RIM_BACK = line(Array.from({ length: 25 }, (_, j) => bk(0, -(j / 24) * Math.PI)));
-/** Petites boucles de fer le long du bord avant */
-const BK_LOOPS = Array.from({ length: 6 }, (_, i) => {
-  const [x, y] = bk(0, ((i + 0.5) / 6) * Math.PI);
-  return `M${f2(x - 1.6)} ${f2(y + 0.3)} C${f2(x - 1.6)} ${f2(y + 2.6)} ${f2(x + 1.6)} ${f2(y + 2.6)} ${f2(x + 1.6)} ${f2(y + 0.3)}`;
-}).join(" ");
-const CHAIN_TOP: Pt = [188, -14];
-const CHAINS = ([[BK.x - BK.rx, BK.y], [BK.x, BK.y - BK.ry], [BK.x + BK.rx, BK.y]] as Pt[]).map((a) => `M${a[0]} ${a[1]} L${CHAIN_TOP[0]} ${CHAIN_TOP[1]}`).join(" ");
-const DRIPS = [184, 192, 188].map((x, i) => ({ x, y: BK.y + BK.d - 0.6 + Math.abs(x - BK.x) * 0.1, delay: 1.4 + i * 0.9 }));
-
-const FrondPaths = ({ k }: { k: string }) => {
-  const f = FROND_PATHS[k];
-  const back = FRONDS[k].back;
-  return (
-    <>
-      <path d={f.dark} fill={back ? "url(#sb-bdark)" : "url(#sb-dark)"} stroke="#10281a" strokeWidth="0.3" />
-      <path d={f.stem} fill={back ? "#30512a" : "#3c6430"} stroke="#10281a" strokeWidth="0.3" />
-      <path d={f.lit} fill={back ? "url(#sb-blit)" : "url(#sb-lit)"} stroke="#10281a" strokeWidth="0.3" />
-      <path d={f.vein} fill="none" stroke="#d6e8a0" strokeWidth="0.3" opacity={back ? 0.3 : 0.55} />
-    </>
-  );
-};
-
-/** Fines gouttelettes de la brume, semees au hasard dans une tuile (rendue une fois) */
-const DROPS = (() => {
-  const r = rng(4217);
-  const dots = Array.from({ length: 46 }, () => {
-    const s = 0.35 + r() * r() * 1.1;
-    return `<circle cx='${f2(r() * 60)}' cy='${f2(r() * 60)}' r='${f2(s)}' fill='#fff' fill-opacity='${f2(0.35 + r() * 0.6)}'/>`;
-  }).join("");
-  return `url("data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60'>${dots}</svg>`)}")`;
+const MOTES = (() => {
+  const r = rng(81);
+  return Array.from({ length: 12 }, (_, i) => ({ x: 4 + r() * 92, y: 30 + r() * 55, s: 0.25 + r() * 0.35, t: 6 + r() * 6, d: -i * 0.9 }));
 })();
 
-/** Une petite etoile de rosee */
-const glint = (x: number, y: number, r: number) =>
-  `M${f2(x)} ${f2(y - r)} Q${f2(x + r * 0.16)} ${f2(y - r * 0.16)} ${f2(x + r)} ${f2(y)} Q${f2(x + r * 0.16)} ${f2(y + r * 0.16)} ${f2(x)} ${f2(y + r)} Q${f2(x - r * 0.16)} ${f2(y + r * 0.16)} ${f2(x - r)} ${f2(y)} Q${f2(x - r * 0.16)} ${f2(y - r * 0.16)} ${f2(x)} ${f2(y - r)} Z`;
-const DEW = ([["b1", 0.7], ["b5", 0.55], ["b3", 0.5], ["b3", 0.78], ["b5", 0.88], ["r1", 0.8]] as const).map(([k, t], i) => {
-  const [x, y] = cub(FRONDS[k].p, t);
-  return { x: x - 2 + (i % 2) * 4, y: y - 2 - (i % 3) * 1.5 };
-});
+/** Papillon : deux ailes qui battent */
+const WING: Pt[] = [[0, 0, 1], [6, -12], [16, -16], [21, -10], [16, -1], [8, 1], [14, 6], [12, 14], [5, 12], [0, 3, 1]];
 
 export function SerreDefs(): ReactElement {
   return (
     <>
-      <linearGradient id="sb-lit" x1="0" y1="0" x2="0.3" y2="1">
-        <Stops s={[[0, "#bcd86e"], [0.35, "#84ae48"], [0.7, "#4c7c35"], [1, "#2a4f25"]]} />
+      {["#8ed06a #2f8f4e #0d4a36", "#5fb567 #1f7046 #08352a", "#3c8f5c #14523c #052722"].map((c, i) => {
+        const [a, b, e] = c.split(" ");
+        return (
+          <linearGradient key={i} id={`vg-l${i}`} gradientUnits="userSpaceOnUse" x1="0" y1="-20" x2="62" y2="26">
+            <Stops s={[[0, e], [0.22, b], [0.6, a], [0.82, b], [1, e]]} />
+          </linearGradient>
+        );
+      })}
+      <linearGradient id="vg-iron" x1="0" y1="0" x2="1" y2="0">
+        <Stops s={[[0, "#12392f"], [0.3, "#5d9a80"], [0.45, "#bfe2cf"], [0.6, "#3f7a62"], [1, "#0c2a22"]]} />
       </linearGradient>
-      <linearGradient id="sb-dark" x1="0" y1="0" x2="0.3" y2="1">
-        <Stops s={[[0, "#729d44"], [0.4, "#416c32"], [1, "#1c3a1e"]]} />
+      <linearGradient id="vg-glass" x1="0" y1="0" x2="1" y2="1">
+        <Stops s={[[0, "rgba(255,255,240,0.6)"], [0.5, "rgba(214,244,226,0.16)"], [1, "rgba(255,250,214,0.4)"]]} />
       </linearGradient>
-      <linearGradient id="sb-blit" x1="0" y1="0" x2="0.3" y2="1">
-        <Stops s={[[0, "#94b25c"], [0.5, "#587d3c"], [1, "#2a4428"]]} />
-      </linearGradient>
-      <linearGradient id="sb-bdark" x1="0" y1="0" x2="0.3" y2="1">
-        <Stops s={[[0, "#587d3c"], [0.5, "#30512a"], [1, "#17301a"]]} />
-      </linearGradient>
-      <Mat id="sb-enamel" s={[[0, "#2e352f"], [0.3, "#181d19"], [0.55, "#222823"], [0.8, "#121612"], [1, "#1a1f1b"]]} />
-      <Mat id="sb-zinc" s={[[0, "#7e877e"], [0.25, "#d6dbd2"], [0.5, "#959e95"], [0.75, "#c6ccc2"], [1, "#6a726a"]]} />
-
-      {/* Les frondes, une par symbole pour qu'elles se balancent chacune */}
-      {[...FRONDS_BACK, ...FRONDS_FRONT].map((k) => (
-        <symbol key={k} id={`sb-f-${k}`} viewBox="0 0 220 307">
-          <FrondPaths k={k} />
-        </symbol>
-      ))}
-      <radialGradient id="sb-moss" cx="0.4" cy="0.2" r="0.9">
-        <Stops s={[[0, "#6e8a3a"], [0.45, "#43602a"], [1, "#1e3318"]]} />
+      <radialGradient id="vg-pink" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="22">
+        <Stops s={[[0, "#8a0a3c"], [0.25, "#e0246c"], [0.7, "#ff6b9a"], [1, "#ffc0cf"]]} />
       </radialGradient>
-      <symbol id="sb-crozier" viewBox="0 0 220 307">
-        <path d={CROZIER_PATH} fill="url(#sb-lit)" stroke="#10281a" strokeWidth="0.35" />
-        {CROZIER_BUDS.map(([x, y], i) => (
-          <circle key={i} cx={f2(x)} cy={f2(y)} r={i < 3 ? 1.1 : 0.8} fill="#8fb552" stroke="#10281a" strokeWidth="0.25" />
+      <radialGradient id="vg-white" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="20">
+        <Stops s={[[0, "#e9a2d0"], [0.3, "#fbe6f3"], [0.75, "#ffffff"], [1, "#f3e6f4"]]} />
+      </radialGradient>
+      <linearGradient id="vg-card" x1="0" y1="0" x2="0" y2="1">
+        <Stops s={[[0, "#fffdf2"], [0.7, "#f6eed6"], [1, "#e2d3a8"]]} />
+      </linearGradient>
+      {/* Les feuilles prennent leur ton de --l (degrade) */}
+      <symbol id="vg-mon" viewBox="-12 -34 72 68" overflow="visible">
+        <path d="M0 0 Q-6 2 -12 0" stroke="#1d5a3a" strokeWidth="2.2" fill="none" />
+        <path d={MON.body} stroke="#05231c" strokeWidth="0.9" strokeLinejoin="round" style={{ fill: "var(--l)" }} />
+        <path d={MON.dark} fill="#032019" opacity="0.32" />
+        <path d={`M0 0 H44 ${HALF.slice(2, 6).map(([u, v]) => `M${f2(u * 34)} 0 L${f2(u * 42 + 2)} ${f2(-v * 30)} M${f2(u * 34)} 0 L${f2(u * 42 + 2)} ${f2(v * 30)}`).join(" ")}`} stroke="#d6f0a8" strokeWidth="0.9" opacity="0.75" fill="none" />
+      </symbol>
+      <symbol id="vg-ban" viewBox="-4 -24 104 60" overflow="visible">
+        <path d={BAN.body} stroke="#05231c" strokeWidth="0.8" style={{ fill: "var(--l)" }} />
+        <path d={BAN.dark} fill="#032019" opacity="0.3" />
+        <path d={BAN.veins} stroke="#eaffc0" strokeWidth="0.45" opacity="0.35" />
+        <path d={BAN.rib} fill="#dff3ac" />
+      </symbol>
+      {[["vg-palm", "-6 -44 100 84", PALM], ["vg-fern", "-6 -30 80 70", PALM2]].map(([id, vb, p]) => {
+        const q = p as ReturnType<typeof palm>;
+        return (
+          <symbol key={id as string} id={id as string} viewBox={vb as string} overflow="visible">
+            <path d={q.dark} fill="#0d4a36" stroke="#05231c" strokeWidth="0.35" />
+            <path d={q.lit} stroke="#05231c" strokeWidth="0.35" style={{ fill: "var(--l)" }} />
+            <path d={q.rib} fill="#cfe89a" />
+          </symbol>
+        );
+      })}
+      <symbol id="vg-hib" viewBox="-24 -24 48 48" overflow="visible">
+        {[0, 72, 144, 216, 288].map((a) => (
+          <g key={a} transform={`rotate(${a})`}>
+            <path d={trace([[0, 0, 1], [-8, -7], [-11, -16], [-5, -22], [1, -20.4], [7, -22.4], [11.6, -15], [7, -6]])} fill="url(#vg-pink)" stroke="#7a0a34" strokeWidth="0.8" />
+            <path d="M0 -2 V-16 M0 -3 L-5 -15 M0 -3 L6 -14" stroke="#b01350" strokeWidth="0.6" opacity="0.6" />
+          </g>
+        ))}
+        <circle r="3.4" fill="#70082e" />
+        <path d="M0 0 Q5 -5 11 -15" stroke="#fff1b8" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+        {[[11, -16], [8.6, -13.6], [12.6, -13], [9, -17], [7, -11]].map(([x, y]) => (
+          <circle key={`${x}${y}`} cx={x} cy={y} r="1.3" fill="#ffd23e" stroke="#b5750a" strokeWidth="0.3" />
         ))}
       </symbol>
-
-      {/* L'etiquette de jardin botanique, sur sa tige de zinc */}
-      <symbol id="sb-label" viewBox="0 0 220 307">
-        <g transform="rotate(-2.5 110 272)">
-          <rect x="108.6" y="284" width="2.8" height="40" fill="url(#sb-zinc)" stroke="#2a2f2a" strokeWidth="0.4" />
-          <rect x="51.6" y="258.4" width="120" height="32" rx="2.4" fill="#000" opacity="0.34" />
-          <rect x="50" y="256" width="120" height="32" rx="2.4" fill="url(#sb-enamel)" stroke="#070a08" strokeWidth="0.8" />
-          <path d="M52.4 257.1 H167.6" stroke="#ffffff" strokeWidth="0.5" opacity="0.22" />
-          <rect x="52.6" y="258.6" width="114.8" height="26.8" rx="1.4" fill="none" stroke="#c9d3c4" strokeWidth="0.45" opacity="0.55" />
-          {[54.9, 165.1].map((x) => (
-            <g key={x}>
-              <circle cx={x} cy="272" r="1.35" fill="url(#sb-zinc)" stroke="#1a1d1a" strokeWidth="0.3" />
-              <path d={`M${x - 0.9} ${272 - 0.5} L${x + 0.9} ${272 + 0.5}`} stroke="#3a3f3a" strokeWidth="0.35" />
-            </g>
-          ))}
-        </g>
+      <symbol id="vg-orc" viewBox="-24 -24 48 48" overflow="visible">
+        {[0, 120, 240].map((a) => (
+          <path key={a} d={trace([[0, 0, 1], [-6, -8], [-5, -18], [0, -22], [5, -18], [6, -8]])} transform={`rotate(${a})`} fill="url(#vg-white)" stroke="#8f6a9a" strokeWidth="0.7" />
+        ))}
+        {[-64, 64].map((a) => (
+          <path key={a} d={trace([[0, 0, 1], [-12, -7], [-13, -17], [-3, -21], [8, -19], [12, -11], [8, -4]])} transform={`rotate(${a})`} fill="url(#vg-white)" stroke="#8f6a9a" strokeWidth="0.7" />
+        ))}
+        <path d={trace([[0, -3], [-6, 1], [-5, 7], [0, 10], [5, 7], [6, 1]])} fill="#d0297e" stroke="#70103f" strokeWidth="0.7" />
+        <circle cy="0" r="2.2" fill="#ffd23e" />
       </symbol>
-
-      {/* La suspension : chaines, frondes de derriere, panier garni de mousse, frondes de devant */}
-      <symbol id="sb-basket" viewBox="0 0 220 307">
-        <path d={CHAINS} fill="none" stroke="#1d211d" strokeWidth="1.3" strokeDasharray="1.8 0.9" />
-        <path d={CHAINS} fill="none" stroke="#9aa49a" strokeWidth="0.45" strokeDasharray="1.2 1.5" />
-        <FrondPaths k="b2" />
-        <FrondPaths k="b4" />
-        <path d={BK_RIM_BACK} fill="none" stroke="#1d211d" strokeWidth="1.1" />
-        <path d={BK_BOWL} fill="url(#sb-moss)" />
-        <path d={BK_BOWL} fill="url(#gth-grain)" opacity="0.35" />
-        <ellipse cx={BK.x} cy={BK.y} rx={BK.rx - 1} ry={BK.ry - 0.6} fill="#2a4220" opacity="0.6" />
-        <path d={`${BK_RIBS} ${BK_RINGS}`} fill="none" stroke="#141814" strokeWidth="1.1" />
-        <path d={`${BK_RIBS} ${BK_RINGS}`} fill="none" stroke="#7d887c" strokeWidth="0.35" transform="translate(-0.3 -0.3)" />
-        <path d={BK_RIM} fill="none" stroke="#141814" strokeWidth="1.8" />
-        <path d={BK_RIM} fill="none" stroke="#8e998d" strokeWidth="0.5" transform="translate(-0.2 -0.4)" />
-        <path d={BK_LOOPS} fill="none" stroke="#141814" strokeWidth="0.8" />
-        <circle cx={BK.x} cy={BK.y + BK.d + 0.4} r="1.6" fill="#1d211d" />
-        <FrondPaths k="b1" />
-        <FrondPaths k="b3" />
-        <FrondPaths k="b5" />
+      <symbol id="vg-house" viewBox="0 0 220 307">
+        {/* Verriere : panneaux de verre entre l'arche et le bord */}
+        <path d="M0 0 H220 V92 C206 34 164 10 110 10 C56 10 14 34 0 92 Z" fill="url(#vg-glass)" />
+        <g fill="none" stroke="#0c2a22" strokeWidth="5">
+          <path d="M5.4 307 V92 C16 38 60 10 110 10 C160 10 204 38 214.6 92 V307" />
+        </g>
+        <g fill="none" stroke="#4f8c72" strokeWidth="3.4">
+          <path d="M5.4 307 V92 C16 38 60 10 110 10 C160 10 204 38 214.6 92 V307" />
+          <path d="M110 10 V-4 M84 12.6 L78 -4 M136 12.6 L142 -4 M60 20 L48 -4 M160 20 L172 -4 M38 34 L18 2 M182 34 L202 2 M20 54 L-4 30 M200 54 L224 30" strokeWidth="2.2" />
+        </g>
+        <path d="M4.6 307 V92 C15 37 60 9.2 110 9.2 C160 9.2 204 37 213.8 92 V307" fill="none" stroke="#d3f0de" strokeWidth="0.9" opacity="0.8" />
+      </symbol>
+      <symbol id="vg-wing" viewBox="-2 -18 26 34" overflow="visible">
+        <path d={trace(WING)} fill="#1f8fd0" stroke="#0a1c34" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="M2 -1 L12 -11 M3 0 L14 -5 M2 3 L9 9" stroke="#9fe4ff" strokeWidth="1.4" strokeLinecap="round" />
+        <circle cx="17" cy="-11" r="1.4" fill="#fff" />
+      </symbol>
+      <symbol id="vg-label" viewBox="0 0 220 307">
+        <path d="M30 250 H190 L204 262 V286 L190 298 H30 L16 286 V262 Z" fill="#000" opacity="0.4" transform="translate(1.4 2.6)" />
+        <path d="M30 250 H190 L204 262 V286 L190 298 H30 L16 286 V262 Z" fill="url(#vg-card)" stroke="#123a2c" strokeWidth="2.2" strokeLinejoin="round" />
+        <path d="M32 253.6 H188 L200.4 264 V284 L188 294.4 H32 L19.6 284 V264 Z" fill="none" stroke="#2e7a56" strokeWidth="0.8" />
       </symbol>
     </>
   );
 }
 
-const origin = (p: Pt): CSSProperties => ({ transformOrigin: `${p[0]}px ${p[1]}px` });
-
-function FrondUse({ k, i }: { k: string; i: number }) {
-  const f = FRONDS[k];
-  return (
-    <g className="sb-rise" style={{ ...origin(f.p[0]), "--sb-r": `${f.rise}deg`, animationDelay: `${i * 0.12}s` } as CSSProperties}>
-      <g className="sb-sway" style={{ ...origin(f.p[0]), animationDuration: `${f.sway}s`, animationDelay: `${-i * 1.7}s` }}>
-        <use href={`#sb-f-${k}`} />
-      </g>
-    </g>
-  );
-}
-
 export function Serre({ card }: P) {
-  const rank = rankTxt(card.rank).replace("#", "N° ");
   return (
-    <div className="sk sk-sb" style={{ "--sb-drops": DROPS } as CSSProperties}>
-      <Win x={0} y={0} w={220} h={307} className="sb-photo">
+    <div className="sk sk-vg">
+      <Win x={0} y={0} w={220} h={307}>
         <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
       </Win>
-      <i className="sb-air" />
-      <Layer className="sb-back">
-        {FRONDS_BACK.map((k, i) => (
-          <FrondUse key={k} k={k} i={i} />
-        ))}
+      <i className="vg-air" />
+      <Layer>
+        <use href="#vg-house" />
       </Layer>
-      <div className="sb-mist">
-        <i />
-        <i />
-      </div>
-      <Layer className="sb-tag">
-        <use href="#sb-label" />
-      </Layer>
-      <div className="sb-label">
-        <div className="sb-fam">
-          <span>{card.anime || "—"}</span>
-          <span title="Rang de favori AniList">{rank}</span>
+      {MASSIFS.map(([k, put]) => (
+        <Layer key={k} className={`vg-bush vg-${k}`}>
+          {put.map(([id, x, y, s, a, t = 0], i) => {
+            const [ref, vb] = REF[id];
+            const [vx, vy, vw, vh] = vb.split(" ");
+            const flip = a > 90 || a < -90;
+            return (
+              <g key={i} transform={`translate(${x} ${y}) rotate(${a}) scale(${s} ${flip ? -s : s})`} style={{ "--l": `url(#vg-l${t})` } as CSSProperties}>
+                <use href={`#${ref}`} x={vx} y={vy} width={vw} height={vh} />
+              </g>
+            );
+          })}
+        </Layer>
+      ))}
+      {MOTES.map((m, i) => (
+        <i key={i} className="vg-mote" style={{ left: `${f2(m.x)}%`, top: `${f2(m.y)}%`, width: `${f2(m.s)}em`, height: `${f2(m.s)}em`, "--t": `${f2(m.t)}s`, "--d": `${f2(m.d)}s` } as CSSProperties} />
+      ))}
+      {[0, 1].map((b) => (
+        <div key={b} className={`vg-fly ${b ? "is-b" : ""}`}>
+          <svg viewBox="-24 -20 48 40" aria-hidden>
+            {[1, -1].map((s) => (
+              <g key={s} transform={`scale(${s} 1)`}>
+                <g className="vg-flap">
+                  <use href="#vg-wing" x="-2" y="-18" width="26" height="34" />
+                </g>
+              </g>
+            ))}
+            <path d="M0 -6 V10 M0 -6 q-2 -5 -5 -7 M0 -6 q2 -5 5 -7" stroke="#0a1c34" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+          </svg>
         </div>
-        <div className="sb-name" style={{ fontSize: fit(card.name, 1.6, 14, 0.9) }}>
-          {card.name}
-        </div>
-      </div>
-      <Layer className="sb-front">
-        {FRONDS_FRONT.map((k, i) => (
-          <FrondUse key={k} k={k} i={i + 2} />
-        ))}
-        <g className="sb-rise sb-croz-in" style={origin([CROZIER.cx, CROZIER.cy])}>
-          <g className="sb-croz" style={origin([200, 314])}>
-            <use href="#sb-crozier" />
-          </g>
-        </g>
+      ))}
+      <b className="vg-rank" title="Rang de favori AniList" style={{ fontSize: fit(rankTxt(card.rank), 1.3, 4.6, 0.95) }}>
+        {rankTxt(card.rank)}
+      </b>
+      <Layer>
+        <use href="#vg-label" />
       </Layer>
-      <Layer className="sb-hang">
-        <g className="sb-swing" style={origin(CHAIN_TOP)}>
-          <use href="#sb-basket" />
-          {DRIPS.map((d, i) => (
-            <path key={i} className="sb-drip" d={`M${d.x} ${f2(d.y)} C${d.x + 0.9} ${f2(d.y + 1.4)} ${d.x + 0.9} ${f2(d.y + 2.6)} ${d.x} ${f2(d.y + 2.6)} C${d.x - 0.9} ${f2(d.y + 2.6)} ${d.x - 0.9} ${f2(d.y + 1.4)} ${d.x} ${f2(d.y)} Z`} style={{ animationDelay: `${d.delay}s` }} />
-          ))}
-          {DEW.map((d, i) => (
-            <g key={`d${i}`}>
-              <circle cx={f2(d.x)} cy={f2(d.y)} r="0.75" fill="#eef8e4" opacity="0.7" />
-              <path className="sb-glint" d={glint(d.x, d.y, 2.6)} style={{ animationDelay: `${i * 0.16}s` }} />
-            </g>
-          ))}
-        </g>
-      </Layer>
-      <div className="sb-spray">
-        <i className="sb-fog" />
-        <i className="sb-drops" />
+      <div className="vg-name fr-line" style={{ fontSize: fit(card.name, 2.1, 12, 1.2) }}>
+        {card.name}
       </div>
-      <i className="sb-sun" />
+      <div className="vg-anime fr-line">{card.anime || "—"}</div>
     </div>
   );
 }
