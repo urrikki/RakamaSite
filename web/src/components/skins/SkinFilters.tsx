@@ -1,6 +1,6 @@
 import { LaliqueDefs } from "./frames/lalique";
 import { CroixDefs } from "./frames/croix";
-import { BilletDefs } from "./frames/billet";
+import { BanqueDefs } from "./frames/banque";
 import { ResineDefs } from "./frames/resine";
 import { ChatNuageDefs } from "./frames/chatnuage";
 import { VincentDefs } from "./frames/vincent";
@@ -70,7 +70,7 @@ export function SkinFilters() {
         <BastilleDefs />
         <LaliqueDefs />
         <CroixDefs />
-        <BilletDefs />
+        <BanqueDefs />
         <ResineDefs />
         <ChatNuageDefs />
         <VincentDefs />

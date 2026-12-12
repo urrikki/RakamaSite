@@ -145,7 +145,7 @@ export function ResineDefs(): ReactElement {
 }
 
 const BUGS: [string, string, number, number, number, number][] = [
-  ["re-fly", "-30 -22 60 56", 91, 39, 5.4, 24],
+  ["re-fly", "-30 -22 60 56", 93.6, 41, 5.2, 24],
   ["re-beetle", "-24 -26 48 52", 6.4, 53, 4, 18],
   ["re-gnat", "-30 -30 60 60", 92.6, 62, 4.6, -10],
   ["re-ant", "-18 -12 36 24", 8.6, 73, 3.4, -58],

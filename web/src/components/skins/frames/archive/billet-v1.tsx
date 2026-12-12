@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt, rng } from "./kit";
-import "./billet.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt, rng } from "../kit";
+import "./billet-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Billet de banque » (id billet), version du 2026-12-12.

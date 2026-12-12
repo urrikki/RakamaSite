@@ -1,0 +1,134 @@
+/* ═══════════════ Billet de banque (semaine « billet ») : voir banque.tsx ═══════════════ */
+.sk.sk-lq {
+  background: #f4ecd8;
+}
+.sk-lq .lq-tone {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 50% 46% at 50% 44%, transparent 70%, rgba(230, 250, 238, 0.5) 100%);
+}
+/* ── Fil holographique */
+.sk-lq .lq-holo {
+  position: absolute;
+  left: 10.4%;
+  top: 0;
+  bottom: 0;
+  width: 0.62em;
+  overflow: hidden;
+  border-left: 0.1em solid #0c2a38;
+  border-right: 0.1em solid #0c2a38;
+}
+.sk-lq .lq-holo::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -100%;
+  height: 200%;
+  background: repeating-linear-gradient(172deg, #8affe0, #8ac0ff 6%, #d89aff 12%, #ff9ac8 17%, #ffe49a 21%, #8affe0 25%);
+  animation: lq-holo 9s linear infinite;
+}
+@keyframes lq-holo {
+  to {
+    transform: translateY(50%);
+  }
+}
+/* ── Rosaces : elles tournent en sens contraire */
+.sk-lq .lq-rose {
+  position: absolute;
+}
+.sk-lq .lq-rose svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: lq-turn 40s linear infinite;
+  animation-direction: normal;
+}
+.sk-lq .lq-rose + .lq-rose svg {
+  animation-direction: reverse;
+}
+@keyframes lq-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sk-lq .lq-fox {
+  position: absolute;
+  left: 88%;
+  top: 9.2%;
+  width: 4.2em;
+  height: 4.2em;
+  margin: -2.1em;
+  overflow: visible;
+}
+.sk-lq .lq-rank {
+  position: absolute;
+  left: 14.6%;
+  top: 9.8%;
+  translate: -50% -50%;
+  font-family: "Abril Fatface", serif;
+  font-weight: 400;
+  line-height: 1;
+  color: #0c5a5c;
+  -webkit-text-stroke: 0.22em #fffbea;
+  paint-order: stroke fill;
+  white-space: nowrap;
+}
+/* ── Pieces */
+.sk-lq .lq-coin {
+  position: absolute;
+  width: calc(3em * var(--s));
+  height: calc(3em * var(--s));
+  margin: calc(-1.5em * var(--s));
+  overflow: visible;
+  animation: lq-coin 3.6s ease-in-out calc(var(--i) * -0.7s) infinite alternate;
+}
+@keyframes lq-coin {
+  from {
+    transform: translateY(0.12em) rotate(-12deg);
+  }
+  to {
+    transform: translateY(-0.2em) rotate(12deg);
+  }
+}
+.sk-lq :is(.lq-name, .lq-anime) {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  translate: 0 -50%;
+  text-align: center;
+  line-height: 1.2;
+  color: #0c2a38;
+  -webkit-text-stroke: 0.2em #fffbea;
+  paint-order: stroke fill;
+}
+.sk-lq .lq-name {
+  top: 88.4%;
+  font-family: "Abril Fatface", serif;
+}
+.sk-lq .lq-anime {
+  top: 94.2%;
+  font-family: "Bodoni Moda", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.05em;
+  color: #8a1c54;
+}
+.sk-lq .lq-serial {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 98.2%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "VT323", monospace;
+  font-size: 0.8em;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  color: #0c5a5c;
+}
+@container (max-width: 279px) {
+  .sk-lq .lq-serial {
+    display: none;
+  }
+}
