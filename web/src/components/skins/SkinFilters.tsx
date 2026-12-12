@@ -1,5 +1,5 @@
 import { OrientDefs } from "./frames/orient";
-import { AztequeDefs } from "./frames/azteque";
+import { CroixDefs } from "./frames/croix";
 import { BilletDefs } from "./frames/billet";
 import { AmbreDefs } from "./frames/ambre";
 import { ChatNuageDefs } from "./frames/chatnuage";
@@ -66,7 +66,7 @@ export function SkinFilters() {
         <ConcertDefs />
         <PatrouilleDefs />
         <OrientDefs />
-        <AztequeDefs />
+        <CroixDefs />
         <BilletDefs />
         <AmbreDefs />
         <ChatNuageDefs />

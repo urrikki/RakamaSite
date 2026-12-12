@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { FULL, Layer, Stops, Win, fit, rankTxt } from "./kit";
-import "./azteque.css";
+import type { Card as CardT } from "../../../../types";
+import { FULL, Layer, Stops, Win, fit, rankTxt } from "../kit";
+import "./azteque-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Azteque » (id broderie), version du 2026-12-08.

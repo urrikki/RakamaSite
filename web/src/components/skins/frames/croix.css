@@ -1,0 +1,200 @@
+/* ═══════════════ Point de croix (semaine « broderie ») : voir croix.tsx ═══════════════
+   --c : cote d'une case, en px pour tomber pile sur la grille du filtre. */
+
+.sk.sk-cx {
+  --c: 7px;
+  --cx-filter: url(#cx-m7);
+  /* Dernier rang plein, arrondi a la case */
+  --cx-end: round(down, 104cqi, var(--c));
+  background: #efe5cd;
+  color: #5a3a22;
+}
+/* Toile, voilee sous le texte pour que les trous ne le mangent pas */
+.sk-cx .cx-aida {
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgba(243, 234, 212, 0.72) 13%, transparent 21%),
+    var(--cx-aida) 0 0 / var(--c) var(--c) repeat;
+}
+.sk-cx i {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+/* ── L'ouvrage : se brode rang par rang, et s'arrete en bord pas fini */
+.sk-cx .cx-work {
+  position: absolute;
+  inset: 0;
+  -webkit-mask:
+    linear-gradient(#000, #000) 0 0 / 100% calc(var(--cx-end) + 0.5px) no-repeat,
+    var(--cx-ragged) 0 var(--cx-end) / calc(var(--c) * 20) calc(var(--c) * 3) repeat-x;
+  mask:
+    linear-gradient(#000, #000) 0 0 / 100% calc(var(--cx-end) + 0.5px) no-repeat,
+    var(--cx-ragged) 0 var(--cx-end) / calc(var(--c) * 20) calc(var(--c) * 3) repeat-x;
+  animation: cx-sew 2.6s steps(44) 0.2s backwards;
+}
+@keyframes cx-sew {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.sk-cx .cx-photo {
+  filter: var(--cx-filter) brightness(1.1);
+}
+.sk-cx .cx-strand {
+  inset: 0;
+  background: var(--cx-strand) 0 0 / var(--c) var(--c) repeat;
+}
+@container (max-width: 279px) {
+  .sk-cx :is(.cx-work, .cx-aida) {
+    --c: 5px;
+    --cx-filter: url(#cx-m5);
+    --cx-end: round(down, 104cqi, 5px);
+  }
+}
+@container (max-width: 180px) {
+  .sk-cx :is(.cx-work, .cx-aida) {
+    --c: 3px;
+    --cx-filter: url(#cx-m3);
+    --cx-end: round(down, 104cqi, 3px);
+  }
+}
+/* Lumiere rasante sur les fils */
+.sk-cx .cx-rake {
+  inset: 0;
+  background:
+    radial-gradient(circle at var(--mx, 30%) var(--my, 18%), rgba(255, 250, 232, 0.6), transparent 46%),
+    linear-gradient(160deg, rgba(255, 248, 226, 0.25), transparent 40%, rgba(60, 34, 10, 0.4));
+  mix-blend-mode: soft-light;
+}
+
+/* ── Frise et aiguille : 11 s */
+.sk-cx .cx-frieze {
+  left: 0;
+  right: 0;
+  top: 79.6%;
+  height: 2.2em;
+  background: var(--cx-frieze) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0.06em 0.05em rgba(70, 44, 14, 0.5));
+  animation: cx-frieze 11s linear 3s infinite;
+}
+@keyframes cx-frieze {
+  0% {
+    clip-path: inset(-10% 100% -10% 0);
+    opacity: 1;
+  }
+  36%,
+  96% {
+    clip-path: inset(-10% 0 -10% 0);
+    opacity: 1;
+  }
+  99% {
+    clip-path: inset(-10% 0 -10% 0);
+    opacity: 0;
+  }
+  100% {
+    clip-path: inset(-10% 100% -10% 0);
+    opacity: 0;
+  }
+}
+.sk-cx .cx-needle {
+  position: absolute;
+  left: -0.4em;
+  top: 80.2%;
+  width: 5.4em;
+  height: 1.8em;
+  overflow: visible;
+  pointer-events: none;
+  filter: drop-shadow(0.05em 0.16em 0.1em rgba(50, 30, 8, 0.5));
+  opacity: 0;
+  animation: cx-needle 11s linear 3s infinite;
+}
+@keyframes cx-needle {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(8deg);
+  }
+  3.6% {
+    transform: translate(2.2em, -0.7em) rotate(-10deg);
+  }
+  7.2% {
+    transform: translate(4.4em, 0.1em) rotate(8deg);
+  }
+  10.8% {
+    transform: translate(6.6em, -0.7em) rotate(-10deg);
+  }
+  14.4% {
+    transform: translate(8.8em, 0.1em) rotate(8deg);
+  }
+  18% {
+    transform: translate(11em, -0.7em) rotate(-10deg);
+  }
+  21.6% {
+    transform: translate(13.2em, 0.1em) rotate(8deg);
+  }
+  25.2% {
+    transform: translate(15.4em, -0.7em) rotate(-10deg);
+  }
+  28.8% {
+    transform: translate(17.6em, 0.1em) rotate(8deg);
+  }
+  32.4% {
+    transform: translate(19.8em, -0.7em) rotate(-10deg);
+  }
+  36% {
+    opacity: 1;
+    transform: translate(22em, 0.1em) rotate(0deg);
+  }
+  41% {
+    opacity: 1;
+    transform: translate(30em, -1em) rotate(-6deg);
+  }
+  41.1%,
+  100% {
+    opacity: 0;
+    transform: translate(30em, -1em);
+  }
+}
+
+/* ── Abecedaire */
+.sk-cx .cx-text {
+  position: absolute;
+  left: 5.5%;
+  right: 5.5%;
+  bottom: 2.2%;
+}
+/* Press Start 2P : 8 pixels par cadratin, donc une croix tous les 0.125em */
+.sk-cx .cx-name {
+  font-family: "Press Start 2P", monospace;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: transparent;
+  background: var(--cx-letter) 0 0 / 0.125em 0.125em repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.sk-cx .cx-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.8em;
+  margin-top: 0.1em;
+}
+.sk-cx .cx-anime {
+  min-width: 0;
+  font-family: "VT323", monospace;
+  font-size: 1.3em;
+  line-height: 1;
+  color: #3d2210;
+  text-shadow: 0 0 0.12em #f3ead4, 0 0 0.12em #f3ead4;
+}
+.sk-cx .cx-rank {
+  font-family: "Press Start 2P", monospace;
+  font-size: 0.9em;
+  line-height: 1;
+  color: #1f5c43;
+}
