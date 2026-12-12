@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt, rng } from "./kit";
-import "./croix.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt, rng } from "../kit";
+import "./croix-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Point de croix » (id broderie), version du 2026-12-12.

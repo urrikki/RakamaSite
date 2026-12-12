@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import "./lalique.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import "./lalique-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Verre de Lalique » (id annees-folles), version du 2026-12-12.

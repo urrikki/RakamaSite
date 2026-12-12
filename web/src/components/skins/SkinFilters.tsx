@@ -1,5 +1,5 @@
-import { LaliqueDefs } from "./frames/lalique";
-import { CroixDefs } from "./frames/croix";
+import { PaonDefs } from "./frames/paon";
+import { CanevasDefs } from "./frames/canevas";
 import { BanqueDefs } from "./frames/banque";
 import { ResineDefs } from "./frames/resine";
 import { ChatNuageDefs } from "./frames/chatnuage";
@@ -68,8 +68,8 @@ export function SkinFilters() {
         <EclosionDefs />
         <SceneDefs />
         <BastilleDefs />
-        <LaliqueDefs />
-        <CroixDefs />
+        <PaonDefs />
+        <CanevasDefs />
         <BanqueDefs />
         <ResineDefs />
         <ChatNuageDefs />

@@ -2,8 +2,8 @@ import type { ReactElement } from "react";
 import type { Card as CardT } from "../../types";
 import { HOLIDAY_SKINS } from "./holidays";
 import { Vaporwave } from "./frames/vaporwave";
-import { Lalique } from "./frames/lalique";
-import { Croix } from "./frames/croix";
+import { Paon } from "./frames/paon";
+import { Canevas } from "./frames/canevas";
 import { Banque } from "./frames/banque";
 import { Resine } from "./frames/resine";
 import { Vincent } from "./frames/vincent";
@@ -97,8 +97,8 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 38. Aurore : voir frames/resine.tsx
 // ── 39. Mignon : voir frames/chatnuage.tsx
 // ── 40. Venise : voir frames/banque.tsx
-// ── 41. Azteque : voir frames/croix.tsx
-// ── 42. Orient : voir frames/lalique.tsx
+// ── 41. Azteque : voir frames/canevas.tsx
+// ── 42. Orient : voir frames/paon.tsx
 export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   polaroid: Grimoire,
   givre: Glace,
@@ -140,8 +140,8 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   azulejo: Resine,
   origami: ChatNuage,
   billet: Banque,
-  broderie: Croix,
-  "annees-folles": Lalique,
+  broderie: Canevas,
+  "annees-folles": Paon,
   // Fetes populaires (voir holidays.tsx)
   ...HOLIDAY_SKINS,
 };
