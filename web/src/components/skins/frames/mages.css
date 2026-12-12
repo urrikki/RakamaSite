@@ -1,0 +1,182 @@
+/* ═══════════════ Les Rois mages (semaine « epiphanie ») : voir mages.tsx ═══════════════ */
+.sk.sk-mj {
+  background:
+    radial-gradient(circle at 84% 11%, rgba(255, 214, 130, 0.6), transparent 34%),
+    linear-gradient(to bottom, #0c1140 0%, #2a2a72 55%, #5a4276 80%);
+}
+/* Nuit sur les bords, lumiere de l'etoile a droite ; le visage reste clair */
+.sk-mj .mj-night {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 84% 11%, rgba(255, 206, 116, 0.5), transparent 30%),
+    radial-gradient(ellipse 62% 50% at 50% 47%, transparent 52%, rgba(14, 16, 72, 0.62) 82%, rgba(8, 9, 48, 0.92) 108%),
+    linear-gradient(to bottom, rgba(8, 10, 52, 0.92) 0%, rgba(12, 14, 66, 0.5) 13%, transparent 27%);
+}
+.sk-mj .mj-tail {
+  transform-origin: 84% 11%;
+  animation: mj-breathe 5s ease-in-out infinite alternate;
+}
+@keyframes mj-breathe {
+  from {
+    opacity: 0.7;
+    transform: rotate(0.6deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-0.8deg);
+  }
+}
+/* Poussiere d'or : elle quitte l'etoile et file dans la trainee */
+.sk-mj .mj-dust {
+  animation: mj-dust 6s linear infinite;
+}
+.sk-mj .mj-dust:nth-of-type(2n) {
+  animation-delay: -2s;
+}
+.sk-mj .mj-dust:nth-of-type(3n) {
+  animation-delay: -4s;
+}
+@keyframes mj-dust {
+  0% {
+    transform: translate(1.6em, -0.1em);
+    opacity: 0;
+  }
+  30%,
+  55% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-1.8em, 0.4em);
+    opacity: 0;
+  }
+}
+
+/* ── Etoile du berger, centre (184, 33) */
+.sk-mj .mj-starbox {
+  position: absolute;
+  left: 83.64%;
+  top: 10.75%;
+  width: 12em;
+  height: 12em;
+  margin: -6em;
+  animation: mj-star 5s ease-in-out infinite alternate;
+}
+.sk-mj .mj-starbox svg,
+.sk-mj .mj-halo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sk-mj .mj-halo {
+  background: radial-gradient(circle, rgba(255, 240, 190, 0.9), rgba(255, 206, 110, 0.45) 26%, transparent 62%);
+}
+@keyframes mj-star {
+  from {
+    transform: scale(0.94) rotate(-2deg);
+  }
+  to {
+    transform: scale(1.05) rotate(2deg);
+  }
+}
+.sk-mj .mj-rank {
+  position: absolute;
+  left: 83.64%;
+  top: 10.75%;
+  translate: -50% -50%;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1;
+  color: #ffe9ae;
+  white-space: nowrap;
+}
+
+/* ── Caravane : elle suit la crete (points de MID, pieds poses sur la ligne) */
+.sk-mj .mj-walk {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3.9em;
+  height: 4.28em;
+  margin-top: -4.16em;
+  margin-left: -1.95em;
+  transform: translate(calc(14.8em - var(--i) * 4.6em), 24.1em);
+  animation: mj-path 64s linear infinite;
+  animation-delay: calc(-38s + var(--i) * 10.5s);
+}
+.sk-mj .mj-walk svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 96%;
+  animation: mj-step 1.9s ease-in-out infinite alternate;
+  animation-delay: calc(var(--i) * -0.7s);
+}
+@keyframes mj-step {
+  from {
+    transform: rotate(-1.4deg) translateY(0.04em);
+  }
+  to {
+    transform: rotate(1.6deg) translateY(-0.06em);
+  }
+}
+@keyframes mj-path {
+  0% {
+    transform: translate(-2.5em, 21.6em) rotate(6deg);
+  }
+  14% {
+    transform: translate(1.42em, 22em) rotate(12deg);
+  }
+  24% {
+    transform: translate(4em, 23.3em) rotate(21deg);
+  }
+  37% {
+    transform: translate(7.6em, 24.4em) rotate(11deg);
+  }
+  52% {
+    transform: translate(11.8em, 24.6em) rotate(-1deg);
+  }
+  67% {
+    transform: translate(16em, 24em) rotate(-13deg);
+  }
+  79% {
+    transform: translate(19.2em, 22.7em) rotate(-21deg);
+  }
+  100% {
+    transform: translate(25em, 20.6em) rotate(-19deg);
+  }
+}
+
+/* ── Nom grave dans le sable */
+.sk-mj .mj-name {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 91%;
+  translate: 0 -50%;
+  text-align: center;
+  white-space: nowrap;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #ffe9b4;
+  text-shadow:
+    0 -0.04em 0 #5a3206,
+    0 0.05em 0.08em #0c0a28,
+    0 0 0.4em #0c0a28,
+    0 0 0.5em #0c0a28;
+}
+.sk-mj .mj-anime {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 96.2%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Marcellus SC", serif;
+  font-size: 0.95em;
+  letter-spacing: 0.06em;
+  color: #f6d79a;
+  text-shadow: 0 0 0.35em #0c0a28, 0 0 0.35em #0c0a28;
+}

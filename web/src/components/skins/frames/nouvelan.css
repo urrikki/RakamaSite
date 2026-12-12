@@ -240,31 +240,31 @@
 .sk-ny .ny-rank {
   position: absolute;
   left: 50%;
-  top: 82.7%;
+  top: 83.1%;
   translate: -50% -50%;
-  font-size: 0.95em;
+  font-size: 1.15em;
   letter-spacing: 0.04em;
   white-space: nowrap;
 }
 .sk-ny .ny-name {
   position: absolute;
-  left: 18%;
-  right: 18%;
-  top: 89.9%;
+  left: 13%;
+  right: 13%;
+  top: 90.2%;
   translate: 0 -50%;
   text-align: center;
   letter-spacing: 0.02em;
 }
 .sk-ny .ny-anime {
   position: absolute;
-  left: 18%;
-  right: 18%;
-  top: 95.3%;
+  left: 19%;
+  right: 19%;
+  top: 96%;
   translate: 0 -50%;
   text-align: center;
   font-family: "Josefin Sans", sans-serif;
   font-weight: 600;
-  font-size: 0.8em;
+  font-size: 0.9em;
   letter-spacing: 0.08em;
   color: #e8d6a8;
 }

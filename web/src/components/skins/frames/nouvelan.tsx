@@ -4,7 +4,10 @@ import { FULL, InnerShadow, Layer, Stops, Win, fit, frameMask, rankTxt, rng } fr
 import "./nouvelan.css";
 
 // ─────────────────────────────────────────────────────────────
-// Fete du Nouvel An, version 3 du 2026-12-09 : le reveillon Art deco.
+// Fete du Nouvel An, version 3 du 2026-12-09, retouchee le 2026-12-12 : le
+// reveillon Art deco. Avis : 4/5 et 3/5. Urrikki : le bas etait un rectangle
+// avec un vide autour. Le socle va maintenant d'un bord a l'autre, et les feux
+// d'artifice ne passent plus sur le visage.
 // Theme : les annees folles, cent ans apres (1927 -> 2027). Un soir de
 // reveillon facon Gatsby : laque noire et or, feux d'artifice, champagne.
 // Emotion : le glamour et l'attente de minuit.
@@ -48,14 +51,15 @@ const OPENING =
   `M${L + FAN} ${T} H60 V14 H72 V22 H148 V14 H160 V${T} H${R - FAN} ` +
   `A${FAN} ${FAN} 0 0 0 ${R} ${T + FAN} V${PL} H154 V254 H142 V246 H78 V254 H66 V${PL} H${L} V${T + FAN} ` +
   `A${FAN} ${FAN} 0 0 0 ${L + FAN} ${T} Z`;
-/** Filet interieur de la plaque, a 3.5 du bord */
-const PLAQUE_IN = "M14.5 301.5 V265.5 H69.5 V257.5 H81.5 V249.5 H138.5 V257.5 H150.5 V265.5 H205.5 V301.5 Z";
-/** Soleil deco dans la plaque, derriere le nom */
-const PLAQUE_RAYS = Array.from({ length: 29 }, (_, i) => {
-  const a = 200 + i * 5;
-  return `M${pt(110, 318, a, 30)} L${pt(110, 318, a, 96)}`;
+/** Socle en gradins, d'un bord a l'autre et jusqu'en bas : pas de boite, pas de marge */
+const STEPS = `M0 ${PL} H66 V254 H78 V246 H142 V254 H154 V${PL} H220`;
+const BASE = `${STEPS} V307 H0 Z`;
+/** Soleil deco qui monte du bas de la carte, derriere le nom */
+const PLAQUE_RAYS = Array.from({ length: 33 }, (_, i) => {
+  const a = 190 + i * 5 - 0.9;
+  return `M${pt(110, 322, a, 20)} L${pt(110, 322, a, 130)} L${pt(110, 322, a + 1.8, 130)} L${pt(110, 322, a + 1.8, 20)} Z`;
 }).join(" ");
-const PERIM = "M10 2.6 H210 A7.4 7.4 0 0 1 217.4 10 V297 A7.4 7.4 0 0 1 210 304.4 H10 A7.4 7.4 0 0 1 2.6 297 V10 A7.4 7.4 0 0 1 10 2.6 Z";
+const PERIM = `M2.6 ${PL} V10 A7.4 7.4 0 0 1 10 2.6 H210 A7.4 7.4 0 0 1 217.4 10 V${PL}`;
 const MASK = frameMask(OPENING);
 
 
@@ -77,7 +81,7 @@ function fan(cx: number, cy: number, a0: number, r: number): { rays: string; hub
   const arc = `M${pt(cx, cy, a0, ra)} A${f2(ra)} ${f2(ra)} 0 0 1 ${pt(cx, cy, a0 + 90, ra)}`;
   return { rays: rays.trim(), hub, arc };
 }
-const FANS = [fan(L, T, 0, 26), fan(R, T, 90, 26), fan(14.5, 301.5, 270, 21), fan(205.5, 301.5, 180, 21)];
+const FANS = [fan(L, T, 0, 26), fan(R, T, 90, 26), fan(0, 307, 270, 37), fan(220, 307, 180, 37)];
 
 /** Rangs de perles en guirlande, des eventails au fronton (deux par cote) */
 type Pt = [number, number];
@@ -115,10 +119,10 @@ const SIDE = (() => {
 
 /** Feux d'artifice : position, rayon, nombre de gerbes, couleur, retard (s) */
 const BURSTS: { x: number; y: number; r: number; n: number; c: string; d: number }[] = [
-  { x: 48, y: 72, r: 38, n: 28, c: "#ffd36b", d: 0 },
-  { x: 178, y: 76, r: 38, n: 28, c: "#fff3d0", d: 1.5 },
-  { x: 186, y: 188, r: 25, n: 20, c: "#ffb39a", d: 2.9 },
-  { x: 34, y: 182, r: 26, n: 20, c: "#d6e8ff", d: 3.9 },
+  { x: 42, y: 66, r: 36, n: 28, c: "#ffd36b", d: 0 },
+  { x: 182, y: 70, r: 36, n: 28, c: "#fff3d0", d: 1.5 },
+  { x: 200, y: 205, r: 24, n: 20, c: "#ffb39a", d: 2.9 },
+  { x: 20, y: 200, r: 24, n: 20, c: "#d6e8ff", d: 3.9 },
 ];
 const SPARKS = BURSTS.map((b, k) => {
   const r = rng(2027 + k);
@@ -173,8 +177,11 @@ export function NouvelAnDefs(): ReactElement {
         <Stops s={[[0, "#ffffff"], [0.35, "#f4ede2"], [0.75, "#b9ad9a"], [1, "#5e5446"]]} />
       </radialGradient>
       <clipPath id="ny-plq">
-        <path d={PLAQUE_IN} />
+        <path d={BASE} />
       </clipPath>
+      <radialGradient id="ny-hush" cx="50%" cy="62%" r="50%" gradientTransform="translate(0 0)">
+        <Stops s={[[0, "rgba(7,6,12,0.95)"], [0.55, "rgba(7,6,12,0.75)"], [1, "rgba(7,6,12,0)"]]} />
+      </radialGradient>
       <clipPath id="ny-open">
         <path d={OPENING} />
       </clipPath>
@@ -184,6 +191,12 @@ export function NouvelAnDefs(): ReactElement {
         <InnerShadow d={OPENING} clip="ny-open" />
         <path d={`${FULL} ${OPENING}`} fillRule="evenodd" fill="url(#ny-lacq)" />
         {/* Filet d'or du pourtour */}
+        <path d={BASE} fill="url(#ny-lacq)" />
+        <g clipPath="url(#ny-plq)">
+          <path d={PLAQUE_RAYS} fill="url(#ny-gold)" opacity="0.42" />
+          <ellipse cx="110" cy="256" rx="34" ry="13" fill="url(#ny-hush)" />
+          <ellipse cx="110" cy="283" rx="92" ry="34" fill="url(#ny-hush)" />
+        </g>
         <path d={PERIM} fill="none" stroke="url(#ny-gold)" strokeWidth="0.9" />
         {/* Losanges et perles le long des cotes */}
         <path d="M6.8 44 V248 M213.2 44 V248" stroke="#a8741c" strokeWidth="0.45" opacity="0.8" />
@@ -199,16 +212,12 @@ export function NouvelAnDefs(): ReactElement {
         ))}
         {/* Fronton : traits de vitesse de part et d'autre de l'annee */}
         <path d="M75 10 H87 M78 13.5 H87 M81 17 H87 M133 10 H145 M133 13.5 H142 M133 17 H139" stroke="url(#ny-gold)" strokeWidth="1" strokeLinecap="round" />
-        {/* Soleil dans la plaque */}
-        <g clipPath="url(#ny-plq)">
-          <path d={PLAQUE_RAYS} stroke="url(#ny-gold)" strokeWidth="0.6" opacity="0.3" />
-        </g>
-        {/* Plaque : filet interieur et petits gradins sous le rang */}
-        <path d={PLAQUE_IN} fill="none" stroke="url(#ny-gold)" strokeWidth="0.5" opacity="0.85" />
-        <path d="M90 268.5 H130" stroke="url(#ny-gold)" strokeWidth="0.5" opacity="0.6" />
-        {/* Double filet d'or le long de l'ouverture */}
+        {/* Double filet d'or le long de l'ouverture ; celui du socle file jusqu'aux deux bords */}
         <path d={OPENING} fill="none" stroke="url(#ny-gold)" strokeWidth="3.8" strokeLinejoin="miter" />
         <path d={OPENING} fill="none" stroke="#0c0a14" strokeWidth="2.2" strokeLinejoin="miter" />
+        <path d={STEPS} fill="none" stroke="url(#ny-gold)" strokeWidth="3.8" strokeLinejoin="miter" />
+        <path d={STEPS} fill="none" stroke="#0c0a14" strokeWidth="2.2" strokeLinejoin="miter" />
+        <path d={STEPS} fill="none" stroke="url(#ny-gold)" strokeWidth="0.6" transform="translate(0 4.4)" />
         {/* Rangs de perles, posees sur l'image avec leur ombre */}
         {PEARLS.map(({ p, r }, i) => (
           <circle key={`s${i}`} cx={f2(p[0] + 0.4)} cy={f2(p[1] + 0.7)} r={r} fill="#000" opacity="0.35" />
@@ -292,7 +301,7 @@ export function NouvelAn({ card }: P) {
       <div className="ny-rank" title="Rang de favori AniList">
         {rankTxt(card.rank)}
       </div>
-      <div className="ny-name fr-line" style={{ fontSize: fit(card.name, 1.45, 12, 0.8) }}>
+      <div className="ny-name fr-line" style={{ fontSize: fit(card.name, 1.8, 13, 1.05) }}>
         {card.name}
       </div>
       <div className="ny-anime fr-line">{card.anime || "—"}</div>
