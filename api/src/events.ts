@@ -64,7 +64,7 @@ export const EVENTS: GameEvent[] = [
   { id: "fiche-2027", name: "Impressionnisme", start: "2027-09-27", blurb: "Le perso peint à l’huile par touches de pinceau, signé par le peintre ; des taches de soleil passent à travers le feuillage." },
   { id: "vitrail-2027", name: "Gothique", start: "2027-10-04", blurb: "Une niche gothique de fer noirci : arc brisé, roses d'améthyste et ronces d'argent." },
   { id: "azulejo-2027", name: "Ambre", start: "2027-10-11", blurb: "Le perso pris dans l’ambre avec des bulles et un moustique fossile ; une lampe passe derrière la pierre et l’illumine." },
-  { id: "origami-2027", name: "Mignon", start: "2027-10-18", blurb: "Un biscuit pastel à pois, oreilles de chat, nœud et cœurs qui pétillent." },
+  { id: "origami-2027", name: "Mignon", start: "2027-10-18", blurb: "Un chat-nuage couché au pied de la carte porte le nom sur son ventre ; caresse-le, il ronronne et des cœurs jaillissent." },
   { id: "halloween-2027", name: "Halloween", start: "2027-10-25", blurb: "Citrouilles, fantômes et chauves-souris." },
   { id: "billet-2027", name: "Carnaval de Venise", start: "2027-11-01", blurb: "Masque doré, plumes et velours de la lagune." },
   { id: "broderie-2027", name: "Aztèque", start: "2027-11-08", blurb: "Pierre sculptée, jade et soleil d'or." },

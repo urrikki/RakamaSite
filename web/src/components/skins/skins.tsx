@@ -39,7 +39,8 @@ import { Planche } from "./frames/planche";
 import { Grimoire } from "./frames/grimoire";
 import { Glace } from "./frames/glace";
 import { Laque } from "./frames/laque";
-import { EvCeleste, EvMignon, EvNeon } from "./frames/reused";
+import { EvCeleste, EvNeon } from "./frames/reused";
+import { ChatNuage } from "./frames/chatnuage";
 import { Gothique } from "./frames/gothique";
 import "./skins.css";
 
@@ -93,7 +94,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 36. Alchimie : voir frames/impression.tsx
 // ── 37. Gothique : voir frames/gothique.tsx
 // ── 38. Aurore : voir frames/ambre.tsx
-// ── 39. Mignon : voir frames/reused.tsx (ancien style des UR / MYTH)
+// ── 39. Mignon : voir frames/chatnuage.tsx
 // ── 40. Venise : voir frames/venise.tsx
 // ── 41. Azteque : voir frames/azteque.tsx
 // ── 42. Orient : voir frames/orient.tsx
@@ -136,7 +137,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   fiche: Impression,
   vitrail: Gothique,
   azulejo: Ambre,
-  origami: EvMignon,
+  origami: ChatNuage,
   billet: Venise,
   broderie: Azteque,
   "annees-folles": Orient,
