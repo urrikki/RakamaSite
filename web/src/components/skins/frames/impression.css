@@ -1,0 +1,123 @@
+/* ═══════════════ Impressionnisme (semaine « fiche ») : voir impression.tsx ═══════════════
+   La tuile de relief est alignee sur celle du filtre : meme taille (160 px x k), meme origine. */
+
+.sk.sk-im {
+  background: #e7dcc4;
+  color: #fff3d2;
+}
+/* Un large coup de brosse pose la peinture sur la toile */
+.sk-im .im-paint {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  -webkit-mask: var(--im-swath) 0% 0 / 300% 100% no-repeat;
+  mask: var(--im-swath) 0% 0 / 300% 100% no-repeat;
+  animation: im-lay 1.7s cubic-bezier(0.4, 0.1, 0.3, 1) backwards;
+}
+@keyframes im-lay {
+  from {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+}
+.sk-im .im-canvas {
+  position: absolute;
+  inset: 0;
+  transform: scale(1.05);
+}
+.sk-im .im-photo {
+  filter: url(#im-oil);
+}
+/* Le bas glisse vers l'outremer, avant les touches : il est peint lui aussi */
+.sk-im .im-deep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 64%, rgba(34, 44, 104, 0.6) 82%, rgba(22, 26, 72, 0.92));
+}
+.sk-im :is(.im-sun, .im-relief, .im-rake) {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sk-im .im-relief {
+  background: var(--im-relief) 0 0 / 104px 104px repeat;
+  mix-blend-mode: overlay;
+  opacity: 0.62;
+}
+/* Sur les petites cartes, touches plus fines */
+@container (max-width: 279px) {
+  .sk-im .im-photo {
+    filter: url(#im-oil-s);
+  }
+  .sk-im .im-relief {
+    background-size: 72px 72px;
+    opacity: 0.5;
+  }
+}
+/* ── Taches de soleil a travers le feuillage */
+.sk-im .im-sun {
+  inset: -20%;
+  background: var(--im-dapple) 0 0 / 19em 19em repeat;
+  mix-blend-mode: soft-light;
+  opacity: 0.75;
+  animation: im-sun 9s ease-in-out infinite alternate;
+}
+@keyframes im-sun {
+  0% {
+    opacity: 0.35;
+    transform: translate(-4%, -2%) rotate(-3deg);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.5;
+    transform: translate(5%, 3%) rotate(4deg);
+  }
+}
+/* Lumiere rasante sur la pate, a la souris */
+.sk-im .im-rake {
+  background: radial-gradient(circle at var(--mx, 30%) var(--my, 20%), rgba(255, 246, 214, 0.55), transparent 45%);
+  mix-blend-mode: soft-light;
+  opacity: var(--hyp, 0);
+}
+
+/* ── La signature du peintre */
+.sk-im .im-sign {
+  position: absolute;
+  left: 6.5%;
+  right: 6.5%;
+  bottom: 4.2%;
+  font-family: "Kaushan Script", cursive;
+  text-shadow:
+    0 0.05em 0 rgba(120, 70, 20, 0.75),
+    0 0.1em 0.25em rgba(10, 12, 40, 0.8);
+}
+.sk-im .im-name {
+  line-height: 1.25;
+  color: #ffe9ae;
+  animation: im-sign 1.1s ease-in-out 1.3s backwards;
+}
+@keyframes im-sign {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.sk-im .im-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.8em;
+}
+.sk-im .im-anime {
+  min-width: 0;
+  font-size: 0.9em;
+  color: #f3ecd9;
+}
+.sk-im .im-rank {
+  font-size: 1.1em;
+  color: #ffd596;
+}
