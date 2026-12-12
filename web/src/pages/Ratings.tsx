@@ -1,14 +1,20 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import { api } from "../api";
 import { useStore } from "../store";
 import { useEvents } from "../useEvents";
 import { toast } from "../toast";
 import { sfx } from "../sound";
 import { Card } from "../components/Card";
+import { CARD_VERSIONS } from "../cardVersions";
+import { eventTheme } from "../eventThemes";
+import { persosFor, type Perso } from "../previewPersos";
 import type { Card as CardT } from "../types";
+import "../components/modal.css";
 import "./ratings.css";
 
 // Avis sur le design des cartes : chaque joueur note de 1 a 5 et dit ce qu'il aime ou non.
+// Chaque carte se montre animee, avec trois persos au choix (voir previewPersos).
 // Le bouton « Copier pour Claude » met tous les avis en texte pour refaire les cartes.
 
 interface Rating {
@@ -23,32 +29,42 @@ interface Rating {
 interface Item {
   id: string;
   name: string;
-  group: "event" | "skin";
-  preview: Partial<CardT>;
+  persos: Perso[];
 }
 
+interface Draft {
+  stars: number;
+  comment: string;
+}
+
+const EMPTY: Draft = { stars: 0, comment: "" };
+/** Un rang court, un long, un hors classement, et trois jours : tout ce qu'une carte peut afficher */
+const RANKS = [68, 1523, null];
+const DAYS = [1, 4, 7];
+
+/** La note parle-t-elle de la carte actuelle, et non d'une version remplacee depuis ? */
+const isCurrent = (r: Rating) => {
+  const v = CARD_VERSIONS[r.itemId];
+  return !v || r.at >= new Date(`${v.since}T00:00:00`).getTime();
+};
+
 export default function Ratings() {
-  const { me, cards } = useStore();
+  const { me } = useStore();
   const { data } = useEvents();
   const [ratings, setRatings] = useState<Rating[] | null>(null);
   const [onlyTodo, setOnlyTodo] = useState(false);
+  // Brouillons communs a la liste et a la vue en grand : rien ne se perd en passant de l'une a l'autre
+  const [drafts, setDrafts] = useState<Record<string, Draft>>({});
+  const [open, setOpen] = useState<{ id: string; who: number } | null>(null);
 
   useEffect(() => {
     api<Rating[]>("/game/ratings")
-      .then(setRatings)
+      .then((rs) => setRatings(rs.filter(isCurrent)))
       .catch((e) => toast((e as Error).message, true));
   }, []);
 
-  const images = useMemo(() => cards.filter((c) => c.kind !== "legacy").map((c) => c.image), [cards]);
   const items: Item[] = useMemo(
-    () => [
-      ...(data?.events ?? []).map((e) => ({
-        id: e.id,
-        name: e.name,
-        group: "event" as const,
-        preview: { kind: "event" as const, rarity: null, eventId: e.id, name: e.name },
-      })),
-    ],
+    () => (data?.events ?? []).map((e, i) => ({ id: e.id, name: CARD_VERSIONS[e.id]?.name ?? e.name, persos: persosFor(i) })),
     [data],
   );
 
@@ -56,19 +72,33 @@ export default function Ratings() {
   const byItem = new Map<string, Rating[]>();
   for (const r of ratings ?? []) byItem.set(r.itemId, [...(byItem.get(r.itemId) ?? []), r]);
   const mine = (id: string) => byItem.get(id)?.find((r) => r.userId === me.id);
+  const others = (id: string) => (byItem.get(id) ?? []).filter((r) => r.userId !== me.id);
   const shown = onlyTodo ? items.filter((i) => !mine(i.id)) : items;
   const done = items.filter((i) => mine(i.id)).length;
 
-  const save = async (item: Item, stars: number, comment: string) => {
+  const draftOf = (id: string): Draft => drafts[id] ?? mine(id) ?? EMPTY;
+  const edit = (id: string, change: Partial<Draft>) => setDrafts((ds) => ({ ...ds, [id]: { ...draftOf(id), ...change } }));
+  const isDirty = (id: string) => {
+    const d = drafts[id];
+    return !!d && d.stars > 0 && (d.stars !== mine(id)?.stars || d.comment.trim() !== (mine(id)?.comment ?? ""));
+  };
+  const pending = items.filter((i) => isDirty(i.id)).length;
+
+  const save = async (id: string) => {
+    const { stars, comment: raw } = draftOf(id);
+    const comment = raw.trim();
     try {
-      await api(`/game/ratings/${item.id}`, { body: { stars, comment } });
+      await api(`/game/ratings/${id}`, { body: { stars, comment } });
       sfx.pop();
       setRatings((rs) => [
-        { userId: me.id, userName: me.name, itemId: item.id, stars, comment, at: Date.now() },
-        ...(rs ?? []).filter((r) => !(r.userId === me.id && r.itemId === item.id)),
+        { userId: me.id, userName: me.name, itemId: id, stars, comment, at: Date.now() },
+        ...(rs ?? []).filter((r) => !(r.userId === me.id && r.itemId === id)),
       ]);
+      setDrafts(({ [id]: _, ...rest }) => rest);
+      return true;
     } catch (e) {
       toast((e as Error).message, true);
+      return false;
     }
   };
 
@@ -77,7 +107,7 @@ export default function Ratings() {
     for (const it of items) {
       const rs = byItem.get(it.id);
       if (!rs?.length) continue;
-      lines.push(`## ${it.name} (${it.id})`);
+      lines.push(`## ${it.name} (${it.id})`, `Persos montrés : ${it.persos.map((p) => p.name).join(", ")}`);
       for (const r of rs) lines.push(`- ${r.userName} : ${"★".repeat(r.stars)}${"☆".repeat(5 - r.stars)}${r.comment ? ` · ${r.comment}` : ""}`);
       lines.push("");
     }
@@ -89,14 +119,27 @@ export default function Ratings() {
     }
   };
 
+  const formFor = (id: string) => ({
+    draft: draftOf(id),
+    saved: !!mine(id),
+    dirty: isDirty(id),
+    others: others(id),
+    onEdit: (change: Partial<Draft>) => edit(id, change),
+  });
+
+  const at = open ? shown.findIndex((i) => i.id === open.id) : -1;
+  const current = open && items.find((i) => i.id === open.id);
+  const go = (i: number) => (shown[i] ? () => setOpen({ id: shown[i].id, who: 0 }) : undefined);
+
   return (
-    <div className="page ratings">
+    <div className={`page ratings ${open ? "is-studying" : ""}`}>
       <div className="page-head">
         <div>
           <div className="kicker">Pour améliorer les cartes</div>
           <h1 className="title">Avis</h1>
           <p className="subtitle">
-            Note chaque carte et dis ce qui marche ou pas. Tu vois aussi l’avis de l’autre. {done}/{items.length} notées.
+            Change de perso sous la carte, clique dessus pour la voir en grand, puis note-la. {done}/{items.length} notées
+            {pending > 0 && <b className="rt-pending"> · {pending} à enregistrer</b>}
           </p>
         </div>
         <div className="rt-tools">
@@ -113,91 +156,225 @@ export default function Ratings() {
         <div className="spinner" />
       ) : (
         <div className="rt-list">
-          {shown.map((it, i) => (
-            <RatingRow
-              key={it.id}
-              item={it}
-              image={images[(i * 7) % Math.max(1, images.length)] ?? ""}
-              mine={mine(it.id)}
-              others={(byItem.get(it.id) ?? []).filter((r) => r.userId !== me.id)}
-              onSave={(s, c) => save(it, s, c)}
-            />
+          {shown.map((it) => (
+            <article key={it.id} className={`rt-row ${mine(it.id) ? "is-done" : ""}`}>
+              <Stage item={it} width={240} onEnlarge={(who) => setOpen({ id: it.id, who })} />
+              <div className="rt-body">
+                <h3>{it.name}</h3>
+                <RateForm {...formFor(it.id)} onSave={() => save(it.id)} />
+              </div>
+            </article>
           ))}
         </div>
+      )}
+
+      {open && current && (
+        <Study
+          item={current}
+          who={open.who}
+          position={at >= 0 ? `${at + 1} / ${shown.length}` : ""}
+          onClose={() => setOpen(null)}
+          onPrev={go(at - 1)}
+          onNext={at >= 0 ? go(at + 1) : undefined}
+        >
+          <RateForm
+            {...formFor(current.id)}
+            saveLabel={at >= 0 && shown[at + 1] ? "Enregistrer et voir la suivante" : undefined}
+            onSave={async () => {
+              const next = at >= 0 ? go(at + 1) : undefined;
+              if (await save(current.id)) (next ?? (() => setOpen(null)))();
+            }}
+          />
+        </Study>
       )}
     </div>
   );
 }
 
-function RatingRow({
-  item,
-  image,
-  mine,
-  others,
-  onSave,
-}: {
-  item: Item;
-  image: string;
-  mine?: Rating;
-  others: Rating[];
-  onSave: (stars: number, comment: string) => void;
-}) {
-  const [stars, setStars] = useState(mine?.stars ?? 0);
-  const [comment, setComment] = useState(mine?.comment ?? "");
-  const dirty = stars > 0 && (stars !== mine?.stars || comment.trim() !== (mine?.comment ?? ""));
-  const card: CardT = {
-    uid: `rt-${item.id}`,
-    charId: 0,
-    anime: "Aperçu",
-    image,
-    rank: 42,
-    rankSource: "drop",
-    eventId: null,
-    evDay: 1,
-    origin: "pack",
-    obtainedAt: null,
-    favorite: false,
-    kind: "event",
-    rarity: null,
-    name: item.name,
-    ...item.preview,
-  } as CardT;
+/** Vrai des que l'element est a l'ecran, faux quand il en est entierement sorti */
+function useOnScreen() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (es) => {
+        const e = es[es.length - 1];
+        setOn((was) => e.isIntersecting && (was || e.intersectionRatio >= 0.3));
+      },
+      { threshold: [0, 0.3] },
+    );
+    io.observe(ref.current!);
+    return () => io.disconnect();
+  }, []);
+  return [ref, on] as const;
+}
+
+/**
+ * Carte animee et ses trois persos. Elle n'existe que lorsqu'elle est a l'ecran (52 cartes
+ * animees a la fois feraient ramer la page), et se remonte a chaque changement de perso :
+ * l'animation d'apparition rejoue donc a chaque fois.
+ */
+function Stage({ item, width, start = 0, onEnlarge }: { item: Item; width: number; start?: number; onEnlarge?: (who: number) => void }) {
+  const [who, setWho] = useState(start);
+  const [take, setTake] = useState(0);
+  const [ref, on] = useOnScreen();
+  const perso = item.persos[who];
+  const card = useMemo<CardT>(
+    () => ({
+      uid: `rt-${item.id}-${who}`,
+      charId: 0,
+      name: perso.name,
+      anime: perso.anime,
+      image: perso.image,
+      kind: "event",
+      rarity: null,
+      rank: RANKS[who],
+      rankSource: "drop",
+      eventId: item.id,
+      evDay: DAYS[who],
+      origin: "pack",
+      obtainedAt: null,
+      favorite: false,
+    }),
+    [item.id, who, perso],
+  );
 
   return (
-    <article className={`rt-row ${mine ? "is-done" : ""}`}>
-      <div className="rt-card">
-        <Card card={card} width={170} lite />
+    <div className="rt-stage">
+      <div ref={ref} className="rt-card" style={{ "--w": `${width}px` } as CSSProperties}>
+        {on && <Card key={`${who}-${take}`} card={card} width={width} onClick={onEnlarge && (() => onEnlarge(who))} />}
       </div>
-      <div className="rt-body">
-        <h3>{item.name}</h3>
-        <div className="rt-stars" role="radiogroup" aria-label="Ta note">
-          {[1, 2, 3, 4, 5].map((n) => (
-            <button key={n} role="radio" aria-checked={stars === n} className={n <= stars ? "on" : ""} onClick={() => setStars(n)} title={`${n} sur 5`}>
-              ★
-            </button>
-          ))}
-        </div>
-        <textarea
-          className="input rt-comment"
-          placeholder="Ce que tu aimes, ce qui ne va pas (couleurs, lisibilité, animation…)"
-          value={comment}
-          maxLength={600}
-          rows={3}
-          onChange={(e) => setComment(e.target.value)}
-        />
-        <div className="rt-foot">
-          <button className="btn sm" disabled={!dirty} onClick={() => onSave(stars, comment.trim())}>
-            {mine ? "Mettre à jour" : "Enregistrer"}
+      <div className="rt-persos" role="group" aria-label="Perso affiché">
+        {item.persos.map((p, i) => (
+          <button key={p.name} className="rt-perso" aria-pressed={i === who} title={p.name} onClick={() => setWho(i)}>
+            <img src={p.image} alt={p.name} loading="lazy" decoding="async" draggable={false} />
           </button>
-          {others.map((o) => (
-            <div key={o.userId} className="rt-other">
-              <b>{o.userName}</b> <span className="rt-other-stars">{"★".repeat(o.stars)}</span>
-              {o.comment && <span className="rt-other-text"> · {o.comment}</span>}
-            </div>
-          ))}
-          {!others.length && <span className="muted small">L’autre n’a pas encore noté.</span>}
-        </div>
+        ))}
+        <button className="rt-replay" title="Rejouer l’apparition" aria-label="Rejouer l’apparition" onClick={() => setTake((t) => t + 1)}>
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4M19.8 3.4v4.4h-4.4" />
+          </svg>
+        </button>
       </div>
-    </article>
+    </div>
+  );
+}
+
+function RateForm({
+  draft,
+  saved,
+  dirty,
+  others,
+  saveLabel,
+  onEdit,
+  onSave,
+}: {
+  draft: Draft;
+  saved: boolean;
+  dirty: boolean;
+  others: Rating[];
+  saveLabel?: string;
+  onEdit: (change: Partial<Draft>) => void;
+  onSave: () => void;
+}) {
+  return (
+    <>
+      <div className="rt-stars" role="radiogroup" aria-label="Ta note">
+        {[1, 2, 3, 4, 5].map((n) => (
+          <button
+            key={n}
+            role="radio"
+            aria-checked={draft.stars === n}
+            className={n <= draft.stars ? "on" : ""}
+            onClick={() => onEdit({ stars: n })}
+            title={`${n} sur 5`}
+          >
+            ★
+          </button>
+        ))}
+      </div>
+      <textarea
+        className="input rt-comment"
+        placeholder="Ce que tu aimes, ce qui ne va pas (couleurs, lisibilité, animation…)"
+        value={draft.comment}
+        maxLength={600}
+        rows={4}
+        onChange={(e) => onEdit({ comment: e.target.value })}
+      />
+      <div className="rt-foot">
+        <button className="btn sm" disabled={!dirty} onClick={onSave}>
+          {saveLabel ?? (saved ? "Mettre à jour" : "Enregistrer")}
+        </button>
+        {others.map((o) => (
+          <div key={o.userId} className="rt-other">
+            <b>{o.userName}</b> <span className="rt-other-stars">{"★".repeat(o.stars)}</span>
+            {o.comment && <span className="rt-other-text"> · {o.comment}</span>}
+          </div>
+        ))}
+        {!others.length && <span className="muted small">L’autre n’a pas encore noté.</span>}
+      </div>
+    </>
+  );
+}
+
+/** Une carte en grand, avec sa note a cote ; fleches pour passer d'une carte a l'autre */
+function Study({
+  item,
+  who,
+  position,
+  onClose,
+  onPrev,
+  onNext,
+  children,
+}: {
+  item: Item;
+  who: number;
+  position: string;
+  onClose: () => void;
+  onPrev?: () => void;
+  onNext?: () => void;
+  children: React.ReactNode;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  // Telephone : la note est sous la carte, on remonte pour voir la carte suivante
+  // (accolades obligatoires : scrollTo renvoie une promesse dans les Chrome recents)
+  useEffect(() => {
+    ref.current?.scrollTo(0, 0);
+  }, [item.id]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if ((e.target as HTMLElement).tagName === "TEXTAREA") return;
+      if (e.key === "ArrowLeft") onPrev?.();
+      if (e.key === "ArrowRight") onNext?.();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose, onPrev, onNext]);
+
+  return createPortal(
+    <div ref={ref} className="modal rt-study" onClick={onClose}>
+      <div className="modal-inner" onClick={(e) => e.stopPropagation()} style={{ "--acc": eventTheme(item.id).glow } as CSSProperties}>
+        <button className="modal-nav prev" disabled={!onPrev} onClick={onPrev} aria-label="Précédente">
+          ‹
+        </button>
+        <div className="modal-card" key={item.id}>
+          <Stage item={item} width={380} start={who} />
+        </div>
+        <div className="modal-info">
+          <div className="modal-pos muted mono">{position}</div>
+          <h2 className="modal-name">{item.name}</h2>
+          {children}
+        </div>
+        <button className="modal-nav next" disabled={!onNext} onClick={onNext} aria-label="Suivante">
+          ›
+        </button>
+        <button className="modal-close" onClick={onClose} aria-label="Fermer">
+          ✕
+        </button>
+      </div>
+    </div>,
+    document.body,
   );
 }
