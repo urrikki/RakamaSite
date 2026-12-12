@@ -1,5 +1,5 @@
 /* ═══════════════ Tableau noir (semaine « tableau ») : voir tableaunoir.tsx ═══════════════
-   Soulignement vers y 290, rang entoure autour de (185, 256), baguette dans les 3,4 % du bas. */
+   Soulignement vers y 282, rang entoure autour de (185, 256), baguette dans les 3,4 % du bas. */
 
 .sk.sk-tn {
   background:
@@ -10,6 +10,9 @@
 /* Le dessin a la craie, revele depuis le centre */
 .sk-tn .tn-photo > img {
   filter: url(#tn-chalk);
+  /* Le bas est efface : le nom s ecrit sur le tableau nu */
+  -webkit-mask: linear-gradient(176deg, #000 62%, rgba(0, 0, 0, 0.3) 74%, transparent 84%);
+  mask: linear-gradient(176deg, #000 62%, rgba(0, 0, 0, 0.3) 74%, transparent 84%);
 }
 .sk-tn .tn-photo {
   -webkit-mask: radial-gradient(circle, #000 55%, transparent 70%) 50% 40% / 300% 300% no-repeat;
