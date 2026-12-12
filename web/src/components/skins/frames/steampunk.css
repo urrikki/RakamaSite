@@ -1,178 +1,142 @@
-/* ═══════════════ Steampunk (semaine « blueprint ») : voir steampunk.tsx ═══════════════
-   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
-
-/* Le papier aquarelle */
-.sk.sk-sp {
-  background: #efe9dc;
+/* ═══════════════ Steampunk (semaine « blueprint ») : voir steampunk.tsx ═══════════════ */
+.sk.sk-sm {
+  background: linear-gradient(#3a2212, #140a04);
 }
-
-/* ── La plaque de cyanotype : bleu de Prusse, bords du pinceau */
-.sk-sp .sp-plate {
-  -webkit-mask: var(--sp-brush) 0 0 / 100% 100% no-repeat;
-  mask: var(--sp-brush) 0 0 / 100% 100% no-repeat;
-}
-.sk-sp .sp-plate > img {
-  filter: url(#sp-cyan);
-  animation: sp-reveal 2.4s ease-out backwards;
-}
-/* A l'apparition, le tirage se revele dans le papier, comme au lavage */
-@keyframes sp-reveal {
-  from {
-    opacity: 0.12;
-  }
-}
-.sk-sp .sp-mottle,
-.sk-sp .sp-expo,
-.sk-sp .sp-sun,
-.sk-sp .sp-fibers {
+/* Lueur de la chaudiere sur les bords */
+.sk-sm .sm-warm {
   position: absolute;
   inset: 0;
-  pointer-events: none;
+  background: radial-gradient(ellipse 62% 54% at 50% 44%, transparent 56%, rgba(70, 30, 8, 0.5) 86%, rgba(34, 14, 4, 0.82) 112%);
 }
-/* Inegalites de la chimie */
-.sk-sp .sp-mottle {
-  background: var(--sp-mottle) 0 0 / 70% auto repeat;
-  mix-blend-mode: multiply;
-  opacity: 0.55;
+.sk-sm .sm-gear {
+  position: absolute;
+  width: 10.8em;
+  height: 10.8em;
+  margin: -5.4em;
+  filter: drop-shadow(0.16em 0.26em 0.12em rgba(0, 0, 0, 0.5));
 }
-/* Bords plus exposes, plus sombres : le haut et le bas portent le texte */
-.sk-sp .sp-expo {
-  background:
-    linear-gradient(rgba(6, 22, 52, 0.8) 0%, rgba(6, 22, 52, 0.35) 16%, rgba(6, 22, 52, 0) 28%, rgba(6, 22, 52, 0) 62%, rgba(6, 22, 52, 0.62) 78%, rgba(6, 22, 52, 0.9) 100%),
-    radial-gradient(ellipse at 50% 45%, rgba(6, 22, 52, 0) 60%, rgba(6, 22, 52, 0.3) 100%);
+.sk-sm :is(.sm-gear, .sm-valve, .sm-gauge) svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
 }
-/* Le soleil qui insole la plaque suit la souris */
-.sk-sp .sp-sun {
-  background: radial-gradient(circle at var(--mx, 50%) var(--my, 40%), rgba(170, 210, 255, 0.45), rgba(170, 210, 255, 0) 45%);
-  mix-blend-mode: screen;
-  opacity: calc(0.2 + var(--hyp, 0) * 0.6);
+.sk-sm .sm-gear svg {
+  animation: sm-turn var(--t) linear infinite;
 }
-/* Fibres du papier, sur toute la carte */
-.sk-sp .sp-fibers {
-  background: var(--sp-fibers) 0 0 / 40% auto repeat;
-  mix-blend-mode: multiply;
-  opacity: 0.45;
-}
-
-/* ── Le trace blanc : il se dessine a l'apparition */
-.sk-sp .sp-ink {
-  fill: none;
-  stroke: #eef4f7;
-  stroke-width: 0.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.sk-sp .sp-ln {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  animation: sp-draw 1.8s ease-out backwards;
-}
-@keyframes sp-draw {
-  from {
-    stroke-dashoffset: 1;
+@keyframes sm-turn {
+  to {
+    transform: rotate(var(--e));
   }
 }
-.sk-sp .sp-fig {
-  fill: #e8f0f5;
-  stroke: none;
-  font-family: "IM Fell English", serif;
-  font-style: italic;
-  font-size: 7.5px;
-  letter-spacing: 0.04em;
+.sk-sm .sm-valve {
+  position: absolute;
+  left: 4.6%;
+  top: 58.4%;
+  width: 3.8em;
+  height: 3.8em;
+  margin: -1.9em;
+  animation: sm-valve 8s ease-in-out infinite alternate;
 }
-.sk-sp .sp-glint {
-  stroke: #ffffff;
-  stroke-width: 0.6;
-  opacity: 0.8;
+@keyframes sm-valve {
+  0%,
+  30% {
+    transform: rotate(0deg);
+  }
+  70%,
+  100% {
+    transform: rotate(130deg);
+  }
 }
-
-/* ── Le regulateur tourne : les bras se replient, les boules passent l'axe */
-.sk-sp .sp-arms {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: sp-swing 1.4s ease-in-out infinite;
+.sk-sm .sm-gauge {
+  position: absolute;
+  left: 84.5%;
+  top: 11.4%;
+  width: 6.4em;
+  height: 6.4em;
+  margin: -3.2em;
 }
-@keyframes sp-swing {
+.sk-sm .sm-needle {
+  animation: sm-needle 3.4s ease-in-out infinite;
+}
+@keyframes sm-needle {
   0%,
   100% {
-    transform: scaleX(1);
+    transform: rotate(-58deg);
   }
-  50% {
-    transform: scaleX(-1);
+  22% {
+    transform: rotate(-34deg);
+  }
+  36% {
+    transform: rotate(-44deg);
+  }
+  60% {
+    transform: rotate(-26deg);
+  }
+  78% {
+    transform: rotate(-52deg);
   }
 }
-.sk-sp .sp-ball-a {
-  transform: translateX(14px);
-  animation: sp-ball-a 1.4s ease-in-out infinite;
+.sk-sm .sm-gauge b {
+  position: absolute;
+  left: 50%;
+  top: 68%;
+  translate: -50% -50%;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1;
+  color: #2a1505;
 }
-.sk-sp .sp-ball-b {
-  transform: translateX(-14px);
-  animation: sp-ball-b 1.4s ease-in-out infinite;
+
+/* ── Vapeur sous pression : un jet qui s'ouvre et se dissout */
+.sk-sm .sm-steam {
+  position: absolute;
+  width: 5em;
+  height: 5em;
+  margin: -2.5em;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 250, 240, 0.85), rgba(255, 246, 232, 0.38) 40%, transparent 70%);
+  opacity: 0;
+  rotate: var(--a);
+  animation: sm-steam 5.1s ease-out var(--d) infinite;
 }
-@keyframes sp-ball-a {
-  0%,
+@keyframes sm-steam {
+  0% {
+    transform: translateY(0) scale(0.14);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
   100% {
-    transform: translateX(14px);
-  }
-  50% {
-    transform: translateX(-14px);
-  }
-}
-@keyframes sp-ball-b {
-  0%,
-  100% {
-    transform: translateX(-14px);
-  }
-  50% {
-    transform: translateX(14px);
+    transform: translateY(-5.6em) scale(1.25);
+    opacity: 0;
   }
 }
 
-/* ── Le numero du brevet (le rang), le titre (le nom) et l'anime */
-.sk-sp .sp-patent {
+/* ── Plaque du constructeur */
+.sk-sm .sm-name {
   position: absolute;
   left: 8%;
-  top: 6.4%;
-  translate: 0 -50%;
-  font-family: "Marcellus SC", serif;
-  font-size: 0.9em;
-  line-height: 1;
-  letter-spacing: 0.1em;
-  white-space: nowrap;
-  color: #eef4f7;
-  text-shadow: 0 0 0.4em rgba(6, 22, 52, 0.85);
-}
-.sk-sp .sp-name {
-  position: absolute;
-  left: 7%;
-  right: 7%;
-  top: 86.4%;
+  right: 8%;
+  top: 88.3%;
   translate: 0 -50%;
   text-align: center;
-  font-family: "Bodoni Moda", serif;
-  font-weight: 900;
-  line-height: 1.05;
-  letter-spacing: 0.01em;
-  color: #f4f7f9;
-  text-shadow: 0 0 0.4em rgba(6, 22, 52, 0.85);
+  font-family: "Limelight", serif;
+  line-height: 1.15;
+  color: #ffe2a0;
+  text-shadow: 0 0.05em 0 #7a4c10, 0 0 0.5em rgba(255, 170, 60, 0.5);
 }
-.sk-sp .sp-anime {
+.sk-sm .sm-anime {
   position: absolute;
   left: 10%;
   right: 10%;
-  top: 94.4%;
+  top: 93.9%;
   translate: 0 -50%;
   text-align: center;
   font-family: "Marcellus SC", serif;
-  font-size: 0.8em;
-  line-height: 1.2;
-  letter-spacing: 0.14em;
-  color: #cddcea;
-}
-
-/* ── Petites cartes : sans les legendes des figures */
-@container (max-width: 279px) {
-  .sk-sp .sp-fig {
-    display: none;
-  }
+  font-size: 0.95em;
+  letter-spacing: 0.06em;
+  color: #e6bd74;
 }
