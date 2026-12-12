@@ -1,237 +1,228 @@
 import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { Stops, Win, fit, rankTxt, rng } from "./kit";
+import { Layer, Stops, Win, fit, rankTxt, starPts } from "./kit";
+import { MIRROR, bez, f2, rad, taper, type Pt } from "./trace";
 import "./eclosion.css";
 
 // ─────────────────────────────────────────────────────────────
-// Fete de Paques, version 2 du 2026-12-11 : « Eclosion ».
-// Le perso sort d'un grand oeuf peint a la maniere des pysanky (oeufs
-// ukrainiens a la cire : rouge, noir, jaune, bandes, dents de loup,
-// etoiles a huit branches). L'image couvre toute la carte ; en bas, la
-// moitie inferieure de la coquille, cassee en dents de scie, porte les
-// textes dans ses bandes : le rang dans un cartouche blanc, le nom sur la
-// bande noire, l'anime sur la bande rouge. Deux eclats sont tombes dans
-// les coins.
-// Animation : a l'apparition, la coquille entiere cache le perso, se
-// fend, et les deux moities du haut s'envolent ; ensuite l'oeuf vacille
-// de temps en temps. Le vernis brille sous la souris.
+// Fete de Paques, refaite le 2026-12-12. Urrikki avait mis 5 a la frise peinte
+// rouge et or du 7 decembre, et 1 au grand oeuf de la version suivante
+// (« immense, c'est mega moche, ca cache l'image »).
+// Theme : les oeufs peints d'Europe de l'Est. Emotion : la fete de village, les
+// couleurs vives. L'image couvre la carte, la peinture court tout autour :
+//   - les quatre bords : frise de dents de loup rouge, noir et or ;
+//   - les coins du haut : bouquets de fleurs peintes a coups de pinceau ;
+//   - le haut, au milieu : la pastille du rang ;
+//   - le bas : deux nids de petits oeufs peints, et la bande noire du nom.
+// Animation : les oeufs se dandinent, les fleurs s'ouvrent une a une, l'or brille.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
-type Pt = readonly [number, number];
 
-const f2 = (n: number) => n.toFixed(2);
-const dataSvg = (svg: string) => `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
-const RAD = Math.PI / 180;
+/** Coup de pinceau en goutte : pied en (x, y), angle, longueur, largeur, courbure */
+function dab(x: number, y: number, a: number, l: number, w: number, c = 0): string {
+  const t = rad(a);
+  const e: Pt = [x + Math.cos(t) * l, y + Math.sin(t) * l];
+  const m: Pt = [x + Math.cos(t + c) * l * 0.55, y + Math.sin(t + c) * l * 0.55];
+  return taper(bez([[x, y], m, e], 12), (u) => Math.sin(Math.PI * Math.min(1, u ** 1.5 * 0.94 + 0.04)) ** 0.8 * w);
+}
+const petals = (x: number, y: number, n: number, r0: number, l: number, w: number, o = 0) =>
+  Array.from({ length: n }, (_, i) => {
+    const a = o + (i * 360) / n;
+    return dab(x + Math.cos(rad(a)) * r0, y + Math.sin(rad(a)) * r0, a, l, w);
+  }).join("");
 
-// ── L'oeuf, vu de face, un peu d'en haut ──
-const E = { cx: 110, cy: 220, rx: 100, ry: 125, tilt: 0.07 };
-/** Point de la coquille : latitude phi (degres), u de -1 (gauche) a 1 (droite) */
-const P = (phi: number, u: number): Pt => {
-  const c = Math.cos(phi * RAD);
-  return [E.cx + u * E.rx * c, E.cy - E.ry * Math.sin(phi * RAD) + E.tilt * E.ry * c * Math.sqrt(Math.max(0, 1 - u * u))];
-};
-const pts = (list: Pt[]) => list.map((q) => `${f2(q[0])} ${f2(q[1])}`).join(" L");
-const us = (n: number, a = -1, b = 1) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
-/** Courbe d'une latitude, de gauche a droite */
-const lat = (phi: number, a = -1, b = 1) => us(28, a, b).map((u) => P(phi, u));
-/** Bande entre deux latitudes */
-const band = (p1: number, p2: number) => `M${pts(lat(p1))} L${pts(lat(p2).reverse())} Z`;
-const EGG = `M${E.cx - E.rx} ${E.cy} A${E.rx} ${E.ry} 0 1 0 ${E.cx + E.rx} ${E.cy} A${E.rx} ${E.ry} 0 1 0 ${E.cx - E.rx} ${E.cy} Z`;
-
-// ── La cassure : dents de scie en travers, et fente verticale du dome ──
-const CRACK: Pt[] = (() => {
-  const r = rng(733);
-  const xs = [10.4, 24, 38, 52, 66, 80, 95, 110, 124, 138, 152, 166, 180, 195, 209.6];
-  return xs.map((x, i) => {
-    const edge = i === 0 || i === xs.length - 1;
-    const y = edge ? 214 : 212 + (i % 2 ? -7 : 5) + (r() - 0.5) * 4;
-    return [x, y] as Pt;
-  });
-})();
-const MID = 7;
-const SPLIT: Pt[] = [CRACK[MID], [104, 196], [114, 178], [106, 158], [115, 138], [108, 118], [110, 95.4]];
-const L0 = CRACK[0], R0 = CRACK[CRACK.length - 1];
-const BOWL = `M${pts(CRACK)} A${E.rx} ${E.ry} 0 1 1 ${f2(L0[0])} ${f2(L0[1])} Z`;
-const DOME_L = `M${pts(CRACK.slice(0, MID + 1))} L${pts(SPLIT.slice(1))} A${E.rx} ${E.ry} 0 0 0 ${f2(L0[0])} ${f2(L0[1])} Z`;
-const DOME_R = `M${pts(CRACK.slice(MID).reverse())} L${pts(SPLIT.slice(1))} A${E.rx} ${E.ry} 0 0 1 ${f2(R0[0])} ${f2(R0[1])} Z`;
-const CRACK_LINE = `M${pts(CRACK)} M${pts(SPLIT)}`;
-
-// ── Motifs des pysanky ──
-/** Etoile a huit branches (deux carres croises, pointes en losange) */
-function star8(cx: number, cy: number, r: number, sx = 1): string {
-  let d = "";
-  for (let k = 0; k < 8; k++) {
-    const a = (k * 45 - 90) * RAD;
-    const b1 = a - 14 * RAD, b2 = a + 14 * RAD;
-    const pt = (ang: number, rr: number) => `${f2(cx + Math.cos(ang) * rr * sx)} ${f2(cy + Math.sin(ang) * rr)}`;
-    d += `M${f2(cx)} ${f2(cy)} L${pt(b1, r * 0.55)} L${pt(a, r)} L${pt(b2, r * 0.55)} Z `;
+/** Fleur peinte en couches : rouge, orange, or, coeur noir pointe d'or */
+function Bloom({ x, y, s, i }: { x: number; y: number; s: number; i: number }) {
+  return (
+    <g className="py-bloom" style={{ "--i": i, transformOrigin: `${x}px ${y}px` } as CSSProperties}>
+      <path d={petals(x, y, 12, 4 * s, 13 * s, 7.4 * s)} fill="#1a0a08" stroke="#1a0a08" strokeWidth={1.8 * s} />
+      <path d={petals(x, y, 12, 4 * s, 13 * s, 7.4 * s)} fill="#e02a1c" />
+      <path d={petals(x, y, 12, 4.6 * s, 8.6 * s, 4.2 * s, 15)} fill="#ff9a1f" />
+      <path d={petals(x, y, 12, 4.4 * s, 8 * s, 2.2 * s)} fill="#ffe08a" />
+      <circle cx={x} cy={y} r={5 * s} fill="#1a0a08" />
+      <circle cx={x} cy={y} r={2.2 * s} fill="#ffc52e" />
+      {Array.from({ length: 8 }, (_, k) => (
+        <circle key={k} cx={f2(x + Math.cos(k * 0.785) * 3.7 * s)} cy={f2(y + Math.sin(k * 0.785) * 3.7 * s)} r={0.6 * s} fill="#ffe08a" />
+      ))}
+    </g>
+  );
+}
+/** Rameau : une tige et ses feuilles en coups de pinceau */
+function sprig(p: Pt[], n: number, l: number) {
+  const pts = bez(p, 40);
+  let leaf = "";
+  let vein = "";
+  for (let i = 1; i <= n; i++) {
+    const k = Math.round((i / n) * 39);
+    const a = (Math.atan2(pts[k][1] - pts[k - 1][1], pts[k][0] - pts[k - 1][0]) * 180) / Math.PI;
+    const s = l * (1.1 - 0.5 * (i / n));
+    for (const q of i === n ? [0] : [-1, 1]) {
+      leaf += dab(pts[k][0], pts[k][1], a + q * 48, s, s * 0.42, q * 0.3);
+      vein += dab(pts[k][0], pts[k][1], a + q * 48, s * 0.72, s * 0.12, q * 0.3);
+    }
   }
-  return d;
+  return { stem: taper(pts, (u) => 2.4 - u * 1.3), leaf, vein };
 }
-/** Dents de loup : triangles pointe en haut le long d'une bande, centre laisse libre */
-function teeth(top: number, bot: number, n: number, gap: number): string {
-  let d = "";
-  for (let k = 0; k < n; k++) {
-    const u0 = -0.97 + (1.94 * k) / n, u1 = -0.97 + (1.94 * (k + 1)) / n, um = (u0 + u1) / 2;
-    if (Math.abs(um) < gap) continue;
-    const a = P(bot, u0), b = P(bot, u1), c = P(top, um);
-    d += `M${f2(a[0])} ${f2(a[1])} L${f2(c[0])} ${f2(c[1])} L${f2(b[0])} ${f2(b[1])} Z `;
-  }
-  return d;
-}
-/** Perles le long d'une latitude */
-function dots(phi: number, n: number, r: number): string {
-  return us(n - 1, -0.93, 0.93)
-    .map((u) => {
-      const [x, y] = P(phi, u);
-      return `M${f2(x + r)} ${f2(y)} A${r} ${r} 0 1 0 ${f2(x - r)} ${f2(y)} A${r} ${r} 0 1 0 ${f2(x + r)} ${f2(y)} Z`;
-    })
-    .join(" ");
-}
-/** Etoiles plantees sur une latitude, compressees vers les bords (la coquille tourne) */
-const starsOn = (phi: number, list: number[], r: number) =>
-  list
-    .map((u) => {
-      const [x, y] = P(phi, u);
-      return star8(x, y, r, Math.sqrt(1 - u * u));
-    })
-    .join(" ");
-
-const NAME_PHI = -15, ANIME_PHI = -32, RANK_PHI = -1.5;
-const RANK_AT = P(RANK_PHI, 0);
-
-// ── Eclats tombes dans les coins ──
-const SHARDS = [
-  { d: "M0 0 L12 -3 L17 4 L9 9 L1 7 Z", x: 14, y: 290, rot: -18, delay: 1.1 },
-  { d: "M0 0 L9 -5 L16 1 L12 8 L2 6 Z", x: 194, y: 287, rot: 24, delay: 1.25 },
+const SPRIGS = [
+  sprig([[30, 30], [16, 62], [22, 100]], 6, 14), sprig([[30, 30], [66, 14], [96, 24]], 6, 13), sprig([[30, 30], [54, 34], [66, 54]], 4, 12),
+  sprig([[18, 236], [10, 206], [20, 172]], 6, 13), sprig([[26, 240], [38, 220], [42, 196]], 4, 12),
 ];
 
-const BOWL_MASK = dataSvg(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 307' preserveAspectRatio='none'><path d='${BOWL}'/></svg>`);
+/** Frise de dents de loup le long d'un bord, bord vif vers l'interieur */
+const teeth = (n: number, len: number, h: number, dy = 0) => Array.from({ length: n }, (_, i) => `M${f2((i / n) * len)} ${dy} L${f2(((i + 0.5) / n) * len)} ${dy + h} L${f2(((i + 1) / n) * len)} ${dy} Z`).join("");
+const Band = ({ len, n, tr }: { len: number; n: number; tr: string }) => (
+  <g transform={tr}>
+    <rect width={len} height="13" fill="#1a0a08" />
+    <path d={teeth(n, len, 8.6, 1.4)} fill="#ffc52e" />
+    <path d={teeth(n, len, 4.6, 1.4)} fill="#e02a1c" />
+    <rect width={len} height="1.8" fill="#b5161a" />
+    <path d={`M0 11.4 H${len}`} stroke="#e02a1c" strokeWidth="2.6" />
+    <path d={`M0 13.2 H${len}`} stroke="#ffc52e" strokeWidth="1" />
+    <path d={`M1 11.4 H${len}`} stroke="#fff3c8" strokeWidth="0.9" strokeDasharray="0.1 3" strokeLinecap="round" />
+  </g>
+);
+
+const EGG = "M0 -15 C7.6 -15 11.6 -4.6 11.6 2.6 C11.6 9.8 6.6 14 0 14 C-6.6 14 -11.6 9.8 -11.6 2.6 C-11.6 -4.6 -7.6 -15 0 -15 Z";
+/** Oeufs : x, y, taille, penche, decor */
+const EGGS: [number, number, number, number, number][] = [[49, 226, 1.02, 14, 2], [20, 219, 1.28, -12, 0], [72, 235, 0.8, 24, 1], [171, 226, 1.02, -14, 0], [200, 219, 1.28, 12, 1], [148, 235, 0.8, -24, 2]];
 
 export function EclosionDefs(): ReactElement {
   return (
     <>
-      <radialGradient id="ec-shade" cx="0.5" cy="0.42" r="0.56">
-        <Stops s={[[0, "rgba(0,0,0,0)"], [0.62, "rgba(0,0,0,0)"], [0.86, "rgba(20,4,4,0.32)"], [1, "rgba(20,4,4,0.62)"]]} />
+      <radialGradient id="py-vol" cx="0.34" cy="0.26" r="0.85">
+        <Stops s={[[0, "rgba(255,255,255,0.75)"], [0.18, "rgba(255,255,255,0.18)"], [0.55, "rgba(0,0,0,0)"], [1, "rgba(30,4,0,0.62)"]]} />
       </radialGradient>
-      <radialGradient id="ec-gloss" cx="0.33" cy="0.3" r="0.4">
-        <Stops s={[[0, "rgba(255,248,232,0.5)"], [0.45, "rgba(255,248,232,0.12)"], [1, "rgba(255,248,232,0)"]]} />
-      </radialGradient>
-      <linearGradient id="ec-shell" x1="0" y1="0" x2="0" y2="1">
-        <Stops s={[[0, "#fffaf0"], [0.6, "#efe2c8"], [1, "#d8c4a0"]]} />
+      <linearGradient id="py-gold" x1="0" y1="0" x2="1" y2="1">
+        <Stops s={[[0, "#fff3b8"], [0.35, "#ffc52e"], [0.7, "#c8780e"], [1, "#ffdc70"]]} />
       </linearGradient>
-      <clipPath id="ec-c-egg">
+      <clipPath id="py-egg">
         <path d={EGG} />
       </clipPath>
-      <clipPath id="ec-c-bowl">
-        <path d={BOWL} />
-      </clipPath>
-      <clipPath id="ec-c-left">
-        <path d={DOME_L} />
-      </clipPath>
-      <clipPath id="ec-c-right">
-        <path d={DOME_R} />
-      </clipPath>
-      {/* Lignes ou s'ecrivent le nom et l'anime */}
-      <path id="ec-name-path" d={`M${pts(lat(NAME_PHI - 2.6, -0.98, 0.98))}`} />
-      <path id="ec-anime-path" d={`M${pts(lat(ANIME_PHI - 2.4, -0.98, 0.98))}`} />
-
-      {/* L'oeuf peint entier : on le decoupe ensuite en coupe et en deux moities de dome */}
-      <symbol id="ec-egg" viewBox="0 0 220 307">
-        <g clipPath="url(#ec-c-egg)">
-          <path d={EGG} fill="#b3212a" />
-          {/* Calotte noire, couronne jaune, grande etoile sur le devant */}
-          <path d={`M0 -20 H220 V${f2(P(68, 1)[1])} L${pts(lat(68).reverse())} Z`} fill="#16100e" />
-          <path d={band(68, 63)} fill="#f2b630" />
-          <path d={dots(72, 9, 1.4)} fill="#f2b630" />
-          <path d={star8(P(40, 0)[0], P(40, 0)[1], 19)} fill="#f2b630" stroke="#16100e" strokeWidth="0.9" />
-          <path d={star8(P(40, 0)[0], P(40, 0)[1], 8)} fill="#f8efe0" stroke="#16100e" strokeWidth="0.6" />
-          <path d={starsOn(38, [-0.78, 0.78], 11)} fill="#f2b630" stroke="#16100e" strokeWidth="0.6" />
-          {/* Dents de loup blanches sur noir, bande jaune */}
-          <path d={band(19, 11)} fill="#16100e" />
-          <path d={teeth(19, 11, 22, 0)} fill="#f8efe0" />
-          <path d={band(11, 6)} fill="#f2b630" />
-          {/* Sous la cassure : dents de loup noires, cartouche du rang */}
-          <path d={teeth(4, -5, 24, 0.14)} fill="#16100e" />
-          <path d={band(-5, -7.2)} fill="#f2b630" />
-          {/* Bande noire du nom, perlee de blanc */}
-          <path d={band(-7.2, -23)} fill="#16100e" />
-          <path d={dots(-8.9, 30, 0.75)} fill="#f8efe0" />
-          <path d={dots(-21.3, 30, 0.75)} fill="#f8efe0" />
-          <path d={band(-23, -25.2)} fill="#f2b630" />
-          {/* Bande rouge de l'anime, etoiles jaunes sur les cotes */}
-          <path d={starsOn(-33, [-0.84, -0.62, 0.62, 0.84], 7.5)} fill="#f2b630" stroke="#16100e" strokeWidth="0.5" />
-          <path d={band(-40, -44)} fill="#16100e" />
-          {/* Volume : bords sombres, vernis */}
-          <path d={EGG} fill="url(#ec-shade)" />
-          <path d={EGG} fill="url(#ec-gloss)" />
-        </g>
-        <path d={EGG} fill="none" stroke="#3a0d0e" strokeWidth="1.2" />
+      {[0, 1, 2].map((k) => (
+        <symbol key={k} id={`py-e${k}`} viewBox="-14 -17 28 34" overflow="visible">
+          <g clipPath="url(#py-egg)">
+            <rect x="-14" y="-17" width="28" height="34" fill={["#d3211b", "#1a0a08", "#ffb71f"][k]} />
+            {k === 0 && (
+              <>
+                <rect x="-14" y="-6" width="28" height="12" fill="#1a0a08" />
+                <path d={teeth(7, 28, 4.4)} transform="translate(-14 -6)" fill="#ffc52e" />
+                <path d={teeth(7, 28, -4.4)} transform="translate(-14 6)" fill="#ffc52e" />
+                <polygon points={starPts(0, 0, 8, 4, 1.8)} fill="#fff3c8" />
+                <path d={petals(0, 14, 9, 2, 7, 2.6, 180) + petals(0, -15, 9, 2, 8, 2.6)} fill="#ff9a1f" />
+              </>
+            )}
+            {k === 1 && (
+              <>
+                <path d={petals(0, 0, 8, 1.6, 9, 4)} fill="#e02a1c" />
+                <path d={petals(0, 0, 8, 1.6, 5.4, 2)} fill="#ffc52e" />
+                <circle r="2" fill="#fff3c8" />
+                <path d="M-14 -9.6 H14 M-14 10.4 H14" stroke="#ffc52e" strokeWidth="1.2" />
+                <path d="M-13 -12 H14 M-13 12.8 H14" stroke="#fff3c8" strokeWidth="1.2" strokeDasharray="0.1 2.6" strokeLinecap="round" />
+              </>
+            )}
+            {k === 2 && (
+              <>
+                <path d="M-14 -5 H14 M-14 5 H14" stroke="#1a0a08" strokeWidth="1.2" />
+                <path d={teeth(6, 28, 8)} transform="translate(-14 -4)" fill="#d3211b" />
+                <path d={petals(-6, 10, 5, 0.6, 5, 2.2) + petals(6, 10, 5, 0.6, 5, 2.2) + petals(0, -10, 6, 0.6, 5, 2.2)} fill="#b5161a" />
+              </>
+            )}
+          </g>
+          <path d={EGG} fill="url(#py-vol)" stroke="#1a0a08" strokeWidth="1.1" />
+          <path d="M-6.4 -5.6 Q-5.4 -10 -2.4 -12" stroke="#fff" strokeWidth="1.5" strokeLinecap="round" fill="none" opacity="0.9" />
+        </symbol>
+      ))}
+      <symbol id="py-frieze" viewBox="0 0 220 307">
+        {/* Rameaux, dans les deux coins du haut et au-dessus des nids */}
+        {[0, 1].map((m) => (
+          <g key={m} transform={m ? MIRROR : undefined}>
+            {SPRIGS.map((s, i) => (
+              <g key={i}>
+                <path d={s.stem + s.leaf} fill="#1a0a08" stroke="#1a0a08" strokeWidth="1.8" strokeLinejoin="round" />
+                <path d={s.stem} fill="#ffc52e" />
+                <path d={s.leaf} fill={i % 2 ? "#ffb71f" : "#f4ecd2"} />
+                <path d={s.vein} fill={i % 2 ? "#d3211b" : "#e0701a"} />
+              </g>
+            ))}
+          </g>
+        ))}
+        <Band len={307} n={30} tr="translate(0 307) rotate(-90)" />
+        <Band len={307} n={30} tr="translate(220 0) rotate(90)" />
+        <Band len={220} n={22} tr="" />
+        {[[6.5, 6.5], [213.5, 6.5]].map(([x, y]) => (
+          <g key={x}>
+            <rect x={x - 8} y={y - 8} width="16" height="16" fill="#d3211b" stroke="#ffc52e" strokeWidth="1.4" />
+            <polygon points={starPts(x, y, 8, 6.6, 2.8)} fill="#ffe08a" />
+          </g>
+        ))}
       </symbol>
-
-      {/* Bord de la coquille cassee : epaisseur creme et ombre dessous */}
-      <symbol id="ec-rim" viewBox="0 0 220 307">
-        <path d={`M${pts(CRACK)}`} fill="none" stroke="#3a0d0e" strokeWidth="3.6" strokeLinejoin="round" />
-        <path d={`M${pts(CRACK)}`} fill="none" stroke="url(#ec-shell)" strokeWidth="2.2" strokeLinejoin="round" transform="translate(0 -0.5)" />
-        <rect x={RANK_AT[0] - 14} y={RANK_AT[1] - 5.4} width="28" height="10.8" rx="5.4" fill="#f8efe0" stroke="#16100e" strokeWidth="0.9" />
+      <symbol id="py-base" viewBox="0 0 220 307">
+        <path d="M-2 243 H222 V310 H-2 Z" fill="#b5161a" />
+        <g transform="translate(0 240)">
+          <path d={teeth(22, 220, -6.5, 3)} fill="#1a0a08" />
+          <path d={teeth(22, 220, -3.4, 3)} fill="#ffc52e" />
+        </g>
+        <path d="M-2 244.6 H222" stroke="#ffc52e" strokeWidth="2.4" />
+        <rect x="-2" y="249" width="224" height="31" fill="#1a0a08" />
+        <path d="M-2 249 H222 M-2 280 H222" stroke="url(#py-gold)" strokeWidth="1.6" />
+        <path d="M0 252.4 H222 M0 276.6 H222" stroke="#e02a1c" strokeWidth="1.2" strokeDasharray="0.1 3.4" strokeLinecap="round" />
+        <path d={teeth(22, 220, -7, 307)} fill="#ffc52e" />
+        <path d={teeth(22, 220, -3.6, 307)} fill="#1a0a08" />
+        {[0, 1].map((m) => (
+          <g key={m} transform={m ? MIRROR : undefined}>
+            <path d={petals(13, 290, 8, 1.4, 6, 2.8)} fill="#ffc52e" />
+            <circle cx="13" cy="290" r="1.8" fill="#1a0a08" />
+          </g>
+        ))}
+      </symbol>
+      <symbol id="py-medal" viewBox="0 0 220 307">
+        <path d="M82 12 L92 3 H128 L138 12 L128 28 H92 Z" fill="#1a0a08" stroke="url(#py-gold)" strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M86.6 12.6 L93.6 6 H126.4 L133.4 12.6 L126 25 H94 Z" fill="#d3211b" />
       </symbol>
     </>
   );
 }
 
+const BLOOMS: [number, number, number][] = [[31, 31, 1.15], [16, 66, 0.62], [70, 19, 0.66]];
+
 export function Eclosion({ card }: P) {
-  const nameSize = parseFloat(fit(card.name, 1.75, 12, 0.95)) * 10;
-  const animeSize = parseFloat(fit(card.anime || "—", 0.95, 22, 0.8)) * 10;
   return (
-    <div className="sk sk-ec" style={{ "--fr-mask": BOWL_MASK } as CSSProperties}>
-      <Win x={0} y={0} w={220} h={307} className="ec-photo">
+    <div className="sk sk-py">
+      <Win x={0} y={0} w={220} h={307}>
         <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
       </Win>
-      <i className="ec-spring" />
-      {/* Eclats tombes */}
-      <svg className="fr-layer ec-shards" viewBox="0 0 220 307" preserveAspectRatio="none" aria-hidden>
-        {SHARDS.map((s, i) => (
-          <g key={i} transform={`translate(${s.x} ${s.y}) rotate(${s.rot})`}>
-            <g className="ec-shard" style={{ animationDelay: `${s.delay}s` }}>
-              <path d={s.d} fill="#b3212a" stroke="#3a0d0e" strokeWidth="0.7" />
-              <path d="M2 4 L13 1" stroke="#f2b630" strokeWidth="1.4" />
-              <path d={s.d.split(" L")[0] + " L" + s.d.split(" L")[1]} fill="none" stroke="#f8efe0" strokeWidth="0.9" />
-            </g>
+      <i className="py-warm" />
+      <Layer>
+        <use href="#py-frieze" />
+      </Layer>
+      {[0, 1].map((m) => (
+        <Layer key={m} className="py-flowers">
+          <g transform={m ? MIRROR : undefined}>
+            {BLOOMS.map(([x, y, s], i) => (
+              <Bloom key={i} x={x} y={y} s={s} i={i * 2 + m} />
+            ))}
           </g>
-        ))}
-      </svg>
-      {/* La coupe : elle vacille de temps en temps, textes compris */}
-      <div className="ec-bowl">
-        <svg className="fr-layer" viewBox="0 0 220 307" preserveAspectRatio="none" aria-hidden>
-          <use href="#ec-egg" clipPath="url(#ec-c-bowl)" />
-          <use href="#ec-rim" />
-          <text className="ec-rank" x={f2(RANK_AT[0])} y={f2(RANK_AT[1] + 2.9)} textAnchor="middle" fontSize="8">
-            {rankTxt(card.rank)}
-          </text>
-          <text className="ec-name" fontSize={f2(nameSize)} textAnchor="middle">
-            <textPath href="#ec-name-path" startOffset="50%">
-              {card.name}
-            </textPath>
-          </text>
-          <text className="ec-anime" fontSize={f2(animeSize)} textAnchor="middle">
-            <textPath href="#ec-anime-path" startOffset="50%">
-              {card.anime || "—"}
-            </textPath>
-          </text>
-        </svg>
-        <i className="fr-sheen" />
+        </Layer>
+      ))}
+      {EGGS.map(([x, y, s, a, k], i) => (
+        <div key={i} className="py-eggbox" style={{ left: `${f2(x / 2.2)}%`, top: `${f2(y / 3.07)}%`, "--s": s, "--a": `${a}deg`, "--i": i } as CSSProperties}>
+          <svg viewBox="-14 -17 28 34" aria-hidden>
+            <use href={`#py-e${k}`} x="-14" y="-17" width="28" height="34" />
+          </svg>
+        </div>
+      ))}
+      <Layer>
+        <use href="#py-base" />
+        <use href="#py-medal" />
+      </Layer>
+      <b className="py-rank" title="Rang de favori AniList" style={{ fontSize: fit(rankTxt(card.rank), 1.3, 5, 0.9) }}>
+        {rankTxt(card.rank)}
+      </b>
+      <div className="py-name fr-line" style={{ fontSize: fit(card.name, 2.1, 12.5, 1.2) }}>
+        {card.name}
       </div>
-      {/* Le dome : il cache le perso, se fend, et ses deux moities s'envolent */}
-      <svg className="fr-layer ec-dome" viewBox="0 0 220 307" preserveAspectRatio="none" aria-hidden>
-        <g className="ec-fly ec-fly-l">
-          <use href="#ec-egg" clipPath="url(#ec-c-left)" />
-        </g>
-        <g className="ec-fly ec-fly-r">
-          <use href="#ec-egg" clipPath="url(#ec-c-right)" />
-        </g>
-        <path className="ec-crack" d={CRACK_LINE} pathLength={1} />
-      </svg>
+      <div className="py-anime fr-line">{card.anime || "—"}</div>
     </div>
   );
 }

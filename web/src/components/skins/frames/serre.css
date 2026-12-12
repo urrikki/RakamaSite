@@ -60,16 +60,16 @@
 /* ── Papillons */
 .sk-vg .vg-fly {
   position: absolute;
-  left: 11%;
-  top: 50%;
+  left: 7%;
+  top: 66%;
   width: 3em;
   height: 2.5em;
   margin: -1.25em -1.5em;
   animation: vg-fly 13s ease-in-out infinite;
 }
 .sk-vg .vg-fly.is-b {
-  left: 86%;
-  top: 40%;
+  left: 93%;
+  top: 58%;
   scale: 0.72;
   filter: hue-rotate(190deg);
   animation-delay: -6s;
@@ -97,13 +97,13 @@
     transform: translate(0, 0) rotate(18deg);
   }
   25% {
-    transform: translate(1em, -2.6em) rotate(-8deg);
+    transform: translate(0.7em, -2em) rotate(-8deg);
   }
   50% {
-    transform: translate(-0.4em, -5em) rotate(24deg);
+    transform: translate(-0.4em, -4em) rotate(24deg);
   }
   75% {
-    transform: translate(0.9em, -2em) rotate(2deg);
+    transform: translate(0.6em, -1.6em) rotate(2deg);
   }
 }
 /* ── Etiquettes */
