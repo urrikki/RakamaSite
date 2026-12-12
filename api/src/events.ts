@@ -66,7 +66,7 @@ export const EVENTS: GameEvent[] = [
   { id: "azulejo-2027", name: "Ambre", start: "2027-10-11", blurb: "Le perso pris dans l’ambre avec des bulles et un moustique fossile ; une lampe passe derrière la pierre et l’illumine." },
   { id: "origami-2027", name: "Mignon", start: "2027-10-18", blurb: "Un chat-nuage couché au pied de la carte porte le nom sur son ventre ; caresse-le, il ronronne et des cœurs jaillissent." },
   { id: "halloween-2027", name: "Halloween", start: "2027-10-25", blurb: "Tout est dans le noir : ta souris est la lampe torche. Dans l’ombre, des yeux te regardent, et la pile va lâcher." },
-  { id: "billet-2027", name: "Carnaval de Venise", start: "2027-11-01", blurb: "Masque doré, plumes et velours de la lagune." },
+  { id: "billet-2027", name: "Billet de banque", start: "2027-11-01", blurb: "Le perso gravé en taille-douce sur un billet de la Banque de Rakama ; une lampe UV passe et révèle les fibres cachées." },
   { id: "broderie-2027", name: "Aztèque", start: "2027-11-08", blurb: "Pierre sculptée, jade et soleil d'or." },
   { id: "annees-folles-2027", name: "Orient-Express", start: "2027-11-15", blurb: "Un wagon d'acajou et de laiton, la nuit défile derrière la vitre." },
 ];

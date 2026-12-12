@@ -1,0 +1,225 @@
+/* ═══════════════ Billet de banque (semaine « billet ») : voir billet.tsx ═══════════════ */
+
+.sk.sk-bb {
+  background: var(--bb-paper) center / 100% 100% no-repeat #efe9d8;
+  color: #0d3045;
+}
+.sk-bb i {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+/* ── Passe 1 : teinte pale de l'image */
+.sk-bb .bb-tint {
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+  filter: saturate(1.25) brightness(1.25);
+  -webkit-mask: linear-gradient(180deg, #000 62%, transparent 84%);
+  mask: linear-gradient(180deg, #000 62%, transparent 84%);
+  animation: bb-fade 1s ease-out 0.1s backwards;
+}
+@keyframes bb-fade {
+  from {
+    opacity: 0;
+  }
+}
+/* ── Passe 2 : la taille-douce descend sous la presse */
+.sk-bb .bb-press {
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: multiply;
+  animation: bb-press 1.5s cubic-bezier(0.45, 0, 0.3, 1) 0.6s backwards;
+}
+@keyframes bb-press {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.sk-bb .bb-cut {
+  filter: url(#bb-cut);
+}
+@container (max-width: 279px) {
+  .sk-bb .bb-cut {
+    filter: url(#bb-cut-s);
+  }
+}
+/* Blanc avant la gravure : les tailles s'affinent et disparaissent au pied et sous la valeur */
+.sk-bb .bb-blank {
+  inset: 0;
+  background:
+    radial-gradient(68% 19% at 8% 3%, #fff 40%, transparent 100%),
+    linear-gradient(180deg, transparent 60%, rgba(255, 255, 255, 0.75) 74%, #fff 80%);
+}
+
+/* ── Bande holographique */
+.sk-bb .bb-holo {
+  right: 5.2%;
+  top: 0;
+  bottom: 0;
+  width: 1.75em;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.75) 0 0.07em, transparent 0.07em 0.5em),
+    repeating-linear-gradient(62deg, rgba(255, 255, 255, 0.35) 0 0.22em, transparent 0.22em 0.8em),
+    linear-gradient(176deg, #9fe8ff, #c6a8ff, #ffb0d4, #ffe79a, #a8ffcf, #9fe8ff, #c6a8ff, #ffb0d4) 0 calc(var(--my, 50%) * 1.6 + var(--mx, 50%)) / 100% 260%,
+    #dfe6ee;
+  box-shadow:
+    inset 0.09em 0 0 rgba(255, 255, 255, 0.9),
+    inset -0.09em 0 0 rgba(90, 110, 130, 0.5),
+    0 0 0.25em rgba(20, 40, 60, 0.45);
+  overflow: hidden;
+}
+/* Reflet qui descend la bande */
+.sk-bb .bb-holo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 34%;
+  background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.95), transparent);
+  transform: translateY(-110%);
+  animation: bb-glint 5s ease-in-out 2s infinite;
+}
+@keyframes bb-glint {
+  0% {
+    transform: translateY(-110%);
+  }
+  45%,
+  100% {
+    transform: translateY(310%);
+  }
+}
+
+/* Reserve de papier sous la valeur */
+.sk-bb .bb-patch {
+  left: 0;
+  top: 0;
+  width: 70%;
+  height: 24%;
+  background: radial-gradient(90% 88% at 10% 8%, rgba(233, 240, 224, 0.97) 42%, rgba(233, 240, 224, 0.72) 62%, transparent 100%);
+}
+/* ── Passe 3 : la valeur, en encre changeante (vert a or selon l'angle) */
+.sk-bb .bb-value {
+  position: absolute;
+  left: 5.5%;
+  top: 2.6%;
+  font-family: "Bodoni Moda", "Playfair Display", serif;
+  font-weight: 900;
+  font-size: 2.7em;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: transparent;
+  background: linear-gradient(105deg, #0b5a4a, #0f6a58 25%, #96690a 50%, #7a2c63 75%, #0b5a4a) calc(var(--mx, 50%) * 1.4 - 40%) 0 / 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: bb-stamp 0.5s cubic-bezier(0.2, 1.4, 0.5, 1) 2s backwards;
+}
+@keyframes bb-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+.sk-bb .bb-serial {
+  position: absolute;
+  left: 6%;
+  top: 12.6%;
+  font-family: "Space Grotesk", monospace;
+  font-weight: 700;
+  font-size: 0.74em;
+  letter-spacing: 0.1em;
+  color: #a3192c;
+}
+@container (max-width: 279px) {
+  .sk-bb .bb-serial,
+  .sk-bb .bb-micro {
+    display: none;
+  }
+}
+
+/* ── Nom du portrait */
+.sk-bb .bb-text {
+  position: absolute;
+  left: 5.5%;
+  right: 16.5%;
+  bottom: 3.8%;
+  animation: bb-fade 0.8s ease-out 2.1s backwards;
+}
+.sk-bb .bb-name {
+  font-family: "Bodoni Moda", "Playfair Display", serif;
+  font-weight: 900;
+  line-height: 1.12;
+  color: #0d3045;
+}
+.sk-bb .bb-micro {
+  overflow: hidden;
+  white-space: nowrap;
+  margin: 0.25em 0 0.3em;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 0.3em;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  color: #0d3045;
+}
+.sk-bb .bb-anime {
+  font-family: "Bodoni Moda", "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 0.98em;
+  color: #17475e;
+}
+
+/* ── Controle a la lampe UV, toutes les 10 s : une bande violette descend */
+.sk-bb .bb-lamp,
+.sk-bb .bb-uv {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 46%;
+  pointer-events: none;
+  transform: translateY(-105%);
+  animation: bb-uv 10s cubic-bezier(0.5, 0, 0.5, 1) 3.2s infinite;
+}
+.sk-bb .bb-lamp {
+  background: linear-gradient(180deg, transparent, rgba(44, 14, 128, 0.94) 24%, rgba(44, 14, 128, 0.94) 76%, transparent);
+  mix-blend-mode: multiply;
+}
+.sk-bb .bb-uv {
+  overflow: hidden;
+  -webkit-mask: linear-gradient(180deg, transparent 6%, #000 28%, #000 72%, transparent 94%);
+  mask: linear-gradient(180deg, transparent 6%, #000 28%, #000 72%, transparent 94%);
+  mix-blend-mode: screen;
+}
+@keyframes bb-uv {
+  0% {
+    transform: translateY(-105%);
+  }
+  38%,
+  100% {
+    transform: translateY(222%);
+  }
+}
+/* Contre-mouvement : la fluorescence reste fixe sur le papier (217.39 % = 100 / 46) */
+.sk-bb .bb-fluo {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 217.39%;
+  background: var(--bb-fluo) center / 100% 100% no-repeat;
+  filter: drop-shadow(0 0 0.2em rgba(160, 255, 120, 0.8));
+  transform: translateY(48.3%);
+  animation: bb-fluo 10s cubic-bezier(0.5, 0, 0.5, 1) 3.2s infinite;
+}
+@keyframes bb-fluo {
+  0% {
+    transform: translateY(48.3%);
+  }
+  38%,
+  100% {
+    transform: translateY(-102.12%);
+  }
+}

@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { FULL, Layer, Stops, Win, fit, rankTxt } from "./kit";
-import "./venise.css";
+import type { Card as CardT } from "../../../../types";
+import { FULL, Layer, Stops, Win, fit, rankTxt } from "../kit";
+import "./venise-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Venise » (id billet), version du 2026-12-08.
