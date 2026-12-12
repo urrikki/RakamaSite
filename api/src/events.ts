@@ -28,7 +28,7 @@ export const EVENTS: GameEvent[] = [
   { id: "ticket-2027", name: "Planche de manga", start: "2027-01-18", blurb: "La page couleur d'un shonen : les traits de vitesse foncent vers le perso, le grondement enfle, et son nom éclate dans une bulle." },
   { id: "neon-2027", name: "Néon", start: "2027-01-25", blurb: "Une ruelle d'enseignes à Tokyo, une nuit de pluie : les tubes s'allument un à un, et le nom se reflète dans la rue mouillée." },
   { id: "chandeleur-2027", name: "Clair-obscur", start: "2027-02-01", blurb: "Un portrait de maître ancien, sous une tenture de velours : la flamme d'une seule bougie éclaire le perso et vacille avec le vent." },
-  { id: "saint-valentin-2027", name: "Saint-Valentin", start: "2027-02-08", blurb: "Cœurs et chocolats." },
+  { id: "saint-valentin-2027", name: "Saint-Valentin", start: "2027-02-08", blurb: "Un tatouage à l'ancienne : un grand cœur qui bat, deux hirondelles, des roses, et le nom sur le ruban." },
   { id: "manga-2027", name: "Film noir", start: "2027-02-15", blurb: "Une nuit de pluie en noir et blanc : les stores barrent le perso de lumière, la fumée monte, le titre s'affiche." },
   { id: "pellicule-2027", name: "Risographie", start: "2027-02-22", blurb: "Le perso imprimé en deux encres, orange fluo et bleu, sur papier grenu, numéroté au crayon : les deux passages ne tombent jamais tout à fait juste." },
   { id: "tarot-2027", name: "Art nouveau", start: "2027-03-01", blurb: "Un halo doré, des arabesques en coup de fouet et une mosaïque, façon affiche 1900." },
