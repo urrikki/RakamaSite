@@ -43,7 +43,7 @@ export const EVENTS: GameEvent[] = [
   { id: "comics-2027", name: "Super-héros", start: "2027-05-03", blurb: "La couverture d'un comics : la ville la nuit, les projecteurs, les BOUM et les PAF, et le nom en relief comme un titre de série." },
   { id: "hublot-2027", name: "Grand bleu", start: "2027-05-10", blurb: "Une plongée sur un récif : la tortue passe, les poissons-clowns ondulent, les coraux bordent le sable." },
   { id: "bureau-2027", name: "Glitch", start: "2027-05-17", blurb: "Le perso comme une vidéo qui se corrompt : aberration chromatique qui suit la souris, et toutes les quelques secondes une rafale de tranches qui sautent." },
-  { id: "wanted-2027", name: "Pose longue", start: "2027-05-24", blurb: "Le perso photographié de nuit en pose longue : des traînées de lumière tournent autour de lui et son nom est écrit à la lampe." },
+  { id: "wanted-2027", name: "Pirates", start: "2027-05-24", blurb: "Le pont d'un navire attaqué par le kraken : le pavillon noir claque, la lanterne se balance, les tentacules sortent des vagues." },
   { id: "vinyle-2027", name: "Bulles de savon", start: "2027-05-31", blurb: "Le perso dans un nuage de bulles de savon irisées qui dérivent, ondulent et éclatent ; la plus petite porte le rang." },
   { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "Un ciel de nuit sous un arc d'or : constellations, anneau zodiacal et phases de lune." },
   { id: "cahier-2027", name: "Mirage", start: "2027-06-14", blurb: "Le perso en plein désert à midi : sous l’horizon brûlant, son reflet tremble comme une fausse étendue d’eau, et le sable file en rafales." },

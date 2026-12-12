@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt } from "./kit";
-import "./poselongue.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt } from "../kit";
+import "./poselongue-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Pose longue » (id wanted), version du 2026-12-11.

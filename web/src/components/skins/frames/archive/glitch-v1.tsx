@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import "./glitch.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import "./glitch-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Glitch » (id bureau), version du 2026-12-11.

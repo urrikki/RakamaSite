@@ -64,3 +64,38 @@ export const grain = (freq: string, matrix: string, size = 96, octaves = 3) =>
   `data:image/svg+xml;utf8,${encodeURIComponent(
     `<svg xmlns='http://www.w3.org/2000/svg' width='${size}' height='${size}'><filter id='n' x='0' y='0' width='1' height='1'><feTurbulence type='fractalNoise' baseFrequency='${freq}' numOctaves='${octaves}' stitchTiles='stitch'/><feColorMatrix values='${matrix}'/></filter><rect width='${size}' height='${size}' filter='url(#n)'/></svg>`,
   )}`;
+
+/** Disque, en chemin (pour unir beaucoup de ronds en une seule forme) */
+export const disc = (x: number, y: number, r: number) => `M${f2(x - r)} ${f2(y)} a${f2(r)} ${f2(r)} 0 1 0 ${f2(r * 2)} 0 a${f2(r)} ${f2(r)} 0 1 0 ${f2(-r * 2)} 0 Z`;
+
+/** Cumulus dessine : plein, ombres du bas et volutes de lumiere ; (x, y) = milieu de la base */
+export function cumulus(x: number, y: number, w: number, h: number, r: () => number, n = 18) {
+  let body = "";
+  let shade = "";
+  let light = "";
+  for (let i = 0; i < n; i++) {
+    const u = (i + 0.5) / n - 0.5;
+    const top = h * (1 - (Math.abs(u) * 2) ** 2.1) * (0.6 + r() * 0.45);
+    for (const k of [0.15, 0.6, 1]) {
+      const s = Math.max(h * 0.1, h * (0.34 - 0.13 * k) * (0.8 + r() * 0.5) * (1 - Math.abs(u) * 0.8));
+      const [cx, cy] = [x + u * w + (r() - 0.5) * 4, y - top * k];
+      body += disc(cx, cy, s);
+      if (k < 1) shade += disc(cx + s * 0.1, cy + s * 0.34, s * 0.8);
+      if (k > 0.5) light += disc(cx - s * 0.16, cy - s * 0.22, s * 0.68);
+    }
+  }
+  return { body, shade, light };
+}
+
+/** Ligne qui s'enroule : depart, cap en degres, longueur, courbure(u) en degres par pas */
+export function curl(x: number, y: number, a: number, len: number, k: (u: number) => number, n = 60): Pt[] {
+  const pts: Pt[] = [[x, y]];
+  let t = a;
+  for (let i = 1; i <= n; i++) {
+    t += k(i / n);
+    const s = len / n;
+    const p = pts[i - 1];
+    pts.push([p[0] + Math.cos(rad(t)) * s, p[1] + Math.sin(rad(t)) * s]);
+  }
+  return pts;
+}

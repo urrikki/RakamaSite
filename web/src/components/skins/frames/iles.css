@@ -1,0 +1,172 @@
+/* ═══════════════ Iles celestes (semaine « bureau ») : voir iles.tsx ═══════════════ */
+.sk.sk-il {
+  background: linear-gradient(#4a8fd8, #f6a6a0 60%, #ffd79a);
+}
+.sk-il .il-sky {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(58, 120, 214, 0.6), transparent 26%),
+    radial-gradient(ellipse 60% 50% at 50% 46%, transparent 54%, rgba(246, 140, 160, 0.42) 84%, rgba(110, 70, 170, 0.75) 114%);
+}
+.sk-il .il-drift {
+  overflow: visible;
+  animation: il-drift 14s ease-in-out infinite alternate;
+}
+.sk-il .il-high {
+  animation-duration: 20s;
+  animation-direction: alternate-reverse;
+}
+.sk-il .il-front {
+  animation-duration: 11s;
+  animation-direction: alternate-reverse;
+}
+@keyframes il-drift {
+  from {
+    transform: translateX(-0.7em);
+  }
+  to {
+    transform: translateX(0.7em);
+  }
+}
+.sk-il .il-birds {
+  animation: il-birds 16s ease-in-out infinite alternate;
+}
+@keyframes il-birds {
+  from {
+    transform: translate(-0.8em, 0.4em);
+  }
+  to {
+    transform: translate(1em, -0.4em);
+  }
+}
+/* ── Iles : chacune flotte a son rythme */
+.sk-il .il-isle {
+  position: absolute;
+  animation: il-float 5.4s ease-in-out infinite alternate;
+}
+.sk-il .il-isle > svg:first-child {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+@keyframes il-float {
+  from {
+    transform: translateY(-0.28em) rotate(-0.6deg);
+  }
+  to {
+    transform: translateY(0.34em) rotate(0.8deg);
+  }
+}
+.sk-il .il-a {
+  right: -0.5em;
+  top: 1em;
+  width: 5.6em;
+  height: 7.97em;
+  animation-delay: -2s;
+}
+.sk-il .il-b {
+  left: -1.7em;
+  top: 12.6em;
+  width: 8.4em;
+  height: 12.98em;
+}
+.sk-il .il-c {
+  right: -1.8em;
+  top: 14.6em;
+  width: 7.6em;
+  height: 10.45em;
+  animation-delay: -3.6s;
+}
+.sk-il .il-ship {
+  left: 0.5em;
+  top: 1em;
+  width: 8.8em;
+  height: 6.6em;
+  animation-duration: 6.6s;
+  animation-delay: -1s;
+}
+.sk-il .il-ship b {
+  position: absolute;
+  left: 51%;
+  top: 39.5%;
+  translate: -50% -50%;
+  font-family: "Alegreya SC", serif;
+  font-weight: 900;
+  line-height: 1;
+  color: #5a1a3a;
+  white-space: nowrap;
+}
+.sk-il .il-turn {
+  position: absolute;
+  left: 50%;
+  top: 25%;
+  width: 4.4em;
+  height: 4.4em;
+  margin: -2.2em;
+  overflow: visible;
+  animation: il-turn 9s linear infinite;
+}
+@keyframes il-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* ── Cascades : des filets d'eau de longueurs inegales, qui filent vers le bas */
+.sk-il .il-fall {
+  position: absolute;
+  top: 53%;
+  width: 0.85em;
+  height: 7em;
+  border-radius: 0.4em 0.4em 0 0;
+  background: linear-gradient(to right, #5fb8e4, #d8f8ff 30%, #8fdcf6 55%, #e8ffff 75%, #5fb8e4);
+  -webkit-mask: linear-gradient(to bottom, #000 45%, transparent);
+  mask: linear-gradient(to bottom, #000 45%, transparent);
+  overflow: hidden;
+}
+.sk-il .il-fall::after {
+  content: "";
+  position: absolute;
+  inset: -100% 0 0;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 0.6em, #fff 1.3em, transparent 1.8em 2.4em) 18% 0 / 0.14em 100% no-repeat,
+    repeating-linear-gradient(to bottom, #fff 0, transparent 0.8em 1.3em, #fff 2.4em) 50% 0 / 0.12em 100% no-repeat,
+    repeating-linear-gradient(to bottom, transparent 0 1.1em, #fff 1.9em, transparent 2.4em) 84% 0 / 0.14em 100% no-repeat;
+  animation: il-fall 1.1s linear calc(var(--i) * -0.4s) infinite;
+}
+@keyframes il-fall {
+  to {
+    transform: translateY(2.4em);
+  }
+}
+/* ── Nom, dans la mer de nuages */
+.sk-il .il-name {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 89%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Alegreya SC", serif;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #43207a;
+  -webkit-text-stroke: 0.16em #fffaf0;
+  paint-order: stroke fill;
+}
+.sk-il .il-anime {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 96%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Alegreya SC", serif;
+  font-weight: 800;
+  font-size: 1.05em;
+  color: #8a3a78;
+  -webkit-text-stroke: 0.2em #fffaf0;
+  paint-order: stroke fill;
+}

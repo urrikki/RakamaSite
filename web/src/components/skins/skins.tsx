@@ -21,8 +21,8 @@ import { Daguerreotype } from "./frames/daguerreotype";
 import { Orage } from "./frames/orage";
 import { Mirage } from "./frames/mirage";
 import { Bulles } from "./frames/bulles";
-import { PoseLongue } from "./frames/poselongue";
-import { Glitch } from "./frames/glitch";
+import { Pirates } from "./frames/pirates";
+import { Iles } from "./frames/iles";
 import { GrandBleu } from "./frames/grandbleu";
 import { PopArt } from "./frames/popart";
 import { Holi } from "./frames/holi";
@@ -75,8 +75,8 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 16. Joaillerie : voir frames/holi.tsx
 // ── 17. Jukebox : voir frames/popart.tsx
 // ── 18. Nacre : voir frames/grandbleu.tsx
-// ── 19. Robot : voir frames/glitch.tsx
-// ── 20. Sablier : voir frames/poselongue.tsx
+// ── 19. Robot : voir frames/iles.tsx
+// ── 20. Sablier : voir frames/pirates.tsx
 // ── 21. Montgolfiere : voir frames/bulles.tsx
 // ── 22. Celeste : voir frames/reused.tsx (ancien style des UR / MYTH)
 // ── 23. Egypte : voir frames/mirage.tsx
@@ -118,8 +118,8 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   kintsugi: Holi,
   comics: PopArt,
   hublot: GrandBleu,
-  bureau: Glitch,
-  wanted: PoseLongue,
+  bureau: Iles,
+  wanted: Pirates,
   vinyle: Bulles,
   atlas: EvCeleste,
   cahier: Mirage,

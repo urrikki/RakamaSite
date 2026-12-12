@@ -18,8 +18,8 @@ import { DaguerreotypeDefs } from "./frames/daguerreotype";
 import { OrageDefs } from "./frames/orage";
 import { MirageDefs } from "./frames/mirage";
 import { BullesDefs } from "./frames/bulles";
-import { PoseLongueDefs } from "./frames/poselongue";
-import { GlitchDefs } from "./frames/glitch";
+import { PiratesDefs } from "./frames/pirates";
+import { IlesDefs } from "./frames/iles";
 import { GrandBleuDefs } from "./frames/grandbleu";
 import { PopArtDefs } from "./frames/popart";
 import { HoliDefs } from "./frames/holi";
@@ -87,8 +87,8 @@ export function SkinFilters() {
         <OrageDefs />
         <MirageDefs />
         <BullesDefs />
-        <PoseLongueDefs />
-        <GlitchDefs />
+        <PiratesDefs />
+        <IlesDefs />
         <GrandBleuDefs />
         <PopArtDefs />
         <HoliDefs />
