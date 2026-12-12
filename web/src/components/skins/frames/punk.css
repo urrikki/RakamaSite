@@ -1,0 +1,141 @@
+/* ═══════════════ Fanzine punk (semaine « cassette ») : voir punk.tsx ═══════════════ */
+.sk.sk-bk {
+  background: #1c1620;
+}
+.sk-bk .bk-it {
+  position: absolute;
+}
+.sk-bk .bk-it svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-bk .bk-skull {
+  left: 86.5%;
+  top: 13%;
+  width: 4.9em;
+  height: 5.78em;
+  margin: -3.3em -2.45em;
+  rotate: 12deg;
+  animation: bk-nod 1.4s ease-in-out infinite alternate;
+}
+@keyframes bk-nod {
+  from {
+    transform: rotate(-7deg) translateY(0.1em);
+  }
+  to {
+    transform: rotate(7deg) translateY(-0.1em);
+  }
+}
+.sk-bk .bk-pin {
+  width: 4.4em;
+  height: 1.4em;
+  margin: -0.8em -2.2em;
+}
+.sk-bk .bk-pin0 {
+  left: 8.5%;
+  top: 51%;
+  rotate: -62deg;
+}
+.sk-bk .bk-pin1 {
+  left: 46%;
+  top: 4.4%;
+  rotate: 8deg;
+}
+.sk-bk .bk-pin2 {
+  left: 92%;
+  top: 65%;
+  rotate: 70deg;
+}
+.sk-bk .bk-tape {
+  left: 16.5%;
+  top: 77%;
+  width: 6.2em;
+  height: 4em;
+  margin: -2em -3.1em;
+  rotate: -12deg;
+}
+.sk-bk .bk-reel {
+  animation: bk-reel 3s linear infinite;
+}
+@keyframes bk-reel {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sk-bk .bk-rank {
+  left: 15%;
+  top: 10.8%;
+  width: 6.4em;
+  height: 6.4em;
+  margin: -3.2em;
+  display: grid;
+  place-items: center;
+  rotate: -10deg;
+}
+.sk-bk .bk-rank b {
+  position: relative;
+  font-family: "Bangers", sans-serif;
+  font-weight: 400;
+  line-height: 1;
+  color: #fff;
+  -webkit-text-stroke: 0.2em #120c14;
+  paint-order: stroke fill;
+  white-space: nowrap;
+}
+/* ── Nom en lettres decoupees : une vague les souleve */
+.sk-bk .bk-name {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  top: 89.4%;
+  translate: 0 -50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.03em;
+  line-height: 1;
+  rotate: -2deg;
+  filter: drop-shadow(0.05em 0.07em 0 #120c14);
+}
+.sk-bk .bk-name i {
+  width: 0.24em;
+}
+.sk-bk .bk-name span {
+  display: inline-block;
+  padding: 0.1em 0.12em 0.05em;
+  font-weight: 700;
+  line-height: 1;
+  animation: bk-hop 2.6s ease-in-out calc(var(--i) * 0.11s) infinite;
+}
+@keyframes bk-hop {
+  0%,
+  40%,
+  100% {
+    transform: translateY(0);
+  }
+  18% {
+    transform: translateY(-0.13em);
+  }
+}
+.sk-bk .bk-anime {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 97%;
+  translate: 0 -50%;
+  display: flex;
+  justify-content: center;
+}
+.sk-bk .bk-anime span {
+  max-width: 100%;
+  padding: 0.12em 0.5em 0;
+  background: #fffaf0;
+  font-family: "Special Elite", monospace;
+  font-size: 0.95em;
+  line-height: 1.25;
+  color: #120c14;
+  rotate: 1deg;
+}

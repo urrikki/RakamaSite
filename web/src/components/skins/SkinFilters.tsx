@@ -5,9 +5,9 @@ import { AmbreDefs } from "./frames/ambre";
 import { ChatNuageDefs } from "./frames/chatnuage";
 import { ImpressionDefs } from "./frames/impression";
 import { EncreDefs } from "./frames/encre";
-import { MiroirDeauDefs } from "./frames/miroirdeau";
+import { LacDefs } from "./frames/lac";
 import { TableauNoirDefs } from "./frames/tableaunoir";
-import { FanzineDefs } from "./frames/fanzine";
+import { PunkDefs } from "./frames/punk";
 import { FeteDefs } from "./frames/fete";
 import { ClairiereDefs } from "./frames/clairiere";
 import { PerseiDefs } from "./frames/persei";
@@ -75,9 +75,9 @@ export function SkinFilters() {
         <ChatNuageDefs />
         <ImpressionDefs />
         <EncreDefs />
-        <MiroirDeauDefs />
+        <LacDefs />
         <TableauNoirDefs />
-        <FanzineDefs />
+        <PunkDefs />
         <FeteDefs />
         <ClairiereDefs />
         <PerseiDefs />

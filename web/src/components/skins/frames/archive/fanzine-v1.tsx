@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, rankTxt, rng } from "./kit";
-import "./fanzine.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, rankTxt, rng } from "../kit";
+import "./fanzine-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Fanzine punk » (id cassette), version du 2026-12-11.

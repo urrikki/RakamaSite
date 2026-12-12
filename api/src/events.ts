@@ -57,7 +57,7 @@ export const EVENTS: GameEvent[] = [
   { id: "photomaton-2027", name: "Étoiles filantes", start: "2027-08-09", blurb: "La nuit d'août au bord du feu de camp : la Voie lactée, la tente allumée, le télescope, et un vœu à chaque étoile." },
   { id: "riso-2027", name: "Lucioles", start: "2027-08-16", blurb: "Une clairière enchantée : les vieux arbres, les champignons qui brillent et le bocal de lucioles pendu à sa branche." },
   { id: "rpg-2027", name: "Matsuri", start: "2027-08-23", blurb: "La fête d'un soir d'été au Japon : les lanternes se balancent, le masque de renard, les poissons rouges et le stand de dangos." },
-  { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Une page de fanzine punk faite à la photocopieuse : le perso en noir sur papier jaune fluo, le nom en lettres découpées." },
+  { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Une couverture collée à la main : papiers déchirés, crâne à crête, épingles à nourrice et la cassette qui tourne." },
   { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "La semaine de la rentrée : le perso dessiné à la craie sur le tableau, son nom écrit dessous et son rang entouré comme une note." },
   { id: "metro-2027", name: "Miroir d'eau", start: "2027-09-13", blurb: "Le perso se reflète dans une nappe d’eau immobile, son nom posé sur la ligne d’eau ; des gouttes y ouvrent des ronds." },
   { id: "encre-2027", name: "Encre et aquarelle", start: "2027-09-20", blurb: "Le perso peint à l’aquarelle et cerné à l’encre de Chine, signé au pinceau ; une goutte d’encre vient fleurir dans le coin." },
