@@ -1,99 +1,121 @@
-/* ═══════════════ Saint-Valentin (fete) : voir valentin.tsx ═══════════════
-   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
-.sk.sk-kd {
-  background: #8a0c2a;
-  color: #8a0c2a;
+/* ═══════════════ Saint-Valentin : voir valentin.tsx ═══════════════ */
+.sk.sk-vt {
+  background: #8c0a26;
 }
-/* La lettre sort de l'enveloppe a l'apparition, puis respire */
-.sk-kd .kd-letter {
+.sk-vt .vt-low {
   position: absolute;
-  inset: 0;
-  animation:
-    kd-out 1.2s cubic-bezier(0.2, 1.1, 0.3, 1) both,
-    kd-float 5s ease-in-out 1.2s infinite;
-}
-@keyframes kd-out {
-  from {
-    transform: translateY(22%);
-  }
-}
-@keyframes kd-float {
-  50% {
-    transform: translateY(-1.2%);
-  }
-}
-.sk-kd .kd-rise {
-  opacity: 0;
-  animation: kd-rise var(--t) ease-out var(--d) infinite;
-}
-@keyframes kd-rise {
-  0% {
-    transform: translateY(0) scale(0.6);
-    opacity: 0;
-  }
-  15% {
-    opacity: 0.9;
-  }
-  100% {
-    transform: translateY(-260px) scale(1.2);
-    opacity: 0;
-  }
-}
-.tcg[data-lite] .sk-kd :is(.kd-letter, .kd-rise) {
-  animation: none;
+  inset: 74% 0 0;
+  background: linear-gradient(to bottom, transparent, rgba(60, 2, 16, 0.75) 60%, #2a020c);
 }
 
-.sk-kd .kd-rank {
-  position: absolute;
-  left: 79.5%;
-  top: 16.6%;
-  translate: -50% -50%;
-  rotate: 4deg;
-  font-family: "Josefin Sans", sans-serif;
-  font-weight: 600;
-  font-size: 0.5em;
-  color: #fff;
+/* ── Le coeur bat : deux coups, puis il se repose */
+.sk-vt .vt-beat {
+  transform-origin: 50% 48%;
+  animation: vt-beat 1.9s ease-in-out infinite;
 }
-.sk-kd .kd-day {
+@keyframes vt-beat {
+  0%,
+  44%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.035);
+  }
+  22% {
+    transform: scale(1.005);
+  }
+  32% {
+    transform: scale(1.022);
+  }
+}
+
+/* ── Hirondelles : elles planent au-dessus des lobes */
+.sk-vt .vt-bird {
+  position: absolute;
+  left: -0.5em;
+  top: -0.7em;
+  width: 5.4em;
+  height: 7em;
+  animation: vt-glide 4.6s ease-in-out infinite alternate;
+}
+.sk-vt .vt-bird.is-r {
+  left: auto;
+  right: -0.5em;
+  scale: -1 1;
+  animation-delay: -2.1s;
+}
+.sk-vt .vt-bird svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  rotate: 24deg;
+}
+@keyframes vt-glide {
+  from {
+    transform: translate(0, 0) rotate(-3deg);
+  }
+  to {
+    transform: translate(0.3em, 0.35em) rotate(4deg);
+  }
+}
+
+/* ── Petales */
+.sk-vt .vt-fall {
+  position: absolute;
+  top: -4%;
+  width: calc(1em * var(--s));
+  height: calc(0.8em * var(--s));
+  border-radius: 70% 20% 70% 30%;
+  background: linear-gradient(130deg, #ff7a80, #c3122c 70%);
+  outline: 0.1em solid #140409;
+  animation: vt-fall var(--t) linear var(--d) infinite;
+}
+@keyframes vt-fall {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate(var(--w), 33em) rotate(420deg);
+  }
+}
+.tcg[data-lite] .sk-vt .vt-fall {
+  display: none;
+}
+
+/* ── Textes */
+.sk-vt .vt-rank {
   position: absolute;
   left: 50%;
-  top: 82%;
+  top: 9%;
   translate: -50% -50%;
-  font-family: "Playfair Display", serif;
-  font-weight: 900;
-  font-size: 1em;
-  color: #ffd6dc;
-  text-shadow: 0 0.06em 0 #5a0410;
+  font-family: "Bangers", sans-serif;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: #45060f;
 }
-.sk-kd .kd-name {
+.sk-vt .vt-name {
   position: absolute;
-  left: 10%;
-  right: 10%;
-  top: 91.2%;
+  left: 50%;
+  top: 88.9%;
+  translate: -50% -50%;
+  white-space: nowrap;
+  font-family: "Grenze Gotisch", serif;
+  font-weight: 800;
+  line-height: 1;
+  color: #140409;
+}
+.sk-vt .vt-anime {
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  top: 96.4%;
   translate: 0 -50%;
   text-align: center;
-  font-family: "Caveat", cursive;
+  font-family: "Marcellus SC", serif;
   font-weight: 700;
-  line-height: 1.1;
-  color: #8a0c2a;
-}
-.sk-kd .kd-anime {
-  position: absolute;
-  left: 12%;
-  right: 12%;
-  top: 96.8%;
-  translate: 0 -50%;
-  text-align: center;
-  font-family: "Josefin Sans", sans-serif;
-  font-weight: 600;
-  font-size: 0.5em;
-  color: #a83a52;
-}
-@container (max-width: 279px) {
-  .sk-kd .kd-anime {
-    font-size: 0.7em;
-  }
-  .sk-kd .kd-rank {
-    font-size: 0.6em;
-  }
+  font-size: 0.95em;
+  color: #ffe9c2;
+  text-shadow: 0 0 0.3em #2a020c, 0 0 0.3em #2a020c;
 }

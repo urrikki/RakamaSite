@@ -10,7 +10,19 @@
 /* ── La peinture : teinte chaude, craquelures, ombre */
 .sk-co .co-tint {
   mix-blend-mode: multiply;
-  opacity: 0.62;
+  opacity: 0.4;
+}
+.sk-co .co-tassel {
+  transform-origin: 87.3% 12%;
+  animation: co-tassel 5.6s ease-in-out infinite alternate;
+}
+@keyframes co-tassel {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
 }
 .sk-co .co-crack {
   mix-blend-mode: multiply;
@@ -181,9 +193,9 @@
 /* ── Cartellino : le nom ecrit a la plume, l'anime en petites capitales */
 .sk-co .co-name {
   position: absolute;
-  left: 26.4%;
-  right: 23.6%;
-  top: 89.9%;
+  left: 7.6%;
+  right: 42.4%;
+  top: 90.2%;
   translate: 0 -50%;
   rotate: -2.5deg;
   text-align: center;
@@ -195,9 +207,9 @@
 }
 .sk-co .co-anime {
   position: absolute;
-  left: 28%;
-  right: 25%;
-  top: 94.9%;
+  left: 9%;
+  right: 44%;
+  top: 95.3%;
   translate: 0 -50%;
   rotate: -2.5deg;
   text-align: center;
@@ -210,17 +222,17 @@
 /* ── Rang : lettres gravees et dorees dans la pierre */
 .sk-co .co-rank {
   position: absolute;
-  left: 80.6%;
-  width: 16.8%;
-  top: 91.7%;
+  left: 66%;
+  width: 32%;
+  top: 92.2%;
   translate: 0 -50%;
   text-align: center;
   font-family: "Cinzel", serif;
   font-weight: 800;
-  font-size: 0.88em;
+  font-size: 1.6em;
   line-height: 1;
   white-space: nowrap;
-  color: #e7c27a;
+  color: #f2cf86;
   text-shadow:
     0 -0.06em 0 rgba(0, 0, 0, 0.85),
     0 0.05em 0 rgba(255, 214, 150, 0.25);
