@@ -44,7 +44,7 @@ export const EVENTS: GameEvent[] = [
   { id: "hublot-2027", name: "Grand bleu", start: "2027-05-10", blurb: "Une plongée sur un récif : la tortue passe, les poissons-clowns ondulent, les coraux bordent le sable." },
   { id: "bureau-2027", name: "Îles célestes", start: "2027-05-17", blurb: "Un royaume au-dessus des nuages, au soleil couchant : le château et ses cascades, le moulin, le dirigeable." },
   { id: "wanted-2027", name: "Pirates", start: "2027-05-24", blurb: "Le pont d'un navire attaqué par le kraken : le pavillon noir claque, la lanterne se balance, les tentacules sortent des vagues." },
-  { id: "vinyle-2027", name: "Bulles de savon", start: "2027-05-31", blurb: "Le perso dans un nuage de bulles de savon irisées qui dérivent, ondulent et éclatent ; la plus petite porte le rang." },
+  { id: "vinyle-2027", name: "Fête foraine", start: "2027-05-31", blurb: "Un soir d'été, les ampoules s'allument : la grande roue tourne, le petit train file sur ses rails, les ballons se balancent." },
   { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "La carte du ciel gravée à l'or : l'anneau du zodiaque tourne autour du perso, le soleil et la lune portent leurs étoiles." },
   { id: "cahier-2027", name: "Mirage", start: "2027-06-14", blurb: "La traversée du désert : la caravane marche vers l'oasis, la ville aux coupoles tremble au loin." },
   { id: "fete-de-la-musique-2027", name: "Fête de la musique", start: "2027-06-21", blurb: "Au premier rang du festival : les projecteurs balaient, les enceintes battent la mesure, la guitare attend." },

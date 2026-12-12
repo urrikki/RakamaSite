@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import "./bulles.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import "./bulles-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Bulles de savon » (id vinyle), version du 2026-12-11.

@@ -20,7 +20,7 @@ import { Ete } from "./frames/ete";
 import { Jungle } from "./frames/jungle";
 import { Raijin } from "./frames/raijin";
 import { Desert } from "./frames/desert";
-import { Bulles } from "./frames/bulles";
+import { Foraine } from "./frames/foraine";
 import { Pirates } from "./frames/pirates";
 import { Iles } from "./frames/iles";
 import { GrandBleu } from "./frames/grandbleu";
@@ -62,7 +62,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 
 // ── 4. Laque japonaise : voir frames/laque.tsx
 // ── 5. Planche de manga : voir frames/planche.tsx
-// ── 6. Neon : voir frames/reused.tsx (ancien style des UR / MYTH)
+// ── 6. Neon : voir NeonVille (import plus haut)
 // ── 7. Film noir : voir frames/filmnoir.tsx
 // ── 8. Risographie : voir frames/riso.tsx
 // ── 9. ArtNouveau : voir frames/artnouveau.tsx
@@ -77,8 +77,8 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 18. Nacre : voir frames/grandbleu.tsx
 // ── 19. Robot : voir frames/iles.tsx
 // ── 20. Sablier : voir frames/pirates.tsx
-// ── 21. Montgolfiere : voir frames/bulles.tsx
-// ── 22. Celeste : voir frames/reused.tsx (ancien style des UR / MYTH)
+// ── 21. Montgolfiere : voir frames/foraine.tsx
+// ── 22. Celeste : voir Celeste (import plus haut)
 // ── 23. Egypte : voir frames/desert.tsx
 // ── 24. Tempete : voir frames/raijin.tsx
 // ── 25. Station : voir frames/jungle.tsx
@@ -120,7 +120,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   hublot: GrandBleu,
   bureau: Iles,
   wanted: Pirates,
-  vinyle: Bulles,
+  vinyle: Foraine,
   atlas: Celeste,
   cahier: Desert,
   synthwave: Raijin,

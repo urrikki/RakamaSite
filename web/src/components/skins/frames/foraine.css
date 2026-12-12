@@ -1,0 +1,158 @@
+/* ═══════════════ Fete foraine (semaine « vinyle ») : voir foraine.tsx ═══════════════ */
+.sk.sk-fo {
+  background: #4a1a78;
+}
+.sk-fo .fo-night {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(64, 16, 110, 0.82), rgba(190, 40, 130, 0.2) 18%, transparent 30%),
+    linear-gradient(to top, rgba(120, 20, 100, 0.85) 18%, transparent 40%),
+    radial-gradient(ellipse 52% 56% at 52% 44%, transparent 62%, rgba(150, 30, 130, 0.5) 90%, rgba(60, 14, 110, 0.85) 114%);
+}
+/* ── Grande roue */
+.sk-fo .fo-wheel {
+  position: absolute;
+  left: 6.4%;
+  top: 37.8%;
+  width: 12em;
+  height: 12em;
+  margin: -6em;
+  animation: fo-turn 26s linear infinite;
+}
+.sk-fo .fo-wheel > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-fo .fo-cabin {
+  position: absolute;
+  width: 2.4em;
+  height: 2.6em;
+  margin: -0.4em -1.2em;
+  transform-origin: 50% 0.4em;
+  animation: fo-turn 26s linear infinite reverse;
+}
+.sk-fo .fo-cabin svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+@keyframes fo-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* ── Ballons : ils se balancent au bout de leur fil */
+.sk-fo .fo-balloon {
+  position: absolute;
+  width: calc(3.6em * var(--s));
+  height: calc(4.6em * var(--s));
+  margin: calc(-2.2em * var(--s)) calc(-1.8em * var(--s));
+}
+.sk-fo .fo-balloon > div {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 160%;
+  animation: fo-sway var(--t) ease-in-out infinite alternate;
+}
+@keyframes fo-sway {
+  from {
+    transform: rotate(-2.6deg);
+  }
+  to {
+    transform: rotate(2.6deg);
+  }
+}
+.sk-fo .fo-balloon svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-fo .fo-balloon b {
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  translate: -50% -50%;
+  font-family: Fredoka, sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  -webkit-text-stroke: 0.24em #6e0f3c;
+  paint-order: stroke fill;
+  white-space: nowrap;
+}
+/* ── Petit train */
+.sk-fo .fo-car {
+  offset-rotate: auto;
+  offset-distance: calc(46% - var(--i) * 7.6%);
+  animation: fo-ride 7s linear calc(var(--i) * 0.5s - 4s) infinite;
+}
+@keyframes fo-ride {
+  from {
+    offset-distance: 0%;
+  }
+  to {
+    offset-distance: 100%;
+  }
+}
+/* ── Ampoules */
+.sk-fo .fo-bulb {
+  position: absolute;
+  width: calc(0.6em * var(--s));
+  height: calc(0.6em * var(--s));
+  margin: calc(-0.3em * var(--s));
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff, #ffeb90 50%, #ffae2a);
+  box-shadow:
+    0 0 0 0.09em #2b0d45,
+    0 0 0.7em 0.2em rgba(255, 205, 90, 0.75);
+}
+.sk-fo .fo-bulb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #c4562a;
+  opacity: 0;
+  animation: fo-glow 1.5s ease-in-out calc(var(--i) * -0.5s) infinite;
+}
+@keyframes fo-glow {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+/* ── Enseigne */
+.sk-fo :is(.fo-name, .fo-anime) {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  translate: 0 -50%;
+  text-align: center;
+  line-height: 1.3;
+  paint-order: stroke fill;
+}
+.sk-fo .fo-name {
+  top: 90.2%;
+  font-family: Shrikhand, "Abril Fatface", serif;
+  color: #fff3c4;
+  -webkit-text-stroke: 0.2em #4a0a34;
+}
+.sk-fo .fo-anime {
+  left: 11%;
+  right: 11%;
+  top: 96.3%;
+  font-family: Fredoka, sans-serif;
+  font-weight: 600;
+  font-size: 1.05em;
+  color: #fff;
+  -webkit-text-stroke: 0.2em #4a0a34;
+}

@@ -18,7 +18,7 @@ import { JungleDefs } from "./frames/jungle";
 import { RaijinDefs } from "./frames/raijin";
 import { CelesteDefs } from "./frames/celeste";
 import { DesertDefs } from "./frames/desert";
-import { BullesDefs } from "./frames/bulles";
+import { ForaineDefs } from "./frames/foraine";
 import { PiratesDefs } from "./frames/pirates";
 import { IlesDefs } from "./frames/iles";
 import { GrandBleuDefs } from "./frames/grandbleu";
@@ -88,7 +88,7 @@ export function SkinFilters() {
         <RaijinDefs />
         <CelesteDefs />
         <DesertDefs />
-        <BullesDefs />
+        <ForaineDefs />
         <PiratesDefs />
         <IlesDefs />
         <GrandBleuDefs />
