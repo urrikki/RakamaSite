@@ -39,7 +39,8 @@ import { Planche } from "./frames/planche";
 import { Grimoire } from "./frames/grimoire";
 import { Glace } from "./frames/glace";
 import { Laque } from "./frames/laque";
-import { Cathedrale, EvCeleste, EvMignon, EvNeon } from "./frames/reused";
+import { EvCeleste, EvMignon, EvNeon } from "./frames/reused";
+import { Gothique } from "./frames/gothique";
 import "./skins.css";
 
 // ─────────────────────────────────────────────────────────────
@@ -90,7 +91,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 34. Arabesque : voir frames/miroirdeau.tsx
 // ── 35. Chine : voir frames/encre.tsx
 // ── 36. Alchimie : voir frames/impression.tsx
-// ── 37. Cathedrale : voir frames/reused.tsx (ancien style gothique)
+// ── 37. Gothique : voir frames/gothique.tsx
 // ── 38. Aurore : voir frames/aurore.tsx
 // ── 39. Mignon : voir frames/reused.tsx (ancien style des UR / MYTH)
 // ── 40. Venise : voir frames/venise.tsx
@@ -133,7 +134,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   metro: MiroirDeau,
   encre: Encre,
   fiche: Impression,
-  vitrail: Cathedrale,
+  vitrail: Gothique,
   azulejo: Aurore,
   origami: EvMignon,
   billet: Venise,

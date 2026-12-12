@@ -1,0 +1,118 @@
+/* ═══════════════ Gothique (semaine « vitrail ») : voir gothique.tsx ═══════════════
+   Le cadre est dans gothic/gothic.css ; ici, seulement la lumiere et le nom de cette semaine. */
+
+.sk-cath .ca-niche {
+  position: absolute;
+  z-index: 1;
+  left: 7.27%;
+  top: 5.21%;
+  width: 85.46%;
+  height: 72.96%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sk-cath .ca-niche i {
+  position: absolute;
+  display: block;
+}
+/* Rayons de vitrail : un eventail conique dont la source est hors champ, en haut a gauche */
+.sk-cath .ca-beams {
+  left: -60%;
+  top: -60%;
+  width: 220%;
+  height: 220%;
+  background: conic-gradient(
+    from 104deg at 24% 20%,
+    transparent 0deg,
+    rgba(96, 120, 255, 0.9) 8deg,
+    transparent 15deg,
+    transparent 20deg,
+    rgba(160, 84, 255, 1) 27deg,
+    transparent 34deg,
+    transparent 41deg,
+    rgba(222, 92, 190, 0.8) 45deg,
+    transparent 50deg,
+    transparent 56deg,
+    rgba(150, 90, 255, 1) 63deg,
+    transparent 72deg
+  );
+  -webkit-mask: radial-gradient(circle at 24% 20%, #000 18%, rgba(0, 0, 0, 0.5) 46%, transparent 70%);
+  mask: radial-gradient(circle at 24% 20%, #000 18%, rgba(0, 0, 0, 0.5) 46%, transparent 70%);
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
+  transform-origin: 24% 20%;
+  translate: calc((var(--mx, 50%) - 50%) * 0.05) 0;
+  animation:
+    ca-in 2.2s ease-out 1.1s backwards,
+    ca-sweep 15s ease-in-out infinite alternate;
+}
+.sk-cath .ca-beams.is-glow {
+  mix-blend-mode: screen;
+  opacity: 0.1;
+}
+@keyframes ca-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ca-sweep {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(8deg);
+  }
+}
+.sk-cath .ca-dust {
+  border-radius: 50%;
+  background: #f3e9ff;
+  box-shadow: 0 0 0.3em 0.05em rgba(200, 160, 255, 0.7);
+  opacity: 0.5;
+  animation: ca-dust 8s ease-in-out infinite;
+}
+@keyframes ca-dust {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(0, 0.8em);
+  }
+  50% {
+    opacity: 0.95;
+    transform: translate(0.9em, -0.7em);
+  }
+}
+/* La niche sort de la nuit */
+.sk-cath .ca-night {
+  inset: 0;
+  background: #06030e;
+  opacity: 0;
+  animation: ca-dawn 2.1s ease-out backwards;
+}
+@keyframes ca-dawn {
+  0%,
+  25% {
+    opacity: 0.88;
+  }
+}
+/* Les deux rosaces du cadre s'allument l'une apres l'autre */
+.sk-cath .gth-pulse {
+  animation:
+    ca-ignite 0.8s ease-out 0.2s backwards,
+    gth-pulse 2.6s ease-in-out 1s infinite alternate;
+}
+.sk-cath .gth-pulse.r {
+  animation-delay: 0.55s, 1.35s;
+}
+@keyframes ca-ignite {
+  0% {
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+/* Nom : plus grand dans sa plaque */
+.sk-cath .gth-name span {
+  zoom: 1.18;
+}
