@@ -47,7 +47,7 @@ export const EVENTS: GameEvent[] = [
   { id: "vinyle-2027", name: "Bulles de savon", start: "2027-05-31", blurb: "Le perso dans un nuage de bulles de savon irisées qui dérivent, ondulent et éclatent ; la plus petite porte le rang." },
   { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "La carte du ciel gravée à l'or : l'anneau du zodiaque tourne autour du perso, le soleil et la lune portent leurs étoiles." },
   { id: "cahier-2027", name: "Mirage", start: "2027-06-14", blurb: "La traversée du désert : la caravane marche vers l'oasis, la ville aux coupoles tremble au loin." },
-  { id: "fete-de-la-musique-2027", name: "Fête de la musique", start: "2027-06-21", blurb: "Le perso est l’artiste sur scène, vu depuis la fosse : faisceaux de couleur, fumée, et la foule qui saute quand le beat tombe." },
+  { id: "fete-de-la-musique-2027", name: "Fête de la musique", start: "2027-06-21", blurb: "Au premier rang du festival : les projecteurs balaient, les enceintes battent la mesure, la guitare attend." },
   { id: "synthwave-2027", name: "Orage", start: "2027-06-28", blurb: "Le perso sous un orage de nuit : la pluie tombe en biais, et à chaque éclair l’image s’illumine d’un coup et la carte tremble." },
   { id: "passeport-2027", name: "Daguerréotype", start: "2027-07-05", blurb: "Le perso sur une plaque d’argent de 1840 : ternissure irisée sur les bords, et comme un vrai miroir l’image bascule en négatif sous la lumière." },
   { id: "14-juillet-2027", name: "14 Juillet", start: "2027-07-12", blurb: "Le défilé aérien : trois avions en formation passent au-dessus du perso et déroulent leurs fumées bleue, blanche et rouge." },
