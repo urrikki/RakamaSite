@@ -1,167 +1,130 @@
-import type { ReactElement } from "react";
+import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { FULL, Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
+import { f2, poly, type Pt } from "./trace";
 import "./planche.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Planche de manga » (id ticket), version 1 du 2026-12-10.
-// Remplace le Theatre (rideaux rouges), que les deux joueurs n'aimaient pas.
-// Theme : le perso devient le heros d'une planche de manga, en couleur sur
-// une page imprimee. Emotion : le moment-choc, l'entree en scene du heros.
-// Elements qui vont ensemble :
-//   - la page : marge de papier grene, case bordee d'un trait d'encre tire
-//     a la main ; l'image est imprimee dans la case (grain du papier) ;
-//   - les traits de concentration (shuchusen) qui convergent vers le perso
-//     depuis les bords de la case, sans toucher le centre ;
-//   - les trames de points dans deux coins opposes ;
-//   - l'onomatopee ドン en katakana, noir cerne de blanc, qui deborde ;
-//   - le cartouche de narration (l'anime), la bulle (le nom), et le tampon
-//     rouge hanko (le rang), comme sur une vraie planche.
-// Animation : toutes les 3.2 s, un « choc » : l'onomatopee frappe, les
-// traits de concentration clignotent comme une image d'impact, la bulle
-// sursaute. Entre deux chocs, la page reste calme.
-// L'image couvre toute la carte ; la marge de papier en cache les bords.
-// Ancienne version de la semaine : frames/archive/theatre-v1.tsx.
+// Semaine « Planche de manga » (id ticket), refaite le 2026-12-12.
+// Avis : Urrikki 3/5 (« chiant que l'animation soit saccadee »), Sigeir 1/5. Le
+// grain de papier jaunissait le perso et une marge l'enfermait : retires.
+// Theme : la page couleur d'un shonen, au moment ou le heros entre en scene.
+// Emotion : la montee d'adrenaline.
+//   - tout le tour : traits de vitesse a l'encre qui foncent vers le perso ;
+//   - coins : trames de points ;
+//   - cote droit : l'onomatopee ゴゴゴ (le grondement), en couleur ;
+//   - haut gauche : cartouche de narration (l'anime) ;
+//   - bas : une case d'encre taillee en biais, d'un bord a l'autre, et le nom
+//     crie dans une bulle a pointes ; le rang dans le coin.
+// Animation : les traits filent en continu, sans a-coup ; les trois syllabes
+// enflent l'une apres l'autre ; la bulle respire.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
-type Pt = [number, number];
 
-const f2 = (n: number) => n.toFixed(2);
-
-/** Case : bords interieurs de la marge de papier */
-const X0 = 7;
-const Y0 = 7;
-const X1 = 213;
-const Y1 = 300;
-const PANEL = `M${X0} ${Y0} H${X1} V${Y1} H${X0} Z`;
-
-/** Trace ferme lisse qui passe par les milieux des points (trait a main levee) */
-function smooth(pts: Pt[]): string {
-  const mid = (a: Pt, b: Pt): Pt => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-  const n = pts.length;
-  const m0 = mid(pts[n - 1], pts[0]);
-  let d = `M${f2(m0[0])} ${f2(m0[1])}`;
-  for (let i = 0; i < n; i++) {
-    const p = pts[i];
-    const m = mid(p, pts[(i + 1) % n]);
-    d += ` Q${f2(p[0])} ${f2(p[1])} ${f2(m[0])} ${f2(m[1])}`;
-  }
-  return d + " Z";
-}
-
-/** Bord de case tire a la main : points tous les ~10 u, legerement decales */
-function inkRect(seed: number, jitter: number): string {
-  const r = rng(seed);
-  const pts: Pt[] = [];
-  const edge = (a: Pt, b: Pt, nx: number, ny: number) => {
-    const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-    const n = Math.max(2, Math.round(len / 10));
-    for (let i = 0; i < n; i++) {
-      const t = i / n;
-      const j = (r() - 0.5) * 2 * jitter;
-      pts.push([a[0] + (b[0] - a[0]) * t + nx * j, a[1] + (b[1] - a[1]) * t + ny * j]);
-    }
-  };
-  edge([X0, Y0], [X1, Y0], 0, 1);
-  edge([X1, Y0], [X1, Y1], 1, 0);
-  edge([X1, Y1], [X0, Y1], 0, 1);
-  edge([X0, Y1], [X0, Y0], 1, 0);
-  return smooth(pts);
-}
-const INK_A = inkRect(41, 0.35);
-const INK_B = inkRect(97, 0.6);
-
-/** Traits de concentration : coins effiles qui partent du bord de la case
- *  et s'arretent avant une ellipse autour du perso */
-const CENTER: Pt = [110, 132];
-function focus(seed: number, n: number): string {
+const C: Pt = [110, 138];
+/** Traits de vitesse : coins effiles, du bord de la carte jusqu'a une ellipse autour du perso */
+function speed(seed: number, n: number): string {
   const r = rng(seed);
   let d = "";
   for (let i = 0; i < n; i++) {
     const a = ((i + r() * 0.9) / n) * Math.PI * 2;
-    const dx = Math.cos(a);
-    const dy = Math.sin(a);
-    const tx = dx > 0 ? (X1 - CENTER[0]) / dx : (X0 - CENTER[0]) / dx;
-    const ty = dy > 0 ? (Y1 - CENTER[1]) / dy : (Y0 - CENTER[1]) / dy;
-    const t = Math.min(tx, ty) + 3;
-    const k = 0.86 + r() * 0.42;
-    const ix = CENTER[0] + dx * 82 * k;
-    const iy = CENTER[1] + dy * 106 * k;
-    if (Math.hypot(ix - CENTER[0], iy - CENTER[1]) > t - 6) continue;
-    const w = 0.5 + r() * 1.7;
-    const bx = CENTER[0] + dx * t;
-    const by = CENTER[1] + dy * t;
-    d += `M${f2(bx - dy * w)} ${f2(by + dx * w)} L${f2(ix)} ${f2(iy)} L${f2(bx + dy * w)} ${f2(by - dx * w)} Z `;
+    const [dx, dy] = [Math.cos(a), Math.sin(a)];
+    const out = 1.12 * Math.min(Math.abs((dx > 0 ? 220 - C[0] : C[0]) / dx), Math.abs((dy > 0 ? 307 - C[1] : C[1]) / dy));
+    const k = 0.98 + r() ** 2 * 0.5;
+    const inn = k / Math.hypot(dx / 86, dy / 112);
+    if (inn > out - 8) continue;
+    const w = 0.4 + r() ** 2 * 3;
+    const [bx, by] = [C[0] + dx * out, C[1] + dy * out];
+    d += poly([[bx - dy * w, by + dx * w], [C[0] + dx * inn, C[1] + dy * inn], [bx + dy * w, by - dx * w]]);
   }
-  return d.trim();
+  return d;
 }
-const LINES_A = focus(1907, 120);
-const LINES_B = focus(2207, 120);
+const BLACK = [speed(1907, 150), speed(2207, 150)];
+const WHITE = [speed(311, 64), speed(733, 64)];
 
-/** Bulle du nom, a main levee, avec sa pointe tournee vers le perso */
-const BUBBLE = (() => {
-  const r = rng(73);
-  const c: Pt = [96, 273];
-  const rx = 70;
-  const ry = 20;
-  const t1 = -70;
-  const t2 = -48;
-  const pts: Pt[] = [];
-  for (let a = t2; a <= t1 + 360; a += 9) {
-    const k = 1 + (r() - 0.5) * 0.02;
-    const rad = (a * Math.PI) / 180;
-    pts.push([c[0] + Math.cos(rad) * rx * k, c[1] + Math.sin(rad) * ry * k]);
+/** Case du bas, taillee en biais ; rayons blancs derriere le nom */
+const PANEL = "M-4 250 L224 234 V311 H-4 Z";
+const RAYS = (() => {
+  const r = rng(58);
+  return Array.from({ length: 74 }, (_, i) => {
+    const a = ((i + r() * 0.8) / 74) * Math.PI * 2;
+    const w = 0.4 + r() * 1.5;
+    const [dx, dy] = [Math.cos(a), Math.sin(a)];
+    return poly([[106 + dx * 150 - dy * w * 2.4, 273 + dy * 150 + dx * w * 2.4], [106 + dx * 60, 273 + dy * 18], [106 + dx * 150 + dy * w * 2.4, 273 + dy * 150 - dx * w * 2.4]]);
+  }).join("");
+})();
+/** Bulle criee : pointes irregulieres, cotes creux */
+const SHOUT = (() => {
+  const r = rng(29);
+  const n = 30;
+  const at = (a: number, k: number): Pt => [106 + Math.cos(a) * 88 * k, 272 + Math.sin(a) * 21.5 * k];
+  let d = "";
+  for (let i = 0; i < n; i++) {
+    const a = (i / n) * Math.PI * 2;
+    const b = ((i + 1) / n) * Math.PI * 2;
+    const tip = at(a, 1.1 + r() * 0.2);
+    const next = at(b, 1.1);
+    const low = at((a + b) / 2, 0.93);
+    d += i ? ` L${f2(tip[0])} ${f2(tip[1])}` : `M${f2(tip[0])} ${f2(tip[1])}`;
+    d += ` Q${f2(tip[0] + (low[0] - tip[0]) * 0.75)} ${f2(tip[1] + (low[1] - tip[1]) * 0.75)} ${f2(low[0])} ${f2(low[1])} Q${f2(low[0] + (next[0] - low[0]) * 0.25)} ${f2(low[1] + (next[1] - low[1]) * 0.25)} ${f2(next[0])} ${f2(next[1])}`;
   }
-  const end = (t1 * Math.PI) / 180;
-  pts.push([c[0] + Math.cos(end) * rx, c[1] + Math.sin(end) * ry]);
-  let d = `M${f2(pts[0][0])} ${f2(pts[0][1])}`;
-  for (let i = 1; i < pts.length - 1; i++) {
-    const m: Pt = [(pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2];
-    d += ` Q${f2(pts[i][0])} ${f2(pts[i][1])} ${f2(m[0])} ${f2(m[1])}`;
-  }
-  const last = pts[pts.length - 1];
-  return `${d} L${f2(last[0])} ${f2(last[1])} Q133 248 153 235 Q140 252 ${f2(pts[0][0])} ${f2(pts[0][1])} Z`;
+  return `${d} Z`;
 })();
 
-/** Grain du papier, calcule une fois en image (pas de filtre par carte) */
-const GRAIN = `data:image/svg+xml;utf8,${encodeURIComponent(
-  "<svg xmlns='http://www.w3.org/2000/svg' width='80' height='80'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.3  0 0 0 0 0.26  0 0 0 0 0.2  0 0 0 0.55 0'/></filter><rect width='80' height='80' filter='url(#n)'/></svg>",
-)}`;
+const GO = [
+  { x: 196, y: 66, s: 30, a: 10 },
+  { x: 199, y: 112, s: 38, a: -5 },
+  { x: 194, y: 166, s: 47, a: 8 },
+];
+
+/** Trame : points de plus en plus gros vers le coin */
+const tone = (cx: number, cy: number, R: number) => {
+  let d = "";
+  for (let j = -1; j < 46; j++)
+    for (let i = -1; i < 34; i++) {
+      const x = i * 4.6 + (j % 2 ? 2.3 : 0);
+      const y = j * 2.3;
+      const px = cx ? 220 - x : x;
+      const py = cy ? 307 - y : y;
+      const k = 1 - Math.hypot(x, y) / R;
+      if (k <= 0.05) continue;
+      const r = f2(1.75 * Math.min(1, k * 1.15));
+      d += `M${f2(px - +r)} ${f2(py)} a${r} ${r} 0 1 0 ${f2(+r * 2)} 0 a${r} ${r} 0 1 0 ${f2(-r * 2)} 0 `;
+    }
+  return d;
+};
+const TONES = [tone(0, 0, 74), tone(1, 0, 62)].join(" ");
 
 export function PlancheDefs(): ReactElement {
   return (
     <>
-      <linearGradient id="pm-paper" x1="0" y1="0" x2="1" y2="1">
-        <Stops s={[[0, "#fbf7ee"], [0.6, "#f2ebdc"], [1, "#e4d9c4"]]} />
+      <linearGradient id="pm-fire" x1="0" y1="0" x2="0" y2="1">
+        <Stops s={[[0, "#fff6a0"], [0.35, "#ffd21f"], [0.62, "#ff8a1a"], [1, "#e4122a"]]} />
       </linearGradient>
-      <pattern id="pm-grain" width="40" height="40" patternUnits="userSpaceOnUse">
-        <image href={GRAIN} width="40" height="40" />
-      </pattern>
-      <pattern id="pm-tone1" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-        <circle cx="1.6" cy="1.6" r="0.62" fill="#111" />
-      </pattern>
-      <pattern id="pm-tone2" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
-        <circle cx="1.6" cy="1.6" r="1.12" fill="#111" />
-      </pattern>
-      <radialGradient id="pm-fade">
-        <Stops s={[[0, "#fff"], [0.55, "rgba(255,255,255,0.6)"], [1, "rgba(255,255,255,0)"]]} />
-      </radialGradient>
-      <mask id="pm-m1" maskUnits="userSpaceOnUse" x="0" y="0" width="220" height="307">
-        <circle cx={X0} cy={Y0} r="68" fill="url(#pm-fade)" />
-        <circle cx={X1} cy={Y1} r="86" fill="url(#pm-fade)" />
-      </mask>
-      <mask id="pm-m2" maskUnits="userSpaceOnUse" x="0" y="0" width="220" height="307">
-        <circle cx={X0} cy={Y0} r="34" fill="url(#pm-fade)" />
-        <circle cx={X1} cy={Y1} r="40" fill="url(#pm-fade)" />
-      </mask>
-
-      {/* La page : marge de papier grene et bord de case a l'encre */}
-      <symbol id="pm-page" viewBox="0 0 220 307">
-        <path d={`${FULL} ${PANEL}`} fillRule="evenodd" fill="url(#pm-paper)" />
-        <path d={`${FULL} ${PANEL}`} fillRule="evenodd" fill="url(#pm-grain)" opacity="0.55" />
-        <path d={INK_B} fill="none" stroke="#151312" strokeWidth="1" opacity="0.55" />
-        <path d={INK_A} fill="none" stroke="#151312" strokeWidth="2.3" strokeLinejoin="round" />
+      <clipPath id="pm-clip">
+        <path d={PANEL} />
+      </clipPath>
+      {BLACK.map((d, i) => (
+        <symbol key={i} id={`pm-speed${i}`} viewBox="0 0 220 307" overflow="visible">
+          <path d={WHITE[i]} fill="#fff" />
+          <path d={d} fill="#0d0c0f" />
+        </symbol>
+      ))}
+      <symbol id="pm-tones" viewBox="0 0 220 307">
+        <path d={TONES} fill="#0d0c0f" />
+      </symbol>
+      <symbol id="pm-panel" viewBox="0 0 220 307">
+        <path d={PANEL} fill="#fff" stroke="#fff" strokeWidth="9" />
+        <path d={PANEL} fill="#0d0c0f" />
+        <g clipPath="url(#pm-clip)">
+          <path d={RAYS} fill="#e4122a" />
+        </g>
+        <path d="M-4 245.6 L224 229.6" stroke="#0d0c0f" strokeWidth="2.2" />
+      </symbol>
+      <symbol id="pm-shout" viewBox="0 0 220 307" overflow="visible">
+        <path d={SHOUT} fill="#0d0c0f" transform="translate(2.4 3)" />
+        <path d={SHOUT} fill="#fff" stroke="#0d0c0f" strokeWidth="2.2" strokeLinejoin="miter" strokeMiterlimit="6" />
       </symbol>
     </>
   );
@@ -173,63 +136,37 @@ export function Planche({ card }: P) {
       <Win x={0} y={0} w={220} h={307}>
         <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
       </Win>
-
-      {/* Impression : grain du papier sur l'image, trames dans deux coins */}
-      <Layer className="pm-print">
-        <rect width="220" height="307" fill="url(#pm-grain)" />
-      </Layer>
-      <Layer className="pm-tone">
-        <rect width="220" height="307" fill="url(#pm-tone1)" mask="url(#pm-m1)" />
-        <rect width="220" height="307" fill="url(#pm-tone2)" mask="url(#pm-m2)" />
-      </Layer>
-
-      {/* Traits de concentration : deux jeux qui alternent au moment du choc */}
-      <Layer className="pm-lines">
-        <g className="pm-burst">
-          <path className="pm-la" d={LINES_A} fill="#111" />
-          <path className="pm-lb" d={LINES_B} fill="#111" />
-        </g>
-      </Layer>
-
       <Layer>
-        <use href="#pm-page" />
+        <use href="#pm-tones" />
       </Layer>
-
-      {/* Bulle du nom */}
-      <Layer className="pm-bub">
-        <g className="pm-jolt">
-          <path d={BUBBLE} fill="#fffdf6" stroke="#151312" strokeWidth="1.5" strokeLinejoin="round" />
-        </g>
-      </Layer>
-
-      {/* Onomatopee : ド ン ! */}
-      <Layer className="pm-sfx">
-        <g transform="translate(186 62) rotate(9)">
-          <g className="pm-hit">
-            {(
-              [
-                ["ド", -4, -14, 31],
-                ["ン", 3, 18, 31],
-                ["！", 10, 40, 19],
-              ] as [string, number, number, number][]
-            ).map(([ch, x, y, s]) => (
-              <g key={ch}>
-                <text className="pm-k pm-k-out" x={x} y={y} fontSize={s} textAnchor="middle">
-                  {ch}
-                </text>
-                <text className="pm-k" x={x} y={y} fontSize={s} textAnchor="middle">
-                  {ch}
-                </text>
-              </g>
+      {[0, 1].map((i) => (
+        <Layer key={i} className="pm-speed">
+          <use href={`#pm-speed${i}`} />
+        </Layer>
+      ))}
+      {GO.map((g, i) => (
+        <div key={i} className="pm-go" style={{ left: `${g.x / 2.2}%`, top: `${g.y / 3.07}%`, "--i": i, "--a": `${g.a}deg` } as CSSProperties}>
+          <svg viewBox="-30 -30 60 60" style={{ width: `${(g.s / 10) * 1.5}em` }} aria-hidden>
+            {["pm-k3", "pm-k2", "pm-k1"].map((c) => (
+              <text key={c} className={`pm-k ${c}`} textAnchor="middle" y="14.5">
+                ゴ
+              </text>
             ))}
-          </g>
-        </g>
+          </svg>
+        </div>
+      ))}
+      <Layer>
+        <use href="#pm-panel" />
       </Layer>
-
-      <div className="pm-narr fr-line">{card.anime || "—"}</div>
-      <div className="pm-name fr-line" style={{ fontSize: fit(card.name, 1.5, 12, 0.8) }}>
-        {card.name}
+      <div className="pm-voice">
+        <Layer>
+          <use href="#pm-shout" />
+        </Layer>
+        <div className="pm-name" style={{ fontSize: fit(card.name, 2.05, 13, 1.12) }}>
+          {card.name}
+        </div>
       </div>
+      <div className="pm-narr fr-line">{card.anime || "—"}</div>
       <div className="pm-rank" title="Rang de favori AniList">
         {rankTxt(card.rank)}
       </div>

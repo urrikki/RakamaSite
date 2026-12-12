@@ -25,7 +25,7 @@ export const EVENTS: GameEvent[] = [
   { id: "nouvel-an-2027", name: "Nouvel An 2027", start: "2026-12-28", blurb: "Le réveillon façon 1927 : or et laque noire, perles, champagne et feux d'artifice autour du perso." },
   { id: "epiphanie-2027", name: "Les Rois mages", start: "2027-01-04", blurb: "Trois rois suivent l'étoile du berger : la caravane avance sur la crête des dunes, sous un ciel d'or et de nuit." },
   { id: "estampe-2027", name: "Laque japonaise", start: "2027-01-11", blurb: "Le perso est peint sur un rouleau de soie, sous des branches de cerisier laquées d'or qui perdent leurs pétales au vent." },
-  { id: "ticket-2027", name: "Planche de manga", start: "2027-01-18", blurb: "Le perso devient le héros d'une planche : traits de vitesse, trames et onomatopée qui claque." },
+  { id: "ticket-2027", name: "Planche de manga", start: "2027-01-18", blurb: "La page couleur d'un shonen : les traits de vitesse foncent vers le perso, le grondement enfle, et son nom éclate dans une bulle." },
   { id: "neon-2027", name: "Néon", start: "2027-01-25", blurb: "L'écran d'un cockpit holographique : tube de néon, règles graduées et jauge d'énergie." },
   { id: "chandeleur-2027", name: "Clair-obscur", start: "2027-02-01", blurb: "Chandeleur : à la lueur d'une chandelle, le perso devient un portrait de maître ancien." },
   { id: "saint-valentin-2027", name: "Saint-Valentin", start: "2027-02-08", blurb: "Cœurs et chocolats." },
