@@ -1,85 +1,193 @@
 /* ═══════════════ Noel (fete) : voir noel.tsx ═══════════════
-   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+   Boule : centre (110, 133), rayon 99. */
 .sk.sk-zn {
-  background: #6a0710;
-  color: #6a0710;
+  background: radial-gradient(circle at 50% 43%, #6a2410, #240805 75%);
 }
-/* La boule se balance autour du haut du ruban */
+.sk-zn .zn-room > img {
+  filter: blur(0.42em) saturate(1.3) brightness(0.72);
+}
+.sk-zn .zn-warm {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 46% at 50% 43%, rgba(255, 150, 60, 0.16), rgba(110, 8, 14, 0.56) 100%);
+}
+
+/* ── Boule, ficelle et etiquette : un seul balancier, accroche en haut de la carte */
 .sk-zn .zn-swing {
   position: absolute;
   inset: 0;
   transform-origin: 50% 0;
-  animation: zn-swing 5s ease-in-out infinite;
+  animation: zn-swing 5.4s ease-in-out infinite;
 }
 @keyframes zn-swing {
   0%,
   100% {
-    transform: rotate(-1.6deg);
+    transform: rotate(-1.5deg);
   }
   50% {
-    transform: rotate(1.6deg);
+    transform: rotate(1.5deg);
   }
 }
-.sk-zn .zn-flake {
-  animation: zn-flake 3.6s ease-in-out infinite;
-  animation-delay: calc(var(--i) * -0.37s);
+.sk-zn .zn-ball {
+  clip-path: circle(9.9em at 50% 43.32%);
 }
-@keyframes zn-flake {
-  50% {
-    opacity: 0.25;
-  }
-}
-.tcg[data-lite] .sk-zn :is(.zn-swing, .zn-flake) {
-  animation: none;
+.sk-zn .zn-shade {
+  position: absolute;
+  left: 50%;
+  top: 43.32%;
+  width: 19.8em;
+  height: 19.8em;
+  margin: -9.9em;
+  border-radius: 50%;
+  box-shadow:
+    0 0.5em 1.6em 0.3em rgba(0, 0, 0, 0.6),
+    0 0 2.6em 0.4em rgba(255, 170, 80, 0.4);
 }
 
-/* ── Etiquette de cadeau, un peu de travers */
-.sk-zn .zn-tagbox {
+/* ── Poussiere d'or : une comete qui tourne autour du verre */
+.sk-zn .zn-dust {
+  position: absolute;
+  left: 50%;
+  top: 43.32%;
+  width: 22em;
+  height: 22em;
+  margin: -11em;
+  animation: zn-turn 7s linear infinite;
+}
+.sk-zn .zn-dust > * {
   position: absolute;
   inset: 0;
-  transform-origin: 50% 80%;
-  rotate: -3deg;
+  width: 100%;
+  height: 100%;
 }
+.sk-zn .zn-dust > i {
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 0 62%, rgba(255, 196, 90, 0.5) 88%, #fffbe6 99.6%, transparent 100%);
+  -webkit-mask: radial-gradient(circle, transparent 9.55em, #000 9.8em, #000 10em, transparent 10.4em);
+  mask: radial-gradient(circle, transparent 9.55em, #000 9.8em, #000 10em, transparent 10.4em);
+}
+@keyframes zn-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Guirlande : trois circuits qui respirent l'un apres l'autre */
+.sk-zn .zn-bulbs {
+  mix-blend-mode: screen;
+  animation: zn-glow 3.6s ease-in-out infinite;
+}
+.sk-zn .zn-bulbs:nth-of-type(2n) {
+  animation-delay: -1.2s;
+}
+.sk-zn .zn-bulbs:nth-of-type(3n) {
+  animation-delay: -2.4s;
+}
+@keyframes zn-glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ── Suspensions des coins */
+.sk-zn .zn-mini {
+  position: absolute;
+  left: 2.2%;
+  top: 0;
+  width: 4.2em;
+  height: 8.4em;
+  transform-origin: 50% 0;
+  animation: zn-swing 4.1s ease-in-out -1.3s infinite;
+}
+.sk-zn .zn-mini svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sk-zn .zn-mini b {
+  position: absolute;
+  left: 50%;
+  top: 75.6%;
+  translate: -50% -50%;
+  font-family: "Marcellus SC", serif;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: #fff3cc;
+  text-shadow:
+    0 0.06em 0.1em #3c0208,
+    0 0 0.3em #3c0208;
+  white-space: nowrap;
+}
+.sk-zn .zn-starbox {
+  position: absolute;
+  right: 0.6%;
+  top: 2.6%;
+  width: 5em;
+  height: 6.66em;
+  transform-origin: 50% 0;
+  overflow: visible;
+  animation: zn-swing 4.7s ease-in-out -2.2s infinite;
+}
+
+/* ── Etiquette */
 .sk-zn .zn-name {
   position: absolute;
   left: 15%;
   right: 15%;
-  top: 86%;
+  top: 87.6%;
   translate: 0 -50%;
   text-align: center;
+  white-space: nowrap;
   font-family: "Caveat", cursive;
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1;
   color: #a30d1d;
 }
 .sk-zn .zn-anime {
   position: absolute;
-  left: 16%;
-  right: 16%;
-  top: 91.6%;
+  left: 17%;
+  right: 17%;
+  top: 93.1%;
   translate: 0 -50%;
   text-align: center;
   font-family: "Marcellus SC", serif;
-  font-size: 0.62em;
+  font-size: 0.92em;
   color: #4a2a10;
 }
-.sk-zn .zn-foot {
+
+/* ── Neige : deux profondeurs, jamais devant le visage */
+.sk-zn .zn-snow {
   position: absolute;
-  left: 16%;
-  right: 16%;
-  top: 95.4%;
-  translate: 0 -50%;
-  display: flex;
-  justify-content: space-between;
-  font-family: "Marcellus SC", serif;
-  font-size: 0.56em;
-  color: #8a1420;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask: radial-gradient(ellipse 40% 30% at 50% 45%, transparent 60%, #000 100%);
+  mask: radial-gradient(ellipse 40% 30% at 50% 45%, transparent 60%, #000 100%);
 }
-@container (max-width: 279px) {
-  .sk-zn .zn-anime {
-    font-size: 0.8em;
+.sk-zn .zn-fall {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -100%;
+  height: 200%;
+  opacity: 0.9;
+  animation: zn-fall var(--t) linear infinite;
+}
+.sk-zn .zn-fall svg {
+  display: block;
+  width: 100%;
+  height: 50%;
+}
+@keyframes zn-fall {
+  from {
+    transform: translate(0.5em, 0);
   }
-  .sk-zn .zn-foot {
-    font-size: 0.72em;
+  to {
+    transform: translate(-0.5em, 50%);
   }
 }

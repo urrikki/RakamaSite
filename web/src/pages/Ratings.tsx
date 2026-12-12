@@ -45,7 +45,7 @@ const DAYS = [1, 4, 7];
 /** La note parle-t-elle de la carte actuelle, et non d'une version remplacee depuis ? */
 const isCurrent = (r: Rating) => {
   const v = CARD_VERSIONS[r.itemId];
-  return !v || r.at >= new Date(`${v.since}T00:00:00`).getTime();
+  return !v || r.at >= new Date(v.since.includes("T") ? v.since : `${v.since}T00:00:00`).getTime();
 };
 
 export default function Ratings() {

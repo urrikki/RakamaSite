@@ -1,11 +1,12 @@
 // Derniere refonte de chaque carte d'evenement, pour la page Avis :
 // - une note donnee avant ce jour parle d'une carte qui n'existe plus, elle ne compte pas ;
+//   l'heure est facultative : elle sert quand la carte est refaite le jour meme de ses notes ;
 // - le nom est celui de la carte affichee, meme si l'API n'a pas encore ete redeployee.
 // A mettre a jour a chaque refonte (swap.cjs du skill cartes-evenement le fait).
 
 export const CARD_VERSIONS: Record<string, { name: string; since: string }> = {
   "thanksgiving-2026": { name: "Forêt d'automne", since: "2026-12-09" },
-  "pixel-2026": { name: "Vaporwave", since: "2026-12-09" },
+  "pixel-2026": { name: "Vaporwave", since: "2026-12-12T18:03:00" },
   "nouvel-an-2027": { name: "Nouvel An 2027", since: "2026-12-09" },
   "epiphanie-2027": { name: "Trésor des rois", since: "2026-12-09" },
   "ticket-2027": { name: "Planche de manga", since: "2026-12-10" },
@@ -43,7 +44,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string }> = {
   "metro-2027": { name: "Miroir d'eau", since: "2026-12-11" },
   "encre-2027": { name: "Encre et aquarelle", since: "2026-12-12" },
   "fiche-2027": { name: "Impressionnisme", since: "2026-12-12" },
-  "vitrail-2027": { name: "Gothique", since: "2026-12-12" },
+  "vitrail-2027": { name: "Gothique", since: "2026-12-12T15:36:00" },
   "azulejo-2027": { name: "Ambre", since: "2026-12-12" },
   "origami-2027": { name: "Mignon", since: "2026-12-12" },
   "halloween-2027": { name: "Halloween", since: "2026-12-12" },

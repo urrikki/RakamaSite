@@ -1,208 +1,208 @@
 import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit } from "./kit";
+import { Layer, Stops, Win, fit, rng } from "./kit";
+import { bez, dir, f2, poly, rad, taper, type Pt } from "./trace";
 import "./vaporwave.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Vaporwave » (id pixel), creee le 2026-12-09 a la place de la
-// Borne d'arcade (que les deux joueurs n'aimaient pas).
-// Theme visuel : une cassette VHS d'un coucher de soleil retro. Tout sort
-// du meme souvenir de magnetoscope :
-//   - la scene : ciel pastel pose sur l'image, soleil raye qui se couche
-//     sur l'horizon, sol de grille neon en perspective qui defile vers
-//     nous, deux palmiers en silhouette au liseré rose ;
-//   - la bande video : lignes de balayage, bande de « tracking » qui
-//     descend, numero de chaine du magnetoscope (CH = rang) ;
-//   - le nom en lettres chromees sur le sol, l'anime espace dessous, et
-//     « vaporwave » en katakana sur le bord droit.
-// Animation : la grille avance, les palmiers se balancent, le tracking
-// passe, le soleil respire. L'image couvre toute la carte ; le fond du .sk
-// reprend le coucher de soleil si le joueur la reduit.
+// Semaine « Vaporwave » (id pixel), creee le 2026-12-09, completee le 2026-12-12.
+// Avis : Urrikki 3/5, Sigeir 4/5. Le soleil et l'horizon cachaient la bouche du
+// perso, et le haut etait vide.
+// Theme : un coucher de soleil de cassette VHS. Emotion : la nostalgie d'un ete
+// qu'on n'a pas vecu.
+//   - cotes et coins du haut : deux grands palmiers, le tronc longe le bord,
+//     les palmes retombent dans les coins, au-dessus du perso ;
+//   - bas : montagnes en fil de fer, soleil raye pose sur l'horizon (82 %),
+//     sol de neon en perspective, nom en chrome ;
+//   - incrustation du magnetoscope en haut a droite (CH = rang).
+// Animation : le sol avance, les palmes se balancent, le soleil respire.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
-type Pt = [number, number];
 
-const f2 = (n: number) => n.toFixed(2);
-const rad = (deg: number) => (deg * Math.PI) / 180;
-
-/** Horizon (repere 220 x 307) et soleil pose dessus */
-const HORIZON = 212;
-const SUN: Pt = [110, 214];
-const SUN_R = 44;
-
-/** Bandes visibles du soleil : plein en haut, fentes de plus en plus larges vers l'horizon */
+/** Horizon et soleil pose dessus */
+const HORIZON = 250;
+const SUN_R = 31;
 const SUN_BANDS: [number, number][] = [
-  [SUN[1] - SUN_R - 1, 186],
-  [189, 194],
-  [196, 200.5],
-  [203.5, 206.5],
-  [209, 211],
+  [HORIZON - SUN_R - 1, 233],
+  [234.6, 238],
+  [240, 242.6],
+  [245, 246.8],
+  [249, 250],
 ];
 
-function quad(p: Pt[], t: number): Pt {
-  const m = 1 - t;
-  return [m * m * p[0][0] + 2 * m * t * p[1][0] + t * t * p[2][0], m * m * p[0][1] + 2 * m * t * p[1][1] + t * t * p[2][1]];
-}
-/** Polygone effile le long d'une courbe (tronc, nervure) */
-function taper(pts: Pt[], w0: number, w1: number): string {
-  const L: Pt[] = [];
-  const R: Pt[] = [];
-  pts.forEach((p, i) => {
-    const a = pts[Math.max(0, i - 1)];
-    const b = pts[Math.min(pts.length - 1, i + 1)];
-    const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-    const nx = -(b[1] - a[1]) / len;
-    const ny = (b[0] - a[0]) / len;
-    const w = (w0 + (w1 - w0) * (i / (pts.length - 1))) / 2;
-    L.push([p[0] + nx * w, p[1] + ny * w]);
-    R.push([p[0] - nx * w, p[1] - ny * w]);
-  });
-  return `M${[...L, ...R.reverse()].map(([x, y]) => `${f2(x)} ${f2(y)}`).join(" L")} Z`;
-}
-const sample = (f: (t: number) => Pt, n: number) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
-
-/**
- * Palmier en silhouette : tronc courbe a anneaux, couronne de palmes qui
- * retombent ; chaque palme est une nervure portant des folioles tirees
- * vers le bas par leur poids.
- */
-function palm(base: Pt, crown: Pt, bow: number, L: number, angles: number[]) {
-  const ctrl: Pt = [(base[0] + crown[0]) / 2 + bow, (base[1] + crown[1]) / 2];
-  const trunkPts = sample((t) => quad([base, ctrl, crown], t), 24);
-  const trunk = taper(trunkPts, 8, 3.6);
-  // Anneaux du tronc : petits chevrons le long de la courbe
-  let rings = "";
-  for (let i = 2; i < 24; i += 2) {
-    const p = trunkPts[i];
-    const q = trunkPts[i + 1];
-    const len = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
-    const nx = -(q[1] - p[1]) / len;
-    const ny = (q[0] - p[0]) / len;
-    const w = (8 - 4.4 * (i / 24)) / 2;
-    rings += `M${f2(p[0] + nx * w)} ${f2(p[1] + ny * w)} L${f2(p[0] + (q[0] - p[0]) * 0.6)} ${f2(p[1] + (q[1] - p[1]) * 0.6)} L${f2(p[0] - nx * w)} ${f2(p[1] - ny * w)} `;
-  }
-  let fronds = "";
-  for (const [k, a] of angles.entries()) {
-    const len = L * (k % 2 ? 0.86 : 1);
-    const dir: Pt = [Math.cos(rad(a)), Math.sin(rad(a))];
-    const end: Pt = [crown[0] + dir[0] * len, crown[1] + dir[1] * len + len * 0.42];
-    const mid: Pt = [crown[0] + dir[0] * len * 0.55, crown[1] + dir[1] * len * 0.55 - len * 0.12];
-    const spine = sample((t) => quad([crown, mid, end], t), 18);
-    fronds += taper(spine, 2, 0.4) + " ";
-    for (let i = 2; i < 18; i++) {
+/** Palme : nervure arquee, folioles effilees que leur poids tire vers le bas */
+function frond(from: Pt, a: number, len: number, drop: number) {
+  const d: Pt = [Math.cos(rad(a)), Math.sin(rad(a))];
+  const end: Pt = [from[0] + d[0] * len, from[1] + d[1] * len + len * drop];
+  const mid: Pt = [from[0] + d[0] * len * 0.6, from[1] + d[1] * len * 0.6 - len * 0.16];
+  const spine = bez([from, mid, end], 26);
+  let leaf = "";
+  for (let i = 2; i <= 25; i++) {
+    const u = i / 26;
+    const { t, n } = dir(spine, i);
+    const ll = len * 0.36 * Math.sin(Math.PI * Math.min(1, 0.2 + u * 0.74)) ** 0.8;
+    for (const s of [1, -1]) {
+      const vx = n[0] * s * 0.8 + t[0] * 0.6;
+      const vy = n[1] * s * 0.8 + t[1] * 0.6;
       const p = spine[i];
-      const q = spine[i + 1];
-      const tl = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
-      const T: Pt = [(q[0] - p[0]) / tl, (q[1] - p[1]) / tl];
-      const N: Pt = [-T[1], T[0]];
-      const ll = len * 0.3 * (1 - (i / 18) * 0.75);
-      for (const side of [1, -1]) {
-        let dx = N[0] * side + T[0] * 0.35;
-        let dy = N[1] * side + T[1] * 0.35 + 0.7;
-        const dl = Math.hypot(dx, dy);
-        dx /= dl;
-        dy /= dl;
-        const tip: Pt = [p[0] + dx * ll, p[1] + dy * ll];
-        fronds += `M${f2(p[0] - T[0] * 0.9)} ${f2(p[1] - T[1] * 0.9)} L${f2(tip[0])} ${f2(tip[1])} L${f2(p[0] + T[0] * 0.9)} ${f2(p[1] + T[1] * 0.9)} Z `;
-      }
+      const tip: Pt = [p[0] + vx * ll, p[1] + vy * ll + ll * 0.42];
+      const c: Pt = [p[0] + vx * ll * 0.62, p[1] + vy * ll * 0.62 + ll * 0.06];
+      leaf += `M${f2(p[0] - t[0])} ${f2(p[1] - t[1])} Q${f2(c[0])} ${f2(c[1])} ${f2(tip[0])} ${f2(tip[1])} Q${f2(c[0] + t[0] * 1.5)} ${f2(c[1] + t[1] * 1.5 + 0.9)} ${f2(p[0] + t[0] * 1.3)} ${f2(p[1] + t[1] * 1.3)} Z `;
     }
   }
-  return { trunk, rings, fronds: fronds.trim(), crown };
+  return { leaf, spine: taper(spine, (u) => 1.7 - 1.3 * u) };
 }
 
-const PALM_L = palm([8, 312], [30, 170], 16, 40, [-172, -138, -104, -72, -40, -8, 18]);
-const PALM_R = palm([214, 312], [198, 204], -10, 30, [-176, -146, -112, -78, -46, -14]);
+/** Palmier : tronc a anneaux, couronne de palmes */
+function palm(base: Pt, crown: Pt, bow: number, w: number, L: number, angles: number[]) {
+  const trunk = bez([base, [(base[0] + crown[0]) / 2 + bow, (base[1] + crown[1]) / 2], crown], 40);
+  const width = (u: number) => w * (1 - 0.5 * u);
+  let rings = "";
+  for (let i = 1; i < 40; i++) {
+    const { t, n } = dir(trunk, i);
+    const p = trunk[i];
+    const h = width(i / 40) / 2;
+    rings += `M${f2(p[0] + n[0] * h)} ${f2(p[1] + n[1] * h)} Q${f2(p[0] + t[0] * 2.4)} ${f2(p[1] + t[1] * 2.4)} ${f2(p[0] - n[0] * h)} ${f2(p[1] - n[1] * h)} `;
+  }
+  return { trunk: taper(trunk, width), rings, fronds: angles.map((a, i) => frond(crown, a, L * (i % 2 ? 0.84 : 1), 0.4)) };
+}
+const PALMS = {
+  l: palm([3, 312], [12, 46], -9, 12, 58, [-230, -190, 60, -150, -104, -72, -44, -20]),
+  r: palm([217, 312], [208, 64], 8, 11, 48, [50, 10, 120, -30, -76, -108, -136, -160]),
+};
+
+/** Montagnes en fil de fer, au pied de l'horizon */
+const PEAKS = (() => {
+  const r = rng(414);
+  const cols = 8;
+  const at = (i: number, j: number): Pt => {
+    const u = i / cols;
+    const h = [10, 25, 17, 31, 20, 24, 12, 5, 0][i];
+    return [-4 + u * 88 + (j ? (r() - 0.5) * 5 : 0), HORIZON - (j === 0 ? 0 : (h * j) / 2 + (j === 1 ? r() * 3 : 0))];
+  };
+  const rows = [0, 1, 2].map((j) => Array.from({ length: cols + 1 }, (_, i) => at(i, j)));
+  let wire = "";
+  for (let j = 0; j < 2; j++)
+    for (let i = 0; i < cols; i++) {
+      const [a, b, c, e] = [rows[j][i], rows[j][i + 1], rows[j + 1][i + 1], rows[j + 1][i]];
+      wire += poly([a, c, e], false) + poly([b, c], false) + poly([a, e], false);
+    }
+  return { fill: poly([...rows[0], ...[...rows[2]].reverse()]), wire, ridge: poly(rows[2], false) };
+})();
+
+/** Fuyantes du sol, vers le point de fuite pose sur l'horizon */
+const RAYS = Array.from({ length: 27 }, (_, i) => `M110 ${HORIZON} L${110 + (i - 13) * 34} 309`).join(" ");
+const RUNNERS = Array.from({ length: 8 }, (_, i) => i);
+/** Etoiles du haut du ciel */
+const STARS = (() => {
+  const r = rng(90);
+  return Array.from({ length: 26 }, () => ({ x: r() * 220, y: r() ** 1.6 * 74, s: 0.35 + r() * 0.7 }));
+})();
 
 export function VaporwaveDefs(): ReactElement {
   return (
     <>
-      <linearGradient id="vw-sun" gradientUnits="userSpaceOnUse" x1="0" y1={SUN[1] - SUN_R} x2="0" y2={HORIZON}>
-        <Stops s={[[0, "#fffbb0"], [0.3, "#ffd27a"], [0.62, "#ff8fa8"], [1, "#ff4fc4"]]} />
+      <linearGradient id="vw-sun" gradientUnits="userSpaceOnUse" x1="0" y1={HORIZON - SUN_R} x2="0" y2={HORIZON}>
+        <Stops s={[[0, "#fffcc4"], [0.3, "#ffd980"], [0.62, "#ff8fa8"], [1, "#ff3fb8"]]} />
       </linearGradient>
       <radialGradient id="vw-glow" cx="0.5" cy="0.5" r="0.5">
-        <Stops s={[[0, "rgba(255,140,200,0.75)"], [0.45, "rgba(255,113,206,0.3)"], [1, "rgba(185,103,255,0)"]]} />
+        <Stops s={[[0, "rgba(255,150,205,0.8)"], [0.4, "rgba(255,113,206,0.34)"], [1, "rgba(185,103,255,0)"]]} />
       </radialGradient>
       <clipPath id="vw-sunclip">
         {SUN_BANDS.map(([a, b], i) => (
           <rect key={i} x="0" y={a} width="220" height={b - a} />
         ))}
       </clipPath>
-      <linearGradient id="vw-palm" x1="0" y1="0" x2="0" y2="1">
-        <Stops s={[[0, "#2c0a4c"], [0.5, "#1c0634"], [1, "#0c0218"]]} />
+      {/* Contre-jour des palmiers : nuit en haut, rose pres du soleil */}
+      <linearGradient id="vw-trunk" gradientUnits="userSpaceOnUse" x1="0" y1="50" x2="0" y2="307">
+        <Stops s={[[0, "#1c0b45"], [0.5, "#3a0f5e"], [0.8, "#7a1f7c"], [1, "#16042c"]]} />
       </linearGradient>
-      {[
-        ["vw-palm-l", PALM_L],
-        ["vw-palm-r", PALM_R],
-      ].map(([id, p]) => {
-        const pl = p as typeof PALM_L;
+      <linearGradient id="vw-leaf" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="130">
+        <Stops s={[[0, "#0f0730"], [0.45, "#241054"], [1, "#5a1a78"]]} />
+      </linearGradient>
+      <linearGradient id="vw-rim" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="260">
+        <Stops s={[[0, "#35d6ff"], [0.3, "#b98bff"], [0.6, "#ff71ce"], [1, "#ffb0e0"]]} />
+      </linearGradient>
+      <linearGradient id="vw-peak" gradientUnits="userSpaceOnUse" x1="0" y1="218" x2="0" y2="250">
+        <Stops s={[[0, "#3c1272"], [1, "#12032a"]]} />
+      </linearGradient>
+      {(Object.keys(PALMS) as (keyof typeof PALMS)[]).map((k) => {
+        const p = PALMS[k];
         return (
-          <symbol key={id as string} id={id as string} viewBox="0 0 220 307" overflow="visible">
-            <path d={pl.trunk} fill="url(#vw-palm)" stroke="#ff71ce" strokeWidth="0.6" strokeOpacity="0.85" />
-            <path d={pl.rings} fill="none" stroke="#ff9ade" strokeWidth="0.35" opacity="0.55" />
-            <path d={pl.fronds} fill="url(#vw-palm)" />
-            <path d={pl.fronds} fill="none" stroke="#ff71ce" strokeWidth="0.28" opacity="0.55" />
+          <symbol key={k} id={`vw-palm-${k}`} viewBox="0 0 220 307" overflow="visible">
+            <path d={p.trunk} fill="url(#vw-trunk)" stroke="url(#vw-rim)" strokeWidth="0.9" />
+            <path d={p.rings} fill="none" stroke="url(#vw-rim)" strokeWidth="0.6" opacity="0.6" />
+            {p.fronds.map((f, i) => (
+              <g key={i}>
+                <path d={f.leaf} fill="url(#vw-leaf)" stroke="url(#vw-rim)" strokeWidth="0.26" />
+                <path d={f.spine} fill="url(#vw-rim)" />
+              </g>
+            ))}
           </symbol>
         );
       })}
+      <symbol id="vw-peaks" viewBox="0 0 220 307" overflow="visible">
+        <path d={PEAKS.fill} fill="url(#vw-peak)" />
+        <path d={PEAKS.wire} fill="none" stroke="#b06bff" strokeWidth="0.5" opacity="0.9" />
+        <path d={PEAKS.ridge} fill="none" stroke="#7ef0ff" strokeWidth="0.9" strokeLinejoin="round" />
+      </symbol>
     </>
   );
 }
 
 export function Vaporwave({ card }: P) {
-  const ch = card.rank ? String(card.rank) : "5000+";
   return (
     <div className="sk sk-vw">
       <Win x={0} y={0} w={220} h={307} className="vw-img">
         <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
       </Win>
-
-      {/* Ciel pastel pose sur l'image */}
       <i className="vw-tint" />
       <i className="vw-dusk" />
 
-      {/* Soleil raye qui se couche, halo rose */}
-      <Layer className="vw-sky">
-        <circle className="vw-halo" cx={SUN[0]} cy={SUN[1] - 14} r="92" fill="url(#vw-glow)" />
-      </Layer>
-      <Layer className="vw-sun">
-        <circle cx={SUN[0]} cy={SUN[1]} r={SUN_R} fill="url(#vw-sun)" clipPath="url(#vw-sunclip)" />
+      <Layer>
+        {STARS.map((s, i) => (
+          <circle key={i} cx={f2(s.x)} cy={f2(s.y)} r={f2(s.s)} fill="#eaf6ff" opacity="0.85" />
+        ))}
       </Layer>
 
-      {/* Sol : grille neon en perspective qui defile, ligne d'horizon */}
+      {/* Soleil raye pose sur l'horizon, montagnes en fil de fer */}
+      <i className="vw-halo" />
+      <Layer>
+        <circle cx="110" cy={HORIZON} r={SUN_R} fill="url(#vw-sun)" clipPath="url(#vw-sunclip)" />
+        <use href="#vw-peaks" />
+        <use href="#vw-peaks" transform="translate(220 0) scale(-1 1)" />
+      </Layer>
+
+      {/* Sol de neon : fuyantes fixes, traverses qui avancent vers nous */}
       <div className="vw-ground">
-        <div className="vw-grid" />
+        {RUNNERS.map((i) => (
+          <i key={i} className="vw-run" style={{ "--i": i } as CSSProperties} />
+        ))}
       </div>
+      <Layer>
+        <path d={RAYS} fill="none" stroke="#ff71ce" strokeWidth="0.9" opacity="0.75" />
+      </Layer>
       <i className="vw-horizon" />
 
-      {/* Palmiers en silhouette, legere parallaxe */}
-      <Layer className="vw-palms">
-        <g className="vw-sway" style={{ transformOrigin: "8px 307px" } as CSSProperties}>
+      {/* Palmiers, legere parallaxe */}
+      <div className="vw-palms">
+        <Layer className="vw-sway">
           <use href="#vw-palm-l" />
-        </g>
-        <g className="vw-sway vw-sway-r" style={{ transformOrigin: "214px 307px" } as CSSProperties}>
+        </Layer>
+        <Layer className="vw-sway vw-sway-r">
           <use href="#vw-palm-r" />
-        </g>
-      </Layer>
+        </Layer>
+      </div>
 
-      {/* Bande video : balayage et tracking */}
       <i className="vw-scan" />
-      <i className="vw-track" />
-
-      {/* Incrustations du magnetoscope */}
-      <div className="vw-osd vw-ch" title="Rang de favori AniList">
-        <small>CH</small> {ch}
+      <div className="vw-ch" title="Rang de favori AniList">
+        <small>CH</small> {card.rank ?? "5000+"}
       </div>
-      <div className="vw-kana" aria-hidden>
-        ヴェイパーウェイヴ
+      <div className="vw-name" style={{ fontSize: fit(card.name, 1.95, 11, 0.95) }}>
+        {card.name}
       </div>
-
-      <div className="vw-txt">
-        <div className="vw-name fr-line" style={{ fontSize: fit(card.name, 1.45, 12, 0.8) }}>
-          {card.name}
-        </div>
-        <div className="vw-anime fr-line">{card.anime || "—"}</div>
-      </div>
+      <div className="vw-anime fr-line">{card.anime || "—"}</div>
     </div>
   );
 }
