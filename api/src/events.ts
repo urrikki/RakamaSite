@@ -42,7 +42,7 @@ export const EVENTS: GameEvent[] = [
   { id: "kintsugi-2027", name: "Fête des couleurs", start: "2027-04-26", blurb: "La bataille de poudres de Holi : les nuages de couleur jaillissent de tous les bords et retombent en grains." },
   { id: "comics-2027", name: "Super-héros", start: "2027-05-03", blurb: "La couverture d'un comics : la ville la nuit, les projecteurs, les BOUM et les PAF, et le nom en relief comme un titre de série." },
   { id: "hublot-2027", name: "Grand bleu", start: "2027-05-10", blurb: "Une plongée sur un récif : la tortue passe, les poissons-clowns ondulent, les coraux bordent le sable." },
-  { id: "bureau-2027", name: "Glitch", start: "2027-05-17", blurb: "Le perso comme une vidéo qui se corrompt : aberration chromatique qui suit la souris, et toutes les quelques secondes une rafale de tranches qui sautent." },
+  { id: "bureau-2027", name: "Îles célestes", start: "2027-05-17", blurb: "Un royaume au-dessus des nuages, au soleil couchant : le château et ses cascades, le moulin, le dirigeable." },
   { id: "wanted-2027", name: "Pirates", start: "2027-05-24", blurb: "Le pont d'un navire attaqué par le kraken : le pavillon noir claque, la lanterne se balance, les tentacules sortent des vagues." },
   { id: "vinyle-2027", name: "Bulles de savon", start: "2027-05-31", blurb: "Le perso dans un nuage de bulles de savon irisées qui dérivent, ondulent et éclatent ; la plus petite porte le rang." },
   { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "Un ciel de nuit sous un arc d'or : constellations, anneau zodiacal et phases de lune." },
