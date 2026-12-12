@@ -41,7 +41,7 @@ export const EVENTS: GameEvent[] = [
   { id: "journal-2027", name: "Une de magazine", start: "2027-04-19", blurb: "Le perso fait la couverture d’un magazine d’anime : titre, dossier spécial, gros titre, pastille collector et code-barres." },
   { id: "kintsugi-2027", name: "Fête des couleurs", start: "2027-04-26", blurb: "La bataille de poudres de Holi : les nuages de couleur jaillissent de tous les bords et retombent en grains." },
   { id: "comics-2027", name: "Super-héros", start: "2027-05-03", blurb: "La couverture d'un comics : la ville la nuit, les projecteurs, les BOUM et les PAF, et le nom en relief comme un titre de série." },
-  { id: "hublot-2027", name: "Grand bleu", start: "2027-05-10", blurb: "Le perso sous l’eau en pleine mer : rais de lumière, caustiques qui dansent, bulles, et la profondeur affichée comme sur un ordinateur de plongée." },
+  { id: "hublot-2027", name: "Grand bleu", start: "2027-05-10", blurb: "Une plongée sur un récif : la tortue passe, les poissons-clowns ondulent, les coraux bordent le sable." },
   { id: "bureau-2027", name: "Glitch", start: "2027-05-17", blurb: "Le perso comme une vidéo qui se corrompt : aberration chromatique qui suit la souris, et toutes les quelques secondes une rafale de tranches qui sautent." },
   { id: "wanted-2027", name: "Pose longue", start: "2027-05-24", blurb: "Le perso photographié de nuit en pose longue : des traînées de lumière tournent autour de lui et son nom est écrit à la lampe." },
   { id: "vinyle-2027", name: "Bulles de savon", start: "2027-05-31", blurb: "Le perso dans un nuage de bulles de savon irisées qui dérivent, ondulent et éclatent ; la plus petite porte le rang." },
