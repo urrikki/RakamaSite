@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import "./plage.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import "./plage-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Plage » (id carte-a-jouer), version du 2026-12-11.

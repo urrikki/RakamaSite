@@ -13,7 +13,7 @@ import { LuciolesDefs } from "./frames/lucioles";
 import { FilantesDefs } from "./frames/filantes";
 import { PochoirDefs } from "./frames/pochoir";
 import { JetableDefs } from "./frames/jetable";
-import { PlageDefs } from "./frames/plage";
+import { EteDefs } from "./frames/ete";
 import { JungleDefs } from "./frames/jungle";
 import { RaijinDefs } from "./frames/raijin";
 import { CelesteDefs } from "./frames/celeste";
@@ -83,7 +83,7 @@ export function SkinFilters() {
         <FilantesDefs />
         <PochoirDefs />
         <JetableDefs />
-        <PlageDefs />
+        <EteDefs />
         <JungleDefs />
         <RaijinDefs />
         <CelesteDefs />

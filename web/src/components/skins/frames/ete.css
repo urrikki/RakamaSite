@@ -1,0 +1,156 @@
+/* ═══════════════ Plage (semaine « carte-a-jouer ») : voir ete.tsx ═══════════════ */
+.sk.sk-px {
+  background: linear-gradient(#5ad0f4, #ffe0a0);
+}
+.sk-px .px-light {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(70, 200, 246, 0.45), transparent 22%),
+    radial-gradient(ellipse 60% 52% at 50% 46%, transparent 66%, rgba(40, 180, 230, 0.35) 100%);
+}
+.sk-px :is(.px-brolly, .px-gull, .px-crab, .px-rank) svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-px .px-brolly {
+  position: absolute;
+  left: 4%;
+  top: 2%;
+  width: 14em;
+  height: 14em;
+  margin: -7em;
+  animation: px-brolly 7s ease-in-out infinite alternate;
+}
+@keyframes px-brolly {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(7deg);
+  }
+}
+.sk-px .px-gull {
+  position: absolute;
+  width: 3.2em;
+  height: 1.8em;
+  margin: -0.9em -1.6em;
+  animation: px-gull 4.6s ease-in-out calc(var(--i) * -1.4s) infinite alternate;
+}
+@keyframes px-gull {
+  from {
+    transform: translate(-0.5em, 0.25em) scaleY(0.78);
+  }
+  to {
+    transform: translate(0.6em, -0.3em) scaleY(1.12);
+  }
+}
+/* ── Les vagues montent et se retirent, sans jamais toucher le nom */
+.sk-px .px-surf {
+  overflow: visible;
+  animation: px-surf 4.2s ease-in-out infinite alternate;
+}
+.sk-px .px-surf1 {
+  animation-duration: 3.3s;
+  animation-direction: alternate-reverse;
+}
+@keyframes px-surf {
+  from {
+    transform: translate(-0.5em, -0.35em);
+  }
+  to {
+    transform: translate(0.5em, 0.4em);
+  }
+}
+.sk-px .px-crab {
+  position: absolute;
+  left: 73%;
+  top: 87%;
+  width: 3em;
+  height: 2.1em;
+  margin: -1.05em -1.5em;
+  animation: px-crab 3.2s ease-in-out infinite alternate;
+}
+.sk-px .px-crab svg {
+  animation: px-wiggle 0.4s ease-in-out infinite alternate;
+}
+@keyframes px-crab {
+  from {
+    transform: translateX(-0.5em);
+  }
+  to {
+    transform: translateX(0.7em);
+  }
+}
+@keyframes px-wiggle {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+/* ── Bouee : le rang */
+.sk-px .px-rank {
+  position: absolute;
+  left: 85%;
+  top: 11%;
+  width: 6em;
+  height: 6em;
+  margin: -3em;
+  display: grid;
+  place-items: center;
+}
+.sk-px .px-rank b {
+  position: relative;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  white-space: nowrap;
+}
+.sk-px .px-name {
+  position: absolute;
+  left: 50%;
+  top: 91%;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  line-height: 1;
+}
+.sk-px .px-name svg {
+  display: block;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  text-anchor: middle;
+}
+.sk-px .px-under {
+  fill: #0f2a52;
+  stroke: #0f2a52;
+  stroke-width: 0.36em;
+  stroke-linejoin: round;
+}
+.sk-px .px-mid {
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: 0.2em;
+  stroke-linejoin: round;
+}
+.sk-px .px-anime {
+  position: absolute;
+  left: 27%;
+  right: 22%;
+  top: 97%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  font-size: 1em;
+  line-height: 1.2;
+  color: #0f2a52;
+  -webkit-text-stroke: 0.2em #fff4d8;
+  paint-order: stroke fill;
+}

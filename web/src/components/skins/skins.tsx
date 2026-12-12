@@ -16,7 +16,7 @@ import { Lucioles } from "./frames/lucioles";
 import { Filantes } from "./frames/filantes";
 import { Pochoir } from "./frames/pochoir";
 import { Jetable } from "./frames/jetable";
-import { Plage } from "./frames/plage";
+import { Ete } from "./frames/ete";
 import { Jungle } from "./frames/jungle";
 import { Raijin } from "./frames/raijin";
 import { Desert } from "./frames/desert";
@@ -82,7 +82,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 23. Egypte : voir frames/desert.tsx
 // ── 24. Tempete : voir frames/raijin.tsx
 // ── 25. Station : voir frames/jungle.tsx
-// ── 26. Casino : voir frames/plage.tsx
+// ── 26. Casino : voir frames/ete.tsx
 // ── 27. Horlogerie : voir frames/jetable.tsx
 // ── 28. Forge : voir frames/pochoir.tsx
 // ── 29. Miroir : voir frames/filantes.tsx
@@ -125,7 +125,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   cahier: Desert,
   synthwave: Raijin,
   passeport: Jungle,
-  "carte-a-jouer": Plage,
+  "carte-a-jouer": Ete,
   radio: Jetable,
   graffiti: Pochoir,
   photomaton: Filantes,
