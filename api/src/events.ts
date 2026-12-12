@@ -36,7 +36,7 @@ export const EVENTS: GameEvent[] = [
   { id: "aquarelle-2027", name: "Serre botanique", start: "2027-03-15", blurb: "Une serre tropicale au petit matin : monsteras, palmes, hibiscus et orchidées débordent des quatre coins, et deux papillons volettent." },
   { id: "paques-2027", name: "Pâques", start: "2027-03-22", blurb: "La fête au village : des œufs peints qui se dandinent, des fleurs rouge et or, et une frise de dents de loup tout autour." },
   { id: "versus-2027", name: "Arène", start: "2027-03-29", blurb: "L’écran de sélection d’un jeu de combat : le perso est le combattant choisi, avec sa fiche et sa barre de vie." },
-  { id: "timbre-2027", name: "Relevé topographique", start: "2027-04-05", blurb: "Le perso devient une feuille de carte d’état-major : courbes de niveau, teinte d’altitude, sentier balisé et cartouche de la feuille." },
+  { id: "timbre-2027", name: "Relevé topographique", start: "2027-04-05", blurb: "Le perso est un territoire à explorer : loin de son visage, l'image devient une carte, et un sentier monte jusqu'au fanion." },
   { id: "thermique-2027", name: "Dragon", start: "2027-04-12", blurb: "Un dragon de feu s'est enroulé autour du perso et le garde : ses écailles glissent, ses moustaches flottent, le brasier danse à ses pieds." },
   { id: "journal-2027", name: "Une de magazine", start: "2027-04-19", blurb: "Le perso fait la couverture d’un magazine d’anime : titre, dossier spécial, gros titre, pastille collector et code-barres." },
   { id: "kintsugi-2027", name: "Fête des couleurs", start: "2027-04-26", blurb: "Le perso pris dans une bataille de poudres colorées : les nuages éclatent des bords, le nom est écrit au pinceau dans la poudre rose." },
