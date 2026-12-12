@@ -19,7 +19,7 @@ import { Jetable } from "./frames/jetable";
 import { Plage } from "./frames/plage";
 import { Daguerreotype } from "./frames/daguerreotype";
 import { Orage } from "./frames/orage";
-import { Mirage } from "./frames/mirage";
+import { Desert } from "./frames/desert";
 import { Bulles } from "./frames/bulles";
 import { Pirates } from "./frames/pirates";
 import { Iles } from "./frames/iles";
@@ -39,7 +39,7 @@ import { Planche } from "./frames/planche";
 import { Grimoire } from "./frames/grimoire";
 import { Glace } from "./frames/glace";
 import { Laque } from "./frames/laque";
-import { EvCeleste } from "./frames/reused";
+import { Celeste } from "./frames/celeste";
 import { NeonVille } from "./frames/neon";
 import { ChatNuage } from "./frames/chatnuage";
 import { Gothique } from "./frames/gothique";
@@ -79,7 +79,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 20. Sablier : voir frames/pirates.tsx
 // ── 21. Montgolfiere : voir frames/bulles.tsx
 // ── 22. Celeste : voir frames/reused.tsx (ancien style des UR / MYTH)
-// ── 23. Egypte : voir frames/mirage.tsx
+// ── 23. Egypte : voir frames/desert.tsx
 // ── 24. Tempete : voir frames/orage.tsx
 // ── 25. Station : voir frames/daguerreotype.tsx
 // ── 26. Casino : voir frames/plage.tsx
@@ -121,8 +121,8 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   bureau: Iles,
   wanted: Pirates,
   vinyle: Bulles,
-  atlas: EvCeleste,
-  cahier: Mirage,
+  atlas: Celeste,
+  cahier: Desert,
   synthwave: Orage,
   passeport: Daguerreotype,
   "carte-a-jouer": Plage,

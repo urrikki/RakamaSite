@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt, rng } from "./kit";
-import "./concert.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt, rng } from "../kit";
+import "./concert-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Fete de la musique (id fete-de-la-musique), version du 2026-12-11.

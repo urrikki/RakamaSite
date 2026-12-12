@@ -1,0 +1,130 @@
+/* ═══════════════ Celeste (semaine « atlas ») : voir frames/celeste.tsx ═══════════════ */
+.sk.sk-ec {
+  background: #0a1038;
+}
+.sk-ec .ec-night {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle 11em at 50% 45%, transparent 72%, rgba(18, 28, 96, 0.5) 92%, rgba(10, 15, 58, 0.86) 106%, rgba(7, 11, 44, 0.96) 140%),
+    radial-gradient(ellipse 40% 20% at 88% 62%, rgba(150, 70, 190, 0.35), transparent 100%),
+    radial-gradient(ellipse 40% 20% at 10% 60%, rgba(60, 110, 220, 0.4), transparent 100%);
+}
+/* ── L'anneau du zodiaque tourne */
+.sk-ec .ec-ring {
+  position: absolute;
+  left: 50%;
+  top: 44.95%;
+  width: 24.8em;
+  height: 24.8em;
+  margin: -12.4em;
+}
+.sk-ec .ec-ring svg {
+  width: 100%;
+  height: 100%;
+  animation: ec-turn 140s linear infinite;
+}
+@keyframes ec-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sk-ec .ec-mob g {
+  animation: ec-mob 3.6s ease-in-out infinite alternate;
+}
+@keyframes ec-mob {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(5deg);
+  }
+}
+.sk-ec :is(.ec-sun, .ec-moon) {
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+.sk-ec :is(.ec-sun, .ec-moon) svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-ec .ec-sun {
+  left: 13.2%;
+  top: 9.4%;
+  width: 6.4em;
+  height: 6.4em;
+  margin: -3.2em;
+}
+.sk-ec .ec-sun svg {
+  animation: ec-turn 60s linear infinite;
+}
+.sk-ec .ec-sun i {
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #2c3f9c, #121a58 60%, #070b2c);
+  box-shadow: 0 0 0 0.16em #f7d778, 0 0 0 0.28em #070b2c, 0 0 1.4em 0.2em rgba(255, 214, 110, 0.7);
+}
+.sk-ec .ec-sun b {
+  position: relative;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1;
+  color: #fff3c4;
+  white-space: nowrap;
+}
+.sk-ec .ec-moon {
+  left: 87.4%;
+  top: 9.2%;
+  width: 4.9em;
+  height: 4.9em;
+  margin: -2.45em;
+  animation: ec-moon 6s ease-in-out infinite alternate;
+}
+@keyframes ec-moon {
+  from {
+    transform: rotate(-7deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+/* ── Nom en or */
+.sk-ec .ec-name {
+  position: absolute;
+  left: 50%;
+  top: 91.8%;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1;
+}
+.sk-ec .ec-name svg {
+  display: block;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  text-anchor: middle;
+}
+.sk-ec .ec-under {
+  fill: #070b2c;
+  stroke: #070b2c;
+  stroke-width: 0.22em;
+  stroke-linejoin: round;
+}
+.sk-ec .ec-anime {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 97%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 0.95em;
+  line-height: 1.2;
+  color: #ffeab8;
+}

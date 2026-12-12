@@ -99,3 +99,6 @@ export function curl(x: number, y: number, a: number, len: number, k: (u: number
   }
   return pts;
 }
+
+/** Liste de points en texte (starPts de kit.tsx) changee en chemin */
+export const star = (pts: string) => `M${pts.split(" ").join(" L")} Z`;

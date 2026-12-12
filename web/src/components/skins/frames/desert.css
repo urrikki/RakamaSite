@@ -1,0 +1,186 @@
+/* ═══════════════ Mirage (semaine « cahier ») : voir desert.tsx ═══════════════ */
+.sk.sk-mq {
+  background: linear-gradient(#ffcf7a, #e8843c);
+}
+.sk-mq .mq-heat {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle 12em at 84% 12%, rgba(255, 226, 120, 0.75), rgba(255, 160, 60, 0.28) 45%, transparent 75%),
+    linear-gradient(to top, rgba(255, 150, 60, 0.75) 18%, transparent 40%),
+    radial-gradient(ellipse 62% 52% at 50% 45%, transparent 62%, rgba(240, 110, 40, 0.4) 100%);
+}
+.sk-mq .mq-sun {
+  position: absolute;
+  left: 84%;
+  top: 11.6%;
+  width: 6em;
+  height: 6em;
+  margin: -3em;
+  display: grid;
+  place-items: center;
+}
+.sk-mq .mq-sun svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: mq-turn 50s linear infinite;
+}
+@keyframes mq-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sk-mq .mq-sun i {
+  position: absolute;
+  inset: -55%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 160, 0.95) 30%, rgba(255, 190, 80, 0.35) 52%, transparent 70%);
+  animation: mq-blaze 2.8s ease-in-out infinite alternate;
+}
+@keyframes mq-blaze {
+  from {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+.sk-mq .mq-sun b {
+  position: relative;
+  font-family: "Alegreya SC", serif;
+  font-weight: 900;
+  line-height: 1;
+  color: #7a1e06;
+  white-space: nowrap;
+}
+/* ── La ville du mirage tremble dans l'air chaud */
+.sk-mq .mq-city {
+  position: absolute;
+  left: 62%;
+  top: 62.6%;
+  width: 6.8em;
+  height: 4.4em;
+  animation: mq-city 4.4s ease-in-out infinite alternate;
+}
+.sk-mq .mq-city svg,
+.sk-mq .mq-camel svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+@keyframes mq-city {
+  from {
+    opacity: 0.45;
+    transform: scaleY(1.06) skewX(-3deg);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(0.97) skewX(3deg);
+  }
+}
+/* ── La caravane avance */
+.sk-mq .mq-troop {
+  position: absolute;
+  inset: 0;
+  animation: mq-troop 26s ease-in-out infinite alternate;
+}
+@keyframes mq-troop {
+  from {
+    transform: translateX(1em);
+  }
+  to {
+    transform: translateX(-2.4em);
+  }
+}
+.sk-mq .mq-camel {
+  position: absolute;
+  animation: mq-camel 1.5s ease-in-out calc(var(--i) * -0.45s) infinite alternate;
+}
+@keyframes mq-camel {
+  from {
+    transform: translateY(0.05em) rotate(-2deg);
+  }
+  to {
+    transform: translateY(-0.07em) rotate(2deg);
+  }
+}
+.sk-mq .mq-palm {
+  overflow: visible;
+}
+.sk-mq .mq-palm g {
+  animation: mq-palm 5s ease-in-out infinite alternate;
+}
+@keyframes mq-palm {
+  from {
+    transform: rotate(-2.6deg);
+  }
+  to {
+    transform: rotate(3deg) skewX(1.5deg);
+  }
+}
+.sk-mq .mq-glint {
+  animation: mq-glint 3s ease-in-out infinite alternate;
+}
+@keyframes mq-glint {
+  from {
+    transform: translateX(-0.5em);
+    opacity: 0.35;
+  }
+  to {
+    transform: translateX(0.5em);
+    opacity: 0.95;
+  }
+}
+/* ── Le sable file au ras des dunes */
+.sk-mq .mq-sand {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  top: 72%;
+  height: 14%;
+  background:
+    radial-gradient(ellipse 30% 14% at 24% 40%, rgba(255, 240, 190, 0.75), transparent 100%),
+    radial-gradient(ellipse 26% 12% at 70% 70%, rgba(255, 236, 180, 0.7), transparent 100%);
+  animation: mq-sand 7s ease-in-out infinite;
+}
+@keyframes mq-sand {
+  0% {
+    transform: translateX(30%);
+    opacity: 0;
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-30%);
+    opacity: 0;
+  }
+}
+.sk-mq :is(.mq-name, .mq-anime) {
+  position: absolute;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Alegreya SC", serif;
+  line-height: 1.2;
+  color: #fffbe8;
+  -webkit-text-stroke: 0.18em #084058;
+  paint-order: stroke fill;
+}
+.sk-mq .mq-name {
+  left: 9%;
+  right: 9%;
+  top: 92.2%;
+  font-weight: 900;
+}
+.sk-mq .mq-anime {
+  left: 20%;
+  right: 20%;
+  top: 97.4%;
+  font-weight: 800;
+  font-size: 1em;
+}

@@ -16,7 +16,8 @@ import { JetableDefs } from "./frames/jetable";
 import { PlageDefs } from "./frames/plage";
 import { DaguerreotypeDefs } from "./frames/daguerreotype";
 import { OrageDefs } from "./frames/orage";
-import { MirageDefs } from "./frames/mirage";
+import { CelesteDefs } from "./frames/celeste";
+import { DesertDefs } from "./frames/desert";
 import { BullesDefs } from "./frames/bulles";
 import { PiratesDefs } from "./frames/pirates";
 import { IlesDefs } from "./frames/iles";
@@ -38,7 +39,7 @@ import { GrimoireDefs } from "./frames/grimoire";
 import { VaporwaveDefs } from "./frames/vaporwave";
 import { RarityDefs } from "../rarity/skins";
 import { AutomneDefs } from "./frames/automne";
-import { ConcertDefs } from "./frames/concert";
+import { SceneDefs } from "./frames/scene";
 import { PatrouilleDefs } from "./frames/patrouille";
 import { GlaceDefs } from "./frames/glace";
 import { LaqueDefs } from "./frames/laque";
@@ -65,7 +66,7 @@ export function SkinFilters() {
         <NouvelAnDefs />
         <ValentinDefs />
         <EclosionDefs />
-        <ConcertDefs />
+        <SceneDefs />
         <PatrouilleDefs />
         <LaliqueDefs />
         <CroixDefs />
@@ -85,7 +86,8 @@ export function SkinFilters() {
         <PlageDefs />
         <DaguerreotypeDefs />
         <OrageDefs />
-        <MirageDefs />
+        <CelesteDefs />
+        <DesertDefs />
         <BullesDefs />
         <PiratesDefs />
         <IlesDefs />

@@ -45,7 +45,7 @@ export const EVENTS: GameEvent[] = [
   { id: "bureau-2027", name: "Îles célestes", start: "2027-05-17", blurb: "Un royaume au-dessus des nuages, au soleil couchant : le château et ses cascades, le moulin, le dirigeable." },
   { id: "wanted-2027", name: "Pirates", start: "2027-05-24", blurb: "Le pont d'un navire attaqué par le kraken : le pavillon noir claque, la lanterne se balance, les tentacules sortent des vagues." },
   { id: "vinyle-2027", name: "Bulles de savon", start: "2027-05-31", blurb: "Le perso dans un nuage de bulles de savon irisées qui dérivent, ondulent et éclatent ; la plus petite porte le rang." },
-  { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "Un ciel de nuit sous un arc d'or : constellations, anneau zodiacal et phases de lune." },
+  { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "La carte du ciel gravée à l'or : l'anneau du zodiaque tourne autour du perso, le soleil et la lune portent leurs étoiles." },
   { id: "cahier-2027", name: "Mirage", start: "2027-06-14", blurb: "Le perso en plein désert à midi : sous l’horizon brûlant, son reflet tremble comme une fausse étendue d’eau, et le sable file en rafales." },
   { id: "fete-de-la-musique-2027", name: "Fête de la musique", start: "2027-06-21", blurb: "Le perso est l’artiste sur scène, vu depuis la fosse : faisceaux de couleur, fumée, et la foule qui saute quand le beat tombe." },
   { id: "synthwave-2027", name: "Orage", start: "2027-06-28", blurb: "Le perso sous un orage de nuit : la pluie tombe en biais, et à chaque éclair l’image s’illumine d’un coup et la carte tremble." },
