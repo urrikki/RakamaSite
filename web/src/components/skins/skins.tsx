@@ -39,7 +39,8 @@ import { Planche } from "./frames/planche";
 import { Grimoire } from "./frames/grimoire";
 import { Glace } from "./frames/glace";
 import { Laque } from "./frames/laque";
-import { EvCeleste, EvNeon } from "./frames/reused";
+import { EvCeleste } from "./frames/reused";
+import { NeonVille } from "./frames/neon";
 import { ChatNuage } from "./frames/chatnuage";
 import { Gothique } from "./frames/gothique";
 import "./skins.css";
@@ -104,7 +105,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   pixel: Vaporwave,
   estampe: Laque,
   ticket: Planche,
-  neon: EvNeon,
+  neon: NeonVille,
   manga: FilmNoir,
   pellicule: Riso,
   tarot: ArtNouveau,

@@ -26,7 +26,7 @@ export const EVENTS: GameEvent[] = [
   { id: "epiphanie-2027", name: "Les Rois mages", start: "2027-01-04", blurb: "Trois rois suivent l'étoile du berger : la caravane avance sur la crête des dunes, sous un ciel d'or et de nuit." },
   { id: "estampe-2027", name: "Laque japonaise", start: "2027-01-11", blurb: "Le perso est peint sur un rouleau de soie, sous des branches de cerisier laquées d'or qui perdent leurs pétales au vent." },
   { id: "ticket-2027", name: "Planche de manga", start: "2027-01-18", blurb: "La page couleur d'un shonen : les traits de vitesse foncent vers le perso, le grondement enfle, et son nom éclate dans une bulle." },
-  { id: "neon-2027", name: "Néon", start: "2027-01-25", blurb: "L'écran d'un cockpit holographique : tube de néon, règles graduées et jauge d'énergie." },
+  { id: "neon-2027", name: "Néon", start: "2027-01-25", blurb: "Une ruelle d'enseignes à Tokyo, une nuit de pluie : les tubes s'allument un à un, et le nom se reflète dans la rue mouillée." },
   { id: "chandeleur-2027", name: "Clair-obscur", start: "2027-02-01", blurb: "Chandeleur : à la lueur d'une chandelle, le perso devient un portrait de maître ancien." },
   { id: "saint-valentin-2027", name: "Saint-Valentin", start: "2027-02-08", blurb: "Cœurs et chocolats." },
   { id: "manga-2027", name: "Film noir", start: "2027-02-15", blurb: "Une nuit de pluie en noir et blanc : les stores barrent le perso de lumière, la fumée monte, le titre s'affiche." },

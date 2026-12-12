@@ -53,4 +53,5 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string }> = {
   "annees-folles-2027": { name: "Verre de Lalique", since: "2026-12-12" },
   "noel-2026": { name: "Noël", since: "2026-12-12T18:03:00" },
   "estampe-2027": { name: "Laque japonaise", since: "2026-12-12T18:09:00" },
+  "neon-2027": { name: "Néon", since: "2026-12-12T18:12:00" },
 };
