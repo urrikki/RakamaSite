@@ -1,7 +1,7 @@
 import { OrientDefs } from "./frames/orient";
 import { AztequeDefs } from "./frames/azteque";
 import { VeniseDefs } from "./frames/venise";
-import { AuroreDefs } from "./frames/aurore";
+import { AmbreDefs } from "./frames/ambre";
 import { ImpressionDefs } from "./frames/impression";
 import { EncreDefs } from "./frames/encre";
 import { MiroirDeauDefs } from "./frames/miroirdeau";
@@ -67,7 +67,7 @@ export function SkinFilters() {
         <OrientDefs />
         <AztequeDefs />
         <VeniseDefs />
-        <AuroreDefs />
+        <AmbreDefs />
         <ImpressionDefs />
         <EncreDefs />
         <MiroirDeauDefs />

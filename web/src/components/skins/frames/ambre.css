@@ -1,0 +1,194 @@
+/* ═══════════════ Ambre (semaine « azulejo ») : voir ambre.tsx ═══════════════ */
+
+.sk.sk-ab {
+  background: #2a0c00;
+  color: #ffe9b0;
+}
+/* La resine coule du haut et fige l'image : masque de 2 cartes de haut, bord bas en gouttes */
+.sk-ab .ab-stone {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  -webkit-mask: var(--ab-pour) 0 0 / 100% 200% no-repeat;
+  mask: var(--ab-pour) 0 0 / 100% 200% no-repeat;
+  animation: ab-pour 2.2s cubic-bezier(0.5, 0, 0.3, 1) 0.3s backwards;
+}
+@keyframes ab-pour {
+  from {
+    -webkit-mask-position: 0 200%;
+    mask-position: 0 200%;
+  }
+}
+.sk-ab .ab-photo {
+  filter: url(#ab-resin);
+}
+.sk-ab .ab-stone i {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+/* Epaisseur : bords bruns, coeur clair, nappes de resine figees */
+.sk-ab .ab-depth {
+  inset: 0;
+  background:
+    radial-gradient(120% 34% at 20% 104%, rgba(38, 8, 0, 0.85), transparent 75%),
+    radial-gradient(130% 30% at 80% 104%, rgba(58, 14, 0, 0.8), transparent 75%),
+    radial-gradient(90% 85% at 50% 44%, transparent 52%, rgba(92, 28, 0, 0.5) 78%, rgba(44, 9, 0, 0.85) 100%);
+}
+/* ── La lampe derriere la pierre, toutes les 9 s */
+.sk-ab .ab-lamp {
+  left: -60%;
+  top: -10%;
+  width: 90%;
+  height: 120%;
+  background: radial-gradient(ellipse at center, rgba(255, 196, 70, 0.85), rgba(255, 140, 20, 0.4) 40%, transparent 70%);
+  mix-blend-mode: color-dodge;
+  opacity: 0;
+  animation: ab-lamp 9s ease-in-out 2.6s infinite;
+}
+@keyframes ab-lamp {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  12% {
+    opacity: 0.6;
+  }
+  30% {
+    opacity: 0.6;
+  }
+  42%,
+  100% {
+    opacity: 0;
+    transform: translateX(150%);
+  }
+}
+/* Au survol, la lampe est la souris */
+.sk-ab .ab-torch {
+  inset: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 200, 80, 0.8), rgba(255, 140, 20, 0.3) 28%, transparent 52%);
+  mix-blend-mode: color-dodge;
+  opacity: calc(var(--hyp, 0) * 0.75);
+}
+/* Ce qui est pris dans l'epaisseur glisse plus que l'image */
+.sk-ab .ab-inside {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translate(calc((50% - var(--mx, 50%)) * 0.07), calc((50% - var(--my, 50%)) * 0.05));
+}
+.sk-ab .ab-spangle {
+  translate: -50% -50%;
+  background: var(--ab-spangle) center / 100% 100% no-repeat;
+  mix-blend-mode: color-dodge;
+  opacity: 0.6;
+  animation: ab-spark 9s ease-in-out infinite;
+}
+@keyframes ab-spark {
+  0%,
+  26%,
+  100% {
+    opacity: 0.6;
+  }
+  12% {
+    opacity: 1;
+  }
+}
+.sk-ab .ab-bubble {
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 34% 28%, #fffbe2 0 9%, transparent 22%),
+    radial-gradient(circle at 66% 74%, rgba(255, 224, 130, 0.9), transparent 42%),
+    radial-gradient(circle, rgba(255, 190, 70, 0.1) 55%, rgba(60, 14, 0, 0.75) 86%, rgba(255, 206, 110, 0.9) 100%);
+  box-shadow: 0 0.06em 0.2em rgba(50, 12, 0, 0.5);
+}
+/* Poche de resine claire autour du moustique */
+.sk-ab .ab-pool {
+  right: -4%;
+  top: -3%;
+  width: 8.4em;
+  height: 8.4em;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 110, 0.92), rgba(255, 170, 50, 0.6) 42%, transparent 70%);
+}
+.sk-ab .ab-bug {
+  position: absolute;
+  right: 3%;
+  top: 2.6%;
+  width: 5.6em;
+  height: 5.6em;
+  overflow: visible;
+  rotate: 18deg;
+  filter: drop-shadow(0 0.1em 0.16em rgba(60, 16, 0, 0.7));
+}
+/* Resine brune au pied : le nom reste lisible quand la lampe passe */
+.sk-ab .ab-foot {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34%;
+  background: linear-gradient(180deg, transparent, rgba(74, 20, 0, 0.62) 46%, rgba(38, 8, 0, 0.88));
+}
+/* Poli de la surface */
+.sk-ab .ab-polish {
+  inset: 0;
+  background:
+    radial-gradient(80% 16% at 34% 1%, rgba(255, 246, 214, 0.55), transparent 80%),
+    linear-gradient(112deg, transparent 8%, rgba(255, 240, 200, 0.16) 14%, rgba(255, 240, 200, 0.05) 22%, transparent 23%);
+  box-shadow:
+    inset 0 0.12em 0.2em rgba(255, 236, 180, 0.7),
+    inset 0 -0.2em 0.5em rgba(255, 150, 40, 0.5),
+    inset 0 0 1.6em rgba(50, 10, 0, 0.6);
+  mix-blend-mode: normal;
+}
+
+/* ── Textes : le rang annote le moustique, le nom est grave */
+.sk-ab .ab-tag {
+  position: absolute;
+  right: 5%;
+  top: 22%;
+  font-family: "Marcellus SC", serif;
+  font-size: 1.2em;
+  line-height: 1;
+  padding: 0.18em 0.4em 0.2em;
+  border-radius: 0.5em;
+  color: #ffe9b0;
+  background: rgba(48, 11, 0, 0.78);
+}
+.sk-ab .ab-tag::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 0.09em;
+  height: 0.8em;
+  background: rgba(48, 11, 0, 0.78);
+}
+.sk-ab .ab-text {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 4.6%;
+  text-align: center;
+}
+.sk-ab .ab-name {
+  font-family: "Marcellus SC", serif;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  color: #ffdf94;
+  text-shadow:
+    0 -0.035em 0 rgba(40, 8, 0, 0.95),
+    0 0.035em 0 rgba(255, 246, 206, 0.45),
+    0 0 0.5em rgba(40, 8, 0, 0.9);
+}
+.sk-ab .ab-anime {
+  margin-top: 0.15em;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 0.98em;
+  color: #ffe9bd;
+  text-shadow:
+    0 0 0.4em #2a0800,
+    0 0.05em 0.1em #2a0800;
+}
