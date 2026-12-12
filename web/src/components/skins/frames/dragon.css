@@ -1,0 +1,167 @@
+/* ═══════════════ Dragon (semaine « thermique ») : voir dragon.tsx ═══════════════ */
+.sk.sk-dn {
+  background: linear-gradient(#3a0a0a, #160204);
+}
+.sk-dn .dn-heat {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 62% 54% at 50% 44%, transparent 54%, rgba(90, 10, 4, 0.5) 86%, rgba(36, 2, 4, 0.85) 112%),
+    linear-gradient(to top, rgba(255, 96, 20, 0.6), transparent 32%);
+}
+/* ── Le corps glisse lentement autour du perso */
+.sk-dn :is(.dn-left, .dn-right) {
+  overflow: visible;
+  animation: dn-coil 6s ease-in-out infinite alternate;
+}
+.sk-dn .dn-right {
+  animation-delay: -3s;
+}
+@keyframes dn-coil {
+  from {
+    transform: translate(-0.12em, -0.3em);
+  }
+  to {
+    transform: translate(0.14em, 0.35em);
+  }
+}
+.sk-dn .dn-head {
+  position: absolute;
+  left: 59%;
+  top: -1.6%;
+  width: 9.6em;
+  height: 8.73em;
+  transform-origin: 78% 60%;
+  animation: dn-head 6s ease-in-out infinite alternate;
+}
+@keyframes dn-head {
+  from {
+    transform: rotate(-3deg);
+  }
+  to {
+    transform: rotate(4deg) translate(0.1em, 0.2em);
+  }
+}
+.sk-dn .dn-head svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-dn .dn-whisk {
+  transform-origin: 13% 40%;
+  animation: dn-whisk 3.6s ease-in-out calc(var(--i) * -1.4s) infinite alternate;
+}
+@keyframes dn-whisk {
+  from {
+    transform: rotate(-7deg) scaleY(1.08);
+  }
+  to {
+    transform: rotate(9deg) scaleY(0.86);
+  }
+}
+/* ── La perle */
+.sk-dn .dn-pearl {
+  position: absolute;
+  left: 46.5%;
+  top: 7.6%;
+  width: 3.7em;
+  height: 3.7em;
+  margin: -1.85em;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 36% 28%, #fff 0%, #fff3c4 28%, #ffc84a 68%, #e27a12 100%);
+  box-shadow:
+    0 0 0 0.14em #3a0502,
+    0 0 1.4em 0.5em rgba(255, 170, 40, 0.75);
+  animation: dn-pearl 2.8s ease-in-out infinite alternate;
+}
+@keyframes dn-pearl {
+  to {
+    transform: translateY(0.22em) scale(1.05);
+  }
+}
+.sk-dn .dn-pearl b {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1;
+  color: #4a0a04;
+}
+/* ── Le brasier : trois plans qui ondulent a leur rythme */
+.sk-dn .dn-fire {
+  transform-origin: 50% 100%;
+  animation: dn-fire 1.9s ease-in-out infinite alternate;
+}
+.sk-dn .dn-fire1 {
+  animation-duration: 1.5s;
+  animation-delay: -0.7s;
+}
+.sk-dn .dn-fire2 {
+  animation-duration: 1.2s;
+  animation-delay: -0.4s;
+}
+@keyframes dn-fire {
+  from {
+    transform: scaleY(0.88) skewX(-3deg);
+  }
+  to {
+    transform: scaleY(1.1) skewX(3deg);
+  }
+}
+.sk-dn .dn-ash {
+  position: absolute;
+  inset: 78% 0 0;
+  background: radial-gradient(ellipse 62% 60% at 50% 62%, rgba(44, 4, 4, 0.92), rgba(60, 6, 4, 0.7) 55%, transparent 100%);
+}
+.sk-dn .dn-ember {
+  position: absolute;
+  bottom: 12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6b0, #ff9a1e 55%, transparent 75%);
+  opacity: 0;
+  animation: dn-ember var(--t) ease-out var(--d) infinite;
+}
+@keyframes dn-ember {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--w), -22em);
+    opacity: 0;
+  }
+}
+.sk-dn .dn-name {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  top: 89.4%;
+  translate: 0 -50%;
+  text-align: center;
+  white-space: nowrap;
+  font-family: "Kaushan Script", cursive;
+  line-height: 1.2;
+  color: #ffe9a0;
+  text-shadow:
+    0 0.06em 0 #8a1a06,
+    0 0 0.16em #2a0202,
+    0 0 0.5em #ff6a14;
+}
+.sk-dn .dn-anime {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 96.2%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 800;
+  font-size: 0.9em;
+  color: #ffc46a;
+  text-shadow: 0 0 0.3em #2a0202, 0 0 0.3em #2a0202;
+}

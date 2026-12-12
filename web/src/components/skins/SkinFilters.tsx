@@ -24,7 +24,7 @@ import { GrandBleuDefs } from "./frames/grandbleu";
 import { GengaDefs } from "./frames/genga";
 import { HoliDefs } from "./frames/holi";
 import { MagazineDefs } from "./frames/magazine";
-import { ThermiqueDefs } from "./frames/thermique";
+import { DragonDefs } from "./frames/dragon";
 import { TopoDefs } from "./frames/topo";
 import { AreneDefs } from "./frames/arene";
 import { SerreDefs } from "./frames/serre";
@@ -93,7 +93,7 @@ export function SkinFilters() {
         <GengaDefs />
         <HoliDefs />
         <MagazineDefs />
-        <ThermiqueDefs />
+        <DragonDefs />
         <TopoDefs />
         <AreneDefs />
         <SerreDefs />

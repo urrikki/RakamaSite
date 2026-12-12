@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt } from "./kit";
-import "./thermique.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt } from "../kit";
+import "./thermique-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Camera thermique » (id thermique), version du 2026-12-11.
