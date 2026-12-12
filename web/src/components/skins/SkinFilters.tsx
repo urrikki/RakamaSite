@@ -11,7 +11,7 @@ import { FanzineDefs } from "./frames/fanzine";
 import { MatsuriDefs } from "./frames/matsuri";
 import { LuciolesDefs } from "./frames/lucioles";
 import { FilantesDefs } from "./frames/filantes";
-import { PochoirDefs } from "./frames/pochoir";
+import { RueDefs } from "./frames/rue";
 import { PhenixDefs } from "./frames/phenix";
 import { EteDefs } from "./frames/ete";
 import { JungleDefs } from "./frames/jungle";
@@ -81,7 +81,7 @@ export function SkinFilters() {
         <MatsuriDefs />
         <LuciolesDefs />
         <FilantesDefs />
-        <PochoirDefs />
+        <RueDefs />
         <PhenixDefs />
         <EteDefs />
         <JungleDefs />

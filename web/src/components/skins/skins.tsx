@@ -14,7 +14,7 @@ import { Fanzine } from "./frames/fanzine";
 import { Matsuri } from "./frames/matsuri";
 import { Lucioles } from "./frames/lucioles";
 import { Filantes } from "./frames/filantes";
-import { Pochoir } from "./frames/pochoir";
+import { Rue } from "./frames/rue";
 import { Phenix } from "./frames/phenix";
 import { Ete } from "./frames/ete";
 import { Jungle } from "./frames/jungle";
@@ -84,7 +84,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 25. Station : voir frames/jungle.tsx
 // ── 26. Casino : voir frames/ete.tsx
 // ── 27. Horlogerie : voir frames/phenix.tsx
-// ── 28. Forge : voir frames/pochoir.tsx
+// ── 28. Forge : voir frames/rue.tsx
 // ── 29. Miroir : voir frames/filantes.tsx
 // ── 30. Byzance : voir frames/lucioles.tsx
 // ── 31. Echiquier : voir frames/matsuri.tsx
@@ -127,7 +127,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   passeport: Jungle,
   "carte-a-jouer": Ete,
   radio: Phenix,
-  graffiti: Pochoir,
+  graffiti: Rue,
   photomaton: Filantes,
   riso: Lucioles,
   rpg: Matsuri,

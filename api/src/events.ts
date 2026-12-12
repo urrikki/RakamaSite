@@ -53,7 +53,7 @@ export const EVENTS: GameEvent[] = [
   { id: "14-juillet-2027", name: "14 Juillet", start: "2027-07-12", blurb: "Paris le soir de la fête : la Patrouille, le feu d'artifice, la tour Eiffel qui scintille et le drapeau au vent." },
   { id: "carte-a-jouer-2027", name: "Plage", start: "2027-07-19", blurb: "L'après-midi parfaite : le parasol, la planche de surf, les hibiscus, le crabe qui se dandine et les vagues sur le sable." },
   { id: "radio-2027", name: "Phénix", start: "2027-07-26", blurb: "L'oiseau de feu renaît : ses ailes battent au-dessus du perso, les braises montent, l'œuf d'or couve dans le nid." },
-  { id: "graffiti-2027", name: "Pochoir", start: "2027-08-02", blurb: "Le perso bombé au pochoir sur un mur de béton, en noir et une couleur de bombe, avec ses coulures." },
+  { id: "graffiti-2027", name: "Street art", start: "2027-08-02", blurb: "Le perso perce un mur de briques couvert de graffitis : couronne, taches de peinture qui coulent, bombes qui sifflent." },
   { id: "photomaton-2027", name: "Étoiles filantes", start: "2027-08-09", blurb: "Le perso sous une nuit d’août, au pic des Perséides : les étoiles filantes jaillissent toutes du même point du ciel." },
   { id: "riso-2027", name: "Lucioles", start: "2027-08-16", blurb: "Un soir d’été à l’heure bleue : les lucioles flottent autour du perso et, de temps en temps, s’allument toutes ensemble." },
   { id: "rpg-2027", name: "Matsuri", start: "2027-08-23", blurb: "Une fête d’été japonaise : les lanternes de papier s’allument au-dessus du perso et se balancent quand le vent passe." },

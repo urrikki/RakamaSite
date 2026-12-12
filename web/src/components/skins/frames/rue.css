@@ -1,0 +1,148 @@
+/* ═══════════════ Street art (semaine « graffiti ») : voir rue.tsx ═══════════════ */
+.sk.sk-gf {
+  background: #8a7f92;
+}
+.sk-gf .gf-shade {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 48% 46% at 50% 43%, transparent 72%, rgba(23, 16, 42, 0.6) 104%);
+}
+.sk-gf :is(.gf-crown, .gf-can, .gf-rank) {
+  position: absolute;
+}
+.sk-gf :is(.gf-crown, .gf-can, .gf-rank) svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* ── Les coulures descendent, puis remontent dans la tache */
+.sk-gf .gf-drip {
+  animation: gf-drip 6s ease-in-out calc(var(--i) * -1s) infinite alternate;
+}
+@keyframes gf-drip {
+  from {
+    transform: scaleY(0.45);
+  }
+  to {
+    transform: scaleY(1.1);
+  }
+}
+.sk-gf .gf-crown {
+  left: 44%;
+  top: 5.4%;
+  width: 5em;
+  height: 3.7em;
+  margin: -1.85em -2.5em;
+  rotate: -7deg;
+  animation: gf-bounce 2.2s ease-in-out infinite alternate;
+}
+@keyframes gf-bounce {
+  from {
+    transform: translateY(0.08em) scale(1.02, 0.97);
+  }
+  to {
+    transform: translateY(-0.12em) scale(0.98, 1.04);
+  }
+}
+.sk-gf .gf-rank {
+  left: 16.6%;
+  top: 11.4%;
+  width: 7.2em;
+  height: 7.2em;
+  margin: -3.6em;
+  rotate: -9deg;
+  display: grid;
+  place-items: center;
+}
+.sk-gf .gf-rank b {
+  position: relative;
+  top: 0.12em;
+  font-family: "Bangers", sans-serif;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #fff;
+  -webkit-text-stroke: 0.2em #17102a;
+  paint-order: stroke fill;
+  white-space: nowrap;
+}
+/* ── Bombes de peinture */
+.sk-gf .gf-can {
+  left: 8%;
+  top: 78%;
+  width: 2.5em;
+  height: 6.4em;
+  margin: -3.2em -1.25em;
+  rotate: 17deg;
+}
+.sk-gf .gf-can1 {
+  left: 92%;
+  rotate: -15deg;
+}
+.sk-gf .gf-can i {
+  position: absolute;
+  left: 50%;
+  top: -0.6em;
+  width: 4.6em;
+  height: 4.6em;
+  margin: -2.3em;
+  border-radius: 50%;
+  animation: gf-mist 2.4s ease-out infinite;
+}
+.sk-gf .gf-can1 i {
+  animation-delay: -1.2s;
+}
+@keyframes gf-mist {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.5) translateY(-0.9em);
+    opacity: 0;
+  }
+}
+/* ── Nom : lettres de graff, epaisseur par empilement */
+.sk-gf .gf-name {
+  position: absolute;
+  left: 49.6%;
+  top: 87.4%;
+  rotate: -4deg;
+  font-family: "Sedgwick Ave Display", "Permanent Marker", cursive;
+  line-height: 1;
+}
+.sk-gf .gf-name svg {
+  display: block;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  text-anchor: middle;
+}
+.sk-gf .gf-deep {
+  fill: #17102a;
+  stroke: #17102a;
+  stroke-width: 0.26em;
+  stroke-linejoin: round;
+}
+.sk-gf .gf-white {
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: 0.12em;
+  stroke-linejoin: round;
+}
+.sk-gf .gf-anime {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 96.4%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Permanent Marker", cursive;
+  font-size: 1.05em;
+  line-height: 1.25;
+  color: #fff;
+  -webkit-text-stroke: 0.26em #17102a;
+  paint-order: stroke fill;
+}
