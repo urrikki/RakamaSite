@@ -1,187 +1,102 @@
-/* ═══════════════ Fete des couleurs (semaine « kintsugi ») : voir holi.tsx ═══════════════
-   Positions en % de la carte ; les nuages gardent leur forme (aspect-ratio 1). */
-
-.sk.sk-ho {
-  background: #fff6ec;
-  color: #fff;
+/* ═══════════════ Fete des couleurs (semaine « kintsugi ») : voir holi.tsx ═══════════════ */
+.sk.sk-hl {
+  background: #fff4e4;
 }
-.sk-ho .ho-photo > img {
-  filter: saturate(1.12) contrast(1.03);
+.sk-hl .hl-plume {
+  overflow: visible;
 }
-/* La poudre teinte aussi la scene, sur les bords */
-.sk-ho .ho-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  mix-blend-mode: multiply;
-  background:
-    radial-gradient(ellipse 70% 38% at 30% 92%, rgba(255, 45, 135, 0.5), transparent 75%),
-    radial-gradient(ellipse 50% 32% at 88% 14%, rgba(255, 208, 0, 0.45), transparent 75%),
-    radial-gradient(ellipse 35% 25% at 0% 0%, rgba(47, 107, 255, 0.45), transparent 70%),
-    radial-gradient(ellipse 34% 30% at 8% 52%, rgba(20, 194, 122, 0.4), transparent 75%),
-    radial-gradient(ellipse 50% 32% at 88% 86%, rgba(255, 122, 0, 0.45), transparent 75%);
+/* ── La poudre jaillit du bord, puis gonfle doucement */
+.sk-hl .hl-burst {
+  animation:
+    hl-throw 0.75s cubic-bezier(0.1, 0.9, 0.3, 1) calc(var(--i) * 0.11s) backwards,
+    hl-swell 5s ease-in-out calc(1s + var(--i) * 0.4s) infinite alternate;
 }
-.sk-ho :is(.ho-puff, .ho-burst, .ho-dust) {
-  position: absolute;
-  pointer-events: none;
-}
-.sk-ho :is(.ho-puff, .ho-burst) {
-  aspect-ratio: 1;
-  background: var(--ho-pink) center / 100% 100% no-repeat;
-}
-
-/* ── Poudre deposee : elle eclate des coins a l'apparition, puis suit un peu la souris */
-.sk-ho .ho-puff {
-  translate: calc((var(--mx, 50%) - 50%) * -0.08) calc((var(--my, 50%) - 50%) * -0.06);
-  animation: ho-in 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
-}
-@keyframes ho-in {
+@keyframes hl-throw {
   from {
+    transform: scale(0.1);
     opacity: 0;
-    transform: scale(0.2);
   }
 }
-.sk-ho .ho-p-blue {
-  left: -24%;
-  top: -15%;
-  width: 48%;
-  background-image: var(--ho-blue);
-  animation-delay: 0.1s;
+@keyframes hl-swell {
+  to {
+    transform: scale(1.07) rotate(1.4deg);
+  }
 }
-.sk-ho .ho-p-yellow {
-  left: 62%;
-  top: -12%;
-  width: 60%;
-  background-image: var(--ho-yellow);
-  animation-delay: 0.2s;
+.sk-hl .hl-grain {
+  animation: hl-grain 4.4s ease-out calc(var(--i) * 0.38s) infinite;
 }
-.sk-ho .ho-p-green {
-  left: -30%;
-  top: 36%;
-  width: 50%;
-  background-image: var(--ho-green);
-  animation-delay: 0.3s;
-}
-.sk-ho .ho-p-pink2 {
-  left: 58%;
-  top: 70%;
-  width: 72%;
-  background-image: var(--ho-orange);
-  animation-delay: 0.35s;
-}
-.sk-ho .ho-p-pink {
-  left: -22%;
-  top: 60%;
-  width: 104%;
-  animation-delay: 0.45s;
-}
-
-/* ── Poignees lancees tour a tour depuis les bords */
-.sk-ho .ho-burst {
-  width: 62%;
-  opacity: 0;
-  animation: ho-burst 9s ease-out infinite;
-}
-@keyframes ho-burst {
+@keyframes hl-grain {
   0% {
+    transform: scale(0.55);
     opacity: 0;
-    transform: scale(0.25);
   }
-  5% {
-    opacity: 0.95;
+  18% {
+    opacity: 1;
   }
-  30% {
-    opacity: 0.8;
-  }
-  58% {
-    opacity: 0;
-    transform: scale(1.4) translate(var(--ho-dx, 0), -8%);
+  70% {
+    opacity: 0.9;
   }
   100% {
+    transform: scale(1.16) translateY(6px);
     opacity: 0;
-    transform: scale(1.4) translate(var(--ho-dx, 0), -8%);
   }
 }
-.sk-ho .ho-b1 {
-  left: -36%;
-  top: 52%;
-  background-image: var(--ho-orange);
-  --ho-dx: 10%;
-  animation-delay: 1.4s;
+.tcg[data-lite] .sk-hl .hl-grain {
+  transform: none;
 }
-.sk-ho .ho-b2 {
-  left: 74%;
-  top: 32%;
-  background-image: var(--ho-violet);
-  --ho-dx: -10%;
-  animation-delay: 4.4s;
+/* ── Rangoli */
+.sk-hl .hl-rangoli {
+  position: absolute;
+  left: 50%;
+  top: 107%;
+  width: 24em;
+  height: 24em;
+  margin: -12em;
 }
-.sk-ho .ho-b3 {
-  left: 30%;
-  top: 82%;
-  background-image: var(--ho-green);
-  --ho-dx: 4%;
-  animation-delay: 7.4s;
+.sk-hl .hl-rangoli svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: hl-turn 90s linear infinite;
 }
-
-/* ── Grains qui flottent, surtout sur les bords */
-.sk-ho .ho-dust {
-  inset: 0;
-  background: var(--ho-dust) 0 0 / 7em 7em repeat;
-  -webkit-mask: radial-gradient(ellipse 46% 40% at 50% 34%, transparent 55%, #000 100%);
-  mask: radial-gradient(ellipse 46% 40% at 50% 34%, transparent 55%, #000 100%);
-  animation: ho-float 14s linear infinite;
-}
-@keyframes ho-float {
+@keyframes hl-turn {
   to {
-    background-position: 1.5em -7em;
+    transform: rotate(360deg);
   }
 }
-
-/* ── Textes */
-.sk-ho .ho-rank {
+.sk-hl :is(.hl-rank, .hl-name) {
   position: absolute;
-  left: 84%;
-  top: 8.6%;
-  translate: -50% -50%;
-  rotate: 8deg;
-  font-family: "Caveat Brush", cursive;
-  font-size: 1.9em;
-  line-height: 1;
-  color: #5a1800;
-  text-shadow: 0 0 0.25em rgba(255, 240, 160, 0.9);
-  animation: ho-in 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) 0.7s backwards;
-}
-.sk-ho .ho-title {
-  position: absolute;
-  left: 6%;
-  right: 8%;
-  top: 80.5%;
-  display: flex;
-  flex-direction: column;
-  gap: 0.15em;
-  rotate: -3deg;
-  animation: ho-in 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) 0.85s backwards;
-}
-.sk-ho .ho-name {
-  font-family: "Caveat Brush", cursive;
-  line-height: 0.95;
+  font-family: "Kaushan Script", cursive;
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
   color: #fff;
-  text-shadow:
-    0 0.04em 0 #8a0640,
-    0.04em 0 0 #8a0640,
-    -0.04em 0 0 #8a0640,
-    0 -0.03em 0 #8a0640,
-    0 0.08em 0.2em rgba(90, 0, 40, 0.6);
+  -webkit-text-stroke: 0.2em #5a0748;
+  paint-order: stroke fill;
 }
-.sk-ho .ho-anime {
+.sk-hl .hl-rank {
+  right: 4%;
+  top: 2.4%;
+  rotate: 6deg;
+}
+.sk-hl .hl-name {
+  left: 1%;
+  right: 1%;
+  top: 87.2%;
+  translate: 0 -50%;
+  text-align: center;
+}
+.sk-hl .hl-anime {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 95.6%;
+  translate: 0 -50%;
+  text-align: center;
   font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
-  font-size: 0.85em;
-  letter-spacing: 0.03em;
+  font-size: 1em;
   color: #fff;
-  text-shadow:
-    0 0 0.3em #8a0640,
-    0 0.06em 0 #8a0640;
+  -webkit-text-stroke: 0.22em #5a0748;
+  paint-order: stroke fill;
 }

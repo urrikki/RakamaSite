@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt } from "./kit";
-import "./genga.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt } from "../kit";
+import "./genga-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Genga » (id comics), version du 2026-12-11.

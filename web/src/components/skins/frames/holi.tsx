@@ -1,105 +1,161 @@
 import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
+import { bez, f2, rad, taper, type Pt } from "./trace";
 import "./holi.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Fete des couleurs » (id kintsugi), version du 2026-12-11.
-// Remplace la Joaillerie (archivee dans frames/archive/).
-// Le perso pris dans une bataille de poudres colorees, facon Holi : des
-// nuages de poudre (rose, jaune, vert, bleu) se sont deposes sur les bords
-// de l'image, loin du visage ; le nom est ecrit au pinceau dans le nuage
-// rose du bas, le rang dans le nuage jaune du haut. Les nuages sont des
-// images SVG rendues une fois (forme deformee par du bruit, grain de
-// poudre), posees en fond : les animer ne coute qu'un deplacement.
-// Animation : a l'apparition, les nuages eclatent des coins ; ensuite, de
-// nouvelles poignees de poudre explosent tour a tour depuis les bords, et
-// des grains flottent. Les nuages suivent un peu la souris.
+// Semaine « Fete des couleurs » (id kintsugi), refaite le 2026-12-12.
+// Avant (2/3) : des taches floues posees au hasard. Theme : Holi, la bataille de
+// poudres de couleur. Emotion : la joie qui explose. Chaque nuage est dessine
+// (volutes, ombre, lumiere, trainees, grains) et part d'un bord :
+//   - tout le tour : huit explosions de poudre qui visent le perso sans le toucher ;
+//   - bas : un rangoli, le dessin de poudre que l'on trace au sol pour la fete ;
+//     le nom est peint dessus ;
+//   - haut droite : le rang dans la poudre jaune.
+// Animation : les nuages jaillissent l'un apres l'autre, puis gonflent ; les
+// grains retombent ; le rangoli tourne lentement.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
 
-const dataSvg = (svg: string) => `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
+const blob = (x: number, y: number, r: number) => `M${f2(x - r)} ${f2(y)} a${f2(r)} ${f2(r)} 0 1 0 ${f2(r * 2)} 0 a${f2(r)} ${f2(r)} 0 1 0 ${f2(-r * 2)} 0 Z`;
 
-/** Un nuage de poudre : disques flous deformes par du bruit, puis grain */
-function puff(color: string, light: string, seed: number): string {
-  const blobs = [
-    [100, 104, 62],
-    [70, 120, 40],
-    [132, 118, 42],
-    [96, 76, 38],
-    [124, 84, 30],
-  ];
-  const disc = blobs.map(([x, y, r]) => `<circle cx='${x}' cy='${y}' r='${r}' fill='url(#g)'/>`).join("");
-  const hi = blobs
-    .slice(0, 4)
-    .map(([x, y, r]) => `<circle cx='${x - r * 0.22}' cy='${y - r * 0.28}' r='${r * 0.55}' fill='url(#h)'/>`)
-    .join("");
-  return dataSvg(
-    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200' width='200' height='200'>` +
-      `<radialGradient id='g'><stop offset='0' stop-color='${color}'/><stop offset='0.5' stop-color='${color}'/><stop offset='0.78' stop-color='${color}' stop-opacity='0.55'/><stop offset='1' stop-color='${color}' stop-opacity='0'/></radialGradient>` +
-      `<radialGradient id='h'><stop offset='0' stop-color='${light}' stop-opacity='0.75'/><stop offset='1' stop-color='${light}' stop-opacity='0'/></radialGradient>` +
-      `<filter id='f' x='-10%' y='-10%' width='120%' height='120%'>` +
-      `<feTurbulence type='fractalNoise' baseFrequency='0.03' numOctaves='3' seed='${seed}' result='t'/>` +
-      `<feDisplacementMap in='SourceGraphic' in2='t' scale='46' xChannelSelector='R' yChannelSelector='G' result='d'/>` +
-      `<feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='1' seed='${seed + 7}' result='n'/>` +
-      `<feColorMatrix in='n' type='matrix' values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.6 -0.9' result='na'/>` +
-      `<feComposite in='d' in2='na' operator='arithmetic' k1='0.4' k2='0.72' result='grain'/>` +
-      `</filter>` +
-      `<g filter='url(#f)'>${disc}${hi}</g></svg>`,
+/** Explosion de poudre : depart, direction (degres), portee, ouverture */
+function plume(x: number, y: number, a: number, L: number, open: number, seed: number) {
+  const r = rng(seed);
+  let body = "";
+  let shade = "";
+  let light = "";
+  let jets = "";
+  let grains = "";
+  for (let i = 0; i < 34; i++) {
+    const u = (i / 34) ** 0.8;
+    const t = rad(a + (r() - 0.5) * open);
+    const d = u * L;
+    const [cx, cy] = [x + Math.cos(t) * d, y + Math.sin(t) * d];
+    const s = L * (0.3 - 0.17 * u) * (0.72 + r() * 0.5);
+    body += blob(cx, cy, s);
+    if (i % 2) shade += blob(cx + s * 0.16, cy + s * 0.26, s * 0.68);
+    light += blob(cx - s * 0.24, cy - s * 0.3, s * 0.5);
+  }
+  for (let i = 0; i < 13; i++) {
+    const t = rad(a + (i / 12 - 0.5) * open * 1.25 + (r() - 0.5) * 8);
+    const l = L * (1.05 + r() * 0.55);
+    const c = (r() - 0.5) * 0.5;
+    jets += taper(bez([[x, y], [x + Math.cos(t + c) * l * 0.6, y + Math.sin(t + c) * l * 0.6], [x + Math.cos(t) * l, y + Math.sin(t) * l]], 14), (u) => (1 - u) ** 0.7 * L * 0.15 + 0.3);
+  }
+  for (let i = 0; i < 46; i++) {
+    const t = rad(a + (r() - 0.5) * open * 1.5);
+    const d = L * (0.75 + r() * 1.05);
+    grains += blob(x + Math.cos(t) * d, y + Math.sin(t) * d, 0.35 + r() ** 2 * 1.9);
+  }
+  return { body, shade, light, jets, grains, o: `${f2(x / 2.2)}% ${f2(y / 3.07)}%` };
+}
+/** teinte : ombre, plein, lumiere */
+const INKS: Record<string, [string, string, string]> = {
+  pink: ["#b3075c", "#ff2f8f", "#ffa3cf"],
+  yellow: ["#e08a00", "#ffc91a", "#fff09a"],
+  cyan: ["#0a86b8", "#1fc8ee", "#b2f4ff"],
+  violet: ["#5a1fb0", "#9a4dff", "#d9baff"],
+  orange: ["#cf3f06", "#ff7a1a", "#ffc894"],
+  green: ["#0c8a4a", "#2bd36e", "#b8ffcc"],
+};
+const PLUMES: [keyof typeof INKS, ReturnType<typeof plume>][] = [
+  ["orange", plume(70, -8, 74, 24, 110, 3)],
+  ["cyan", plume(-6, -4, 44, 50, 74, 7)],
+  ["violet", plume(228, 92, 184, 25, 86, 13)],
+  ["yellow", plume(224, 0, 136, 52, 76, 17)],
+  ["green", plume(-8, 118, 6, 24, 92, 23)],
+  ["orange", plume(228, 206, 190, 38, 84, 41)],
+  ["violet", plume(-8, 208, -10, 38, 84, 31)],
+  ["cyan", plume(206, 300, -118, 52, 66, 47)],
+  ["yellow", plume(16, 300, -62, 52, 66, 53)],
+];
+const NEAR: [keyof typeof INKS, ReturnType<typeof plume>][] = [
+  ["pink", plume(30, 318, -74, 58, 66, 61)],
+  ["pink", plume(190, 318, -106, 58, 66, 67)],
+];
+
+/** Rangoli : mandala de poudre, dessine par couronnes */
+const RANGOLI = (() => {
+  const ring = (n: number, r0: number, l: number, w: number, o = 0) =>
+    Array.from({ length: n }, (_, i) => {
+      const t = ((i + o) / n) * Math.PI * 2;
+      const at = (d: number, k = 0): Pt => [Math.cos(t + k) * d, Math.sin(t + k) * d];
+      return taper([at(r0), at(r0 + l * 0.3), at(r0 + l * 0.6), at(r0 + l * 0.85), at(r0 + l)], (u) => Math.sin(Math.PI * Math.min(1, u * 0.9 + 0.08)) * w);
+    }).join("");
+  const dots = (n: number, d: number, s: number) => Array.from({ length: n }, (_, i) => blob(Math.cos((i / n) * 6.2832) * d, Math.sin((i / n) * 6.2832) * d, s)).join("");
+  return [
+    ["#ffffff", ring(22, 76, 29, 26)], ["#ff2f8f", ring(22, 78, 24, 20)], ["#ffc91a", ring(22, 80, 15, 9)],
+    ["#ffffff", dots(48, 75, 1.7)], ["#1fc8ee", ring(24, 54, 20, 12, 0.5)], ["#ffffff", ring(24, 56, 12, 4, 0.5)],
+  ] as [string, string][];
+})();
+
+export function HoliDefs(): ReactElement {
+  return (
+    <>
+      <radialGradient id="hl-floor" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="106">
+        <Stops s={[[0, "#7a0a6a"], [0.7, "#a31280"], [1, "#5a0a78"]]} />
+      </radialGradient>
+      <symbol id="hl-rangoli" viewBox="-110 -110 220 220" overflow="visible">
+        <circle r="88" fill="url(#hl-floor)" />
+        {RANGOLI.map(([c, d], i) => (
+          <path key={i} d={d} fill={c} />
+        ))}
+        <circle r="52" fill="none" stroke="#ffc91a" strokeWidth="3" />
+      </symbol>
+    </>
   );
 }
 
-/** Grains de poudre qui flottent */
-const DUST = (() => {
-  const cols = ["#ff2d87", "#ffd400", "#19c37d", "#2f6bff", "#ff7a00", "#a83dff"];
-  let dots = "";
-  let s = 17;
-  const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-  for (let i = 0; i < 46; i++) {
-    dots += `<circle cx='${(r() * 120).toFixed(1)}' cy='${(r() * 120).toFixed(1)}' r='${(0.5 + r() * 1.3).toFixed(2)}' fill='${cols[i % cols.length]}' opacity='${(0.55 + r() * 0.45).toFixed(2)}'/>`;
-  }
-  return dataSvg(`<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'>${dots}</svg>`);
-})();
-
-const PUFFS = {
-  "--ho-pink": puff("#ff2d87", "#ffb3d4", 3),
-  "--ho-yellow": puff("#ffd000", "#fff4a8", 11),
-  "--ho-green": puff("#14c27a", "#a8f5cf", 23),
-  "--ho-blue": puff("#2f6bff", "#b5ccff", 31),
-  "--ho-orange": puff("#ff7a00", "#ffd0a0", 41),
-  "--ho-violet": puff("#a83dff", "#e2c2ff", 53),
-  "--ho-dust": DUST,
-} as CSSProperties;
-
-export function HoliDefs(): ReactElement {
-  return <></>;
+function Plume({ k, p, i }: { k: keyof typeof INKS; p: ReturnType<typeof plume>; i: number }) {
+  const [dark, full, pale] = INKS[k];
+  const style = { transformOrigin: p.o, "--i": i } as CSSProperties;
+  return (
+    <>
+      <Layer className="hl-plume">
+        <g className="hl-burst" style={style}>
+          <path d={p.jets} fill={full} />
+          <path d={p.body} fill={full} stroke={dark} strokeWidth="1.6" />
+          <path d={p.body} fill={full} />
+          <path d={p.shade} fill={dark} opacity="0.5" />
+          <path d={p.light} fill={pale} opacity="0.62" />
+        </g>
+      </Layer>
+      <Layer className="hl-plume">
+        <g className="hl-grain" style={style}>
+          <path d={p.grains} fill={i % 2 ? full : pale} />
+        </g>
+      </Layer>
+    </>
+  );
 }
 
 export function Holi({ card }: P) {
   return (
-    <div className="sk sk-ho" style={PUFFS}>
-      <Win x={0} y={0} w={220} h={307} className="ho-photo">
+    <div className="sk sk-hl">
+      <Win x={0} y={0} w={220} h={307}>
         <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
       </Win>
-      {/* Poudre deposee sur les bords, loin du visage */}
-      <i className="ho-puff ho-p-green" />
-      <i className="ho-puff ho-p-blue" />
-      <i className="ho-puff ho-p-yellow" />
-      <i className="ho-puff ho-p-pink" />
-      <i className="ho-puff ho-p-pink2" />
-      {/* Poignees lancees en boucle */}
-      <i className="ho-burst ho-b1" />
-      <i className="ho-burst ho-b2" />
-      <i className="ho-burst ho-b3" />
-      <i className="ho-dust" />
-      <div className="ho-rank">{rankTxt(card.rank)}</div>
-      <div className="ho-title">
-        <div className="ho-name fr-line" style={{ fontSize: fit(card.name, 2.5, 11, 1.3) }}>
-          {card.name}
-        </div>
-        <div className="ho-anime fr-line">{card.anime || "—"}</div>
+      {PLUMES.map(([k, p], i) => (
+        <Plume key={i} k={k} p={p} i={i} />
+      ))}
+      <div className="hl-rangoli">
+        <svg viewBox="-110 -110 220 220" aria-hidden>
+          <use href="#hl-rangoli" x="-110" y="-110" width="220" height="220" />
+        </svg>
       </div>
+      {NEAR.map(([k, p], i) => (
+        <Plume key={i} k={k} p={p} i={i + 9} />
+      ))}
+      <b className="hl-rank" title="Rang de favori AniList" style={{ fontSize: fit(rankTxt(card.rank), 1.7, 5, 1.2) }}>
+        {rankTxt(card.rank)}
+      </b>
+      <div className="hl-name" style={{ fontSize: fit(card.name, 2.8, 11.5, 1.5) }}>
+        {card.name}
+      </div>
+      <div className="hl-anime fr-line">{card.anime || "—"}</div>
     </div>
   );
 }

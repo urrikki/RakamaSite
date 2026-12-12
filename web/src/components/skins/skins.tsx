@@ -24,7 +24,7 @@ import { Bulles } from "./frames/bulles";
 import { PoseLongue } from "./frames/poselongue";
 import { Glitch } from "./frames/glitch";
 import { GrandBleu } from "./frames/grandbleu";
-import { Genga } from "./frames/genga";
+import { PopArt } from "./frames/popart";
 import { Holi } from "./frames/holi";
 import { Magazine } from "./frames/magazine";
 import { Dragon } from "./frames/dragon";
@@ -73,7 +73,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 14. Volcan : voir frames/dragon.tsx
 // ── 15. Enluminure : voir frames/magazine.tsx
 // ── 16. Joaillerie : voir frames/holi.tsx
-// ── 17. Jukebox : voir frames/genga.tsx
+// ── 17. Jukebox : voir frames/popart.tsx
 // ── 18. Nacre : voir frames/grandbleu.tsx
 // ── 19. Robot : voir frames/glitch.tsx
 // ── 20. Sablier : voir frames/poselongue.tsx
@@ -116,7 +116,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   thermique: Dragon,
   journal: Magazine,
   kintsugi: Holi,
-  comics: Genga,
+  comics: PopArt,
   hublot: GrandBleu,
   bureau: Glitch,
   wanted: PoseLongue,

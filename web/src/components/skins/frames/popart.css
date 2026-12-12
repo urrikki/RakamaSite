@@ -1,0 +1,175 @@
+/* ═══════════════ Super-heros (semaine « comics ») : voir popart.tsx ═══════════════ */
+.sk.sk-pa {
+  background: #1aa7ee;
+}
+.sk-pa .pa-rays {
+  transform-origin: 50% 45%;
+  animation: pa-rays 5s ease-in-out infinite alternate;
+}
+@keyframes pa-rays {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+.sk-pa .pa-beam {
+  transform-origin: 10% 82%;
+  animation: pa-beam 6s ease-in-out infinite alternate;
+}
+.sk-pa .pa-beam1 {
+  transform-origin: 90% 82%;
+  animation-delay: -3s;
+}
+@keyframes pa-beam {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+.sk-pa .pa-win {
+  animation: pa-win 5s ease-in-out infinite;
+}
+.sk-pa .pa-win + .pa-win {
+  animation-delay: -2.5s;
+}
+@keyframes pa-win {
+  0%,
+  45%,
+  100% {
+    opacity: 1;
+  }
+  60%,
+  85% {
+    opacity: 0.15;
+  }
+}
+.sk-pa :is(.pa-boom, .pa-crest, .pa-bolt) {
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+.sk-pa :is(.pa-boom, .pa-crest, .pa-bolt) svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-pa :is(.pa-boom, .pa-crest) b {
+  position: relative;
+  font-family: "Bangers", sans-serif;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+/* ── Onomatopees : elles eclatent, puis battent */
+.sk-pa .pa-boom {
+  left: 18.5%;
+  top: 11.6%;
+  width: 10em;
+  height: 8em;
+  margin: -4em -5em;
+  rotate: -13deg;
+  animation:
+    pa-pop 0.5s cubic-bezier(0.3, 1.7, 0.5, 1) calc(0.2s + var(--i) * 0.35s) backwards,
+    pa-beat 1.7s ease-in-out calc(1s + var(--i) * 0.6s) infinite;
+}
+.sk-pa .pa-boom b {
+  font-size: 2.2em;
+  color: #fff;
+  -webkit-text-stroke: 0.2em #14102a;
+  paint-order: stroke fill;
+  letter-spacing: 0.02em;
+}
+.sk-pa .pa-boom1 {
+  left: 88.5%;
+  top: 62%;
+  scale: 0.74;
+  rotate: 11deg;
+}
+.sk-pa .pa-boom1 b {
+  font-size: 2em;
+  color: #ffd21f;
+}
+@keyframes pa-pop {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes pa-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.08) rotate(2deg);
+  }
+}
+.sk-pa .pa-bolt {
+  left: 7%;
+  top: 60%;
+  width: 3em;
+  height: 5.7em;
+  margin: -2.85em -1.5em;
+  rotate: 12deg;
+  animation: pa-beat 1.7s ease-in-out 1.4s infinite;
+}
+/* ── Ecusson du heros */
+.sk-pa .pa-crest {
+  left: 83.5%;
+  top: 11.4%;
+  width: 6.8em;
+  height: 6.8em;
+  margin: -3.4em;
+}
+.sk-pa .pa-crest b {
+  top: -0.35em;
+  color: #fff;
+  -webkit-text-stroke: 0.2em #14102a;
+  paint-order: stroke fill;
+}
+/* ── Titre en relief : l'epaisseur est un empilement d'ombres */
+.sk-pa .pa-name {
+  position: absolute;
+  left: 49%;
+  top: 87%;
+  translate: -50% -50%;
+  rotate: -4deg;
+  white-space: nowrap;
+  font-family: "Bangers", sans-serif;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+.sk-pa .pa-name svg {
+  display: block;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  text-anchor: middle;
+}
+.sk-pa .pa-depth {
+  fill: #14102a;
+  stroke: #14102a;
+  stroke-width: 0.17em;
+  stroke-linejoin: round;
+}
+.sk-pa .pa-anime {
+  position: absolute;
+  left: 5%;
+  top: 95.8%;
+  translate: 0 -50%;
+  max-width: 80%;
+  padding: 0.16em 0.55em;
+  box-sizing: border-box;
+  background: #fff;
+  border: 0.16em solid #14102a;
+  font-family: "Kalam", cursive;
+  font-weight: 700;
+  font-size: 0.92em;
+  line-height: 1.15;
+  color: #14102a;
+}

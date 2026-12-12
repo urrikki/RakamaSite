@@ -21,7 +21,7 @@ import { BullesDefs } from "./frames/bulles";
 import { PoseLongueDefs } from "./frames/poselongue";
 import { GlitchDefs } from "./frames/glitch";
 import { GrandBleuDefs } from "./frames/grandbleu";
-import { GengaDefs } from "./frames/genga";
+import { PopArtDefs } from "./frames/popart";
 import { HoliDefs } from "./frames/holi";
 import { MagazineDefs } from "./frames/magazine";
 import { DragonDefs } from "./frames/dragon";
@@ -90,7 +90,7 @@ export function SkinFilters() {
         <PoseLongueDefs />
         <GlitchDefs />
         <GrandBleuDefs />
-        <GengaDefs />
+        <PopArtDefs />
         <HoliDefs />
         <MagazineDefs />
         <DragonDefs />

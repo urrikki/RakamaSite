@@ -39,7 +39,7 @@ export const EVENTS: GameEvent[] = [
   { id: "timbre-2027", name: "Relevé topographique", start: "2027-04-05", blurb: "Le perso est un territoire à explorer : loin de son visage, l'image devient une carte, et un sentier monte jusqu'au fanion." },
   { id: "thermique-2027", name: "Dragon", start: "2027-04-12", blurb: "Un dragon de feu s'est enroulé autour du perso et le garde : ses écailles glissent, ses moustaches flottent, le brasier danse à ses pieds." },
   { id: "journal-2027", name: "Une de magazine", start: "2027-04-19", blurb: "Le perso fait la couverture d’un magazine d’anime : titre, dossier spécial, gros titre, pastille collector et code-barres." },
-  { id: "kintsugi-2027", name: "Fête des couleurs", start: "2027-04-26", blurb: "Le perso pris dans une bataille de poudres colorées : les nuages éclatent des bords, le nom est écrit au pinceau dans la poudre rose." },
+  { id: "kintsugi-2027", name: "Fête des couleurs", start: "2027-04-26", blurb: "La bataille de poudres de Holi : les nuages de couleur jaillissent de tous les bords et retombent en grains." },
   { id: "comics-2027", name: "Genga", start: "2027-05-03", blurb: "Le perso sur une feuille de production d’animation : dessin clé au crayon d’un côté, couleurs finales de l’autre, et la frontière qui glisse." },
   { id: "hublot-2027", name: "Grand bleu", start: "2027-05-10", blurb: "Le perso sous l’eau en pleine mer : rais de lumière, caustiques qui dansent, bulles, et la profondeur affichée comme sur un ordinateur de plongée." },
   { id: "bureau-2027", name: "Glitch", start: "2027-05-17", blurb: "Le perso comme une vidéo qui se corrompt : aberration chromatique qui suit la souris, et toutes les quelques secondes une rafale de tranches qui sautent." },

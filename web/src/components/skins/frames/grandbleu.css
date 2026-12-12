@@ -1,241 +1,194 @@
-/* ═══════════════ Grand bleu (semaine « hublot ») : voir grandbleu.tsx ═══════════════
-   Positions en % de la carte. */
-
+/* ═══════════════ Grand bleu (semaine « hublot ») : voir grandbleu.tsx ═══════════════ */
 .sk.sk-gb {
-  background: #021a3c;
-  color: #e9fbff;
+  background: linear-gradient(#7fe0f4, #0a6fae 60%, #064a80);
 }
-.sk-gb .gb-photo > img {
-  filter: saturate(0.8) contrast(1.18) brightness(1.05);
-}
-.sk-gb :is(.gb-water, .gb-rays, .gb-caustic, .gb-snow, .gb-bubbles, .gb-splash) {
+/* L'eau teinte les bords, le visage garde ses couleurs */
+.sk-gb .gb-sea {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-}
-/* La couleur de l'eau : turquoise en haut, bleu nuit en bas ; elle descend a l'apparition */
-.sk-gb .gb-water {
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.35), transparent 14%),
-    linear-gradient(180deg, #7fe0e8 0%, #2a9fc8 30%, #0f5a9e 60%, #052a5c 82%, #021a3c 100%);
-  mix-blend-mode: multiply;
-  animation: gb-dive 1.6s ease-in backwards;
+    linear-gradient(to bottom, rgba(196, 250, 255, 0.75) 0%, rgba(80, 206, 236, 0.4) 9%, transparent 24%),
+    radial-gradient(ellipse 60% 50% at 50% 45%, rgba(60, 190, 230, 0.06) 50%, rgba(12, 120, 178, 0.55) 84%, rgba(5, 66, 124, 0.88) 112%);
 }
-.sk-gb .gb-water::after {
-  content: "";
+.sk-gb .gb-rays {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 58%, rgba(2, 26, 60, 0.55) 78%, rgba(2, 18, 44, 0.85));
-}
-@keyframes gb-dive {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-}
-/* Rais de lumiere depuis la surface */
-.sk-gb .gb-rays {
   overflow: hidden;
-  mix-blend-mode: screen;
-  -webkit-mask: linear-gradient(180deg, #000, transparent 72%);
-  mask: linear-gradient(180deg, #000, transparent 72%);
 }
 .sk-gb .gb-rays i {
   position: absolute;
-  top: -10%;
-  height: 120%;
-  width: 9%;
-  background: linear-gradient(90deg, transparent, rgba(200, 245, 255, 0.32), transparent);
+  top: -8%;
+  width: 3.4em;
+  height: 26em;
+  margin-left: -1.7em;
   transform-origin: 50% 0;
   rotate: 14deg;
-  animation: gb-ray 7s ease-in-out infinite alternate;
-}
-.sk-gb .gb-rays i:nth-child(1) {
-  left: 18%;
-  width: 6%;
-}
-.sk-gb .gb-rays i:nth-child(2) {
-  left: 36%;
-  width: 12%;
-  animation-delay: -2s;
-}
-.sk-gb .gb-rays i:nth-child(3) {
-  left: 58%;
-  width: 5%;
-  animation-delay: -4s;
-}
-.sk-gb .gb-rays i:nth-child(4) {
-  left: 72%;
-  width: 10%;
-  animation-delay: -1s;
-}
-.sk-gb .gb-rays i:nth-child(5) {
-  left: 92%;
-  width: 7%;
-  animation-delay: -5s;
+  background: linear-gradient(to bottom, rgba(255, 255, 240, 0.6), rgba(255, 255, 240, 0.12) 55%, transparent);
+  clip-path: polygon(38% 0, 62% 0, 100% 100%, 0 100%);
+  mix-blend-mode: soft-light;
+  animation: gb-ray 6s ease-in-out calc(var(--i) * -1.7s) infinite alternate;
 }
 @keyframes gb-ray {
-  0% {
-    rotate: 10deg;
-    opacity: 0.6;
+  from {
+    opacity: 0.35;
+    transform: skewX(-4deg);
   }
-  100% {
-    rotate: 19deg;
+  to {
     opacity: 1;
+    transform: skewX(5deg);
   }
 }
-/* Caustiques : deux reseaux qui derivent en sens contraires */
-.sk-gb .gb-caustic {
-  mix-blend-mode: screen;
-  -webkit-mask: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 30%, transparent 62%);
-  mask: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.6) 30%, transparent 62%);
+.sk-gb .gb-kelp {
+  overflow: visible;
 }
-.sk-gb .gb-c1 {
-  background: var(--gb-c1) 0 0 / 9em 9em repeat;
-  opacity: 0.5;
-  translate: calc((var(--mx, 50%) - 50%) * 0.04) 0;
-  animation: gb-drift1 16s linear infinite;
+.sk-gb .gb-kelp g {
+  animation: gb-kelp 5.6s ease-in-out infinite alternate;
 }
-.sk-gb .gb-c2 {
-  background: var(--gb-c2) 0 0 / 7em 7em repeat;
-  opacity: 0.38;
-  animation: gb-drift2 12s linear infinite;
-}
-@keyframes gb-drift1 {
+@keyframes gb-kelp {
+  from {
+    transform: rotate(-2.4deg) skewX(-1.5deg);
+  }
   to {
-    background-position: 9em 9em;
+    transform: rotate(3deg) skewX(2deg);
   }
 }
-@keyframes gb-drift2 {
-  to {
-    background-position: -7em 7em;
-  }
-}
-.sk-gb .gb-snow {
-  background: var(--gb-snow) 0 0 / 9em 9em repeat;
-  opacity: 0.7;
-  animation: gb-snow 30s linear infinite;
-}
-@keyframes gb-snow {
-  to {
-    background-position: 2em 9em;
-  }
-}
-/* Bulles */
-.sk-gb .gb-bubbles i,
-.sk-gb .gb-splash i {
+/* ── La tortue plane en haut a gauche */
+.sk-gb .gb-turtle {
   position: absolute;
-  bottom: -4%;
-  width: var(--gb-s, 0.5em);
-  aspect-ratio: 1;
+  left: 19%;
+  top: 11%;
+  width: 8em;
+  height: 9.6em;
+  margin: -4.8em -4em;
+  rotate: -24deg;
+  animation: gb-swim 9s ease-in-out infinite alternate;
+}
+.sk-gb .gb-turtle svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+@keyframes gb-swim {
+  from {
+    transform: translate(-0.5em, 0.2em) rotate(-4deg);
+  }
+  to {
+    transform: translate(0.6em, -0.2em) rotate(5deg);
+  }
+}
+.sk-gb .gb-flap {
+  transform-origin: 11px -11px;
+  animation: gb-flap 2.4s ease-in-out infinite alternate;
+}
+@keyframes gb-flap {
+  from {
+    transform: rotate(-12deg);
+  }
+  to {
+    transform: rotate(13deg);
+  }
+}
+/* ── Le banc ondule */
+.sk-gb .gb-fish {
+  position: absolute;
+  width: 2.6em;
+  height: 1.65em;
+  margin: -0.83em -1.3em;
+  scale: calc(var(--s) * -1) var(--s);
+  animation: gb-fish 4.2s ease-in-out calc(var(--i) * -0.5s) infinite alternate;
+}
+.sk-gb .gb-fish svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+@keyframes gb-fish {
+  from {
+    transform: translate(-0.4em, 0.3em) rotate(5deg);
+  }
+  to {
+    transform: translate(0.6em, -0.35em) rotate(-7deg);
+  }
+}
+/* ── Bulles */
+.sk-gb .gb-bub,
+.sk-gb .gb-rank {
+  position: absolute;
   border-radius: 50%;
-  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.95) 0 14%, rgba(255, 255, 255, 0.12) 40%, rgba(190, 240, 255, 0.4) 72%, rgba(255, 255, 255, 0.85) 80%, transparent 84%);
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.95) 0 9%, transparent 20%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 52%, rgba(190, 245, 255, 0.55) 84%, rgba(255, 255, 255, 0.95) 97%);
 }
-.sk-gb .gb-bubbles i {
-  animation: gb-rise 7s linear infinite;
+.sk-gb .gb-bub {
+  bottom: 14%;
+  opacity: 0;
+  animation: gb-bub var(--t) ease-in var(--d) infinite;
 }
-@keyframes gb-rise {
+@keyframes gb-bub {
   0% {
-    transform: translate(0, 0);
+    transform: translate(0, 0) scale(0.5);
     opacity: 0;
   }
-  8% {
+  12% {
     opacity: 1;
-  }
-  50% {
-    transform: translate(var(--gb-sway, 0.5em), -52em);
   }
   90% {
     opacity: 1;
   }
   100% {
-    transform: translate(0, -104em);
+    transform: translate(var(--w), -26em) scale(1.15);
     opacity: 0;
   }
 }
-/* Le nuage de bulles du plongeon, a l'apparition */
-.sk-gb .gb-splash i {
-  --gb-s: 0.7em;
-  bottom: 30%;
-  opacity: 0;
-  animation: gb-splash 1.6s ease-out backwards;
+.sk-gb .gb-rank {
+  left: 84%;
+  top: 11.2%;
+  width: 5.6em;
+  height: 5.6em;
+  margin: -2.8em;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.95) 0 8%, transparent 17%),
+    radial-gradient(circle at 50% 50%, rgba(6, 74, 128, 0.72) 48%, rgba(120, 226, 250, 0.75) 84%, #fff 97%);
+  animation: gb-rank 4.6s ease-in-out infinite alternate;
 }
-.sk-gb .gb-splash i:nth-child(odd) {
-  --gb-s: 0.4em;
-}
-@keyframes gb-splash {
-  0% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-24em);
-  }
-}
-
-/* ── Textes */
-.sk-gb .gb-depth {
-  position: absolute;
-  left: 6%;
-  top: 4%;
-  display: flex;
-  flex-direction: column;
-  font-family: "Josefin Sans", sans-serif;
-  font-weight: 600;
-  line-height: 1;
-  text-shadow: 0 0 0.4em rgba(0, 40, 80, 0.8);
-}
-.sk-gb .gb-depth small {
-  font-size: 0.5em;
-  letter-spacing: 0.3em;
-  opacity: 0.85;
-}
-.sk-gb .gb-depth b {
-  font-weight: 600;
-  font-size: 1.5em;
-  letter-spacing: 0.04em;
-}
-.sk-gb .gb-depth span {
-  font-size: 0.6em;
-}
-.sk-gb .gb-title {
-  position: absolute;
-  left: 7%;
-  right: 7%;
-  top: 84%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35em;
-  text-align: center;
-  animation: gb-surface 1.2s ease-out 1s backwards;
-}
-@keyframes gb-surface {
+@keyframes gb-rank {
   from {
-    opacity: 0;
-    transform: translateY(40%);
+    transform: translateY(0.12em) scale(1, 0.98);
   }
+  to {
+    transform: translateY(-0.2em) scale(0.98, 1.02);
+  }
+}
+.sk-gb .gb-rank b {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+}
+/* ── Nom, sur le sable */
+.sk-gb :is(.gb-name, .gb-anime) {
+  position: absolute;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Fredoka", sans-serif;
+  line-height: 1.15;
 }
 .sk-gb .gb-name {
-  max-width: 100%;
-  font-family: "Josefin Sans", sans-serif;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.22em;
-  line-height: 1;
-  padding-left: 0.22em;
-  text-shadow: 0 0 0.5em rgba(120, 220, 255, 0.55);
+  left: 15%;
+  right: 15%;
+  top: 88.6%;
+  font-weight: 700;
+  color: #0a4a80;
+  -webkit-text-stroke: 0.18em #fffbe8;
+  paint-order: stroke fill;
 }
 .sk-gb .gb-anime {
-  max-width: 100%;
-  font-family: "Josefin Sans", sans-serif;
+  left: 18%;
+  right: 18%;
+  top: 95.2%;
   font-weight: 600;
-  font-size: 0.8em;
-  letter-spacing: 0.12em;
-  color: #9fdcf0;
-}
-@container (max-width: 279px) {
-  .sk-gb .gb-depth small {
-    display: none;
-  }
+  font-size: 1em;
+  color: #5a3f28;
 }
