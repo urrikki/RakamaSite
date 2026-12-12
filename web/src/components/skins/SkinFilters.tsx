@@ -1,4 +1,4 @@
-import { OrientDefs } from "./frames/orient";
+import { LaliqueDefs } from "./frames/lalique";
 import { CroixDefs } from "./frames/croix";
 import { BilletDefs } from "./frames/billet";
 import { AmbreDefs } from "./frames/ambre";
@@ -65,7 +65,7 @@ export function SkinFilters() {
         <EclosionDefs />
         <ConcertDefs />
         <PatrouilleDefs />
-        <OrientDefs />
+        <LaliqueDefs />
         <CroixDefs />
         <BilletDefs />
         <AmbreDefs />
