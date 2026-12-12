@@ -1,90 +1,143 @@
-/* ═══════════════ Laque japonaise (semaine « estampe ») : voir laque.tsx ═══════════════
-   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+/* ═══════════════ Laque japonaise (semaine « estampe ») : voir laque.tsx ═══════════════ */
 .sk.sk-kk {
-  background: #0a0606;
+  background: linear-gradient(to bottom, #f6ead0, #e9d3b4);
   color: #1a0e08;
 }
-/* Le rouleau se balance a peine autour de son clou */
-.sk-kk .kk-swing {
+/* Lumiere de printemps : rose et or sur les bords */
+.sk-kk .kk-light {
   position: absolute;
   inset: 0;
-  transform-origin: 50% 1.6%;
-  animation: kk-swing 7s ease-in-out infinite;
+  background:
+    radial-gradient(ellipse 66% 52% at 50% 47%, transparent 55%, rgba(120, 20, 50, 0.34) 100%),
+    radial-gradient(circle at 88% 8%, rgba(255, 214, 226, 0.5), transparent 36%),
+    radial-gradient(circle at 6% 74%, rgba(255, 214, 226, 0.42), transparent 32%);
 }
-@keyframes kk-swing {
+
+/* ── Branches : chacune plie depuis son attache, hors de la carte */
+.sk-kk .kk-bough {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0.12em 0.3em 0.22em rgba(50, 10, 20, 0.45));
+}
+.sk-kk .kk-bough > svg {
+  transform-origin: 104% 10%;
+  animation: kk-wind 7s ease-in-out infinite;
+  transition: transform 0.9s ease-out;
+}
+.sk-kk .kk-lo > svg {
+  transform-origin: -4% 86%;
+  animation-duration: 8.4s;
+  animation-delay: -3s;
+}
+@keyframes kk-wind {
   0%,
   100% {
-    transform: rotate(-0.8deg);
+    rotate: -0.7deg;
   }
-  50% {
-    transform: rotate(0.8deg);
+  35% {
+    rotate: 1.1deg;
+  }
+  60% {
+    rotate: 0.2deg;
   }
 }
-.sk-kk .kk-petal {
+.tcg.is-active .sk-kk .kk-hi > svg {
+  transform: rotate(-1.8deg);
+}
+.tcg.is-active .sk-kk .kk-lo > svg {
+  transform: rotate(1.8deg);
+}
+/* Les fleurs s'ouvrent une a une, a l'apparition seulement */
+.sk-kk .kk-bloom {
+  animation: kk-bloom 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
+  animation-delay: calc(0.15s + var(--i) * 0.018s);
+}
+@keyframes kk-bloom {
+  from {
+    transform: scale(0);
+  }
+}
+
+/* ── Petales : ils partent des branches et traversent en planant */
+.sk-kk .kk-fall {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sk-kk .kk-fall i {
+  position: absolute;
+  width: 1.2em;
+  height: 1.2em;
+  opacity: 0;
   animation: kk-petal var(--t) linear var(--d) infinite;
+}
+.sk-kk .kk-fall svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 @keyframes kk-petal {
   0% {
-    transform: translate(0, 170px) rotate(var(--a));
+    transform: translate(0, 0) rotate(var(--a)) scale(var(--s));
     opacity: 0;
   }
-  10% {
+  8% {
+    opacity: 1;
+  }
+  30% {
+    transform: translate(3.4em, 7em) rotate(calc(var(--a) + 130deg)) scale(var(--s), calc(var(--s) * 0.5));
+  }
+  55% {
+    transform: translate(1.6em, 14em) rotate(calc(var(--a) + 210deg)) scale(var(--s));
+  }
+  80% {
+    transform: translate(4.6em, 21.5em) rotate(calc(var(--a) + 330deg)) scale(calc(var(--s) * 0.5), var(--s));
     opacity: 1;
   }
   100% {
-    transform: translate(-14px, 320px) rotate(calc(var(--a) + 400deg));
+    transform: translate(4em, 28em) rotate(calc(var(--a) + 420deg)) scale(var(--s));
     opacity: 0;
   }
 }
-.tcg[data-lite] .sk-kk :is(.kk-swing, .kk-petal) {
-  animation: none;
-}
+
+/* ── Calligraphie sur la soie */
 .sk-kk .kk-name {
   position: absolute;
-  left: 20%;
-  right: 30%;
-  top: 78.8%;
+  left: 5.6%;
+  top: 87.5%;
   translate: 0 -50%;
+  white-space: nowrap;
   font-family: "Shippori Mincho", serif;
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1;
   color: #1a0e08;
 }
-.sk-kk .kk-anime {
+.sk-kk .kk-sub {
   position: absolute;
-  left: 20%;
-  right: 30%;
-  top: 84.6%;
+  left: 5.8%;
+  right: 22%;
+  top: 93.2%;
   translate: 0 -50%;
   font-family: "Shippori Mincho", serif;
   font-weight: 700;
-  font-size: 0.56em;
-  color: #6a4a30;
+  font-size: 0.92em;
+  line-height: 1.2;
+  color: #5a3a24;
 }
-.sk-kk .kk-rank {
-  position: absolute;
-  left: 20%;
-  top: 89.6%;
-  translate: 0 -50%;
-  font-family: "Shippori Mincho", serif;
-  font-weight: 700;
-  font-size: 0.56em;
+.sk-kk .kk-sub b {
+  margin-right: 0.35em;
+  font-weight: 800;
   color: #b8141e;
 }
 .sk-kk .kk-day {
   position: absolute;
-  left: 73.2%;
-  top: 81.1%;
+  left: 87.4%;
+  top: 90.1%;
   translate: -50% -50%;
   font-family: "Shippori Mincho", "Noto Sans JP", serif;
   font-weight: 800;
-  font-size: 1.15em;
+  font-size: 1.55em;
   line-height: 1;
-  color: #f8e0d0;
-}
-@container (max-width: 279px) {
-  .sk-kk .kk-anime,
-  .sk-kk .kk-rank {
-    font-size: 0.72em;
-  }
+  color: #fbe6d6;
 }
