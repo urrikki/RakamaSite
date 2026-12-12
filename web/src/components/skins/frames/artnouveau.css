@@ -1,75 +1,54 @@
-/* ═══════════════ Art nouveau (semaine « tarot ») ═══════════════ */
-.sk-artnouveau {
-  background: #e8d9b4;
+/* ═══════════════ Art nouveau (semaine « tarot ») : voir artnouveau.tsx ═══════════════ */
+.sk.sk-artnouveau {
+  background: #1c1209;
 }
-/* Rayons du halo qui tournent lentement (sur le decor seulement) */
-.sk-artnouveau .an-rays {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  pointer-events: none;
-  mix-blend-mode: soft-light;
-  -webkit-mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
-  mask: var(--fr-mask) 0 0 / 100% 100% no-repeat;
-  animation: an-open 1.6s ease-out both;
+/* ── Les tesselles d'or s'allument par groupes */
+.sk-artnouveau .an-spark {
+  opacity: 0;
+  animation: an-spark 4.8s ease-in-out infinite;
 }
-.sk-artnouveau .an-rays::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 39.7%;
-  width: 40em;
-  height: 40em;
-  margin: -20em 0 0 -20em;
-  background: repeating-conic-gradient(from 0deg, rgba(255, 250, 230, 0.9) 0deg 3deg, transparent 3deg 12deg);
-  animation: an-turn 40s linear infinite;
+.sk-artnouveau .an-spark + .an-spark {
+  animation-delay: 1.6s;
 }
-@keyframes an-turn {
-  to {
-    transform: rotate(360deg);
-  }
+.sk-artnouveau .an-spark + .an-spark + .an-spark {
+  animation-delay: 3.2s;
 }
-@keyframes an-open {
-  from {
+@keyframes an-spark {
+  0%,
+  60%,
+  100% {
     opacity: 0;
-    transform: scale(0.85);
+  }
+  30% {
+    opacity: 0.85;
   }
 }
-.sk-artnouveau .an-name {
+.sk-artnouveau :is(.an-rank, .an-name, .an-anime) {
   position: absolute;
-  left: 13%;
-  right: 13%;
-  top: 81.1%;
-  transform: translateY(-50%);
+  translate: 0 -50%;
   text-align: center;
-  font-family: "Marcellus SC", serif;
-  line-height: 1.1;
-  letter-spacing: 0.04em;
-  color: #f4ead2;
+  line-height: 1.15;
+  color: #fbe9b8;
 }
-.sk-artnouveau .an-meta {
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 89.6%;
-  transform: translateY(-50%);
-  text-align: center;
-  font-family: "Marcellus SC", serif;
-  font-size: 0.82em;
-  letter-spacing: 0.06em;
-  color: #3a2410;
-}
-/* Le rang, dans le medaillon au sommet du nimbe */
 .sk-artnouveau .an-rank {
-  position: absolute;
   left: 38%;
   right: 38%;
-  top: 9.8%;
-  transform: translateY(-50%);
-  text-align: center;
+  top: 4.2%;
+  font-family: "Cinzel", serif;
+  font-weight: 800;
+  font-size: 1.2em;
+}
+.sk-artnouveau .an-name {
+  left: 11%;
+  right: 11%;
+  top: 84.4%;
+  font-family: "Limelight", serif;
+}
+.sk-artnouveau .an-anime {
+  left: 12%;
+  right: 12%;
+  top: 89.4%;
   font-family: "Marcellus SC", serif;
-  font-size: 0.8em;
-  line-height: 1;
-  white-space: nowrap;
-  color: #3a2410;
+  font-size: 0.86em;
+  color: #e8cf90;
 }

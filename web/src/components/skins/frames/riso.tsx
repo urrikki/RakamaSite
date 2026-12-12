@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt } from "./kit";
+import { Layer, Win, fit, rankTxt, starPts } from "./kit";
+import { bez, f2, taper, trace, type Pt } from "./trace";
 import "./riso.css";
 
 // ─────────────────────────────────────────────────────────────
@@ -59,6 +60,62 @@ const SPECK = (() => {
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 })();
 
+// ── Ajouts du 2026-12-12 (Urrikki 2/5, trop vide ; Sigeir 4/5) : une vraie
+// affiche. Des formes pleines decoupees dans les deux encres, sur tout le tour :
+// soleil en arcs (haut gauche), etoile du tirage (haut droite), frises de demi
+// ronds et de triangles (cotes), feuillages, vague du titre (bas).
+
+const ring = (cx: number, cy: number, r0: number, r1: number) => `M${cx - r1} ${cy} a${r1} ${r1} 0 1 0 ${r1 * 2} 0 a${r1} ${r1} 0 1 0 ${-r1 * 2} 0 Z M${cx - r0} ${cy} a${r0} ${r0} 0 1 1 ${r0 * 2} 0 a${r0} ${r0} 0 1 1 ${-r0 * 2} 0 Z`;
+const disc = (cx: number, cy: number, r: number) => `M${f2(cx - r)} ${f2(cy)} a${f2(r)} ${f2(r)} 0 1 0 ${f2(r * 2)} 0 a${f2(r)} ${f2(r)} 0 1 0 ${f2(-r * 2)} 0 Z`;
+const crest = (y: number, a: number, k: number, p: number) => Array.from({ length: 34 }, (_, i) => [-10 + i * 7.4, y + Math.sin(i * k + p) * a - i * 0.25] as Pt);
+/** Branche de feuilles decoupees aux ciseaux */
+function sprig(pts: Pt[], n: number, len: number): string {
+  let d = taper(pts, (u) => 2.6 - u * 1.6);
+  for (let i = 1; i <= n; i++) {
+    const k = Math.round((i / (n + 0.4)) * (pts.length - 1));
+    const [a, b] = [pts[k - 1], pts[k]];
+    const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+    const l = len * (1 - 0.45 * (i / n));
+    for (const s of [-1, 1]) {
+      const t = ang + s * 0.85;
+      const leaf = bez([b, [b[0] + Math.cos(t - s * 0.35) * l * 0.55, b[1] + Math.sin(t - s * 0.35) * l * 0.55], [b[0] + Math.cos(t) * l, b[1] + Math.sin(t) * l]], 10);
+      d += taper(leaf, (u) => Math.sin(Math.PI * u ** 0.8) * l * 0.42);
+    }
+  }
+  return d;
+}
+const SIDE = Array.from({ length: 9 }, (_, i) => 78 + i * 18);
+/** La vague orange s'arrete ou la bleue commence : chaque encre garde sa couleur */
+const LOW = crest(281, 3.4, 0.6, 1);
+const WAVES = [`${trace(crest(240, 5, 0.42, 0), false)} ${trace([...LOW].reverse(), false).replace("M", "L")} Z`, `${trace(LOW, false)} L240 320 L-10 320 Z`];
+const DOTS = (() => {
+  let d = "";
+  for (let i = 0; i < 15; i++)
+    for (let j = 0; j < 15; j++) {
+      const [x, y] = [218 - i * 5.4 - (j % 2) * 2.7, 4 + j * 4.8];
+      const r = 2.5 * (1 - Math.hypot(220 - x, y) / 84);
+      if (r > 0.35) d += disc(x, y, r);
+    }
+  return d;
+})();
+const ART = {
+  orange: [
+    ring(0, 0, 52, 64), ring(0, 0, 28, 41), disc(0, 0, 17), DOTS,
+    ...SIDE.map((y, i) => (i % 2 ? `M0 ${y} a9 9 0 0 1 0 18 Z` : `M220 ${y} l-15 9 l15 9 Z`)),
+    sprig(bez([[2, 252], [14, 226], [16, 200], [4, 164]], 24), 6, 23),
+    sprig(bez([[220, 248], [206, 226], [204, 200], [216, 164]], 24), 6, 22),
+    WAVES[0],
+  ],
+  blue: [
+    ring(0, 0, 43, 50), ring(0, 0, 19, 26),
+    ...SIDE.map((y, i) => (i % 2 ? `M220 ${y} l-15 9 l15 9 Z` : `M0 ${y} a9 9 0 0 1 0 18 Z`)),
+    sprig(bez([[-4, 244], [18, 238], [36, 222], [40, 194]], 24), 6, 22),
+    sprig(bez([[224, 236], [206, 234], [186, 220], [180, 194]], 24), 6, 20),
+    WAVES[1],
+  ],
+};
+const SEAL = starPts(187, 33, 16, 29, 23.5);
+
 /** Croix de reperage : cercle, croix et point */
 function Target({ x, y }: { x: number; y: number }) {
   return (
@@ -69,10 +126,7 @@ function Target({ x, y }: { x: number; y: number }) {
     </g>
   );
 }
-const TARGETS: [number, number][] = [
-  [16, 16],
-  [204, 16],
-];
+const TARGETS: [number, number][] = [[110, 11]];
 
 export function RisoDefs(): ReactElement {
   return (
@@ -99,7 +153,7 @@ export function RisoDefs(): ReactElement {
 }
 
 export function Riso({ card }: P) {
-  const size = fit(card.name, 2.15, 10, 1);
+  const size = fit(card.name, 3, 11.5, 1.45);
   return (
     <div className="sk sk-rz">
       {/* Plaque orange : image, croix, surlignage du nom, anime */}
@@ -112,10 +166,6 @@ export function Riso({ card }: P) {
             <Target key={x} x={x} y={y} />
           ))}
         </Layer>
-        <div className="rz-name rz-hl fr-line" style={{ fontSize: size }} aria-hidden>
-          <span>{card.name}</span>
-        </div>
-        <div className="rz-anime fr-line">{card.anime || "—"}</div>
       </div>
 
       {/* Plaque bleue : elle ne tombe jamais tout a fait juste */}
@@ -128,18 +178,41 @@ export function Riso({ card }: P) {
             <Target key={x} x={x} y={y} />
           ))}
         </Layer>
+      </div>
+
+      {/* Reserve de papier sous les formes, puis les formes dans chaque encre */}
+      <Layer>
+        <g fill="#f4eee1">
+          <path d={[...ART.orange, ...ART.blue].join(" ")} fillRule="nonzero" />
+          <polygon points={SEAL} />
+        </g>
+      </Layer>
+      <div className="rz-plate">
+        <Layer>
+          <path d={ART.orange.join(" ")} fill="#ff6c2f" />
+        </Layer>
+        <Layer className="rz-seal">
+          <polygon points={SEAL} fill="#ff6c2f" />
+        </Layer>
+      </div>
+      <div className="rz-plate rz-blue">
+        <Layer>
+          <path d={ART.blue.join(" ")} fill="#3255a4" />
+          <circle cx="187" cy="33" r="19" fill="none" stroke="#3255a4" strokeWidth="1.6" strokeDasharray="0.1 3.4" strokeLinecap="round" />
+        </Layer>
         <div className="rz-name fr-line" style={{ fontSize: size }}>
           {card.name}
         </div>
+        <div className="rz-rank" title="Rang de favori AniList" style={{ fontSize: fit(rankTxt(card.rank), 1.25, 4.6, 0.9) }}>
+          {rankTxt(card.rank)}
+        </div>
       </div>
+      <div className="rz-anime fr-line">{card.anime || "—"}</div>
 
       {/* Grain de l'encre, puis le numero au crayon */}
       <Layer className="rz-grain">
         <rect width="220" height="307" fill="url(#rz-speck)" />
       </Layer>
-      <div className="rz-rank" title="Rang de favori AniList">
-        {rankTxt(card.rank)}
-      </div>
     </div>
   );
 }

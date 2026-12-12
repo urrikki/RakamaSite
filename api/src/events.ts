@@ -30,7 +30,7 @@ export const EVENTS: GameEvent[] = [
   { id: "chandeleur-2027", name: "Clair-obscur", start: "2027-02-01", blurb: "Un portrait de maître ancien, sous une tenture de velours : la flamme d'une seule bougie éclaire le perso et vacille avec le vent." },
   { id: "saint-valentin-2027", name: "Saint-Valentin", start: "2027-02-08", blurb: "Un tatouage à l'ancienne : un grand cœur qui bat, deux hirondelles, des roses, et le nom sur le ruban." },
   { id: "manga-2027", name: "Film noir", start: "2027-02-15", blurb: "Une nuit de pluie en noir et blanc : les stores barrent le perso de lumière, la fumée monte, le titre s'affiche." },
-  { id: "pellicule-2027", name: "Risographie", start: "2027-02-22", blurb: "Le perso imprimé en deux encres, orange fluo et bleu, sur papier grenu, numéroté au crayon : les deux passages ne tombent jamais tout à fait juste." },
+  { id: "pellicule-2027", name: "Risographie", start: "2027-02-22", blurb: "Une affiche imprimée en deux encres, orange et bleu : des formes découpées tout autour, et le bleu qui se décale quand le tambour patine." },
   { id: "tarot-2027", name: "Art nouveau", start: "2027-03-01", blurb: "Un halo doré, des arabesques en coup de fouet et une mosaïque, façon affiche 1900." },
   { id: "blueprint-2027", name: "Steampunk", start: "2027-03-08", blurb: "Le brevet d’une machine à vapeur tiré en cyanotype : bleu de Prusse, trait blanc de l’ingénieur et régulateur de Watt qui tourne." },
   { id: "aquarelle-2027", name: "Serre botanique", start: "2027-03-15", blurb: "Le perso pousse sous la verrière parmi les fougères, étiqueté comme une plante de la collection ; le brumisateur arrose la suspension." },

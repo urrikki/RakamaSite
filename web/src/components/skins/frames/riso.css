@@ -20,19 +20,20 @@
 .sk-rz .rz-blue .fr-win > img {
   filter: url(#rz-b);
 }
-/* Le bas de l'image s'efface dans le papier, pour le titre ; les coins du haut
-   aussi, pour les croix de reperage */
+/* Le haut de l'image s'ouvre sur la croix de reperage */
 .sk-rz .rz-print {
-  -webkit-mask:
-    linear-gradient(#000 62%, rgba(0, 0, 0, 0.4) 76%, transparent 86%),
-    radial-gradient(circle at 1.6em 1.6em, transparent 1.05em, #000 1.45em),
-    radial-gradient(circle at calc(100% - 1.6em) 1.6em, transparent 1.05em, #000 1.45em);
-  -webkit-mask-composite: source-in, source-in;
-  mask:
-    linear-gradient(#000 62%, rgba(0, 0, 0, 0.4) 76%, transparent 86%),
-    radial-gradient(circle at 1.6em 1.6em, transparent 1.05em, #000 1.45em),
-    radial-gradient(circle at calc(100% - 1.6em) 1.6em, transparent 1.05em, #000 1.45em);
-  mask-composite: intersect;
+  -webkit-mask: radial-gradient(circle at 50% 1.1em, transparent 0.9em, #000 1.3em);
+  mask: radial-gradient(circle at 50% 1.1em, transparent 0.9em, #000 1.3em);
+}
+/* L'etoile du tirage tourne lentement sous le numero */
+.sk-rz .rz-seal {
+  transform-origin: 85% 10.75%;
+  animation: rz-turn 40s linear infinite;
+}
+@keyframes rz-turn {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ── La plaque bleue suit la souris et, de temps en temps, le tambour patine */
@@ -67,59 +68,54 @@
   stroke: #3255a4;
 }
 
-/* ── Le nom : bleu, surligne d'orange sur la plaque orange */
+/* ── Le nom en bleu sur la vague orange ; l'anime en reserve dans le bleu */
 .sk-rz .rz-name {
   position: absolute;
-  left: 6.5%;
-  right: 6.5%;
-  top: 86.2%;
+  left: 3%;
+  right: 3%;
+  top: 85.4%;
   translate: 0 -50%;
+  rotate: -1.6deg;
+  text-align: center;
   font-family: "Bricolage Grotesque", sans-serif;
   font-variation-settings: "opsz" 96;
   font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
   color: #3255a4;
-}
-.sk-rz .rz-hl {
-  color: transparent;
-}
-.sk-rz .rz-hl > span {
-  background: linear-gradient(transparent 52%, #ff6c2f 52%, #ff6c2f 88%, transparent 88%);
-  padding: 0 0.12em 0 0.3em;
-  margin-left: -0.18em;
 }
 .sk-rz .rz-anime {
   position: absolute;
-  left: 6.5%;
-  right: 30%;
-  top: 94%;
+  left: 5%;
+  right: 5%;
+  top: 95.8%;
   translate: 0 -50%;
+  rotate: -1.6deg;
+  text-align: center;
   font-family: "Space Grotesk", sans-serif;
   font-weight: 700;
-  font-size: 0.8em;
+  font-size: 0.95em;
   line-height: 1.2;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: #ff6c2f;
+  color: #f4eee1;
 }
 
 /* ── Grain de l'encre : le papier apparait par endroits */
 .sk-rz .rz-grain {
-  opacity: 0.32;
+  opacity: 0.2;
 }
 
-/* ── Le numero du tirage, au crayon */
+/* ── Le numero du tirage, dans l'etoile */
 .sk-rz .rz-rank {
   position: absolute;
-  right: 6%;
-  top: 93.6%;
-  translate: 0 -50%;
-  rotate: -5deg;
-  font-family: "Caveat", cursive;
-  font-weight: 700;
-  font-size: 1.35em;
+  left: 85%;
+  top: 10.75%;
+  translate: -50% -50%;
+  rotate: -8deg;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.04em;
   line-height: 1;
-  color: #55535c;
-  mix-blend-mode: multiply;
+  color: #3255a4;
 }
