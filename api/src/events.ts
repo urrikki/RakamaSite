@@ -50,7 +50,7 @@ export const EVENTS: GameEvent[] = [
   { id: "fete-de-la-musique-2027", name: "Fête de la musique", start: "2027-06-21", blurb: "Au premier rang du festival : les projecteurs balaient, les enceintes battent la mesure, la guitare attend." },
   { id: "synthwave-2027", name: "Orage", start: "2027-06-28", blurb: "Raijin frappe ses tambours : le tonnerre gronde, les éclairs tombent entre la pagode et le torii." },
   { id: "passeport-2027", name: "Temple perdu", start: "2027-07-05", blurb: "La porte d'un temple mangé par la jungle : pierres sculptées, torches, lianes, et le trésor sur les marches." },
-  { id: "14-juillet-2027", name: "14 Juillet", start: "2027-07-12", blurb: "Le défilé aérien : trois avions en formation passent au-dessus du perso et déroulent leurs fumées bleue, blanche et rouge." },
+  { id: "14-juillet-2027", name: "14 Juillet", start: "2027-07-12", blurb: "Paris le soir de la fête : la Patrouille, le feu d'artifice, la tour Eiffel qui scintille et le drapeau au vent." },
   { id: "carte-a-jouer-2027", name: "Plage", start: "2027-07-19", blurb: "Le perso à la plage en plein été : son nom est écrit du doigt dans le sable, une vague vient l’effacer et il se réécrit." },
   { id: "radio-2027", name: "Appareil jetable", start: "2027-07-26", blurb: "Le perso pris au flash d’un appareil jetable de vacances : couleurs de pellicule, voiles de lumière orange, et le dateur qui affiche le rang." },
   { id: "graffiti-2027", name: "Pochoir", start: "2027-08-02", blurb: "Le perso bombé au pochoir sur un mur de béton, en noir et une couleur de bombe, avec ses coulures." },

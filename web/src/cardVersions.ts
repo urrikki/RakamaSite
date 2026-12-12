@@ -32,7 +32,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string }> = {
   "fete-de-la-musique-2027": { name: "Fête de la musique", since: "2026-12-12T18:44:00" },
   "synthwave-2027": { name: "Orage", since: "2026-12-12T18:51:00" },
   "passeport-2027": { name: "Temple perdu", since: "2026-12-12T18:51:00" },
-  "14-juillet-2027": { name: "14 Juillet", since: "2026-12-11" },
+  "14-juillet-2027": { name: "14 Juillet", since: "2026-12-12T18:51:00" },
   "carte-a-jouer-2027": { name: "Plage", since: "2026-12-11" },
   "radio-2027": { name: "Appareil jetable", since: "2026-12-11" },
   "graffiti-2027": { name: "Pochoir", since: "2026-12-11" },
