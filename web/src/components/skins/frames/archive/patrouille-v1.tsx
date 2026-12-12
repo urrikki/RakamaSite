@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt } from "./kit";
-import "./patrouille.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt } from "../kit";
+import "./patrouille-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // 14 Juillet (id 14-juillet), version du 2026-12-11.

@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt, rng } from "./kit";
-import "./orage.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt, rng } from "../kit";
+import "./orage-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Orage » (id synthwave), version du 2026-12-11.

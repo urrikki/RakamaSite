@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt, rng } from "./kit";
-import "./daguerreotype.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt, rng } from "../kit";
+import "./daguerreotype-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Daguerreotype » (id passeport), version du 2026-12-11.

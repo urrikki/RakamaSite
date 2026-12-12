@@ -1,0 +1,163 @@
+/* ═══════════════ Temple perdu (semaine « passeport ») : voir jungle.tsx ═══════════════ */
+.sk.sk-gz {
+  background: #16382c;
+}
+.sk-gz .gz-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 54% 50% at 50% 46%, transparent 62%, rgba(16, 56, 42, 0.5) 88%, rgba(6, 26, 20, 0.85) 112%),
+    radial-gradient(circle 7em at 12% 47%, rgba(255, 168, 60, 0.28), transparent 100%),
+    radial-gradient(circle 7em at 88% 47%, rgba(255, 168, 60, 0.28), transparent 100%);
+}
+/* ── Torches */
+.sk-gz .gz-torch {
+  position: absolute;
+  left: 13.4%;
+  top: 45%;
+  width: 2.4em;
+  height: 4.8em;
+  margin-left: -1.2em;
+}
+.sk-gz .gz-torch1 {
+  left: 86.6%;
+}
+.sk-gz .gz-torch svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-gz .gz-torch i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 10em;
+  height: 10em;
+  margin: -5em;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 110, 0.6), rgba(255, 140, 40, 0.14) 34%, transparent 56%);
+  animation: gz-glow 1.3s ease-in-out infinite alternate;
+}
+@keyframes gz-glow {
+  from {
+    transform: scale(0.92);
+    opacity: 0.75;
+  }
+  to {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+.sk-gz .gz-flame {
+  animation: gz-flame 0.85s ease-in-out infinite alternate;
+}
+.sk-gz .gz-core {
+  animation-duration: 0.6s;
+}
+@keyframes gz-flame {
+  from {
+    transform: scale(1.06, 0.92) skewX(5deg);
+  }
+  to {
+    transform: scale(0.94, 1.14) skewX(-6deg);
+  }
+}
+.sk-gz :is(.gz-vine, .gz-leaf) {
+  overflow: visible;
+}
+.sk-gz .gz-vine g {
+  animation: gz-vine 4.6s ease-in-out infinite alternate;
+}
+@keyframes gz-vine {
+  from {
+    transform: rotate(-2.6deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+.sk-gz .gz-sway {
+  animation: gz-sway 4.2s ease-in-out infinite alternate;
+}
+@keyframes gz-sway {
+  from {
+    transform: rotate(-3.4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+/* ── Soleil d'or */
+.sk-gz .gz-sun {
+  position: absolute;
+  left: 84%;
+  top: 14.5%;
+  width: 6.2em;
+  height: 6.2em;
+  margin: -3.1em;
+  display: grid;
+  place-items: center;
+}
+.sk-gz .gz-sun svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-gz .gz-sun b {
+  position: relative;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1;
+  color: #fff3b0;
+  white-space: nowrap;
+}
+.sk-gz .gz-fly {
+  position: absolute;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbd0 24%, rgba(226, 255, 120, 0.7) 40%, transparent 72%);
+  animation: gz-fly var(--t) ease-in-out var(--d) infinite alternate;
+}
+@keyframes gz-fly {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(1.2em, -2em);
+    opacity: 0.1;
+  }
+}
+/* ── Nom grave dans le seuil */
+.sk-gz :is(.gz-name, .gz-anime) {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Cinzel", serif;
+  line-height: 1.2;
+}
+.sk-gz .gz-name {
+  top: 91.4%;
+  font-weight: 900;
+  color: #ffe48a;
+  -webkit-text-stroke: 0.2em #14251e;
+  paint-order: stroke fill;
+}
+.sk-gz .gz-anime {
+  top: 97.2%;
+  font-weight: 800;
+  font-size: 0.95em;
+  color: #f4fbe4;
+  -webkit-text-stroke: 0.24em #14251e;
+  paint-order: stroke fill;
+}

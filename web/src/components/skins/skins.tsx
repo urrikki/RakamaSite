@@ -17,8 +17,8 @@ import { Filantes } from "./frames/filantes";
 import { Pochoir } from "./frames/pochoir";
 import { Jetable } from "./frames/jetable";
 import { Plage } from "./frames/plage";
-import { Daguerreotype } from "./frames/daguerreotype";
-import { Orage } from "./frames/orage";
+import { Jungle } from "./frames/jungle";
+import { Raijin } from "./frames/raijin";
 import { Desert } from "./frames/desert";
 import { Bulles } from "./frames/bulles";
 import { Pirates } from "./frames/pirates";
@@ -80,8 +80,8 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 21. Montgolfiere : voir frames/bulles.tsx
 // ── 22. Celeste : voir frames/reused.tsx (ancien style des UR / MYTH)
 // ── 23. Egypte : voir frames/desert.tsx
-// ── 24. Tempete : voir frames/orage.tsx
-// ── 25. Station : voir frames/daguerreotype.tsx
+// ── 24. Tempete : voir frames/raijin.tsx
+// ── 25. Station : voir frames/jungle.tsx
 // ── 26. Casino : voir frames/plage.tsx
 // ── 27. Horlogerie : voir frames/jetable.tsx
 // ── 28. Forge : voir frames/pochoir.tsx
@@ -123,8 +123,8 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   vinyle: Bulles,
   atlas: Celeste,
   cahier: Desert,
-  synthwave: Orage,
-  passeport: Daguerreotype,
+  synthwave: Raijin,
+  passeport: Jungle,
   "carte-a-jouer": Plage,
   radio: Jetable,
   graffiti: Pochoir,

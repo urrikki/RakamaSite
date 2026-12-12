@@ -14,8 +14,8 @@ import { FilantesDefs } from "./frames/filantes";
 import { PochoirDefs } from "./frames/pochoir";
 import { JetableDefs } from "./frames/jetable";
 import { PlageDefs } from "./frames/plage";
-import { DaguerreotypeDefs } from "./frames/daguerreotype";
-import { OrageDefs } from "./frames/orage";
+import { JungleDefs } from "./frames/jungle";
+import { RaijinDefs } from "./frames/raijin";
 import { CelesteDefs } from "./frames/celeste";
 import { DesertDefs } from "./frames/desert";
 import { BullesDefs } from "./frames/bulles";
@@ -40,7 +40,7 @@ import { VaporwaveDefs } from "./frames/vaporwave";
 import { RarityDefs } from "../rarity/skins";
 import { AutomneDefs } from "./frames/automne";
 import { SceneDefs } from "./frames/scene";
-import { PatrouilleDefs } from "./frames/patrouille";
+import { BastilleDefs } from "./frames/bastille";
 import { GlaceDefs } from "./frames/glace";
 import { LaqueDefs } from "./frames/laque";
 import { MagesDefs } from "./frames/mages";
@@ -67,7 +67,7 @@ export function SkinFilters() {
         <ValentinDefs />
         <EclosionDefs />
         <SceneDefs />
-        <PatrouilleDefs />
+        <BastilleDefs />
         <LaliqueDefs />
         <CroixDefs />
         <BilletDefs />
@@ -84,8 +84,8 @@ export function SkinFilters() {
         <PochoirDefs />
         <JetableDefs />
         <PlageDefs />
-        <DaguerreotypeDefs />
-        <OrageDefs />
+        <JungleDefs />
+        <RaijinDefs />
         <CelesteDefs />
         <DesertDefs />
         <BullesDefs />
