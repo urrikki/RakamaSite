@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt, rng } from "./kit";
-import "./lucioles.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt, rng } from "../kit";
+import "./lucioles-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Lucioles » (id riso), version du 2026-12-11.

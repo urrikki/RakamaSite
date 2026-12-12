@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt, rng } from "./kit";
-import "./filantes.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt, rng } from "../kit";
+import "./filantes-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Etoiles filantes » (id photomaton), version du 2026-12-11.

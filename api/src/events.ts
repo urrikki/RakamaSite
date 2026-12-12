@@ -54,7 +54,7 @@ export const EVENTS: GameEvent[] = [
   { id: "carte-a-jouer-2027", name: "Plage", start: "2027-07-19", blurb: "L'après-midi parfaite : le parasol, la planche de surf, les hibiscus, le crabe qui se dandine et les vagues sur le sable." },
   { id: "radio-2027", name: "Phénix", start: "2027-07-26", blurb: "L'oiseau de feu renaît : ses ailes battent au-dessus du perso, les braises montent, l'œuf d'or couve dans le nid." },
   { id: "graffiti-2027", name: "Street art", start: "2027-08-02", blurb: "Le perso perce un mur de briques couvert de graffitis : couronne, taches de peinture qui coulent, bombes qui sifflent." },
-  { id: "photomaton-2027", name: "Étoiles filantes", start: "2027-08-09", blurb: "Le perso sous une nuit d’août, au pic des Perséides : les étoiles filantes jaillissent toutes du même point du ciel." },
+  { id: "photomaton-2027", name: "Étoiles filantes", start: "2027-08-09", blurb: "La nuit d'août au bord du feu de camp : la Voie lactée, la tente allumée, le télescope, et un vœu à chaque étoile." },
   { id: "riso-2027", name: "Lucioles", start: "2027-08-16", blurb: "Un soir d’été à l’heure bleue : les lucioles flottent autour du perso et, de temps en temps, s’allument toutes ensemble." },
   { id: "rpg-2027", name: "Matsuri", start: "2027-08-23", blurb: "Une fête d’été japonaise : les lanternes de papier s’allument au-dessus du perso et se balancent quand le vent passe." },
   { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Une page de fanzine punk faite à la photocopieuse : le perso en noir sur papier jaune fluo, le nom en lettres découpées." },
