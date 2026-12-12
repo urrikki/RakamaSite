@@ -21,7 +21,7 @@ export const EVENTS: GameEvent[] = [
   { id: "polaroid-2026", name: "Grimoire", start: "2026-11-30", blurb: "La carte est un livre de sorts relié de cuir, fermoirs de laiton et runes qui luisent." },
   { id: "givre-2026", name: "Palais de glace", start: "2026-12-07", blurb: "Un miroir de cristal facetté, serti d'argent, où la lumière se diffracte." },
   { id: "pixel-2026", name: "Vaporwave", start: "2026-12-14", blurb: "Un coucher de soleil de cassette VHS : deux grands palmiers, des montagnes en fil de fer et un sol de néon qui file vers l'horizon." },
-  { id: "noel-2026", name: "Noël", start: "2026-12-21", blurb: "Neige, sapin et cadeaux." },
+  { id: "noel-2026", name: "Noël", start: "2026-12-21", blurb: "Une boule de verre dans le sapin : la guirlande clignote, la neige tombe, et une poussière d'or fait le tour du verre." },
   { id: "nouvel-an-2027", name: "Nouvel An 2027", start: "2026-12-28", blurb: "Feux d'artifice pour la nouvelle année." },
   { id: "epiphanie-2027", name: "Trésor des rois", start: "2027-01-04", blurb: "Un reliquaire d'or martelé serti de pierres, sous la couronne des rois." },
   { id: "estampe-2027", name: "Laque japonaise", start: "2027-01-11", blurb: "Laque noire semée d'or, cerisier en maki-e et sceau vermillon." },
