@@ -34,9 +34,9 @@ const crest = (pts: Pt[]) => {
   const line = trace(pts, false);
   return { line, fill: `${line} L230 320 L-10 320 Z` };
 };
-const FAR = crest([[-10, 142], [8, 150], [26, 172], [44, 198], [70, 222], [108, 232], [146, 226], [176, 204], [196, 178], [212, 160], [230, 152]]);
-const MID = crest([[-10, 214], [14, 218], [40, 232], [76, 243], [118, 245], [160, 239], [192, 226], [230, 212]]);
-const NEAR = crest([[-10, 252], [30, 249], [72, 254], [116, 262], [158, 258], [196, 248], [230, 246]]);
+const FAR = crest([[-10, 146], [8, 154], [26, 176], [44, 202], [70, 226], [108, 236], [146, 230], [176, 208], [196, 182], [212, 164], [230, 156]]);
+const MID = crest([[-10, 219], [14, 223], [40, 237], [76, 248], [118, 250], [160, 244], [192, 231], [230, 217]]);
+const NEAR = crest([[-10, 257], [30, 254], [72, 259], [116, 267], [158, 263], [196, 253], [230, 251]]);
 /** Le chemin de la caravane : la crete MID, echantillonnee pour les images cles (voir mages.css) */
 const RIPPLES = (() => {
   const r = rng(61);
@@ -54,7 +54,7 @@ const SKY = (() => {
     const x = r() * 220;
     const y = r() ** 1.3 * 190;
     if (Math.hypot((x - 110) / 78, (y - 138) / 84) < 1) continue;
-    out.push({ x, y, s: 0.3 + r() ** 3 * 1.3 });
+    out.push({ x, y, s: 0.3 + r() ** 3 * 0.9 });
   }
   return out;
 })();
@@ -170,7 +170,7 @@ export function Mages({ card }: P) {
           <use href="#mj-star" x="-60" y="-60" width="120" height="120" />
         </svg>
       </div>
-      <b className="mj-rank" title="Rang de favori AniList" style={{ fontSize: fit(rankTxt(card.rank), 1.15, 4, 0.86) }}>
+      <b className="mj-rank" title="Rang de favori AniList" style={{ fontSize: fit(rankTxt(card.rank), 1.15, 3.9, 0.74) }}>
         {rankTxt(card.rank)}
       </b>
 

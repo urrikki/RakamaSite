@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { FULL, Layer, Stops, Win, fit, frameMask, rankTxt, rng } from "./kit";
-import "./tresor.css";
+import type { Card as CardT } from "../../../../types";
+import { FULL, Layer, Stops, Win, fit, frameMask, rankTxt, rng } from "../kit";
+import "./tresor-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Tresor des rois » (id epiphanie), version 4 du 2026-12-09.

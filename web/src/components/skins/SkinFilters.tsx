@@ -42,7 +42,7 @@ import { ConcertDefs } from "./frames/concert";
 import { PatrouilleDefs } from "./frames/patrouille";
 import { GlaceDefs } from "./frames/glace";
 import { LaqueDefs } from "./frames/laque";
-import { TresorDefs } from "./frames/tresor";
+import { MagesDefs } from "./frames/mages";
 import { NoelDefs } from "./frames/noel";
 import { TorcheDefs } from "./frames/torche";
 import { GothiqueDefs } from "./frames/gothique";
@@ -105,7 +105,7 @@ export function SkinFilters() {
         <GrimoireDefs />
         <GlaceDefs />
         <LaqueDefs />
-        <TresorDefs />
+        <MagesDefs />
         <NoelDefs />
         <TorcheDefs />
         <GothiqueDefs />
