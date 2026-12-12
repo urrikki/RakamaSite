@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt } from "./kit";
-import "./tableaunoir.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt } from "../kit";
+import "./tableaunoir-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Tableau noir » (id tableau), version du 2026-12-11.

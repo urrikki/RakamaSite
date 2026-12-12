@@ -7,9 +7,9 @@ import { Croix } from "./frames/croix";
 import { Billet } from "./frames/billet";
 import { Ambre } from "./frames/ambre";
 import { Impression } from "./frames/impression";
-import { Encre } from "./frames/encre";
+import { Sumi } from "./frames/sumi";
 import { Lac } from "./frames/lac";
-import { TableauNoir } from "./frames/tableaunoir";
+import { Craie } from "./frames/craie";
 import { Punk } from "./frames/punk";
 import { Fete } from "./frames/fete";
 import { Clairiere } from "./frames/clairiere";
@@ -89,9 +89,9 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 30. Byzance : voir frames/clairiere.tsx
 // ── 31. Echiquier : voir frames/fete.tsx
 // ── 32. Viking : voir frames/punk.tsx
-// ── 33. Ruche : voir frames/tableaunoir.tsx
+// ── 33. Ruche : voir frames/craie.tsx
 // ── 34. Arabesque : voir frames/lac.tsx
-// ── 35. Chine : voir frames/encre.tsx
+// ── 35. Chine : voir frames/sumi.tsx
 // ── 36. Alchimie : voir frames/impression.tsx
 // ── 37. Gothique : voir frames/gothique.tsx
 // ── 38. Aurore : voir frames/ambre.tsx
@@ -132,9 +132,9 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   riso: Clairiere,
   rpg: Fete,
   cassette: Punk,
-  tableau: TableauNoir,
+  tableau: Craie,
   metro: Lac,
-  encre: Encre,
+  encre: Sumi,
   fiche: Impression,
   vitrail: Gothique,
   azulejo: Ambre,

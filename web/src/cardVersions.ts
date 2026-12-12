@@ -40,7 +40,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string }> = {
   "riso-2027": { name: "Lucioles", since: "2026-12-12T19:00:00" },
   "rpg-2027": { name: "Matsuri", since: "2026-12-12T19:01:00" },
   "cassette-2027": { name: "Fanzine punk", since: "2026-12-12T19:07:00" },
-  "tableau-2027": { name: "Tableau noir", since: "2026-12-12" },
+  "tableau-2027": { name: "Tableau noir", since: "2026-12-12T19:11:00" },
   "metro-2027": { name: "Miroir d'eau", since: "2026-12-12T19:07:00" },
   "encre-2027": { name: "Encre et aquarelle", since: "2026-12-12" },
   "fiche-2027": { name: "Impressionnisme", since: "2026-12-12" },

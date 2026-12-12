@@ -58,7 +58,7 @@ export const EVENTS: GameEvent[] = [
   { id: "riso-2027", name: "Lucioles", start: "2027-08-16", blurb: "Une clairière enchantée : les vieux arbres, les champignons qui brillent et le bocal de lucioles pendu à sa branche." },
   { id: "rpg-2027", name: "Matsuri", start: "2027-08-23", blurb: "La fête d'un soir d'été au Japon : les lanternes se balancent, le masque de renard, les poissons rouges et le stand de dangos." },
   { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Une couverture collée à la main : papiers déchirés, crâne à crête, épingles à nourrice et la cassette qui tourne." },
-  { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "La semaine de la rentrée : le perso dessiné à la craie sur le tableau, son nom écrit dessous et son rang entouré comme une note." },
+  { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "Dernier jour d'école : la classe a couvert le tableau de dessins à la craie, et le perso est au milieu." },
   { id: "metro-2027", name: "Miroir d'eau", start: "2027-09-13", blurb: "Un étang sacré au crépuscule : le perso s'y reflète entre les saules, le torii, les lotus et les lanternes qui dérivent." },
   { id: "encre-2027", name: "Encre et aquarelle", start: "2027-09-20", blurb: "Le perso peint à l’aquarelle et cerné à l’encre de Chine, signé au pinceau ; une goutte d’encre vient fleurir dans le coin." },
   { id: "fiche-2027", name: "Impressionnisme", start: "2027-09-27", blurb: "Le perso peint à l’huile par touches de pinceau, signé par le peintre ; des taches de soleil passent à travers le feuillage." },

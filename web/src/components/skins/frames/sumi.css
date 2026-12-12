@@ -1,0 +1,169 @@
+/* ═══════════════ Encre et aquarelle (semaine « encre ») : voir sumi.tsx ═══════════════ */
+.sk.sk-sb {
+  background: #f7f1e2;
+}
+.sk-sb .sb-photo > img {
+  filter: url(#sb-wc);
+}
+/* La peinture s'arrete sur le papier : bords laisses blancs, brume en bas */
+.sk-sb .sb-mist {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, #f7f1e2 18%, rgba(247, 241, 226, 0.85) 25%, transparent 38%),
+    radial-gradient(ellipse 56% 52% at 50% 44%, transparent 66%, rgba(247, 241, 226, 0.7) 94%, #f7f1e2 112%);
+}
+.sk-sb .sb-fog {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #fbf6ea 12%, rgba(251, 246, 234, 0.92) 17%, transparent 24%);
+}
+.sk-sb .sb-grain {
+  position: absolute;
+  inset: 0;
+  background: var(--sb-paper) 0 0 / 10em 10em repeat;
+  opacity: 0.4;
+  pointer-events: none;
+}
+/* ── Soleil : le rang */
+.sk-sb .sb-sun {
+  position: absolute;
+  left: 81.5%;
+  top: 69%;
+  width: 4.8em;
+  height: 4.8em;
+  margin: -2.4em;
+  display: grid;
+  place-items: center;
+}
+.sk-sb .sb-sun svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-sb .sb-sun b {
+  position: relative;
+  top: -0.35em;
+  font-family: "Ma Shan Zheng", cursive;
+  font-weight: 400;
+  line-height: 1;
+  color: #fff;
+  -webkit-text-stroke: 0.1em #8a0c1c;
+  paint-order: stroke fill;
+  white-space: nowrap;
+}
+/* ── Bambou au vent */
+.sk-sb .sb-leaf {
+  transform-origin: 6% 20%;
+  animation: sb-wind 4.8s ease-in-out infinite alternate;
+}
+.sk-sb .sb-leaf1 {
+  animation-duration: 5.8s;
+  animation-delay: -2s;
+}
+.sk-sb .sb-leaf2 {
+  animation-duration: 4.2s;
+  animation-delay: -1s;
+}
+@keyframes sb-wind {
+  from {
+    transform: rotate(-1.4deg);
+  }
+  to {
+    transform: rotate(1.8deg) translateX(0.12em);
+  }
+}
+.sk-sb .sb-crane {
+  position: absolute;
+  left: 89%;
+  top: 57.5%;
+  width: 4.4em;
+  height: 3em;
+  margin: -1.5em -2.2em;
+  overflow: visible;
+  scale: -1 1;
+  animation: sb-glide 6s ease-in-out infinite alternate;
+}
+.sk-sb .sb-crane1 {
+  left: 21%;
+  top: 63%;
+  width: 3.2em;
+  height: 2.2em;
+  margin: -1.1em -1.6em;
+  scale: 1 1;
+  animation-duration: 7s;
+  animation-delay: -3s;
+}
+@keyframes sb-glide {
+  from {
+    transform: translate(-0.4em, 0.3em) rotate(4deg);
+  }
+  to {
+    transform: translate(0.4em, -0.4em) rotate(-5deg);
+  }
+}
+.sk-sb .sb-petal {
+  position: absolute;
+  top: -4%;
+  overflow: visible;
+  animation: sb-fall var(--t) linear var(--d) infinite;
+}
+@keyframes sb-fall {
+  from {
+    transform: translate(0, 0) rotate(0);
+  }
+  50% {
+    transform: translate(-1.4em, 13em) rotate(170deg);
+  }
+  to {
+    transform: translate(-0.4em, 27em) rotate(370deg);
+  }
+}
+.tcg[data-lite] .sk-sb .sb-petal {
+  display: none;
+}
+/* ── Nom au pinceau, sceau */
+.sk-sb :is(.sb-name, .sb-anime) {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  translate: 0 -50%;
+  text-align: center;
+  color: #141a2c;
+  -webkit-text-stroke: 0.16em #fbf6ea;
+  paint-order: stroke fill;
+}
+.sk-sb .sb-name {
+  top: 89%;
+  font-family: "Ma Shan Zheng", cursive;
+  line-height: 1.15;
+}
+.sk-sb .sb-anime {
+  left: 14%;
+  right: 14%;
+  top: 96.4%;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 800;
+  font-size: 1em;
+  line-height: 1.25;
+  color: #2c3450;
+}
+.sk-sb .sb-seal {
+  position: absolute;
+  left: 94%;
+  top: 95%;
+  translate: -50% -50%;
+  width: 1.3em;
+  height: 1.3em;
+  display: grid;
+  place-items: center;
+  border-radius: 0.14em;
+  font-family: "Ma Shan Zheng", cursive;
+  font-size: 1.4em;
+  line-height: 1;
+  color: #fff6e6;
+  background: #d0202c;
+  rotate: 4deg;
+}

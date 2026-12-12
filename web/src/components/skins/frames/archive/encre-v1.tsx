@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import "./encre.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import "./encre-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Encre et aquarelle » (id encre), version du 2026-12-11.

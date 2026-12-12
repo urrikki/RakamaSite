@@ -1,0 +1,78 @@
+/* ═══════════════ Tableau noir (semaine « tableau ») : voir craie.tsx ═══════════════ */
+.sk.sk-tb {
+  background:
+    var(--tb-dust) 0 0 / 14em 14em repeat,
+    radial-gradient(ellipse 90% 70% at 50% 42%, #2f6a50, #1c4436 78%, #12302a);
+}
+.sk-tb .tb-photo > img {
+  filter: url(#tb-chalk);
+}
+/* Le dessin s'efface vers les bords : la craie laisse voir le tableau */
+.sk-tb .tb-photo {
+  -webkit-mask: radial-gradient(ellipse 46% 44% at 50% 43%, #000 74%, rgba(0, 0, 0, 0.12) 106%);
+  mask: radial-gradient(ellipse 46% 44% at 50% 43%, #000 74%, rgba(0, 0, 0, 0.12) 106%);
+}
+/* ── L'avion en papier plane */
+.sk-tb .tb-plane {
+  position: absolute;
+  left: 17%;
+  top: 19.4%;
+  width: 3.6em;
+  height: 2.7em;
+  margin: -1.35em -1.2em;
+  overflow: visible;
+  animation: tb-plane 4.6s ease-in-out infinite alternate;
+}
+@keyframes tb-plane {
+  from {
+    transform: translate(-0.5em, 0.4em) rotate(8deg);
+  }
+  to {
+    transform: translate(0.7em, -0.6em) rotate(-12deg);
+  }
+}
+.sk-tb .tb-ring {
+  transform-origin: 190px 24px;
+  animation: tb-mark 2.4s ease-in-out infinite alternate;
+}
+@keyframes tb-mark {
+  from {
+    transform: scale(0.97) rotate(-2deg);
+  }
+  to {
+    transform: scale(1.05) rotate(2deg);
+  }
+}
+.sk-tb :is(.tb-rank, .tb-name, .tb-anime) {
+  position: absolute;
+  font-family: "Kalam", cursive;
+  font-weight: 700;
+  line-height: 1.2;
+  -webkit-text-stroke: 0.18em #12302a;
+  paint-order: stroke fill;
+}
+.sk-tb .tb-rank {
+  left: 86.6%;
+  top: 8.4%;
+  translate: -50% -50%;
+  color: #ff8a80;
+  rotate: -5deg;
+  white-space: nowrap;
+}
+.sk-tb :is(.tb-name, .tb-anime) {
+  left: 4%;
+  right: 4%;
+  text-align: center;
+  translate: 0 -50%;
+}
+.sk-tb .tb-name {
+  top: 83.6%;
+  color: #fffef4;
+}
+.sk-tb .tb-anime {
+  left: 25%;
+  right: 19%;
+  top: 92%;
+  font-size: 1.05em;
+  color: #ffe26a;
+}
