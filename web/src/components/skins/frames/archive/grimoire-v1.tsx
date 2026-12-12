@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { FULL, Layer, Stops, Win, fit, rankTxt, rrect } from "./kit";
-import "./grimoire.css";
+import type { Card as CardT } from "../../../../types";
+import { FULL, Layer, Stops, Win, fit, rankTxt, rrect } from "../kit";
+import "./grimoire-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Grimoire » (id polaroid), version du 2026-12-08.

@@ -18,7 +18,7 @@ export const EVENTS: GameEvent[] = [
   // Fêtes populaires : skin festif (motifs, particules). Les autres semaines :
   // un objet fabriqué (borne, grimoire, reliquaire…) : l'id reste, le thème a changé le 2026-12-06.
   { id: "thanksgiving-2026", name: "Forêt d'automne", start: "2026-11-23", blurb: "Une page d'herbier : étiquette manuscrite et feuille d'érable séchée, scotchée sur le portrait." },
-  { id: "polaroid-2026", name: "Grimoire", start: "2026-11-30", blurb: "La carte est un livre de sorts relié de cuir, fermoirs de laiton et runes qui luisent." },
+  { id: "polaroid-2026", name: "Grimoire", start: "2026-11-30", blurb: "Le grimoire s'ouvre et le sort réussit : le perso apparaît entre les cercles de runes, les bougies et la boule de cristal." },
   { id: "givre-2026", name: "Palais de glace", start: "2026-12-07", blurb: "Un miroir de cristal facetté, serti d'argent, où la lumière se diffracte." },
   { id: "pixel-2026", name: "Vaporwave", start: "2026-12-14", blurb: "Un coucher de soleil de cassette VHS : deux grands palmiers, des montagnes en fil de fer et un sol de néon qui file vers l'horizon." },
   { id: "noel-2026", name: "Noël", start: "2026-12-21", blurb: "Une boule de verre dans le sapin : la guirlande clignote, la neige tombe, et une poussière d'or fait le tour du verre." },

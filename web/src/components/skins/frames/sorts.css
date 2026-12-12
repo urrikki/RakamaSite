@@ -1,0 +1,197 @@
+/* ═══════════════ Grimoire (semaine « polaroid ») : voir sorts.tsx ═══════════════ */
+.sk.sk-zk {
+  background: #2a1450;
+}
+.sk-zk .zk-night {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(44, 14, 90, 0.75), transparent 20%),
+    radial-gradient(ellipse 54% 50% at 50% 44%, transparent 62%, rgba(70, 24, 130, 0.55) 92%, rgba(30, 8, 70, 0.9) 114%);
+}
+/* ── Cercles d'invocation, dans les coins du haut */
+.sk-zk .zk-ring {
+  position: absolute;
+  left: 3%;
+  top: 4%;
+  width: 14.6em;
+  height: 14.6em;
+  margin: -7.3em;
+  overflow: visible;
+  animation: zk-turn 34s linear infinite;
+}
+.sk-zk .zk-ring1 {
+  left: 97%;
+  animation-direction: reverse;
+}
+@keyframes zk-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* ── Pages qui s'envolent */
+.sk-zk .zk-leafy {
+  position: absolute;
+  width: calc(4em * var(--s));
+  height: calc(5.2em * var(--s));
+  margin: calc(-2.6em * var(--s)) calc(-2em * var(--s));
+}
+.sk-zk .zk-leafy svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: zk-hover 4.4s ease-in-out calc(var(--i) * -1.3s) infinite alternate;
+}
+@keyframes zk-hover {
+  from {
+    transform: translateY(0.4em) rotate(-5deg);
+  }
+  to {
+    transform: translateY(-0.5em) rotate(7deg);
+  }
+}
+/* ── La lumiere qui sort du livre */
+.sk-zk .zk-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 58%;
+  height: 28%;
+  background: radial-gradient(ellipse 60% 90% at 50% 100%, rgba(255, 214, 110, 0.75), rgba(190, 100, 255, 0.28) 55%, transparent 78%);
+  animation: zk-pulse 2.8s ease-in-out infinite alternate;
+}
+@keyframes zk-pulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.sk-zk .zk-fire {
+  position: absolute;
+  width: 1.9em;
+  height: 2.66em;
+  margin: -2.4em -0.95em 0;
+}
+.sk-zk .zk-fire svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 94%;
+  animation: zk-flame 1s ease-in-out calc(var(--i) * -0.4s) infinite alternate;
+}
+@keyframes zk-flame {
+  from {
+    transform: scale(1.06, 0.92) skewX(5deg);
+  }
+  to {
+    transform: scale(0.94, 1.12) skewX(-6deg);
+  }
+}
+.sk-zk .zk-fire i {
+  position: absolute;
+  inset: -110% -160%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 220, 120, 0.8), rgba(255, 150, 60, 0.25) 50%, transparent);
+  animation: zk-pulse 1.4s ease-in-out calc(var(--i) * -0.5s) infinite alternate;
+}
+.sk-zk .zk-potion {
+  position: absolute;
+  left: 26%;
+  top: 77.5%;
+  width: 2.6em;
+  height: 4.2em;
+  margin: -3.2em -1.3em;
+  overflow: visible;
+}
+/* ── Boule de cristal : le rang */
+.sk-zk .zk-orb {
+  position: absolute;
+  left: 81%;
+  top: 72.5%;
+  width: 5.2em;
+  height: 6.13em;
+  margin: -2.6em;
+}
+.sk-zk .zk-orb svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-zk .zk-orb i {
+  position: absolute;
+  inset: -40% -45% -15%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(130, 220, 255, 0.85), rgba(170, 110, 255, 0.3) 60%, transparent);
+  animation: zk-pulse 2.2s ease-in-out infinite alternate;
+}
+.sk-zk .zk-orb b {
+  position: absolute;
+  left: 50%;
+  top: 42.4%;
+  translate: -50% -50%;
+  font-family: "IM Fell English SC", serif;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  -webkit-text-stroke: 0.2em #1c0c5a;
+  paint-order: stroke fill;
+  white-space: nowrap;
+}
+/* ── Etincelles qui montent du livre */
+.sk-zk .zk-spark {
+  position: absolute;
+  top: 82%;
+  overflow: visible;
+  animation: zk-spark var(--t) ease-out var(--d) infinite;
+}
+@keyframes zk-spark {
+  0% {
+    transform: translate(0, 0) scale(0.3) rotate(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(var(--w), -21em) scale(1.1) rotate(140deg);
+    opacity: 0;
+  }
+}
+.tcg[data-lite] .sk-zk .zk-spark {
+  display: none;
+}
+/* ── Nom ecrit a la plume en travers des pages */
+.sk-zk :is(.zk-name, .zk-anime) {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "IM Fell English SC", serif;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #3a0f3c;
+  -webkit-text-stroke: 0.2em #fff4d4;
+  paint-order: stroke fill;
+}
+.sk-zk .zk-name {
+  top: 89.6%;
+}
+.sk-zk .zk-anime {
+  left: 15%;
+  right: 15%;
+  top: 96%;
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 1.15em;
+  color: #8a1c4a;
+}

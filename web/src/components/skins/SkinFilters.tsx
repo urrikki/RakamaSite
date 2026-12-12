@@ -35,7 +35,7 @@ import { ClairObscurDefs } from "./frames/clairobscur";
 import { RisoDefs } from "./frames/riso";
 import { FilmNoirDefs } from "./frames/filmnoir";
 import { PlancheDefs } from "./frames/planche";
-import { GrimoireDefs } from "./frames/grimoire";
+import { SortsDefs } from "./frames/sorts";
 import { VaporwaveDefs } from "./frames/vaporwave";
 import { RarityDefs } from "../rarity/skins";
 import { AutomneDefs } from "./frames/automne";
@@ -105,7 +105,7 @@ export function SkinFilters() {
         <RisoDefs />
         <FilmNoirDefs />
         <PlancheDefs />
-        <GrimoireDefs />
+        <SortsDefs />
         <GlaceDefs />
         <LaqueDefs />
         <MagesDefs />
