@@ -3,7 +3,7 @@ import { AztequeDefs } from "./frames/azteque";
 import { VeniseDefs } from "./frames/venise";
 import { AuroreDefs } from "./frames/aurore";
 import { AlchimieDefs } from "./frames/alchimie";
-import { ChineDefs } from "./frames/chine";
+import { EncreDefs } from "./frames/encre";
 import { MiroirDeauDefs } from "./frames/miroirdeau";
 import { TableauNoirDefs } from "./frames/tableaunoir";
 import { FanzineDefs } from "./frames/fanzine";
@@ -69,7 +69,7 @@ export function SkinFilters() {
         <VeniseDefs />
         <AuroreDefs />
         <AlchimieDefs />
-        <ChineDefs />
+        <EncreDefs />
         <MiroirDeauDefs />
         <TableauNoirDefs />
         <FanzineDefs />

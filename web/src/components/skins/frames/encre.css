@@ -1,0 +1,150 @@
+/* ═══════════════ Encre et aquarelle (semaine « encre ») : voir encre.tsx ═══════════════
+   Peinture plein bord, qui s'arrete sur le papier vers 80 % (65 % a droite). */
+
+.sk.sk-ea {
+  background: #f5f0e3;
+  color: #15171f;
+}
+/* La peinture, posee sur le papier (multiply) avec un bord irregulier */
+.sk-ea .ea-paint {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: var(--ea-mask) 0 0 / 100% 100% no-repeat;
+  mask: var(--ea-mask) 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+  animation: ea-wash 1.8s ease-out backwards;
+}
+@keyframes ea-wash {
+  from {
+    opacity: 0;
+    scale: 1.03;
+    filter: blur(0.2em);
+  }
+}
+.sk-ea .ea-rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--ea-rim) 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+  animation: ea-dry 1.4s ease-out 1.4s backwards;
+}
+@keyframes ea-dry {
+  from {
+    opacity: 0;
+  }
+}
+.sk-ea .ea-photo > img {
+  filter: url(#ea-wc) saturate(1.5) brightness(1.04);
+}
+.sk-ea :is(.ea-grain, .ea-light) {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sk-ea .ea-grain {
+  background: var(--ea-paper) 0 0 / 10em 10em repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.24;
+}
+.sk-ea .ea-light {
+  background: radial-gradient(circle at var(--mx, 30%) var(--my, 20%), rgba(255, 252, 240, calc(0.15 + var(--hyp, 0) * 0.35)), transparent 55%);
+  mix-blend-mode: soft-light;
+}
+
+/* ── Goutte d'encre qui s'etale, toutes les 10 s */
+.sk-ea .ea-bloom {
+  position: absolute;
+  left: 88%;
+  top: 72%;
+  width: 5em;
+  height: 5em;
+  margin: -2.5em 0 0 -2.5em;
+  pointer-events: none;
+  background: var(--ea-bloom) 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  animation: ea-bloom 10s ease-out 2.2s infinite;
+}
+@keyframes ea-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.08);
+  }
+  2% {
+    opacity: 1;
+    transform: scale(0.2);
+  }
+  28% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  78% {
+    opacity: 0.75;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+/* ── L'inscription */
+.sk-ea .ea-title {
+  position: absolute;
+  left: 7%;
+  right: 24%;
+  top: 83.5%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+}
+.sk-ea .ea-name {
+  font-family: "Ma Shan Zheng", cursive;
+  line-height: 1;
+  color: #15171f;
+  animation: ea-write 1s steps(12) 1s backwards;
+}
+@keyframes ea-write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.sk-ea .ea-anime {
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+  font-size: 0.82em;
+  color: #3a3d4a;
+}
+.sk-ea .ea-sign {
+  position: absolute;
+  right: 5.5%;
+  bottom: 3.6%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3em;
+}
+.sk-ea .ea-rank {
+  font-family: "Ma Shan Zheng", cursive;
+  font-size: 1.15em;
+  line-height: 1;
+  color: #15171f;
+}
+.sk-ea .ea-seal {
+  width: 1.3em;
+  height: 1.3em;
+  display: grid;
+  place-items: center;
+  border-radius: 0.12em;
+  font-family: "Ma Shan Zheng", cursive;
+  font-size: 1.35em;
+  line-height: 1;
+  color: #f7efe0;
+  background: #c4261c;
+  rotate: 3deg;
+  box-shadow: inset 0 0 0.12em rgba(120, 10, 0, 0.6);
+}

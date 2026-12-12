@@ -60,7 +60,7 @@ export const EVENTS: GameEvent[] = [
   { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Une page de fanzine punk faite à la photocopieuse : le perso en noir sur papier jaune fluo, le nom en lettres découpées." },
   { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "La semaine de la rentrée : le perso dessiné à la craie sur le tableau, son nom écrit dessous et son rang entouré comme une note." },
   { id: "metro-2027", name: "Miroir d'eau", start: "2027-09-13", blurb: "Le perso se reflète dans une nappe d’eau immobile, son nom posé sur la ligne d’eau ; des gouttes y ouvrent des ronds." },
-  { id: "encre-2027", name: "Chine impériale", start: "2027-09-20", blurb: "Laque rouge, dragon d'or et lanternes." },
+  { id: "encre-2027", name: "Encre et aquarelle", start: "2027-09-20", blurb: "Le perso peint à l’aquarelle et cerné à l’encre de Chine, signé au pinceau ; une goutte d’encre vient fleurir dans le coin." },
   { id: "fiche-2027", name: "Alchimie", start: "2027-09-27", blurb: "Des cercles de transmutation qui tournent autour du perso." },
   { id: "vitrail-2027", name: "Gothique", start: "2027-10-04", blurb: "Une niche gothique de fer noirci : arc brisé, roses d'améthyste et ronces d'argent." },
   { id: "azulejo-2027", name: "Aurore boréale", start: "2027-10-11", blurb: "Le ciel polaire s'embrase de voiles verts et violets." },
