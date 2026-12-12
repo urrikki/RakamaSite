@@ -44,7 +44,7 @@ import { GlaceDefs } from "./frames/glace";
 import { LaqueDefs } from "./frames/laque";
 import { TresorDefs } from "./frames/tresor";
 import { NoelDefs } from "./frames/noel";
-import { HalloweenDefs } from "./frames/halloween";
+import { TorcheDefs } from "./frames/torche";
 import { NouvelAnDefs } from "./frames/nouvelan";
 import { ValentinDefs } from "./frames/valentin";
 import { EclosionDefs } from "./frames/eclosion";
@@ -106,7 +106,7 @@ export function SkinFilters() {
         <LaqueDefs />
         <TresorDefs />
         <NoelDefs />
-        <HalloweenDefs />
+        <TorcheDefs />
 
         {/* Kintsugi : or a 4 arrets des fissures */}
         <linearGradient id="sk-kin-gold" x1="0" y1="0" x2="1" y2="1">

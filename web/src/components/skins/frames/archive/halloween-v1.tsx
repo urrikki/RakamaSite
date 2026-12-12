@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { FULL, Layer, Stops, Win, fit, rankTxt } from "./kit";
-import "./halloween.css";
+import type { Card as CardT } from "../../../../types";
+import { FULL, Layer, Stops, Win, fit, rankTxt } from "../kit";
+import "./halloween-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Fete d'Halloween, version du 2026-12-08.

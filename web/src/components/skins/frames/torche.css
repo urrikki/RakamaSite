@@ -1,0 +1,259 @@
+/* ═══════════════ Halloween : voir torche.tsx ═══════════════
+   --hw-x, --hw-y : position du faisceau, lue par l'obscurite, la lueur et le masque des yeux. */
+
+@property --hw-x {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+@property --hw-y {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 39%;
+}
+
+.sk.sk-hw {
+  background: #04050f;
+  color: #ffd9a0;
+  --hw-x: 50%;
+  --hw-y: 39%;
+  animation: hw-wander 10s ease-in-out infinite;
+}
+/* La lampe erre, et retombe sur le perso avant la panne */
+@keyframes hw-wander {
+  0%,
+  100% {
+    --hw-x: 50%;
+    --hw-y: 39%;
+  }
+  18% {
+    --hw-x: 60%;
+    --hw-y: 31%;
+  }
+  40% {
+    --hw-x: 38%;
+    --hw-y: 44%;
+  }
+  58% {
+    --hw-x: 56%;
+    --hw-y: 50%;
+  }
+}
+/* Au survol, la lampe est la souris */
+.tcg.is-active .sk-hw {
+  animation: none;
+  --hw-x: var(--mx);
+  --hw-y: var(--my);
+}
+.sk-hw i {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+.sk-hw .hw-photo {
+  filter: contrast(1.08) saturate(0.95);
+}
+/* Le noir : bleu nuit, jamais tout a fait vide (la carte reste lisible en grille) */
+.sk-hw .hw-dark {
+  background:
+    linear-gradient(0deg, rgba(3, 3, 12, 0.94) 4%, rgba(3, 3, 12, 0.72) 17%, transparent 33%),
+    radial-gradient(
+      circle at var(--hw-x) var(--hw-y),
+      transparent 0 6.6em,
+      rgba(8, 10, 34, 0.42) 8.6em,
+      rgba(5, 6, 24, 0.84) 11.4em,
+      rgba(3, 4, 16, 0.95) 16em
+    );
+}
+/* Lueur de l'ampoule : centre chaud, anneau plus clair au bord du faisceau */
+.sk-hw .hw-beam {
+  background: radial-gradient(
+    circle at var(--hw-x) var(--hw-y),
+    rgba(255, 238, 196, 0.8) 0,
+    rgba(255, 214, 140, 0.42) 3.6em,
+    rgba(255, 196, 110, 0.16) 6em,
+    rgba(255, 214, 150, 0.6) 7.3em,
+    rgba(255, 160, 70, 0.12) 8.6em,
+    transparent 10.5em
+  );
+  mix-blend-mode: soft-light;
+}
+/* ── La pile lache */
+.sk-hw .hw-out {
+  background: #020208;
+  opacity: 0;
+  animation: hw-out 10s linear infinite;
+}
+@keyframes hw-out {
+  0%,
+  70% {
+    opacity: 0;
+  }
+  70.6% {
+    opacity: 0.8;
+  }
+  71.4% {
+    opacity: 0.1;
+  }
+  72% {
+    opacity: 0.9;
+  }
+  73% {
+    opacity: 0.2;
+  }
+  73.8%,
+  87% {
+    opacity: 0.97;
+  }
+  87.6% {
+    opacity: 0.15;
+  }
+  88.4% {
+    opacity: 0.85;
+  }
+  89.2%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ── Ceux qui regardent : effaces par la lumiere */
+.sk-hw .hw-eyes,
+.sk-hw .hw-more {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sk-hw .hw-eyes {
+  -webkit-mask: radial-gradient(circle at var(--hw-x) var(--hw-y), transparent 0 8.4em, #000 11em);
+  mask: radial-gradient(circle at var(--hw-x) var(--hw-y), transparent 0 8.4em, #000 11em);
+}
+.sk-hw .hw-eye {
+  position: absolute;
+  translate: -50% -50%;
+  overflow: visible;
+  filter: drop-shadow(0 0 0.35em rgba(255, 150, 40, 0.8));
+  animation: hw-blink 6.1s linear infinite;
+}
+.sk-hw .hw-eye.k0 {
+  filter: drop-shadow(0 0 0.35em rgba(200, 255, 60, 0.75));
+}
+.sk-hw .hw-eye.k2 {
+  filter: drop-shadow(0 0 0.4em rgba(255, 40, 20, 0.95));
+}
+.sk-hw .hw-eye.k3 {
+  filter: drop-shadow(0 0 0.6em rgba(255, 120, 10, 0.95));
+  animation: hw-candle 1.9s ease-in-out infinite alternate;
+}
+@keyframes hw-blink {
+  0%,
+  90%,
+  94%,
+  97%,
+  100% {
+    transform: none;
+  }
+  92%,
+  95.5% {
+    transform: scaleY(0.06);
+  }
+}
+@keyframes hw-candle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.78;
+  }
+  55% {
+    opacity: 0.95;
+  }
+  75% {
+    opacity: 0.7;
+  }
+}
+/* Les autres s'ouvrent pendant la panne */
+.sk-hw .hw-more {
+  opacity: 0;
+  animation: hw-more 10s linear infinite;
+}
+@keyframes hw-more {
+  0%,
+  74% {
+    opacity: 0;
+  }
+  76%,
+  86.8% {
+    opacity: 1;
+  }
+  87.4%,
+  100% {
+    opacity: 0;
+  }
+}
+.sk-hw .hw-eye.is-hidden {
+  animation: hw-open 10s ease-out infinite;
+}
+@keyframes hw-open {
+  0%,
+  74% {
+    transform: scaleY(0);
+  }
+  77%,
+  81% {
+    transform: none;
+  }
+  82% {
+    transform: scaleY(0.08);
+  }
+  83%,
+  100% {
+    transform: scale(1.18);
+  }
+}
+
+/* ── Nom et rang, entailles ou brule une bougie */
+.sk-hw .hw-text {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 4%;
+  animation: hw-candle 2.7s ease-in-out infinite alternate;
+}
+.sk-hw .hw-name {
+  font-family: "Creepster", cursive;
+  line-height: 1.08;
+  letter-spacing: 0.03em;
+  /* fr-line coupe ce qui depasse : marge interne pour le halo */
+  margin: -0.5em;
+  padding: 0.56em 0.5em 0.5em;
+  color: #ffc53a;
+  text-shadow:
+    0 -0.03em 0 #fff2b4,
+    0 0.04em 0 #b53400,
+    0 0 0.35em rgba(255, 120, 10, 0.85),
+    0 0 0.9em rgba(255, 90, 0, 0.6);
+}
+.sk-hw .hw-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.8em;
+}
+.sk-hw .hw-anime {
+  min-width: 0;
+  font-family: "Sora", sans-serif;
+  font-weight: 600;
+  font-size: 0.86em;
+  color: #f1d6b4;
+}
+.sk-hw .hw-rank {
+  font-family: "Creepster", cursive;
+  font-size: 1.5em;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  color: #ff9a2e;
+  text-shadow: 0 0 0.4em rgba(255, 100, 0, 0.8);
+}
