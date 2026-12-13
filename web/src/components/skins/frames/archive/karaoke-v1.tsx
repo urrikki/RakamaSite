@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, rankTxt, rng, starPts } from "./kit";
-import { f2 } from "./trace";
-import "./karaoke.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, rankTxt, rng, starPts } from "../kit";
+import { f2 } from "../trace";
+import "./karaoke-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Fete de la musique », version du 2026-12-13.

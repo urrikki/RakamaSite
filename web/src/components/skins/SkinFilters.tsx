@@ -39,7 +39,7 @@ import { SortsDefs } from "./frames/sorts";
 import { VaporwaveDefs } from "./frames/vaporwave";
 import { RarityDefs } from "../rarity/skins";
 import { AutomneDefs } from "./frames/automne";
-import { KaraokeDefs } from "./frames/karaoke";
+import { LiveDefs } from "./frames/live";
 import { BastilleDefs } from "./frames/bastille";
 import { GlaceDefs } from "./frames/glace";
 import { LaqueDefs } from "./frames/laque";
@@ -66,7 +66,7 @@ export function SkinFilters() {
         <NouvelAnDefs />
         <KoiDefs />
         <PysankaDefs />
-        <KaraokeDefs />
+        <LiveDefs />
         <BastilleDefs />
         <PaonDefs />
         <CanevasDefs />
