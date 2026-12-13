@@ -1,71 +1,121 @@
 /* Semaine « Tome de manga » (id ticket) : voir tome.tsx. */
 
 .sk-tm {
-  background: #f3ece0;
+  background: #f4f4f2;
 }
 
-/* ── Couverture cachee, a une seule encre rouge */
-.sk-tm .tm-under {
+/* ── La couverture, en noir et blanc comme une page imprimee */
+.sk-tm .tm-cover {
   position: absolute;
   inset: 0;
-  background: #f6efe2;
 }
-.sk-tm .tm-ink img {
-  filter: grayscale(1) contrast(1.5) brightness(1.12);
+.sk-tm .tm-cover img {
+  filter: grayscale(1) contrast(1.22) brightness(1.04);
 }
-.sk-tm .tm-red {
+
+/* Lignes de vitesse : seulement a la souris, elles se resserrent */
+.sk-tm .tm-speed {
   position: absolute;
   inset: 0;
-  background: #d8323a;
-  mix-blend-mode: screen;
-  opacity: 0.92;
+  width: 100%;
+  height: 100%;
+  fill: #0c0c0c;
+  opacity: 0;
+  transform: scale(1.25);
+  transition:
+    opacity 0.25s ease-out,
+    transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1);
 }
-.sk-tm .tm-stamp {
+.tcg.is-active .sk-tm .tm-speed {
+  opacity: 0.9;
+  transform: none;
+}
+
+/* Onomatopee « ゴゴゴ » qui monte en tremblant le long du bord gauche */
+.sk-tm .tm-sfx {
   position: absolute;
-  left: 50%;
-  bottom: 6%;
-  translate: -50% 0;
-  display: flex;
-  align-items: center;
-  gap: 0.3em;
-  font: 800 0.8em/1 "Bricolage Grotesque", sans-serif;
-  letter-spacing: 0.12em;
-  color: #8e1018;
-}
-.sk-tm .tm-stamp b {
+  left: 3%;
+  top: 22%;
   display: grid;
-  place-items: center;
-  width: 1.6em;
-  height: 1.6em;
-  border: 0.12em solid currentColor;
-  border-radius: 0.3em;
+  gap: 0.05em;
+  font: 900 1.9em/1 "Noto Sans JP", sans-serif;
+  color: #fff;
+  -webkit-text-stroke: 0.09em #0c0c0c;
+  paint-order: stroke;
+}
+.sk-tm .tm-sfx span {
+  opacity: 0;
+  animation: tm-go 9s ease-out infinite;
+}
+.sk-tm .tm-sfx span:nth-child(1) {
+  rotate: -8deg;
+  translate: 0.3em 0;
+}
+.sk-tm .tm-sfx span:nth-child(2) {
+  rotate: 6deg;
+  animation-delay: 0.18s;
+}
+.sk-tm .tm-sfx span:nth-child(3) {
+  rotate: -4deg;
+  translate: 0.4em 0;
+  animation-delay: 0.36s;
+}
+.sk-tm .tm-sfx span:nth-child(4) {
+  rotate: 9deg;
+  animation-delay: 0.54s;
+}
+@keyframes tm-go {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translateY(0.6em) scale(0.7);
+  }
+  3% {
+    opacity: 1;
+    transform: none;
+  }
+  5% {
+    transform: translate(0.06em, -0.05em);
+  }
+  7% {
+    transform: translate(-0.06em, 0.04em);
+  }
+  9% {
+    transform: translate(0.05em, 0.05em);
+  }
+  11%,
+  24% {
+    opacity: 1;
+    transform: none;
+  }
+  30% {
+    opacity: 0;
+    transform: translateY(-0.4em);
+  }
+}
+.tcg.is-active .sk-tm .tm-sfx {
+  visibility: hidden;
 }
 
-/* ── La jaquette : elle glisse de temps en temps, et suit la main */
-.sk-tm .tm-jacket {
+/* « ドン » : tombe a la souris */
+.sk-tm .tm-don {
   position: absolute;
-  inset: 0;
-  box-shadow: -0.5em 0 1em rgba(40, 10, 10, 0.55);
-  animation: tm-slide 13s 2.2s ease-in-out infinite;
+  left: 5%;
+  top: 14%;
+  font: 900 3.4em/1 "Noto Sans JP", sans-serif;
+  color: #fff;
+  -webkit-text-stroke: 0.08em #0c0c0c;
+  paint-order: stroke;
+  rotate: -10deg;
+  opacity: 0;
+  transform: scale(1.8);
+  transition:
+    opacity 0.15s ease-out,
+    transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.5);
 }
-@keyframes tm-slide {
-  0%,
-  58% {
-    transform: none;
-  }
-  68%,
-  82% {
-    transform: translateX(62%) rotate(1.2deg);
-  }
-  93%,
-  100% {
-    transform: none;
-  }
-}
-.tcg.is-active .sk-tm .tm-jacket {
-  animation: none;
-  transform: translateX(clamp(0%, calc((var(--mx, 0%) - 45%) * 1.4), 72%));
-  transition: transform 0.18s ease-out;
+.tcg.is-active .sk-tm .tm-don {
+  opacity: 1;
+  transform: none;
 }
 
 .sk-tm .tm-shade {
@@ -73,8 +123,8 @@
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(270deg, rgba(10, 6, 8, 0.6) 0, rgba(10, 6, 8, 0) 32%),
-    linear-gradient(0deg, rgba(10, 6, 8, 0.6) 0, rgba(10, 6, 8, 0) 24%);
+    linear-gradient(270deg, rgba(8, 8, 8, 0.6) 0, rgba(8, 8, 8, 0) 32%),
+    linear-gradient(0deg, rgba(8, 8, 8, 0.6) 0, rgba(8, 8, 8, 0) 24%);
 }
 
 /* Logo vertical du tome */
@@ -86,14 +136,14 @@
 }
 .sk-tm .tm-logo-main {
   fill: #fff;
-  stroke: #120a0c;
+  stroke: #0c0c0c;
   stroke-width: 3.6;
   stroke-linejoin: round;
   paint-order: stroke;
 }
 .sk-tm .tm-logo-shadow {
-  fill: #d8323a;
-  stroke: #d8323a;
+  fill: #6e6e6e;
+  stroke: #6e6e6e;
   stroke-width: 3.6;
   stroke-linejoin: round;
 }
@@ -101,7 +151,7 @@
   font: 700 8px "Bricolage Grotesque", sans-serif;
   letter-spacing: 1.2px;
   fill: #fff;
-  stroke: rgba(18, 10, 12, 0.85);
+  stroke: rgba(12, 12, 12, 0.85);
   stroke-width: 2;
   paint-order: stroke;
   text-transform: uppercase;
@@ -125,8 +175,9 @@
   place-items: center;
   width: 1.7em;
   height: 1.7em;
+  border: 0.1em solid #fff;
   border-radius: 0.3em;
-  background: #d8323a;
+  background: #0c0c0c;
   box-shadow: 0 0.08em 0.25em rgba(0, 0, 0, 0.5);
   text-shadow: none;
 }
@@ -151,7 +202,8 @@
 }
 .sk-tm .tm-vol small {
   padding: 0.18em 0.4em 0.12em;
-  background: #d8323a;
+  background: #0c0c0c;
+  box-shadow: 0 0 0 0.1em #fff;
   color: #fff;
   font: 800 0.8em/1 "Bricolage Grotesque", sans-serif;
   letter-spacing: 0.24em;
@@ -160,9 +212,9 @@
   font: 800 4.2em/0.9 "Bricolage Grotesque", sans-serif;
   letter-spacing: -0.04em;
   color: #fff;
-  -webkit-text-stroke: 0.06em #120a0c;
+  -webkit-text-stroke: 0.06em #0c0c0c;
   paint-order: stroke;
-  text-shadow: 0.05em 0.05em 0 #d8323a;
+  text-shadow: 0.05em 0.05em 0 #6e6e6e;
 }
 .sk-tm .tm-vol b.is-long {
   font-size: 2.6em;

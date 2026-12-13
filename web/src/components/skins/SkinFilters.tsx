@@ -39,7 +39,7 @@ import { PlancheDefs } from "./frames/planche";
 import { VaporwaveDefs } from "./frames/vaporwave";
 import { RarityDefs } from "../rarity/skins";
 import { AutomneDefs } from "./frames/automne";
-import { LecteurDefs } from "./frames/lecteur";
+import { DepartsDefs } from "./frames/departs";
 import { ArtificeDefs } from "./frames/artifice";
 import { GlaceDefs } from "./frames/glace";
 import { LaqueDefs } from "./frames/laque";
@@ -66,7 +66,7 @@ export function SkinFilters() {
         <NouvelAnDefs />
         <KoiDefs />
         <PysankaDefs />
-        <LecteurDefs />
+        <DepartsDefs />
         <ArtificeDefs />
         <PerlesDefs />
         <CelluloDefs />

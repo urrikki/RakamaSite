@@ -1,27 +1,44 @@
 import type { ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { Layer, Win, rankTxt } from "./kit";
+import { Layer, Win, rankTxt, rng } from "./kit";
 import { f2 } from "./trace";
 import "./tome.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Tome de manga » (id ticket), version du 2026-12-13. Remplace la
-// Planche de manga, qu'aucune version n'a fait aimer a Sigeir : les cases
-// coupaient l'image.
-// La phrase : le perso est en couverture d'un tome de manga, et sa jaquette
-// glisse pour montrer la couverture cachee dessous.
+// Semaine « Tome de manga » (id ticket), version du 2026-12-13 dans la nuit.
+// Urrikki (3/4) : « l'animation est moche ; mets sans couleur, un manga n'a
+// pas de couleur ». La jaquette qui glissait sur une couverture rouge est
+// retiree ; tout passe en noir et blanc, comme une page imprimee.
+// La phrase : le perso est en couverture d'un tome de manga, en noir et blanc.
 // Construction A, un objet reel. Ses codes : logo vertical sur le bord droit,
-// mention de la serie, numero du tome en bas a gauche, embleme de l'editeur,
-// jaquette brillante, couverture cachee imprimee a une seule encre.
+// mention de la serie, numero du tome en bas a gauche, embleme de l'editeur ;
+// et les codes de la page : onomatopees en katakana, lignes de vitesse.
 // Le nom est le logo du tome ; le rang est le numero du tome ; l'anime est la
 // serie, ecrite le long du logo.
-// Animation : de temps en temps, la jaquette glisse vers la droite et montre
-// la couverture cachee, puis revient. A la souris, on tire la jaquette.
+// Animation : de temps en temps, l'onomatopee « ゴゴゴ » monte en tremblant
+// le long du bord gauche. A la souris, c'est la case choc : les lignes de
+// vitesse se resserrent autour du perso et « ドン » tombe.
 // Squelette : le nom court a la verticale le long du bord droit, le numero est
 // en bas a gauche ; rien en haut au milieu, aucune plaque.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
+
+/** Lignes de vitesse : des pointes noires qui partent du bord vers le perso, le centre reste libre */
+const SPEED = (() => {
+  const r = rng(4242);
+  let d = "";
+  for (let i = 0; i < 96; i++) {
+    const a = (i / 96) * Math.PI * 2 + r() * 0.05;
+    const [c, s] = [Math.cos(a), Math.sin(a)];
+    const k = 1 + r() * 0.28;
+    const [ix, iy] = [110 + c * 84 * k, 140 + s * 118 * k];
+    const [ox, oy] = [110 + c * 260, 140 + s * 260];
+    const w = 1.2 + r() * 3.2;
+    d += `M${f2(ox - s * w)} ${f2(oy + c * w)} L${f2(ix)} ${f2(iy)} L${f2(ox + s * w)} ${f2(oy - c * w)} Z `;
+  }
+  return d;
+})();
 
 export function TomeDefs(): ReactElement {
   return <></>;
@@ -34,24 +51,23 @@ export function Tome({ card }: P) {
   const anime = card.anime || "—";
   return (
     <div className="sk sk-tm">
-      {/* Couverture cachee : le meme dessin, a une seule encre */}
-      <div className="tm-under">
-        <Win x={0} y={0} w={220} h={307} className="tm-ink">
-          <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
-        </Win>
-        <i className="tm-red" />
-        <div className="tm-stamp">
-          <b>R</b>
-          <span>RAKAMA</span>
-        </div>
-      </div>
-
-      {/* La jaquette */}
-      <div className="tm-jacket">
+      <div className="tm-cover">
         <Win x={0} y={0} w={220} h={307}>
           <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
         </Win>
         <i className="tm-shade" />
+        <svg className="tm-speed" viewBox="0 0 220 307" preserveAspectRatio="none" aria-hidden>
+          <path d={SPEED} />
+        </svg>
+        <div className="tm-sfx" aria-hidden>
+          <span>ゴ</span>
+          <span>ゴ</span>
+          <span>ゴ</span>
+          <span>ゴ</span>
+        </div>
+        <div className="tm-don" aria-hidden>
+          ドン
+        </div>
         <Layer className="tm-logo">
           <g transform={`translate(${f2(211 - size * 0.06)} 298) rotate(-90)`}>
             <text x="2" y="2.2" fontSize={f2(size)} className="tm-logo-shadow">

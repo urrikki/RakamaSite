@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import "./lecteur.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import "./lecteur-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Fete de la musique » (id fete-de-la-musique), version du

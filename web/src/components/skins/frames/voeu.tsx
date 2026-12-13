@@ -5,11 +5,12 @@ import { f2 } from "./trace";
 import "./voeu.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Etoiles filantes » (id photomaton), version du 2026-12-13 au soir.
-// Remplace les Perseides (perseides.tsx) : Urrikki a mis 1 a toutes les
-// versions du ciel de nuit, qui assombrissaient l'image.
-// La phrase : le perso est le cinq etoiles qu'on vient de tirer ; l'etoile
-// filante doree qui a traverse le ciel l'annoncait.
+// Semaine « Cinq etoiles » (id photomaton), ex-Etoiles filantes, version du
+// 2026-12-13 dans la nuit. Les Perseides (perseides.tsx) n'ont jamais eu plus
+// de 2 chez Urrikki : theme abandonne. L'ecran de tirage (2/4) plaisait a
+// Sigeir, mais Urrikki ne voyait pas le rapport avec les etoiles filantes :
+// la semaine prend le nom du visuel, et le ciel des Perseides disparait.
+// La phrase : le perso est le cinq etoiles qu'on vient de tirer.
 // Construction A, modele copie : l'ecran de resultat d'un tirage de jeu gacha.
 // Ses codes : nom de la banniere en haut a gauche, bouton « passer » en haut
 // a droite ; en bas a gauche, le badge « NEW », le titre du perso en petites
@@ -20,7 +21,7 @@ import "./voeu.css";
 // la lumiere ajoute (rayons et etincelles en ecran), jamais sur le visage.
 // Le nom est le nom du perso tire ; le rang, a cote des etoiles ; le jour,
 // dans le nom de la banniere.
-// Animation : a l'apparition, une etoile filante doree traverse la carte,
+// Animation : a l'apparition, l'eclat dore du tirage traverse la carte,
 // eclair blanc, puis le nom glisse et les etoiles s'allument une a une. En
 // boucle, d'autres etoiles filantes passent dans le coin du haut et la
 // poussiere scintille. A la souris, c'est une pluie d'etoiles filantes.
@@ -89,7 +90,7 @@ export function Voeu({ card, day }: P) {
             <path d={SPARK} />
           </svg>
           <span>
-            <b>Vœu des Perséides</b>
+            <b>Vœu légendaire</b>
             <small>Bannière événement · jour {day}/7</small>
           </span>
         </div>

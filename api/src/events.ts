@@ -25,7 +25,7 @@ export const EVENTS: GameEvent[] = [
   { id: "nouvel-an-2027", name: "Nouvel An 2027", start: "2026-12-28", blurb: "Le réveillon façon 1927 : or et laque noire, perles, champagne et feux d'artifice autour du perso." },
   { id: "epiphanie-2027", name: "Galette des rois", start: "2027-01-04", blurb: "Il a eu la fève : la couronne dorée se pose sur sa tête." },
   { id: "estampe-2027", name: "Laque japonaise", start: "2027-01-11", blurb: "Le perso est peint sur un rouleau de soie, sous des branches de cerisier laquées d'or qui perdent leurs pétales au vent." },
-  { id: "ticket-2027", name: "Tome de manga", start: "2027-01-18", blurb: "En couverture de son propre tome. Tire la jaquette : la couverture cachée est dessous." },
+  { id: "ticket-2027", name: "Tome de manga", start: "2027-01-18", blurb: "Le perso est en couverture d'un tome de manga, en noir et blanc comme une page imprimée." },
   { id: "neon-2027", name: "Flash info", start: "2027-01-25", blurb: "Édition spéciale : il fait l'ouverture du journal, en direct." },
   { id: "chandeleur-2027", name: "Clair-obscur", start: "2027-02-01", blurb: "Un portrait de maître à la lumière d'une bougie. Souffle dessus." },
   { id: "saint-valentin-2027", name: "Saint-Valentin", start: "2027-02-08", blurb: "Sur une appli de rencontre : un profil à liker, et des cœurs qui s'envolent du bouton." },

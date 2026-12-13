@@ -1,0 +1,236 @@
+/* Semaine « Grands departs » (id fete-de-la-musique) : voir departs.tsx.
+   Le tableau a palettes des gares : noir, blanc casse, un jaune. */
+
+.sk-dp {
+  --dp-yellow: #ffc62e;
+  --dp-ink: #f3efe2;
+  background: #0d0d0e;
+  color: var(--dp-ink);
+  font-family: "Sora", sans-serif;
+}
+
+/* ── Horloge de gare, en haut a droite */
+.sk-dp .dp-clock {
+  position: absolute;
+  right: 0.8em;
+  top: 0.8em;
+  width: 5em;
+  height: 5em;
+  filter: drop-shadow(0 0.1em 0.3em rgba(0, 0, 0, 0.45));
+}
+.sk-dp .dp-rim {
+  fill: #1a1a1a;
+}
+.sk-dp .dp-dial {
+  fill: #fbfbf8;
+}
+.sk-dp .dp-min {
+  stroke: #1a1a1a;
+  stroke-width: 0.7;
+}
+.sk-dp .dp-bar {
+  stroke: #1a1a1a;
+  stroke-width: 2;
+}
+.sk-dp .dp-hour {
+  stroke: #1a1a1a;
+  stroke-width: 2.6;
+}
+.sk-dp .dp-minute {
+  stroke: #1a1a1a;
+  stroke-width: 1.8;
+}
+.sk-dp .dp-second {
+  stroke: #d23a2c;
+  fill: #d23a2c;
+  stroke-width: 0.8;
+  transform-origin: 20px 20px;
+  animation: dp-sweep 60s linear infinite;
+}
+@keyframes dp-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sk-dp .dp-pin {
+  fill: #1a1a1a;
+}
+
+/* ── Le tableau, en bas */
+.sk-dp .dp-board {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 0.55em 0.7em 0.45em;
+  background: #0d0d0e;
+  box-shadow: 0 -0.25em 0.9em rgba(0, 0, 0, 0.45);
+  animation: dp-up 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+@keyframes dp-up {
+  from {
+    transform: translateY(30%);
+  }
+}
+.sk-dp .dp-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.3em;
+  border-bottom: 0.1em solid var(--dp-yellow);
+}
+.sk-dp .dp-title {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  font-size: 0.85em;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dp-yellow);
+}
+.sk-dp .dp-title svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: var(--dp-yellow);
+  fill-rule: evenodd;
+}
+.sk-dp .dp-line {
+  font-size: 0.5em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(243, 239, 226, 0.6);
+}
+/* Une colonne : son titre au-dessus de ses palettes */
+.sk-dp .dp-col {
+  display: grid;
+  gap: 0.15em;
+  justify-items: start;
+}
+.sk-dp .dp-col > i {
+  font-size: 0.48em;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(243, 239, 226, 0.6);
+}
+
+/* Une palette : moitie haute un peu plus claire, fente au milieu */
+.sk-dp .dp-cell {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 0.78em;
+  height: 1.12em;
+  overflow: hidden;
+  border-radius: 0.1em;
+  background: linear-gradient(180deg, #2a2a2c 0 50%, #1d1d1f 50% 100%);
+  box-shadow: inset 0 -0.04em 0 rgba(0, 0, 0, 0.6);
+  vertical-align: top;
+}
+.sk-dp .dp-cell::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 0.045em;
+  margin-top: -0.022em;
+  background: #050505;
+}
+.sk-dp .dp-reel {
+  display: grid;
+  transform: translateY(calc(var(--n) * -1.12em));
+  animation: dp-roll 18s steps(var(--n), end) infinite;
+}
+.sk-dp .dp-reel b {
+  display: block;
+  height: 1.12em;
+  font: 700 1em/1.12em "Space Grotesk", sans-serif;
+  text-align: center;
+}
+@keyframes dp-roll {
+  0% {
+    transform: translateY(0);
+  }
+  4%,
+  100% {
+    transform: translateY(calc(var(--n) * -1.12em));
+  }
+}
+.tcg.is-active .sk-dp .dp-reel {
+  animation: dp-roll2 0.9s steps(var(--n), end) 1;
+}
+@keyframes dp-roll2 {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(var(--n) * -1.12em));
+  }
+}
+
+/* Heure, train, voie : petites palettes */
+.sk-dp .dp-meta {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 0.35em;
+  font-size: 0.95em;
+}
+.sk-dp .dp-grp {
+  display: flex;
+  gap: 0.06em;
+}
+.sk-dp .dp-time {
+  color: var(--dp-yellow);
+}
+.sk-dp .dp-time em {
+  font-style: normal;
+  font-weight: 800;
+  line-height: 1.12;
+  margin: 0 0.05em;
+}
+.sk-dp .dp-info {
+  color: var(--dp-yellow);
+}
+.sk-dp .dp-voie .dp-cell {
+  background: linear-gradient(180deg, #3a3315 0 50%, #2c260f 50% 100%);
+  color: var(--dp-yellow);
+}
+
+/* La destination : grandes palettes */
+.sk-dp .dp-dest {
+  margin-top: 0.3em;
+}
+.sk-dp .dp-row {
+  display: flex;
+  gap: 0.06em;
+}
+.sk-dp .dp-row + .dp-row {
+  margin-top: 0.06em;
+}
+
+/* « Desservant » qui defile */
+.sk-dp .dp-via {
+  margin-top: 0.35em;
+  padding-top: 0.3em;
+  border-top: 0.06em solid rgba(243, 239, 226, 0.3);
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 0.6em;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: rgba(243, 239, 226, 0.75);
+}
+.sk-dp .dp-via span {
+  display: inline-block;
+  animation: dp-via 22s linear infinite;
+}
+@keyframes dp-via {
+  to {
+    transform: translateX(-50%);
+  }
+}
