@@ -52,7 +52,7 @@ export const EVENTS: GameEvent[] = [
   { id: "passeport-2027", name: "Passeport", start: "2027-07-05", blurb: "Sa page d'identité, sous le film holographique." },
   { id: "14-juillet-2027", name: "14 Juillet", start: "2027-07-12", blurb: "Le soir du 14 juillet, sous le feu d'artifice. Son nom écrit au cierge magique." },
   { id: "carte-a-jouer-2027", name: "Carte postale", start: "2027-07-19", blurb: "Une carte postale de vacances, signée de sa main." },
-  { id: "radio-2027", name: "Booster", start: "2027-07-26", blurb: "Imprimé sur un paquet de cartes qu'on déchire. Une rare garantie !" },
+  { id: "radio-2027", name: "Générique", start: "2027-07-26", blurb: "Le perso est la vedette du générique d'ouverture de son propre anime." },
   { id: "graffiti-2027", name: "Éclipse", start: "2027-08-02", blurb: "Le 2 août 2027, l'éclipse totale : la nuit tombe en plein jour." },
   { id: "photomaton-2027", name: "Cinq étoiles", start: "2027-08-09", blurb: "Le perso est le cinq étoiles qu'on vient de tirer." },
   { id: "riso-2027", name: "Lanternes célestes", start: "2027-08-16", blurb: "Mille lanternes montent dans la nuit. Sur la plus proche, son nom en vœu." },
