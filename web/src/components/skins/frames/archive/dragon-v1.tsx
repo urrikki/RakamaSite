@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import { bez, dir, f2, poly, rad, taper, trace, type Pt } from "./trace";
-import "./dragon.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import { bez, dir, f2, poly, rad, taper, trace, type Pt } from "../trace";
+import "./dragon-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Dragon » (id thermique), creee le 2026-12-12 a la place de la

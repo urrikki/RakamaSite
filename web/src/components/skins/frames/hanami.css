@@ -1,0 +1,179 @@
+/* Semaine « Hanami » (id thermique) : voir hanami.tsx. */
+
+.sk-hn {
+  background: #2a1a20;
+}
+/* Soleil de printemps : rose dore depuis le haut a gauche, le visage reste clair */
+.sk-hn .hn-sun {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 45% at 10% 0%, rgba(255, 214, 228, 0.8), rgba(255, 214, 228, 0) 70%),
+    radial-gradient(ellipse 45% 40% at 100% 8%, rgba(255, 214, 228, 0.7), rgba(255, 214, 228, 0) 70%),
+    linear-gradient(0deg, rgba(120, 30, 70, 0.42) 0%, rgba(120, 30, 70, 0) 30%);
+  mix-blend-mode: soft-light;
+}
+
+/* ── Profondeur : les plans bougent avec la main */
+.sk-hn .hn-depth {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: translate 0.6s ease-out;
+}
+.tcg.is-active .sk-hn .hn-far {
+  translate: calc((var(--mx, 50%) - 50%) * -0.05) calc((var(--my, 50%) - 50%) * -0.03);
+}
+.tcg.is-active .sk-hn .hn-near {
+  translate: calc((var(--mx, 50%) - 50%) * 0.1) calc((var(--my, 50%) - 50%) * 0.06);
+}
+
+/* ── Les branches : calmes, puis le coup de vent */
+.sk-hn .hn-branch {
+  filter: drop-shadow(0 0.06em 0.12em rgba(60, 10, 30, 0.45));
+  animation: hn-sway 12s ease-in-out infinite;
+}
+.sk-hn .hn-l {
+  transform-origin: 0% 15%;
+}
+.sk-hn .hn-r {
+  transform-origin: 100% 25%;
+  animation-delay: -0.4s;
+}
+@keyframes hn-sway {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  40% {
+    rotate: 0.6deg;
+  }
+  74% {
+    rotate: -0.3deg;
+  }
+  82% {
+    rotate: 2.2deg;
+  }
+  88% {
+    rotate: -0.8deg;
+  }
+}
+
+/* ── La pluie de petales */
+.sk-hn .hn-p {
+  position: absolute;
+  overflow: visible;
+  animation: hn-fall var(--t) var(--d) linear infinite;
+  filter: drop-shadow(0 0.04em 0.06em rgba(90, 20, 50, 0.35));
+}
+@keyframes hn-fall {
+  0% {
+    transform: translate(0, -11em) rotate(0deg) scaleX(1);
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  25% {
+    transform: translate(calc(var(--w) * 0.4), -5em) rotate(110deg) scaleX(0.35);
+  }
+  50% {
+    transform: translate(calc(var(--w) * 0.2), 1em) rotate(220deg) scaleX(1);
+  }
+  75% {
+    transform: translate(calc(var(--w) * 0.8), 7em) rotate(320deg) scaleX(0.4);
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--w), 13em) rotate(420deg) scaleX(1);
+    opacity: 0;
+  }
+}
+/* Petales flous au premier plan */
+.sk-hn .hn-bokeh {
+  position: absolute;
+  overflow: visible;
+  opacity: 0.88;
+  filter: blur(0.09em) drop-shadow(0 0.1em 0.2em rgba(90, 20, 50, 0.3));
+  animation: hn-drift 9s var(--d) ease-in-out infinite;
+}
+@keyframes hn-drift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0.3em -0.4em;
+  }
+}
+.sk-hn .hn-g {
+  position: absolute;
+  left: -6%;
+  overflow: visible;
+  opacity: 0;
+  animation: hn-gust 12s var(--d) ease-in infinite;
+}
+@keyframes hn-gust {
+  0%,
+  79% {
+    transform: translate(0, 0) rotate(0);
+    opacity: 0;
+  }
+  81% {
+    opacity: 1;
+  }
+  92% {
+    transform: translate(26em, var(--h)) rotate(560deg);
+    opacity: 1;
+  }
+  94%,
+  100% {
+    transform: translate(28em, var(--h)) rotate(600deg);
+    opacity: 0;
+  }
+}
+
+/* ── Ecrit au pinceau, signe du sceau */
+.sk-hn .hn-sign {
+  position: absolute;
+  left: 6%;
+  bottom: 6.5%;
+  max-width: 86%;
+  rotate: -6deg;
+  transform-origin: 0 100%;
+}
+.sk-hn .hn-name {
+  font-family: "Kaushan Script", cursive;
+  line-height: 1.05;
+  color: #fff7fa;
+  text-shadow:
+    0 0.05em 0 #7a1f45,
+    0 0 0.35em rgba(80, 8, 36, 0.75);
+}
+.sk-hn .hn-foot {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0.25em 0 0 0.3em;
+}
+.sk-hn .hn-anime {
+  min-width: 0;
+  font: 600 0.85em/1.1 "Shippori Mincho", serif;
+  color: #fff0f5;
+  text-shadow: 0 0 0.35em rgba(80, 8, 36, 0.9);
+}
+.sk-hn .hn-seal {
+  flex: none;
+  padding: 0.28em 0.34em 0.24em;
+  border-radius: 0.14em;
+  background: #c8202f;
+  box-shadow:
+    inset 0 0 0 0.1em #c8202f,
+    inset 0 0 0 0.16em #ffe9e6;
+  color: #ffe9e6;
+  font: 800 0.8em/1 "Shippori Mincho", serif;
+  rotate: 5deg;
+}

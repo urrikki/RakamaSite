@@ -25,7 +25,7 @@ import { GrandBleuDefs } from "./frames/grandbleu";
 import { PopArtDefs } from "./frames/popart";
 import { HoliDefs } from "./frames/holi";
 import { MagazineDefs } from "./frames/magazine";
-import { DragonDefs } from "./frames/dragon";
+import { HanamiDefs } from "./frames/hanami";
 import { TopoDefs } from "./frames/topo";
 import { AreneDefs } from "./frames/arene";
 import { SerreDefs } from "./frames/serre";
@@ -95,7 +95,7 @@ export function SkinFilters() {
         <PopArtDefs />
         <HoliDefs />
         <MagazineDefs />
-        <DragonDefs />
+        <HanamiDefs />
         <TopoDefs />
         <AreneDefs />
         <SerreDefs />
