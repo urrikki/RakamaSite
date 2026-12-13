@@ -34,7 +34,7 @@ export const EVENTS: GameEvent[] = [
   { id: "tarot-2027", name: "Art nouveau", start: "2027-03-01", blurb: "Une façade de 1900 couverte de mosaïque : des milliers de tesselles dorées s'allument quand on passe devant." },
   { id: "blueprint-2027", name: "Timbre-poste", start: "2027-03-08", blurb: "Il a son timbre. Tiens-le devant la lampe pour voir le filigrane." },
   { id: "aquarelle-2027", name: "Serre botanique", start: "2027-03-15", blurb: "Une serre tropicale au petit matin : monsteras, palmes, hibiscus et orchidées débordent des quatre coins, et deux papillons volettent." },
-  { id: "paques-2027", name: "Pâques", start: "2027-03-22", blurb: "La fête au village : des œufs peints qui se dandinent, des fleurs rouge et or, et une frise de dents de loup tout autour." },
+  { id: "paques-2027", name: "Pâques", start: "2027-03-22", blurb: "Il éclot d'un œuf peint à l'ukrainienne." },
   { id: "versus-2027", name: "Arène", start: "2027-03-29", blurb: "L’écran de sélection d’un jeu de combat : le perso est le combattant choisi, avec sa fiche et sa barre de vie." },
   { id: "timbre-2027", name: "Relevé topographique", start: "2027-04-05", blurb: "Le perso est un territoire à explorer : loin de son visage, l'image devient une carte, et un sentier monte jusqu'au fanion." },
   { id: "thermique-2027", name: "Dragon", start: "2027-04-12", blurb: "Un dragon de feu s'est enroulé autour du perso et le garde : ses écailles glissent, ses moustaches flottent, le brasier danse à ses pieds." },

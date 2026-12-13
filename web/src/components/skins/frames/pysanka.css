@@ -1,0 +1,114 @@
+/* Fete de Paques : il eclot d'une pysanka. Voir pysanka.tsx. */
+
+.sk-pk {
+  background: #1a1110;
+}
+.sk-pk .pk-warm {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(255, 210, 140, 0.22), rgba(255, 210, 140, 0) 70%);
+  mix-blend-mode: soft-light;
+}
+
+/* ── La coquille du bas */
+.sk-pk .pk-shell {
+  filter: drop-shadow(0 -0.08em 0.2em rgba(0, 0, 0, 0.45));
+}
+.sk-pk .pk-crackline {
+  stroke-dasharray: 1;
+  animation: pk-crack 1.4s 0.2s ease-out backwards;
+}
+@keyframes pk-crack {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.sk-pk .pk-name {
+  font-family: "Alegreya SC", serif;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  fill: #f7efe1;
+}
+.sk-pk .pk-anime {
+  font-family: "Marcellus SC", serif;
+  font-size: 8px;
+  letter-spacing: 0.8px;
+  fill: #f2a516;
+}
+.sk-pk .pk-rank {
+  font-family: "Alegreya SC", serif;
+  font-weight: 700;
+  fill: #f7efe1;
+}
+
+/* ── Le chapeau de coquille : il toque, se souleve, retombe */
+.sk-pk .pk-capbox {
+  position: absolute;
+  left: 67%;
+  top: 0.6%;
+  width: 33%;
+  overflow: visible;
+  rotate: 20deg;
+  filter: drop-shadow(0 0.1em 0.25em rgba(0, 0, 0, 0.45));
+}
+.sk-pk .pk-capmove {
+  transform-box: view-box;
+  transform-origin: 4.5% 88%;
+  animation: pk-knock 6.5s ease-in-out infinite;
+  transition: transform 0.5s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes pk-knock {
+  0%,
+  68%,
+  100% {
+    transform: none;
+  }
+  72% {
+    transform: rotate(-12deg) translate(-1px, -3px);
+  }
+  76% {
+    transform: none;
+  }
+  80% {
+    transform: rotate(-7deg) translate(0, -2px);
+  }
+  84% {
+    transform: none;
+  }
+}
+.tcg.is-active .sk-pk .pk-capmove {
+  animation: none;
+  transform: rotate(-30deg) translate(4px, -10px);
+}
+.sk-pk .pk-day {
+  font-family: "Alegreya SC", serif;
+  font-weight: 700;
+  font-size: 8.4px;
+  letter-spacing: 0.6px;
+  fill: #f7efe1;
+}
+
+/* ── Eclats de coquille qui tombent */
+.sk-pk .pk-flake {
+  position: absolute;
+  top: -6%;
+  overflow: visible;
+  animation: pk-fall 7s var(--d) linear infinite;
+}
+@keyframes pk-fall {
+  0% {
+    transform: translateY(0) rotate(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(32em) rotate(540deg);
+    opacity: 0;
+  }
+}

@@ -50,7 +50,7 @@ import { DirectDefs } from "./frames/direct";
 import { GothiqueDefs } from "./frames/gothique";
 import { NouvelAnDefs } from "./frames/nouvelan";
 import { KoiDefs } from "./frames/koi";
-import { EclosionDefs } from "./frames/eclosion";
+import { PysankaDefs } from "./frames/pysanka";
 // Filtres SVG partages par les skins de cartes (rendus une seule fois dans la page).
 // Utilises en CSS : filter: url(#sk-thermal), etc.
 
@@ -65,7 +65,7 @@ export function SkinFilters() {
         <AutomneDefs />
         <NouvelAnDefs />
         <KoiDefs />
-        <EclosionDefs />
+        <PysankaDefs />
         <KaraokeDefs />
         <BastilleDefs />
         <PaonDefs />

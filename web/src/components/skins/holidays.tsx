@@ -9,7 +9,7 @@ import { Karaoke } from "./frames/karaoke";
 import { Bastille } from "./frames/bastille";
 import { NouvelAn } from "./frames/nouvelan";
 import { Koi } from "./frames/koi";
-import { Eclosion } from "./frames/eclosion";
+import { Pysanka } from "./frames/pysanka";
 
 // ─────────────────────────────────────────────────────────────
 // Cartes des fetes populaires : une composition propre a chacune (voir
@@ -26,7 +26,7 @@ export const HOLIDAY_SKINS: Record<string, (p: P) => ReactElement> = {
   epiphanie: Galette,
   chandeleur: Bougie,
   "saint-valentin": Koi,
-  paques: Eclosion,
+  paques: Pysanka,
   "fete-de-la-musique": Karaoke,
   "14-juillet": Bastille,
   halloween: Torche,

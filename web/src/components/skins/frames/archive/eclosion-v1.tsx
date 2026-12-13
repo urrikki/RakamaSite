@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, starPts } from "./kit";
-import { MIRROR, bez, f2, rad, taper, type Pt } from "./trace";
-import "./eclosion.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, starPts } from "../kit";
+import { MIRROR, bez, f2, rad, taper, type Pt } from "../trace";
+import "./eclosion-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Fete de Paques, refaite le 2026-12-12. Urrikki avait mis 5 a la frise peinte
