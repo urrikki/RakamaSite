@@ -44,7 +44,7 @@ export const EVENTS: GameEvent[] = [
   { id: "hublot-2027", name: "Finale", start: "2027-05-10", blurb: "Sacré champion sous une pluie de confettis." },
   { id: "bureau-2027", name: "Planche contact", start: "2027-05-17", blurb: "La photo choisie, entourée au crayon gras. Passe la loupe dessus." },
   { id: "wanted-2027", name: "Tapis rouge", start: "2027-05-24", blurb: "Il arrive au gala, mitraillé par les flashs." },
-  { id: "vinyle-2027", name: "Fête foraine", start: "2027-05-31", blurb: "Un soir d'été, les ampoules s'allument : la grande roue tourne, le petit train file sur ses rails, les ballons se balancent." },
+  { id: "vinyle-2027", name: "Vinyle", start: "2027-05-31", blurb: "Son 33 tours japonais, avec l'obi. Le disque sort de la pochette." },
   { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "La carte du ciel gravée à l'or : l'anneau du zodiaque tourne autour du perso, le soleil et la lune portent leurs étoiles." },
   { id: "cahier-2027", name: "Mirage", start: "2027-06-14", blurb: "La traversée du désert : la caravane marche vers l'oasis, la ville aux coupoles tremble au loin." },
   { id: "fete-de-la-musique-2027", name: "Fête de la musique", start: "2027-06-21", blurb: "Soirée karaoké : le nom du perso défile en paroles, et la note tombe à la fin." },

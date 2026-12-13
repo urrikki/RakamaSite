@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng, starPts } from "./kit";
-import { bez, curl, dir, disc, f2, poly, rad, star, taper, trace, type Pt } from "./trace";
-import "./foraine.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng, starPts } from "../kit";
+import { bez, curl, dir, disc, f2, poly, rad, star, taper, trace, type Pt } from "../trace";
+import "./foraine-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Fete foraine » (id vinyle), creee le 2026-12-12.
