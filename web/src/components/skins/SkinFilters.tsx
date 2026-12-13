@@ -13,7 +13,7 @@ import { ClairiereDefs } from "./frames/clairiere";
 import { PerseiDefs } from "./frames/persei";
 import { RueDefs } from "./frames/rue";
 import { PhenixDefs } from "./frames/phenix";
-import { EteDefs } from "./frames/ete";
+import { PostaleDefs } from "./frames/postale";
 import { PasseportDefs } from "./frames/passeport";
 import { FeuDefs } from "./frames/feu";
 import { CelesteDefs } from "./frames/celeste";
@@ -83,7 +83,7 @@ export function SkinFilters() {
         <PerseiDefs />
         <RueDefs />
         <PhenixDefs />
-        <EteDefs />
+        <PostaleDefs />
         <PasseportDefs />
         <FeuDefs />
         <CelesteDefs />

@@ -1,0 +1,125 @@
+/* Semaine « Carte postale » (id carte-a-jouer) : voir postale.tsx. */
+
+.sk-cpo {
+  background: #f6f0e2;
+}
+
+/* ── La photo passee par le soleil, le reflet du papier glace */
+.sk-cpo .cpo-fade,
+.sk-cpo .cpo-gloss {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sk-cpo .cpo-fade {
+  background: linear-gradient(160deg, rgba(255, 214, 150, 0.55), rgba(120, 190, 210, 0.25) 55%, rgba(255, 200, 150, 0.45));
+  mix-blend-mode: soft-light;
+}
+.sk-cpo .cpo-fade::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(255, 248, 230, 0) 55%, rgba(255, 238, 200, 0.4) 100%);
+}
+.sk-cpo .cpo-gloss {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0.28) 45%, rgba(255, 255, 255, 0) 60%);
+  background-size: 220% 100%;
+  background-position: calc(100% - var(--mx, 50%)) 0;
+  mix-blend-mode: screen;
+  opacity: 0.7;
+}
+
+/* ── Le bord dentele et la marge de correspondance */
+.sk-cpo .cpo-border path:first-child {
+  fill: #f6f0e2;
+  filter: drop-shadow(0 0 0.6px rgba(90, 70, 40, 0.5));
+}
+/* ── L'encre sur la photo */
+.sk-cpo .cpo-ink {
+  filter: drop-shadow(0 0 0.8px rgba(255, 255, 255, 0.9));
+}
+.sk-cpo .cpo-arrow {
+  fill: none;
+  stroke: #1d3c8c;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sk-cpo .cpo-thin {
+  stroke-width: 1.1;
+}
+.sk-cpo .cpo-moi {
+  font: 700 13px "Caveat", cursive;
+  fill: #1d3c8c;
+}
+.sk-cpo .cpo-heart {
+  fill: none;
+  stroke: #1d3c8c;
+  stroke-width: 1;
+}
+
+/* ── La legende imprimee, en sepia, dans la marge */
+.sk-cpo .cpo-caption {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 78.6%;
+  font: 0.8em/1.2 "IM Fell English SC", serif;
+  letter-spacing: 0.03em;
+  color: #4a3626;
+}
+.sk-cpo .cpo-caption i {
+  font-family: "IM Fell English", serif;
+}
+.sk-cpo .cpo-editor {
+  position: absolute;
+  right: 6%;
+  top: 74%;
+  font: 0.5em/1 "IM Fell English SC", serif;
+  color: #fffaf0;
+  text-shadow: 0 0 0.2em rgba(40, 30, 20, 0.9);
+  opacity: 0.85;
+}
+
+/* ── Le mot au stylo bleu */
+.sk-cpo .cpo-note {
+  position: absolute;
+  left: 7%;
+  right: 6%;
+  top: 83.6%;
+  rotate: -2deg;
+  color: #1d3c8c;
+}
+.sk-cpo .cpo-msg {
+  font: 400 0.82em/1.15 "Kalam", cursive;
+  animation: cpo-write 9s ease-out infinite;
+}
+.sk-cpo .cpo-sign {
+  margin-top: -0.55em;
+  padding-right: 1em;
+  text-align: right;
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  animation: cpo-sign 9s ease-out infinite;
+}
+@keyframes cpo-write {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  22%,
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+@keyframes cpo-sign {
+  0%,
+  22% {
+    clip-path: inset(0 100% 0 0);
+  }
+  34%,
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
