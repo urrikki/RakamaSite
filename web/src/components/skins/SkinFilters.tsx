@@ -8,7 +8,7 @@ import { SumiDefs } from "./frames/sumi";
 import { LacDefs } from "./frames/lac";
 import { CraieDefs } from "./frames/craie";
 import { PunkDefs } from "./frames/punk";
-import { FeteDefs } from "./frames/fete";
+import { KingyoDefs } from "./frames/kingyo";
 import { LanternesDefs } from "./frames/lanternes";
 import { PerseidesDefs } from "./frames/perseides";
 import { EclipseDefs } from "./frames/eclipse";
@@ -78,7 +78,7 @@ export function SkinFilters() {
         <LacDefs />
         <CraieDefs />
         <PunkDefs />
-        <FeteDefs />
+        <KingyoDefs />
         <LanternesDefs />
         <PerseidesDefs />
         <EclipseDefs />

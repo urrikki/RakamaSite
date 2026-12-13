@@ -56,7 +56,7 @@ export const EVENTS: GameEvent[] = [
   { id: "graffiti-2027", name: "Éclipse", start: "2027-08-02", blurb: "Le 2 août 2027, l'éclipse totale : la nuit tombe en plein jour." },
   { id: "photomaton-2027", name: "Étoiles filantes", start: "2027-08-09", blurb: "Nuit des Perséides : le ciel tourne, les étoiles filent. Fais un vœu." },
   { id: "riso-2027", name: "Lanternes célestes", start: "2027-08-16", blurb: "Mille lanternes montent dans la nuit. Sur la plus proche, son nom en vœu." },
-  { id: "rpg-2027", name: "Matsuri", start: "2027-08-23", blurb: "La fête d'un soir d'été au Japon : les lanternes se balancent, le masque de renard, les poissons rouges et le stand de dangos." },
+  { id: "rpg-2027", name: "Matsuri", start: "2027-08-23", blurb: "Pêche aux poissons rouges : il est au fond du bassin, l'épuisette en papier attend." },
   { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Une couverture collée à la main : papiers déchirés, crâne à crête, épingles à nourrice et la cassette qui tourne." },
   { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "Dernier jour d'école : la classe a couvert le tableau de dessins à la craie, et le perso est au milieu." },
   { id: "metro-2027", name: "Miroir d'eau", start: "2027-09-13", blurb: "Un étang sacré au crépuscule : le perso s'y reflète entre les saules, le torii, les lotus et les lanternes qui dérivent." },

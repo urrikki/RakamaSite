@@ -11,7 +11,7 @@ import { Sumi } from "./frames/sumi";
 import { Lac } from "./frames/lac";
 import { Craie } from "./frames/craie";
 import { Punk } from "./frames/punk";
-import { Fete } from "./frames/fete";
+import { Kingyo } from "./frames/kingyo";
 import { Lanternes } from "./frames/lanternes";
 import { Perseides } from "./frames/perseides";
 import { Eclipse } from "./frames/eclipse";
@@ -87,7 +87,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 28. Forge : voir frames/eclipse.tsx
 // ── 29. Miroir : voir frames/perseides.tsx
 // ── 30. Byzance : voir frames/lanternes.tsx
-// ── 31. Echiquier : voir frames/fete.tsx
+// ── 31. Echiquier : voir frames/kingyo.tsx
 // ── 32. Viking : voir frames/punk.tsx
 // ── 33. Ruche : voir frames/craie.tsx
 // ── 34. Arabesque : voir frames/lac.tsx
@@ -130,7 +130,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   graffiti: Eclipse,
   photomaton: Perseides,
   riso: Lanternes,
-  rpg: Fete,
+  rpg: Kingyo,
   cassette: Punk,
   tableau: Craie,
   metro: Lac,

@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import { bez, f2, rad, taper, trace, type Pt } from "./trace";
-import "./fete.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import { bez, f2, rad, taper, trace, type Pt } from "../trace";
+import "./fete-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Matsuri » (id rpg), refaite le 2026-12-12.

@@ -1,0 +1,252 @@
+/* Semaine « Matsuri » (id rpg) : voir kingyo.tsx. */
+
+.sk-gyo {
+  background: #0c3a46;
+}
+.sk-gyo .gyo-water,
+.sk-gyo .gyo-caustic {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* L'eau : teinte fraiche, plus profonde sur les bords */
+.sk-gyo .gyo-water {
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 46%, rgba(10, 70, 90, 0) 55%, rgba(10, 60, 80, 0.5) 100%),
+    linear-gradient(rgba(40, 150, 175, 0.45), rgba(40, 150, 175, 0.45));
+  mix-blend-mode: soft-light;
+}
+/* Les reflets qui ondulent sur l'image */
+.sk-gyo .gyo-caustic {
+  background-size:
+    12em 12em,
+    17em 17em;
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
+  -webkit-mask: radial-gradient(ellipse 42% 32% at 50% 42%, rgba(0, 0, 0, 0.35) 30%, #000 100%);
+  mask: radial-gradient(ellipse 42% 32% at 50% 42%, rgba(0, 0, 0, 0.35) 30%, #000 100%);
+  animation: gyo-caustic 22s linear infinite;
+}
+@keyframes gyo-caustic {
+  to {
+    background-position:
+      12em 12em,
+      -17em 17em;
+  }
+}
+
+/* ── Les poissons */
+.sk-gyo .gyo-shadow {
+  fill: rgba(0, 24, 32, 0.22);
+}
+.sk-gyo .gyo-scales {
+  fill: none;
+  stroke: rgba(120, 20, 0, 0.28);
+  stroke-width: 0.35;
+}
+.sk-gyo .gyo-rays {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 0.4;
+}
+.sk-gyo .gyo-back {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+.sk-gyo .gyo-eye {
+  fill: #160806;
+}
+.sk-gyo .gyo-tail {
+  animation: gyo-flap 0.9s ease-in-out infinite alternate;
+  transform-origin: -9px 0px;
+}
+@keyframes gyo-flap {
+  from {
+    rotate: -14deg;
+  }
+  to {
+    rotate: 14deg;
+  }
+}
+.sk-gyo .gyo-drift {
+  animation: gyo-drift var(--t, 9s) ease-in-out infinite;
+}
+@keyframes gyo-drift {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  33% {
+    translate: 5px -2px;
+    rotate: 9deg;
+  }
+  66% {
+    translate: -3px 2px;
+    rotate: -7deg;
+  }
+}
+/* Deux poissons traversent le bassin */
+.sk-gyo .gyo-cross {
+  translate: -60px 0;
+}
+.sk-gyo .gyo-cross-a {
+  animation: gyo-cross-a 17s linear infinite;
+}
+.sk-gyo .gyo-cross-b {
+  animation: gyo-cross-b 23s linear -9s infinite;
+}
+@keyframes gyo-cross-a {
+  from {
+    translate: -40px 6px;
+  }
+  to {
+    translate: 270px -34px;
+  }
+}
+@keyframes gyo-cross-b {
+  from {
+    translate: 270px 0;
+  }
+  to {
+    translate: -50px 30px;
+  }
+}
+/* Ronds dans l'eau */
+.sk-gyo .gyo-ring circle {
+  fill: none;
+  stroke: rgba(235, 250, 255, 0.55);
+  stroke-width: 0.6;
+}
+.sk-gyo .gyo-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gyo-ring 6s ease-out infinite;
+}
+@keyframes gyo-ring {
+  from {
+    scale: 0.3;
+    opacity: 0.9;
+  }
+  to {
+    scale: 1.9;
+    opacity: 0;
+  }
+}
+
+/* ── L'epuisette */
+.sk-gyo .gyo-poi {
+  position: absolute;
+  left: 62%;
+  top: 64%;
+  width: 34%;
+  height: 42%;
+  rotate: -32deg;
+  transform-origin: 50% 30%;
+  pointer-events: none;
+  transition:
+    left 0.45s ease-out,
+    top 0.45s ease-out,
+    rotate 0.45s ease-out;
+}
+.sk-gyo .gyo-poi svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0.3em 0.5em 0.2em rgba(0, 24, 32, 0.35));
+}
+.sk-gyo .gyo-paper {
+  fill: rgba(250, 252, 255, 0.55);
+}
+.sk-gyo .gyo-tear {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.75);
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+}
+.sk-gyo .gyo-handle {
+  fill: #e0402a;
+}
+.sk-gyo .gyo-fiber {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.35);
+  stroke-width: 0.5;
+}
+.sk-gyo .gyo-rim {
+  fill: none;
+  stroke: #e0402a;
+  stroke-width: 4.4;
+}
+.sk-gyo .gyo-shine {
+  fill: none;
+  stroke: rgba(255, 220, 210, 0.85);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+}
+.tcg.is-active .sk-gyo .gyo-poi {
+  left: calc(var(--mx) - 17%);
+  top: calc(var(--my) - 12%);
+  rotate: -18deg;
+}
+
+/* ── L'enseigne */
+.sk-gyo .gyo-sign {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 22.2%;
+  transform-origin: 50% 0%;
+  animation: gyo-sway 5s ease-in-out infinite alternate;
+}
+@keyframes gyo-sway {
+  from {
+    transform: skewX(-1.2deg);
+  }
+  to {
+    transform: skewX(1.2deg);
+  }
+}
+.sk-gyo .gyo-sign svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0.25em 0.3em rgba(0, 20, 30, 0.45));
+}
+.sk-gyo .gyo-waves {
+  fill: none;
+  stroke: rgba(255, 245, 235, 0.5);
+  stroke-width: 0.6;
+}
+.sk-gyo .gyo-hem {
+  fill: none;
+  stroke: rgba(255, 240, 225, 0.55);
+  stroke-width: 0.8;
+  stroke-dasharray: 2 1.6;
+}
+.sk-gyo .gyo-text {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 15%;
+  text-align: center;
+  color: #fff8ee;
+}
+.sk-gyo .gyo-kicker {
+  font: 900 0.8em/1 "Noto Sans JP", sans-serif;
+  letter-spacing: 0.3em;
+  opacity: 0.9;
+}
+.sk-gyo .gyo-name {
+  font-family: "Ma Shan Zheng", "Caveat Brush", cursive;
+  line-height: 1.05;
+  text-shadow: 0 0.06em 0 #6a0c06;
+}
+.sk-gyo .gyo-sub {
+  font: 600 0.8em/1.1 "Josefin Sans", sans-serif;
+  letter-spacing: 0.03em;
+}
