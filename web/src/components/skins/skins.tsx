@@ -7,7 +7,7 @@ import { Canevas } from "./frames/canevas";
 import { Banque } from "./frames/banque";
 import { Resine } from "./frames/resine";
 import { Vincent } from "./frames/vincent";
-import { Sumi } from "./frames/sumi";
+import { Encre } from "./frames/encre";
 import { MiroirDeau } from "./frames/miroirdeau";
 import { TableauNoir } from "./frames/tableaunoir";
 import { Fanzine } from "./frames/fanzine";
@@ -91,7 +91,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 32. Viking : voir frames/fanzine.tsx
 // ── 33. Ruche : voir frames/tableaunoir.tsx
 // ── 34. Arabesque : voir frames/miroirdeau.tsx
-// ── 35. Chine : voir frames/sumi.tsx
+// ── 35. Chine : voir frames/encre.tsx
 // ── 36. Alchimie : voir frames/vincent.tsx
 // ── 37. Gothique : voir frames/gothique.tsx
 // ── 38. Aurore : voir frames/resine.tsx
@@ -134,7 +134,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   cassette: Fanzine,
   tableau: TableauNoir,
   metro: MiroirDeau,
-  encre: Sumi,
+  encre: Encre,
   fiche: Vincent,
   vitrail: Gothique,
   azulejo: Resine,

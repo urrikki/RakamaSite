@@ -1,0 +1,231 @@
+/* ═══════════════ Encre et aquarelle (semaine « encre ») : voir encre.tsx ═══════════════
+   Peinture plein bord, qui s'arrete sur le papier vers 80 % (65 % a droite). */
+
+.sk.sk-ea {
+  background: #f5f0e3;
+  color: #15171f;
+}
+/* La peinture, posee sur le papier (multiply) avec un bord irregulier */
+.sk-ea .ea-paint {
+  position: absolute;
+  inset: 0;
+  -webkit-mask: var(--ea-mask) 0 0 / 100% 100% no-repeat;
+  mask: var(--ea-mask) 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+  animation: ea-wash 1.8s ease-out backwards;
+}
+@keyframes ea-wash {
+  from {
+    opacity: 0;
+    scale: 1.03;
+    filter: blur(0.2em);
+  }
+}
+.sk-ea .ea-rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--ea-rim) 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+  animation: ea-dry 1.4s ease-out 1.4s backwards;
+}
+@keyframes ea-dry {
+  from {
+    opacity: 0;
+  }
+}
+.sk-ea .ea-photo > img {
+  filter: url(#ea-wc) saturate(1.5) brightness(1.04);
+}
+.sk-ea :is(.ea-grain, .ea-light) {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sk-ea .ea-grain {
+  background: var(--ea-paper) 0 0 / 10em 10em repeat;
+  mix-blend-mode: multiply;
+  opacity: 0.24;
+}
+.sk-ea .ea-light {
+  background: radial-gradient(circle at var(--mx, 30%) var(--my, 20%), rgba(255, 252, 240, calc(0.15 + var(--hyp, 0) * 0.35)), transparent 55%);
+  mix-blend-mode: soft-light;
+}
+
+/* ── Goutte d'encre qui s'etale, toutes les 10 s */
+.sk-ea .ea-bloom {
+  position: absolute;
+  left: 16%;
+  top: 91%;
+  width: 5em;
+  height: 5em;
+  margin: -2.5em 0 0 -2.5em;
+  pointer-events: none;
+  background: var(--ea-bloom) 0 0 / 100% 100% no-repeat;
+  mix-blend-mode: multiply;
+  opacity: 0;
+  animation: ea-bloom 10s ease-out 2.2s infinite;
+}
+@keyframes ea-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.08);
+  }
+  2% {
+    opacity: 1;
+    transform: scale(0.2);
+  }
+  28% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  78% {
+    opacity: 0.75;
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.06);
+  }
+}
+
+/* ── La branche de prunier */
+.sk-ea .ea-plum {
+  mix-blend-mode: multiply;
+}
+.sk-ea .ea-wood {
+  fill: #1c1e28;
+  animation: ea-in 1.2s ease-out 0.8s backwards;
+}
+.sk-ea .ea-wash {
+  fill: #5a6070;
+  opacity: 0.32;
+  animation: ea-in 1.6s ease-out 0.6s backwards;
+}
+@keyframes ea-in {
+  from {
+    opacity: 0;
+  }
+}
+.sk-ea .ea-bud {
+  fill: #c42a40;
+}
+.sk-ea .ea-petal {
+  fill: #f08aa0;
+  fill-opacity: 0.85;
+  stroke: #c83a58;
+  stroke-width: 0.35;
+}
+.sk-ea .ea-petal-in {
+  fill: #fbd6de;
+  fill-opacity: 0.8;
+}
+.sk-ea .ea-stamen {
+  fill: none;
+  stroke: #4a1a14;
+  stroke-width: 0.3;
+  stroke-linecap: round;
+}
+.sk-ea .ea-stamen {
+  stroke-dasharray: none;
+}
+.sk-ea .ea-flower {
+  animation: ea-open 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+@keyframes ea-open {
+  from {
+    scale: 0;
+  }
+}
+.sk-ea .ea-fall {
+  animation: ea-fall 10s linear infinite;
+  opacity: 0;
+}
+@keyframes ea-fall {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  8% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 26px 190px;
+    rotate: 200deg;
+  }
+}
+
+/* ── L'inscription verticale, a droite */
+.sk-ea .ea-thin {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 14% 40% at 90% 38%, rgba(245, 240, 227, 0.85) 35%, rgba(245, 240, 227, 0) 100%);
+}
+.sk-ea .ea-inscr {
+  position: absolute;
+  right: 4.5%;
+  top: 6%;
+  display: flex;
+  flex-direction: row-reverse;
+  align-items: flex-start;
+  gap: 0.15em;
+}
+.sk-ea .ea-col {
+  writing-mode: vertical-rl;
+  font-family: "Ma Shan Zheng", cursive;
+  line-height: 1;
+  white-space: nowrap;
+  color: #15171f;
+  animation: ea-write 1s steps(10) 1s backwards;
+}
+@keyframes ea-write {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.sk-ea .ea-small {
+  writing-mode: vertical-rl;
+  max-height: 15em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 0.4em;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  color: #3a3d4a;
+}
+.sk-ea .ea-seal {
+  position: absolute;
+  right: 5%;
+  bottom: 12%;
+  padding: 0.3em 0.32em 0.22em;
+  border-radius: 0.12em;
+  font-family: "Ma Shan Zheng", cursive;
+  font-size: 1.5em;
+  line-height: 1;
+  color: #f7efe0;
+  background: #c4261c;
+  rotate: 3deg;
+  box-shadow:
+    inset 0 0 0 0.12em #c4261c,
+    inset 0 0 0 0.17em #f7efe0,
+    inset 0 0 0.2em rgba(120, 10, 0, 0.6);
+  mix-blend-mode: multiply;
+  animation: ea-stamp 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) 2.6s backwards;
+}
+@keyframes ea-stamp {
+  from {
+    opacity: 0;
+    scale: 1.6;
+  }
+}

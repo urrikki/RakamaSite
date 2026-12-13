@@ -4,7 +4,7 @@ import { BanqueDefs } from "./frames/banque";
 import { ResineDefs } from "./frames/resine";
 import { ChatNuageDefs } from "./frames/chatnuage";
 import { VincentDefs } from "./frames/vincent";
-import { SumiDefs } from "./frames/sumi";
+import { EncreDefs } from "./frames/encre";
 import { MiroirDeauDefs } from "./frames/miroirdeau";
 import { TableauNoirDefs } from "./frames/tableaunoir";
 import { FanzineDefs } from "./frames/fanzine";
@@ -74,7 +74,7 @@ export function SkinFilters() {
         <ResineDefs />
         <ChatNuageDefs />
         <VincentDefs />
-        <SumiDefs />
+        <EncreDefs />
         <MiroirDeauDefs />
         <TableauNoirDefs />
         <FanzineDefs />

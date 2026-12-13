@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import { bez, dir, disc, f2, grain, poly, rad, taper, trace, type Pt } from "./trace";
-import "./sumi.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import { bez, dir, disc, f2, grain, poly, rad, taper, trace, type Pt } from "../trace";
+import "./sumi-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Encre et aquarelle » (id encre), refaite le 2026-12-12.
