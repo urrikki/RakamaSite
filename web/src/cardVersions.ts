@@ -7,7 +7,7 @@
 export const CARD_VERSIONS: Record<string, { name: string; since: string }> = {
   "thanksgiving-2026": { name: "Forêt d'automne", since: "2026-12-09" },
   "pixel-2026": { name: "Vaporwave", since: "2026-12-13T12:18:00" },
-  "nouvel-an-2027": { name: "Nouvel An 2027", since: "2026-12-12T18:05:00" },
+  "nouvel-an-2027": { name: "Nouvel An 2027", since: "2026-12-13T12:25:00" },
   "epiphanie-2027": { name: "Les Rois mages", since: "2026-12-12T18:07:00" },
   "ticket-2027": { name: "Planche de manga", since: "2026-12-12T18:11:00" },
   "chandeleur-2027": { name: "Clair-obscur", since: "2026-12-12T18:15:00" },

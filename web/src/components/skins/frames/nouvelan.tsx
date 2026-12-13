@@ -23,6 +23,9 @@ import "./nouvelan.css";
 // Animation : les fusees montent, eclatent et retombent en braises chacune
 // son tour, les bulles montent, un eclat de lumiere fait le tour du filet
 // d'or, et le reflet du cadre suit la souris.
+// Retouche du 2026-12-13 : Sigeir a mis 3, les cotes de laque fermaient l'image.
+// Les cotes sont ouverts : il reste les eventails des coins, le fronton et le
+// socle, et l'image court d'un bord a l'autre.
 // L'image couvre toute la carte ; le joueur la reduit s'il veut la loger
 // dans l'ouverture. Ancienne version : frames/archive/nouvelan-v2.tsx.
 // ─────────────────────────────────────────────────────────────
@@ -39,8 +42,8 @@ const xy = (cx: number, cy: number, a: number, r: number): [string, string] => [
 const pt = (cx: number, cy: number, a: number, r: number) => xy(cx, cy, a, r).join(" ");
 
 /** Bords interieurs du cadre, rayon des eventails du haut, haut de la plaque */
-const L = 11;
-const R = 209;
+const L = 0;
+const R = 220;
 const T = 8;
 const FAN = 30;
 const PL = 262;
@@ -59,7 +62,7 @@ const PLAQUE_RAYS = Array.from({ length: 33 }, (_, i) => {
   const a = 190 + i * 5 - 0.9;
   return `M${pt(110, 322, a, 20)} L${pt(110, 322, a, 130)} L${pt(110, 322, a + 1.8, 130)} L${pt(110, 322, a + 1.8, 20)} Z`;
 }).join(" ");
-const PERIM = `M2.6 ${PL} V10 A7.4 7.4 0 0 1 10 2.6 H210 A7.4 7.4 0 0 1 217.4 10 V${PL}`;
+const PERIM = `M2.6 ${T + FAN + 6} V10 A7.4 7.4 0 0 1 10 2.6 H210 A7.4 7.4 0 0 1 217.4 10 V${T + FAN + 6}`;
 const MASK = frameMask(OPENING);
 
 
@@ -103,19 +106,6 @@ for (const side of [1, -1]) {
   low.forEach((p) => PEARLS.push({ p, r: 1.0 }));
   DROPS.push(low[8]);
 }
-
-/** Losanges le long des cotes, avec une perle entre deux */
-const SIDE = (() => {
-  let gems = "";
-  let beads = "";
-  for (const x of [6.8, 213.2]) {
-    for (let y = 56; y <= 236; y += 30) {
-      gems += `M${x} ${y - 6.5} L${x + 2.7} ${y} L${x} ${y + 6.5} L${x - 2.7} ${y} Z `;
-      beads += `M${x} ${y + 15} m-0.9 0 a0.9 0.9 0 1 0 1.8 0 a0.9 0.9 0 1 0 -1.8 0 `;
-    }
-  }
-  return { gems: gems.trim(), beads: beads.trim() };
-})();
 
 /** Feux d'artifice : position, rayon, nombre de gerbes, couleur, retard (s) */
 const BURSTS: { x: number; y: number; r: number; n: number; c: string; d: number }[] = [
@@ -198,10 +188,6 @@ export function NouvelAnDefs(): ReactElement {
           <ellipse cx="110" cy="283" rx="92" ry="34" fill="url(#ny-hush)" />
         </g>
         <path d={PERIM} fill="none" stroke="url(#ny-gold)" strokeWidth="0.9" />
-        {/* Losanges et perles le long des cotes */}
-        <path d="M6.8 44 V248 M213.2 44 V248" stroke="#a8741c" strokeWidth="0.45" opacity="0.8" />
-        <path d={SIDE.gems} fill="url(#ny-gold)" stroke="#3a2606" strokeWidth="0.3" />
-        <path d={SIDE.beads} fill="#f2c450" />
         {/* Eventails des quatre coins */}
         {FANS.map((f, i) => (
           <g key={i}>
