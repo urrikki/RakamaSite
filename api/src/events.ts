@@ -42,7 +42,7 @@ export const EVENTS: GameEvent[] = [
   { id: "kintsugi-2027", name: "Kintsugi", start: "2027-04-26", blurb: "Brisé, puis réparé à l'or : plus précieux qu'avant." },
   { id: "comics-2027", name: "Affiche de cirque", start: "2027-05-03", blurb: "Tête d'affiche du Grand Cirque Rakama. Tous les soirs." },
   { id: "hublot-2027", name: "Finale", start: "2027-05-10", blurb: "Sacré champion sous une pluie de confettis." },
-  { id: "bureau-2027", name: "Îles célestes", start: "2027-05-17", blurb: "Un royaume au-dessus des nuages, au soleil couchant : le château et ses cascades, le moulin, le dirigeable." },
+  { id: "bureau-2027", name: "Planche contact", start: "2027-05-17", blurb: "La photo choisie, entourée au crayon gras. Passe la loupe dessus." },
   { id: "wanted-2027", name: "Pirates", start: "2027-05-24", blurb: "Le pont d'un navire attaqué par le kraken : le pavillon noir claque, la lanterne se balance, les tentacules sortent des vagues." },
   { id: "vinyle-2027", name: "Fête foraine", start: "2027-05-31", blurb: "Un soir d'été, les ampoules s'allument : la grande roue tourne, le petit train file sur ses rails, les ballons se balancent." },
   { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "La carte du ciel gravée à l'or : l'anneau du zodiaque tourne autour du perso, le soleil et la lune portent leurs étoiles." },

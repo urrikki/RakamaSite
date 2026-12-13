@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import { cumulus, disc, f2, poly, trace, type Pt } from "./trace";
-import "./iles.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import { cumulus, disc, f2, poly, trace, type Pt } from "../trace";
+import "./iles-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Iles celestes » (id bureau), creee le 2026-12-12 a la place du

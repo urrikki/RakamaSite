@@ -22,7 +22,7 @@ import { Pluie } from "./frames/pluie";
 import { Desert } from "./frames/desert";
 import { Foraine } from "./frames/foraine";
 import { Pirates } from "./frames/pirates";
-import { Iles } from "./frames/iles";
+import { Contact } from "./frames/contact";
 import { Champion } from "./frames/champion";
 import { Affiche } from "./frames/affiche";
 import { Kintsugi } from "./frames/kintsugi";
@@ -75,7 +75,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 16. Joaillerie : voir frames/kintsugi.tsx
 // ── 17. Jukebox : voir frames/affiche.tsx
 // ── 18. Nacre : voir frames/champion.tsx
-// ── 19. Robot : voir frames/iles.tsx
+// ── 19. Robot : voir frames/contact.tsx
 // ── 20. Sablier : voir frames/pirates.tsx
 // ── 21. Montgolfiere : voir frames/foraine.tsx
 // ── 22. Celeste : voir Celeste (import plus haut)
@@ -118,7 +118,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   kintsugi: Kintsugi,
   comics: Affiche,
   hublot: Champion,
-  bureau: Iles,
+  bureau: Contact,
   wanted: Pirates,
   vinyle: Foraine,
   atlas: Celeste,

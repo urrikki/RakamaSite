@@ -1,0 +1,142 @@
+/* Semaine « Planche contact » (id bureau) : voir contact.tsx. */
+
+.sk-ct {
+  background: #151311;
+}
+
+/* ── La bande de film */
+.sk-ct .ct-base {
+  fill: #151311;
+}
+.sk-ct .ct-hole {
+  fill: #efece4;
+}
+.sk-ct .ct-edge {
+  font: 700 7.4px "Space Grotesk", sans-serif;
+  letter-spacing: 1px;
+  fill: #e8a33c;
+}
+.sk-ct .ct-dim {
+  opacity: 0.7;
+}
+.sk-ct .ct-big {
+  font-size: 9px;
+}
+
+/* ── Le crayon gras : la boucle, les equerres, puis le mot */
+.sk-ct .ct-pencil path {
+  fill: none;
+  stroke: #d3202c;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 0.6px rgba(255, 245, 235, 0.6));
+}
+.sk-ct .ct-loop {
+  stroke-width: 2.6;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: ct-loop 11s ease-in-out infinite;
+}
+@keyframes ct-loop {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  12%,
+  92% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  98% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  100% {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+}
+.sk-ct .ct-crop {
+  stroke-width: 2.2;
+  animation: ct-pop 11s ease-out infinite;
+}
+@keyframes ct-pop {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  14%,
+  92% {
+    opacity: 1;
+  }
+  98%,
+  100% {
+    opacity: 0;
+  }
+}
+.sk-ct .ct-note {
+  position: absolute;
+  left: 7%;
+  right: 22%;
+  bottom: 10%;
+  rotate: -5deg;
+  transform-origin: 0 100%;
+  color: #d3202c;
+  text-shadow:
+    0 0 0.1em rgba(255, 248, 240, 0.85),
+    0 0 0.25em rgba(255, 248, 240, 0.45);
+  animation: ct-write 1.3s 1.1s ease-out backwards;
+}
+@keyframes ct-write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.sk-ct .ct-name {
+  font-family: "Permanent Marker", cursive;
+  line-height: 1.05;
+}
+.sk-ct .ct-anime {
+  margin-top: 0.15em;
+  font: 0.8em/1.1 "Permanent Marker", cursive;
+}
+
+/* ── La loupe du photographe : elle suit la main */
+.sk-ct .ct-lens {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  clip-path: circle(3.1em at var(--mx, 50%) var(--my, 50%));
+  transition: opacity 0.25s ease-out;
+}
+.sk-ct .ct-zoom {
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--mx, 50%) var(--my, 50%);
+  scale: 2;
+}
+.sk-ct .ct-ring {
+  position: absolute;
+  left: var(--mx, 50%);
+  top: var(--my, 50%);
+  width: 6.6em;
+  height: 6.6em;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 0.34em solid #1c1c1c;
+  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0) 38%);
+  box-shadow:
+    inset 0 0 0 0.06em #7a7a7a,
+    0 0.3em 0.7em rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease-out;
+}
+.tcg.is-active .sk-ct .ct-lens,
+.tcg.is-active .sk-ct .ct-ring {
+  opacity: 1;
+}
