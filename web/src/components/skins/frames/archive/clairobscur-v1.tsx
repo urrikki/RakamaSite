@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import { bez, poly, trace, type Pt } from "./trace";
-import "./clairobscur.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import { bez, poly, trace, type Pt } from "../trace";
+import "./clairobscur-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Clair-obscur » (id chandeleur), version 1 du 2026-12-10.

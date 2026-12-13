@@ -1,0 +1,149 @@
+/* Fete de la Chandeleur : le portrait a la bougie. Voir bougie.tsx. */
+
+.sk-bj {
+  background: #120804;
+}
+/* Vernis jauni par les annees */
+.sk-bj .bj-varnish {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(160deg, rgba(150, 95, 30, 0.42), rgba(190, 130, 50, 0.3));
+  mix-blend-mode: soft-light;
+}
+.sk-bj .bj-crackle {
+  mix-blend-mode: multiply;
+}
+/* La piece sombre : la nuit tombe loin de la flamme, le visage reste clair */
+.sk-bj .bj-dark {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(farthest-corner at 15% 82%, rgba(12, 5, 2, 0) 0, rgba(12, 5, 2, 0) 34%, rgba(12, 5, 2, 0.4) 58%, rgba(12, 5, 2, 0.76) 84%, rgba(8, 3, 1, 0.86) 100%);
+  transition: opacity 0.6s ease-out;
+}
+.sk-bj .bj-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 15% 79%, rgba(255, 196, 96, 0.85) 0, rgba(255, 170, 70, 0.35) 22%, rgba(255, 150, 50, 0) 52%);
+  mix-blend-mode: soft-light;
+  transform-origin: 15% 79%;
+  animation: bj-flicker 2.3s ease-in-out infinite;
+  transition: opacity 0.5s ease-out;
+}
+@keyframes bj-flicker {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  23% {
+    opacity: 0.86;
+    transform: scale(0.97) translate(0.2em, -0.1em);
+  }
+  41% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+  67% {
+    opacity: 0.9;
+    transform: scale(0.99) translate(-0.15em, 0.05em);
+  }
+}
+
+/* ── Inscription peinte */
+.sk-bj .bj-name {
+  font-family: "IM Fell English SC", serif;
+  letter-spacing: 0.6px;
+  fill: url(#bj-ink);
+  stroke: rgba(20, 8, 2, 0.55);
+  stroke-width: 1.4;
+  paint-order: stroke;
+}
+.sk-bj .bj-age,
+.sk-bj .bj-anime {
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 8.4px;
+  fill: #e6c57a;
+  stroke: rgba(20, 8, 2, 0.55);
+  stroke-width: 1.4;
+  paint-order: stroke;
+}
+.sk-bj .bj-anime {
+  font-size: 8px;
+  fill: #cdb07a;
+}
+
+/* ── La flamme et sa fumee */
+.sk-bj .bj-flame {
+  transform-box: view-box;
+  transform-origin: 15% 81.2%;
+  animation: bj-dance 1.9s ease-in-out infinite;
+  transition: transform 0.4s ease-out;
+}
+@keyframes bj-dance {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: skewX(-4deg) scaleY(1.06);
+  }
+  55% {
+    transform: skewX(3deg) scaleY(0.95);
+  }
+  80% {
+    transform: skewX(-2deg) scaleY(1.03);
+  }
+}
+.sk-bj .bj-smoke path {
+  fill: none;
+  stroke: rgba(235, 225, 205, 0.4);
+  stroke-width: 0.7;
+  stroke-linecap: round;
+  stroke-dasharray: 22 110;
+  stroke-dashoffset: 22;
+  animation: bj-smoke 5.1s linear infinite;
+}
+@keyframes bj-smoke {
+  0% {
+    stroke-dashoffset: 22;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+/* ── A la souris, on souffle : la flamme se couche, la piece s'assombrit */
+.tcg.is-active .sk-bj .bj-flame {
+  animation: none;
+  transform: skewX(-32deg) scale(0.75, 0.6);
+}
+.tcg.is-active .sk-bj .bj-light {
+  opacity: 0.45;
+}
+.tcg.is-active .sk-bj .bj-dark {
+  opacity: 1.25;
+}
+
+/* Halo de la flamme */
+.sk-bj .bj-halo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 15% 79%, rgba(255, 214, 130, 0.55) 0, rgba(255, 180, 90, 0.18) 9%, rgba(255, 160, 60, 0) 18%);
+  mix-blend-mode: screen;
+  animation: bj-flicker 2.3s ease-in-out infinite;
+  transform-origin: 15% 79%;
+  transition: opacity 0.5s ease-out;
+}
+.tcg.is-active .sk-bj .bj-halo {
+  opacity: 0.35;
+}
