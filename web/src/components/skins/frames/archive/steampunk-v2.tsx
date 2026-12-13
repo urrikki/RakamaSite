@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt } from "./kit";
-import { f2, rad, trace, type Pt } from "./trace";
-import "./steampunk.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt } from "../kit";
+import { f2, rad, trace, type Pt } from "../trace";
+import "./steampunk-v2.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Steampunk » (id blueprint), refaite le 2026-12-12.

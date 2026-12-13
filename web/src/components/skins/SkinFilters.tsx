@@ -29,7 +29,7 @@ import { DragonDefs } from "./frames/dragon";
 import { TopoDefs } from "./frames/topo";
 import { AreneDefs } from "./frames/arene";
 import { SerreDefs } from "./frames/serre";
-import { SteampunkDefs } from "./frames/steampunk";
+import { PosteDefs } from "./frames/poste";
 import { ArtNouveauDefs } from "./frames/artnouveau";
 import { BougieDefs } from "./frames/bougie";
 import { RisoDefs } from "./frames/riso";
@@ -99,7 +99,7 @@ export function SkinFilters() {
         <TopoDefs />
         <AreneDefs />
         <SerreDefs />
-        <SteampunkDefs />
+        <PosteDefs />
         <ArtNouveauDefs />
         <BougieDefs />
         <RisoDefs />

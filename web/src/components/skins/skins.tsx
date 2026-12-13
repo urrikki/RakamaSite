@@ -31,7 +31,7 @@ import { Dragon } from "./frames/dragon";
 import { Topo } from "./frames/topo";
 import { Arene } from "./frames/arene";
 import { Serre } from "./frames/serre";
-import { Steampunk } from "./frames/steampunk";
+import { Poste } from "./frames/poste";
 import { ArtNouveau } from "./frames/artnouveau";
 import { Riso } from "./frames/riso";
 import { FilmNoir } from "./frames/filmnoir";
@@ -66,7 +66,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 7. Film noir : voir frames/filmnoir.tsx
 // ── 8. Risographie : voir frames/riso.tsx
 // ── 9. ArtNouveau : voir frames/artnouveau.tsx
-// ── 10. Steampunk : voir frames/steampunk.tsx
+// ── 10. Steampunk : voir frames/poste.tsx
 // ── 11. Serre : voir frames/serre.tsx
 // ── 12. Arene : voir frames/arene.tsx
 // ── 13. TresorMap : voir frames/topo.tsx
@@ -109,7 +109,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   manga: FilmNoir,
   pellicule: Riso,
   tarot: ArtNouveau,
-  blueprint: Steampunk,
+  blueprint: Poste,
   aquarelle: Serre,
   versus: Arene,
   timbre: Topo,

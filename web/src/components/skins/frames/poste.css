@@ -1,0 +1,127 @@
+/* Semaine « Timbre-poste » (id blueprint) : voir poste.tsx. */
+
+.sk-ps {
+  background: #17181c;
+}
+.sk-ps .ps-album {
+  fill: #17181c;
+}
+.sk-ps .ps-stamp {
+  filter: drop-shadow(0 0.05em 0.12em rgba(0, 0, 0, 0.5));
+}
+
+/* ── Valeur faciale et pays */
+.sk-ps .ps-value {
+  font-family: "Bodoni Moda", serif;
+  font-weight: 900;
+  fill: #fff8e8;
+  stroke: #1f2b4d;
+  stroke-width: 2.2;
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+.sk-ps .ps-country {
+  font-family: Cinzel, serif;
+  font-weight: 700;
+  font-size: 7.6px;
+  letter-spacing: 2.2px;
+  fill: #fff8e8;
+  stroke: #1f2b4d;
+  stroke-width: 1.6;
+  paint-order: stroke;
+}
+
+/* ── Legende gravee dans la marge du bas */
+.sk-ps .ps-name {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 89.6%;
+  transform: translateY(-50%);
+  text-align: center;
+  font-family: Cinzel, serif;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: #1f2b4d;
+}
+.sk-ps .ps-anime {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 95.5%;
+  transform: translateY(-50%);
+  text-align: center;
+  font: italic 0.8em/1.1 "IM Fell English", serif;
+  color: #4a5370;
+}
+
+/* ── Le cachet : il tombe, reste, s'efface, retombe */
+.sk-ps .ps-pm {
+  mix-blend-mode: multiply;
+}
+.sk-ps .ps-pm-ink {
+  fill: #1c1a3a;
+  stroke: #1c1a3a;
+  opacity: 0.88;
+  transform-box: view-box;
+  transform-origin: 82.7% 13.7%;
+  transform: rotate(-12deg);
+  animation: ps-stamp 13s ease-out infinite;
+}
+.sk-ps .ps-pm-ink text {
+  stroke: none;
+}
+@keyframes ps-stamp {
+  0%,
+  4% {
+    opacity: 0;
+    transform: rotate(-12deg) scale(1.35);
+  }
+  6% {
+    opacity: 0.92;
+    transform: rotate(-12deg) scale(0.96);
+  }
+  8%,
+  88% {
+    opacity: 0.85;
+    transform: rotate(-12deg) scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: rotate(-12deg) scale(1);
+  }
+}
+.sk-ps .ps-pm-ring {
+  font-family: Cinzel, serif;
+  font-weight: 700;
+  font-size: 6.6px;
+}
+.sk-ps .ps-pm-small {
+  font-family: Cinzel, serif;
+  font-weight: 700;
+  font-size: 5.4px;
+  letter-spacing: 1px;
+}
+.sk-ps .ps-pm-day {
+  font-family: "Bodoni Moda", serif;
+  font-weight: 900;
+  font-size: 11px;
+}
+
+/* ── A la souris : le timbre devant la lampe, le filigrane apparait */
+.sk-ps .ps-wm {
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  transition: opacity 0.5s ease-out;
+}
+.sk-ps .ps-stamp path:nth-child(2) {
+  transition: filter 0.5s ease-out;
+}
+.tcg.is-active .sk-ps .ps-wm {
+  opacity: 0.9;
+}
+.tcg.is-active .sk-ps .ps-stamp path:nth-child(2) {
+  filter: brightness(1.06);
+}
