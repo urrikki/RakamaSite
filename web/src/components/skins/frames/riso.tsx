@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
 import { Layer, Win, fit, rankTxt, starPts } from "./kit";
-import { bez, f2, taper, trace, type Pt } from "./trace";
+import { f2, trace, type Pt } from "./trace";
 import "./riso.css";
 
 // ─────────────────────────────────────────────────────────────
@@ -64,27 +64,14 @@ const SPECK = (() => {
 // affiche. Des formes pleines decoupees dans les deux encres, sur tout le tour :
 // soleil en arcs (haut gauche), etoile du tirage (haut droite), frises de demi
 // ronds et de triangles (cotes), feuillages, vague du titre (bas).
+// Reprise du 2026-12-13 : cette affiche avait 4 chez Urrikki mais 1 chez Sigeir,
+// qui avait mis 4 a la version nue du matin. Les frises et les feuillages des
+// cotes sont retires : l'image court d'un bord a l'autre, il reste le soleil,
+// la trame, l'etoile du tirage et la vague du titre.
 
 const ring = (cx: number, cy: number, r0: number, r1: number) => `M${cx - r1} ${cy} a${r1} ${r1} 0 1 0 ${r1 * 2} 0 a${r1} ${r1} 0 1 0 ${-r1 * 2} 0 Z M${cx - r0} ${cy} a${r0} ${r0} 0 1 1 ${r0 * 2} 0 a${r0} ${r0} 0 1 1 ${-r0 * 2} 0 Z`;
 const disc = (cx: number, cy: number, r: number) => `M${f2(cx - r)} ${f2(cy)} a${f2(r)} ${f2(r)} 0 1 0 ${f2(r * 2)} 0 a${f2(r)} ${f2(r)} 0 1 0 ${f2(-r * 2)} 0 Z`;
 const crest = (y: number, a: number, k: number, p: number) => Array.from({ length: 34 }, (_, i) => [-10 + i * 7.4, y + Math.sin(i * k + p) * a - i * 0.25] as Pt);
-/** Branche de feuilles decoupees aux ciseaux */
-function sprig(pts: Pt[], n: number, len: number): string {
-  let d = taper(pts, (u) => 2.6 - u * 1.6);
-  for (let i = 1; i <= n; i++) {
-    const k = Math.round((i / (n + 0.4)) * (pts.length - 1));
-    const [a, b] = [pts[k - 1], pts[k]];
-    const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
-    const l = len * (1 - 0.45 * (i / n));
-    for (const s of [-1, 1]) {
-      const t = ang + s * 0.85;
-      const leaf = bez([b, [b[0] + Math.cos(t - s * 0.35) * l * 0.55, b[1] + Math.sin(t - s * 0.35) * l * 0.55], [b[0] + Math.cos(t) * l, b[1] + Math.sin(t) * l]], 10);
-      d += taper(leaf, (u) => Math.sin(Math.PI * u ** 0.8) * l * 0.42);
-    }
-  }
-  return d;
-}
-const SIDE = Array.from({ length: 9 }, (_, i) => 78 + i * 18);
 /** La vague orange s'arrete ou la bleue commence : chaque encre garde sa couleur */
 const LOW = crest(281, 3.4, 0.6, 1);
 const WAVES = [`${trace(crest(240, 5, 0.42, 0), false)} ${trace([...LOW].reverse(), false).replace("M", "L")} Z`, `${trace(LOW, false)} L240 320 L-10 320 Z`];
@@ -101,16 +88,10 @@ const DOTS = (() => {
 const ART = {
   orange: [
     ring(0, 0, 52, 64), ring(0, 0, 28, 41), disc(0, 0, 17), DOTS,
-    ...SIDE.map((y, i) => (i % 2 ? `M0 ${y} a9 9 0 0 1 0 18 Z` : `M220 ${y} l-15 9 l15 9 Z`)),
-    sprig(bez([[2, 252], [14, 226], [16, 200], [4, 164]], 24), 6, 23),
-    sprig(bez([[220, 248], [206, 226], [204, 200], [216, 164]], 24), 6, 22),
     WAVES[0],
   ],
   blue: [
     ring(0, 0, 43, 50), ring(0, 0, 19, 26),
-    ...SIDE.map((y, i) => (i % 2 ? `M220 ${y} l-15 9 l15 9 Z` : `M0 ${y} a9 9 0 0 1 0 18 Z`)),
-    sprig(bez([[-4, 244], [18, 238], [36, 222], [40, 194]], 24), 6, 22),
-    sprig(bez([[224, 236], [206, 234], [186, 220], [180, 194]], 24), 6, 20),
     WAVES[1],
   ],
 };
