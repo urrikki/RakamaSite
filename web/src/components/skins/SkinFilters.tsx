@@ -17,7 +17,7 @@ import { EteDefs } from "./frames/ete";
 import { JungleDefs } from "./frames/jungle";
 import { PluieDefs } from "./frames/pluie";
 import { CelesteDefs } from "./frames/celeste";
-import { DesertDefs } from "./frames/desert";
+import { TrainDefs } from "./frames/train";
 import { VinyleDefs } from "./frames/vinyle";
 import { TapisDefs } from "./frames/tapis";
 import { ContactDefs } from "./frames/contact";
@@ -87,7 +87,7 @@ export function SkinFilters() {
         <JungleDefs />
         <PluieDefs />
         <CelesteDefs />
-        <DesertDefs />
+        <TrainDefs />
         <VinyleDefs />
         <TapisDefs />
         <ContactDefs />

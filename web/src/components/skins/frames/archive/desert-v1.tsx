@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import { bez, dir, disc, f2, rad, taper, trace, type Pt } from "./trace";
-import "./desert.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import { bez, dir, disc, f2, rad, taper, trace, type Pt } from "../trace";
+import "./desert-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Mirage » (id cahier), refaite le 2026-12-12.

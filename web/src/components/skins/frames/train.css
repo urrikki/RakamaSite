@@ -1,0 +1,334 @@
+/* Semaine « Train du soir » (id cahier) : voir train.tsx. */
+
+.sk-tn2 {
+  background: #1a0c08;
+  --tn2-cycle: 12s;
+}
+
+/* ── Le soleil bas : lueur, etalonnage chaud, reflet d'objectif */
+.sk-tn2 .tn2-tint,
+.sk-tn2 .tn2-sun,
+.sk-tn2 .tn2-flare,
+.sk-tn2 .tn2-shade,
+.sk-tn2 .tn2-poles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* Le soleil bas teinte tout en ambre */
+.sk-tn2 .tn2-tint {
+  background: linear-gradient(245deg, rgba(255, 176, 96, 0.6) 0%, rgba(240, 130, 80, 0.45) 50%, rgba(150, 70, 90, 0.5) 100%);
+  mix-blend-mode: multiply;
+}
+.sk-tn2 .tn2-sun {
+  background: linear-gradient(245deg, rgba(255, 150, 60, 0.95) 0%, rgba(255, 120, 50, 0.7) 45%, rgba(70, 20, 60, 0.85) 100%);
+  mix-blend-mode: soft-light;
+}
+.sk-tn2 .tn2-sun::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 98% 16%, rgba(255, 240, 200, 1) 0 4%, rgba(255, 170, 80, 0.75) 14%, rgba(255, 130, 50, 0) 55%);
+  mix-blend-mode: screen;
+  animation: tn2-breathe 6s ease-in-out infinite alternate;
+}
+@keyframes tn2-breathe {
+  to {
+    opacity: 0.75;
+  }
+}
+/* Rayons du soleil couchant, en biais depuis la fenetre */
+.sk-tn2 .tn2-sun::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(222deg, rgba(255, 190, 110, 0) 18%, rgba(255, 190, 110, 0.35) 22%, rgba(255, 190, 110, 0) 27%),
+    linear-gradient(214deg, rgba(255, 190, 110, 0) 36%, rgba(255, 190, 110, 0.25) 41%, rgba(255, 190, 110, 0) 47%),
+    linear-gradient(230deg, rgba(255, 190, 110, 0) 54%, rgba(255, 190, 110, 0.18) 58%, rgba(255, 190, 110, 0) 63%);
+  mix-blend-mode: screen;
+}
+.sk-tn2 .tn2-flare {
+  background:
+    radial-gradient(circle at 74% 34%, rgba(255, 200, 140, 0.32) 0 2.4%, rgba(255, 200, 140, 0) 2.8%),
+    radial-gradient(circle at 58% 48%, rgba(255, 170, 110, 0) 3.4%, rgba(255, 170, 110, 0.28) 4%, rgba(255, 170, 110, 0) 4.6%),
+    radial-gradient(circle at 40% 64%, rgba(255, 220, 170, 0.22) 0 1.4%, rgba(255, 220, 170, 0) 1.8%),
+    radial-gradient(circle at 22% 80%, rgba(255, 150, 90, 0.2) 0 5%, rgba(255, 150, 90, 0) 6%);
+  mix-blend-mode: screen;
+}
+
+/* ── La caternaire : fils fixes, poteaux qui defilent */
+.sk-tn2 .tn2-wires path {
+  fill: none;
+  stroke: #1a0c08;
+  stroke-width: 1;
+}
+.sk-tn2 .tn2-wires .tn2-thin {
+  stroke-width: 0.6;
+}
+.sk-tn2 .tn2-poles {
+  bottom: auto;
+  height: 9.6em;
+  top: -0.6em;
+  background-repeat: repeat-x;
+  background-size: 12em 9.6em;
+  background-position: 3em 0;
+  animation: tn2-run var(--tn2-cycle) infinite;
+}
+/* Le train roule, ralentit, reste a quai, repart */
+@keyframes tn2-run {
+  0% {
+    background-position-x: 3em;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  25%,
+  70% {
+    background-position-x: -69em;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  100% {
+    background-position-x: -141em;
+  }
+}
+/* Poteaux plus loin : plus petits, plus pales, plus lents */
+.sk-tn2 .tn2-far {
+  top: 0.4em;
+  height: 6em;
+  background-size: 7em 6em;
+  opacity: 0.45;
+  animation-name: tn2-run-far;
+}
+@keyframes tn2-run-far {
+  0% {
+    background-position-x: 6em;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  25%,
+  70% {
+    background-position-x: -36em;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  100% {
+    background-position-x: -78em;
+  }
+}
+/* Poussieres dans le soleil */
+.sk-tn2 .tn2-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff1d6;
+  box-shadow: 0 0 0.25em rgba(255, 210, 150, 0.9);
+  opacity: 0.8;
+  pointer-events: none;
+  animation: tn2-mote 8s ease-in-out infinite alternate;
+}
+@keyframes tn2-mote {
+  0% {
+    translate: 0 0;
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.95;
+  }
+  100% {
+    translate: -0.8em 0.6em;
+    opacity: 0.3;
+  }
+}
+/* Ombres des poteaux : elles ne passent que quand le train roule */
+.sk-tn2 .tn2-shade {
+  opacity: 0;
+  background-image: linear-gradient(98deg, rgba(50, 14, 0, 0) 30%, rgba(50, 14, 0, 0.42) 40%, rgba(50, 14, 0, 0.42) 46%, rgba(50, 14, 0, 0) 56%);
+  background-size: 12em 100%;
+  background-repeat: repeat-x;
+  mix-blend-mode: multiply;
+  animation:
+    tn2-shade-run var(--tn2-cycle) infinite,
+    tn2-shade-on var(--tn2-cycle) linear infinite;
+}
+@keyframes tn2-shade-run {
+  0% {
+    background-position-x: 0;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  25%,
+  70% {
+    background-position-x: -72em;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  100% {
+    background-position-x: -144em;
+  }
+}
+@keyframes tn2-shade-on {
+  0%,
+  18%,
+  76%,
+  100% {
+    opacity: 1;
+  }
+  24%,
+  71% {
+    opacity: 0;
+  }
+}
+
+/* ── Le panneau de la gare */
+.sk-tn2 .tn2-sign {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 0;
+  height: 10.4em;
+  animation: tn2-sign var(--tn2-cycle) infinite;
+  transition: translate 0.8s ease-out;
+}
+@keyframes tn2-sign {
+  0% {
+    translate: 140% 0;
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  25%,
+  70% {
+    translate: 0 0;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  100% {
+    translate: -140% 0;
+  }
+}
+.sk-tn2 .tn2-board {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 7.8em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(180deg, #ffffff 0%, #f4f1ea 100%);
+  border: 0.12em solid #d8d2c6;
+  border-radius: 0.2em;
+  box-shadow:
+    0 0.25em 0.6em rgba(0, 0, 0, 0.45),
+    inset 0 0 0 0.1em rgba(255, 255, 255, 0.8);
+  overflow: hidden;
+}
+/* Le soleil frappe le panneau */
+.sk-tn2 .tn2-board::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(250deg, rgba(255, 160, 80, 0.4), rgba(255, 160, 80, 0) 60%);
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.sk-tn2 .tn2-num {
+  position: absolute;
+  left: 0.5em;
+  top: 0.5em;
+  min-width: 2.4em;
+  padding: 0.15em 0.25em 0.2em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 0.16em solid #e8591e;
+  border-radius: 0.35em;
+  background: #fff;
+  color: #141414;
+  line-height: 1;
+}
+.sk-tn2 .tn2-num span {
+  font: 800 0.6em/1 "Space Grotesk", sans-serif;
+}
+.sk-tn2 .tn2-num b {
+  font: 800 0.9em/1.1 "Space Grotesk", sans-serif;
+}
+.sk-tn2 .tn2-name {
+  margin-top: 0.75em;
+  margin-left: 2.6em;
+  max-width: calc(100% - 3.6em);
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #141414;
+  letter-spacing: 0.04em;
+}
+.sk-tn2 .tn2-sub {
+  margin-top: 0.15em;
+  margin-left: 2.6em;
+  font: 600 0.8em/1 "Space Grotesk", sans-serif;
+  color: #5a5a5a;
+  letter-spacing: 0.06em;
+}
+.sk-tn2 .tn2-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.9em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6em;
+  padding: 0 0.6em;
+  background: #e8591e;
+  color: #fff;
+  font: 700 0.8em/1 "Space Grotesk", sans-serif;
+}
+.sk-tn2 .tn2-prev {
+  min-width: 0;
+}
+.sk-tn2 .tn2-prev::before,
+.sk-tn2 .tn2-next::after {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-top: 0.4em solid transparent;
+  border-bottom: 0.4em solid transparent;
+  vertical-align: -0.05em;
+}
+.sk-tn2 .tn2-prev::before {
+  border-right: 0.6em solid #fff;
+  margin-right: 0.35em;
+}
+.sk-tn2 .tn2-next {
+  flex: none;
+}
+.sk-tn2 .tn2-next::after {
+  border-left: 0.6em solid #fff;
+  margin-left: 0.35em;
+}
+.sk-tn2 .tn2-bolt {
+  position: absolute;
+  width: 0.32em;
+  height: 0.32em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffffff, #9a948a 70%);
+  box-shadow: 0 0 0 0.04em #6a645a;
+}
+.sk-tn2 .tn2-leg {
+  position: absolute;
+  top: 7.6em;
+  bottom: 0;
+  width: 0.5em;
+  background: linear-gradient(90deg, #2a1610, #6a4030 50%, #2a1610);
+}
+.sk-tn2 .tn2-l {
+  left: 12%;
+}
+.sk-tn2 .tn2-r {
+  right: 12%;
+}
+
+/* A la souris : le train reste a quai */
+.tcg.is-active .sk-tn2 .tn2-sign,
+.tcg.is-active .sk-tn2 .tn2-poles,
+.tcg.is-active .sk-tn2 .tn2-far {
+  animation: none;
+}
+.tcg.is-active .sk-tn2 .tn2-shade {
+  animation: none;
+  opacity: 0;
+}

@@ -46,7 +46,7 @@ export const EVENTS: GameEvent[] = [
   { id: "wanted-2027", name: "Tapis rouge", start: "2027-05-24", blurb: "Il arrive au gala, mitraillé par les flashs." },
   { id: "vinyle-2027", name: "Vinyle", start: "2027-05-31", blurb: "Son 33 tours japonais, avec l'obi. Le disque sort de la pochette." },
   { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "Une carte du ciel gravée à l'or, l'anneau des signes tourne autour de lui." },
-  { id: "cahier-2027", name: "Mirage", start: "2027-06-14", blurb: "La traversée du désert : la caravane marche vers l'oasis, la ville aux coupoles tremble au loin." },
+  { id: "cahier-2027", name: "Train du soir", start: "2027-06-14", blurb: "Dans le train au soleil couchant, son nom sur le panneau de la gare." },
   { id: "fete-de-la-musique-2027", name: "Fête de la musique", start: "2027-06-21", blurb: "Soirée karaoké : le nom du perso défile en paroles, et la note tombe à la fin." },
   { id: "synthwave-2027", name: "Orage", start: "2027-06-28", blurb: "Derrière une vitre pleine de buée, un soir d'orage : essuie-la pour voir qui est là." },
   { id: "passeport-2027", name: "Temple perdu", start: "2027-07-05", blurb: "La porte d'un temple mangé par la jungle : pierres sculptées, torches, lianes, et le trésor sur les marches." },
