@@ -1,0 +1,193 @@
+/* Semaine « Finale » (id hublot) : voir champion.tsx. */
+
+.sk-cp {
+  background: #0d0b16;
+}
+/* Projecteurs dores du podium ; le bas s'assombrit pour le titre */
+.sk-cp .cp-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(152deg, rgba(255, 226, 150, 0) 20%, rgba(255, 226, 150, 0.55) 27%, rgba(255, 226, 150, 0) 34%),
+    linear-gradient(208deg, rgba(255, 226, 150, 0) 20%, rgba(255, 226, 150, 0.55) 27%, rgba(255, 226, 150, 0) 34%),
+    radial-gradient(ellipse 55% 50% at 0% 0%, rgba(255, 214, 120, 0.85), rgba(255, 214, 120, 0) 70%),
+    radial-gradient(ellipse 55% 50% at 100% 0%, rgba(255, 214, 120, 0.85), rgba(255, 214, 120, 0) 70%);
+  mix-blend-mode: soft-light;
+}
+.sk-cp .cp-floor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(12, 8, 24, 0.86) 0%, rgba(12, 8, 24, 0.6) 20%, rgba(12, 8, 24, 0) 40%);
+}
+
+/* ── Serpentins */
+.sk-cp .cp-streamer {
+  fill: none;
+  stroke: url(#cp-ribbon);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  transform-box: view-box;
+  filter: drop-shadow(0 0.04em 0.06em rgba(0, 0, 0, 0.45));
+  animation: cp-wave 3.2s ease-in-out infinite alternate;
+}
+@keyframes cp-wave {
+  from {
+    rotate: -5deg;
+  }
+  to {
+    rotate: 5deg;
+  }
+}
+
+/* ── Confettis : blanc et or */
+.sk-cp .cp-rain,
+.sk-cp .cp-c {
+  position: absolute;
+  height: 0.24em;
+  border-radius: 0.03em;
+  background: #fff8e6;
+  box-shadow: 0 0.03em 0.05em rgba(0, 0, 0, 0.35);
+}
+.sk-cp .cp-gold {
+  background: linear-gradient(90deg, #b8862a, #ffe9a8 50%, #c8962e);
+}
+.sk-cp .cp-rain {
+  animation: cp-fall var(--t) var(--d) linear infinite;
+}
+@keyframes cp-fall {
+  0% {
+    transform: translate(0, -16em) rotate3d(1, 1, 0, 0deg);
+    opacity: 0;
+  }
+  6%,
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--s), 16em) rotate3d(1, 1, 0, 1080deg);
+    opacity: 0;
+  }
+}
+
+/* ── Les canons a confettis */
+.sk-cp .cp-salvo {
+  position: absolute;
+  bottom: 2%;
+  width: 0;
+  height: 0;
+}
+.sk-cp .cp-left {
+  left: 6%;
+}
+.sk-cp .cp-right {
+  right: 6%;
+  scale: -1 1;
+}
+.sk-cp .cp-c {
+  width: 0.3em;
+  opacity: 0;
+  animation: cp-shot 9s var(--d) ease-out infinite;
+}
+.sk-cp .cp-right .cp-c {
+  animation-delay: calc(var(--d) + 0.25s);
+}
+@keyframes cp-shot {
+  0%,
+  1% {
+    transform: rotate(var(--a)) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  2% {
+    opacity: 1;
+  }
+  12% {
+    transform: rotate(var(--a)) translateX(var(--v)) rotate(540deg);
+    opacity: 1;
+  }
+  20%,
+  100% {
+    transform: rotate(var(--a)) translateX(var(--v)) translateY(2em) rotate(720deg);
+    opacity: 0;
+  }
+}
+/* A la souris, un canon tire depuis la main */
+.sk-cp .cp-hand {
+  left: var(--mx, 50%);
+  top: var(--my, 50%);
+  bottom: auto;
+}
+.sk-cp .cp-hand .cp-c {
+  animation: none;
+}
+.tcg.is-active .sk-cp .cp-hand .cp-c {
+  animation: cp-hand 1.4s var(--d) ease-out infinite;
+}
+@keyframes cp-hand {
+  0% {
+    transform: rotate(var(--a)) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  60% {
+    transform: rotate(var(--a)) translateX(calc(var(--v) * 0.6)) rotate(540deg);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--a)) translateX(calc(var(--v) * 0.6)) translateY(1.6em) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ── Le numero de maillot */
+.sk-cp .cp-num {
+  position: absolute;
+  right: 5%;
+  top: 2%;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #ffd86a;
+  -webkit-text-stroke: 0.03em #2a1a04;
+  text-shadow:
+    0 0.05em 0 #2a1a04,
+    0 0 0.25em rgba(0, 0, 0, 0.6);
+  transform: skewX(-8deg);
+}
+
+/* ── Le titre du vainqueur */
+.sk-cp .cp-title {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 4.5%;
+  transform: skewX(-8deg);
+}
+.sk-cp .cp-kicker {
+  font: 700 0.8em/1.2 Sora, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffe9a8;
+  text-shadow: 0 0 0.35em rgba(0, 0, 0, 0.9);
+}
+.sk-cp .cp-name {
+  font-family: Sora, sans-serif;
+  font-weight: 800;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #ffd86a;
+  -webkit-text-stroke: 0.035em #2a1a04;
+  paint-order: stroke fill;
+  text-shadow:
+    0 0.06em 0 #2a1a04,
+    0 0 0.3em rgba(0, 0, 0, 0.75);
+}
+.sk-cp .cp-anime {
+  margin-top: 0.15em;
+  font: 600 0.85em/1.1 Sora, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff8e6;
+  text-shadow: 0 0 0.35em rgba(0, 0, 0, 0.9);
+}

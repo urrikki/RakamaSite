@@ -41,7 +41,7 @@ export const EVENTS: GameEvent[] = [
   { id: "journal-2027", name: "Une de magazine", start: "2027-04-19", blurb: "Le perso fait la couverture d’un magazine d’anime : titre, dossier spécial, gros titre, pastille collector et code-barres." },
   { id: "kintsugi-2027", name: "Kintsugi", start: "2027-04-26", blurb: "Brisé, puis réparé à l'or : plus précieux qu'avant." },
   { id: "comics-2027", name: "Affiche de cirque", start: "2027-05-03", blurb: "Tête d'affiche du Grand Cirque Rakama. Tous les soirs." },
-  { id: "hublot-2027", name: "Grand bleu", start: "2027-05-10", blurb: "Une plongée sur un récif : la tortue passe, les poissons-clowns ondulent, les coraux bordent le sable." },
+  { id: "hublot-2027", name: "Finale", start: "2027-05-10", blurb: "Sacré champion sous une pluie de confettis." },
   { id: "bureau-2027", name: "Îles célestes", start: "2027-05-17", blurb: "Un royaume au-dessus des nuages, au soleil couchant : le château et ses cascades, le moulin, le dirigeable." },
   { id: "wanted-2027", name: "Pirates", start: "2027-05-24", blurb: "Le pont d'un navire attaqué par le kraken : le pavillon noir claque, la lanterne se balance, les tentacules sortent des vagues." },
   { id: "vinyle-2027", name: "Fête foraine", start: "2027-05-31", blurb: "Un soir d'été, les ampoules s'allument : la grande roue tourne, le petit train file sur ses rails, les ballons se balancent." },

@@ -21,7 +21,7 @@ import { DesertDefs } from "./frames/desert";
 import { ForaineDefs } from "./frames/foraine";
 import { PiratesDefs } from "./frames/pirates";
 import { IlesDefs } from "./frames/iles";
-import { GrandBleuDefs } from "./frames/grandbleu";
+import { ChampionDefs } from "./frames/champion";
 import { AfficheDefs } from "./frames/affiche";
 import { KintsugiDefs } from "./frames/kintsugi";
 import { MagazineDefs } from "./frames/magazine";
@@ -91,7 +91,7 @@ export function SkinFilters() {
         <ForaineDefs />
         <PiratesDefs />
         <IlesDefs />
-        <GrandBleuDefs />
+        <ChampionDefs />
         <AfficheDefs />
         <KintsugiDefs />
         <MagazineDefs />
