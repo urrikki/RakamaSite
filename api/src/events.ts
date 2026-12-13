@@ -58,7 +58,7 @@ export const EVENTS: GameEvent[] = [
   { id: "riso-2027", name: "Lanternes célestes", start: "2027-08-16", blurb: "Mille lanternes montent dans la nuit. Sur la plus proche, son nom en vœu." },
   { id: "rpg-2027", name: "Matsuri", start: "2027-08-23", blurb: "Pêche aux poissons rouges : il est au fond du bassin, l'épuisette en papier attend." },
   { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Photocopié, découpé, collé : son nom en lettres de magazine." },
-  { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "Dernier jour d'école : la classe a couvert le tableau de dessins à la craie, et le perso est au milieu." },
+  { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "La rentrée : il est dessiné à la craie, son nom écrit dessous." },
   { id: "metro-2027", name: "Miroir d'eau", start: "2027-09-13", blurb: "Un étang sacré au crépuscule : le perso s'y reflète entre les saules, le torii, les lotus et les lanternes qui dérivent." },
   { id: "encre-2027", name: "Encre et aquarelle", start: "2027-09-20", blurb: "Un paysage à l'encre de Chine : bambous, prunier en fleurs, grues et montagnes autour du perso peint au lavis." },
   { id: "fiche-2027", name: "Impressionnisme", start: "2027-09-27", blurb: "Le perso dans la nuit étoilée : les astres tournent, le cyprès monte en flamme et les tournesols se balancent." },

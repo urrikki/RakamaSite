@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, starPts } from "./kit";
-import { bez, curl, disc, f2, grain, poly, rad, star, taper, trace, type Pt } from "./trace";
-import "./craie.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, starPts } from "../kit";
+import { bez, curl, disc, f2, grain, poly, rad, star, taper, trace, type Pt } from "../trace";
+import "./craie-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Tableau noir » (id tableau), refaite le 2026-12-12.

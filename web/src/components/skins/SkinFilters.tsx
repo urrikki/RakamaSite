@@ -6,7 +6,7 @@ import { ChatNuageDefs } from "./frames/chatnuage";
 import { VincentDefs } from "./frames/vincent";
 import { SumiDefs } from "./frames/sumi";
 import { LacDefs } from "./frames/lac";
-import { CraieDefs } from "./frames/craie";
+import { TableauNoirDefs } from "./frames/tableaunoir";
 import { FanzineDefs } from "./frames/fanzine";
 import { KingyoDefs } from "./frames/kingyo";
 import { LanternesDefs } from "./frames/lanternes";
@@ -76,7 +76,7 @@ export function SkinFilters() {
         <VincentDefs />
         <SumiDefs />
         <LacDefs />
-        <CraieDefs />
+        <TableauNoirDefs />
         <FanzineDefs />
         <KingyoDefs />
         <LanternesDefs />

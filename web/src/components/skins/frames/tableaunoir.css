@@ -1,0 +1,169 @@
+/* ═══════════════ Tableau noir (semaine « tableau ») : voir tableaunoir.tsx ═══════════════
+   Soulignement vers y 290, rang entoure autour de (185, 256), baguette dans les 3,4 % du bas. */
+
+.sk.sk-tn {
+  background:
+    var(--tn-board) 0 0 / 14em 14em repeat,
+    radial-gradient(ellipse 90% 70% at 50% 45%, #2f4a3c, #1c2f26 80%, #15241d);
+  color: #f4f4ec;
+}
+/* Le dessin a la craie, revele depuis le centre */
+.sk-tn .tn-photo > img {
+  filter: url(#tn-chalk);
+}
+.sk-tn .tn-photo {
+  -webkit-mask: radial-gradient(circle, #000 55%, transparent 70%) 50% 40% / 300% 300% no-repeat;
+  mask: radial-gradient(circle, #000 55%, transparent 70%) 50% 40% / 300% 300% no-repeat;
+  animation: tn-draw 1.6s ease-out backwards;
+}
+@keyframes tn-draw {
+  from {
+    -webkit-mask-size: 0% 0%;
+    mask-size: 0% 0%;
+  }
+}
+/* Reflet de la fenetre sur le tableau, a la souris */
+.sk-tn .tn-glare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 50% 35% at var(--mx, 70%) var(--my, 20%), rgba(255, 255, 255, calc(0.04 + var(--hyp, 0) * 0.1)), transparent 70%),
+    linear-gradient(180deg, transparent 66%, rgba(12, 22, 17, 0.55) 84%);
+}
+
+/* ── Soulignement et note entouree */
+.sk-tn :is(.tn-under, .tn-ring) {
+  stroke-dasharray: 1;
+}
+.sk-tn .tn-under {
+  animation: tn-line 0.6s ease-out 1.9s backwards;
+}
+.sk-tn .tn-ring {
+  animation:
+    tn-line 0.7s ease-out 2.4s backwards,
+    tn-again 9s ease-in-out 3.1s infinite;
+}
+@keyframes tn-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes tn-again {
+  0%,
+  82% {
+    stroke-dashoffset: 0;
+  }
+  83% {
+    stroke-dashoffset: 1;
+  }
+  93%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+/* Poussiere de craie qui tombe pendant qu'on entoure */
+.sk-tn .tn-dust {
+  position: absolute;
+  left: 72%;
+  top: 76%;
+  width: 22%;
+  height: 16%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.7) 0 1.5%, transparent 2.2%),
+    radial-gradient(circle at 46% 0%, rgba(255, 255, 255, 0.6) 0 1.2%, transparent 2%),
+    radial-gradient(circle at 70% 18%, rgba(255, 220, 210, 0.7) 0 1.4%, transparent 2.1%),
+    radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.5) 0 1%, transparent 1.7%),
+    radial-gradient(circle at 60% 40%, rgba(255, 255, 255, 0.45) 0 1.2%, transparent 1.9%);
+  opacity: 0;
+  animation: tn-dust 9s ease-in 3.1s infinite;
+}
+@keyframes tn-dust {
+  0%,
+  84% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(70%);
+  }
+}
+
+/* ── Ecrit a la craie */
+.sk-tn :is(.tn-name, .tn-anime, .tn-rank) {
+  font-family: "Kalam", cursive;
+  -webkit-mask: var(--tn-grain) 0 0 / 5em 5em repeat;
+  mask: var(--tn-grain) 0 0 / 5em 5em repeat;
+}
+.sk-tn .tn-title {
+  position: absolute;
+  left: 7%;
+  right: 30%;
+  top: 77%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05em;
+  rotate: -1.5deg;
+}
+.sk-tn .tn-name {
+  font-weight: 700;
+  line-height: 1.1;
+  color: #f6f6ee;
+  animation: tn-write 1s steps(14) 0.9s backwards;
+}
+.sk-tn .tn-anime {
+  font-weight: 400;
+  font-size: 0.85em;
+  color: #e6ecd8;
+  animation: tn-write 0.7s steps(10) 1.5s backwards;
+}
+@keyframes tn-write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.sk-tn .tn-rank {
+  position: absolute;
+  left: 84%;
+  top: 83.4%;
+  translate: -50% -50%;
+  font-weight: 700;
+  font-size: 1.1em;
+  color: #ff8a7a;
+  rotate: -4deg;
+}
+
+/* ── Baguette de bois et craies */
+.sk-tn .tn-ledge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.4%;
+  background: linear-gradient(180deg, #a87a4a, #7a5430 45%, #4e3218);
+  box-shadow: 0 -0.1em 0.3em rgba(0, 0, 0, 0.5);
+}
+.sk-tn .tn-stick {
+  position: absolute;
+  left: 18%;
+  top: -36%;
+  width: 2.4em;
+  height: 0.42em;
+  border-radius: 0.2em;
+  background: linear-gradient(180deg, #fff, #dcdcd2);
+  rotate: -3deg;
+}
+.sk-tn .tn-red {
+  left: 30%;
+  width: 1.5em;
+  background: linear-gradient(180deg, #ff9a8a, #d8584a);
+  rotate: 4deg;
+}
