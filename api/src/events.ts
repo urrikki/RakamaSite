@@ -47,7 +47,7 @@ export const EVENTS: GameEvent[] = [
   { id: "vinyle-2027", name: "Fête foraine", start: "2027-05-31", blurb: "Un soir d'été, les ampoules s'allument : la grande roue tourne, le petit train file sur ses rails, les ballons se balancent." },
   { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "La carte du ciel gravée à l'or : l'anneau du zodiaque tourne autour du perso, le soleil et la lune portent leurs étoiles." },
   { id: "cahier-2027", name: "Mirage", start: "2027-06-14", blurb: "La traversée du désert : la caravane marche vers l'oasis, la ville aux coupoles tremble au loin." },
-  { id: "fete-de-la-musique-2027", name: "Fête de la musique", start: "2027-06-21", blurb: "Au premier rang du festival : les projecteurs balaient, les enceintes battent la mesure, la guitare attend." },
+  { id: "fete-de-la-musique-2027", name: "Fête de la musique", start: "2027-06-21", blurb: "Soirée karaoké : le nom du perso défile en paroles, et la note tombe à la fin." },
   { id: "synthwave-2027", name: "Orage", start: "2027-06-28", blurb: "Derrière une vitre pleine de buée, un soir d'orage : essuie-la pour voir qui est là." },
   { id: "passeport-2027", name: "Temple perdu", start: "2027-07-05", blurb: "La porte d'un temple mangé par la jungle : pierres sculptées, torches, lianes, et le trésor sur les marches." },
   { id: "14-juillet-2027", name: "14 Juillet", start: "2027-07-12", blurb: "Paris le soir de la fête : la Patrouille, le feu d'artifice, la tour Eiffel qui scintille et le drapeau au vent." },
