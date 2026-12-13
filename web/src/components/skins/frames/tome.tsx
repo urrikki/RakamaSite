@@ -5,11 +5,12 @@ import { f2 } from "./trace";
 import "./tome.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Tome de manga » (id ticket), version du 2026-12-13 dans la nuit.
-// Urrikki (3/4) : « l'animation est moche ; mets sans couleur, un manga n'a
-// pas de couleur ». La jaquette qui glissait sur une couverture rouge est
-// retiree ; tout passe en noir et blanc, comme une page imprimee.
-// La phrase : le perso est en couverture d'un tome de manga, en noir et blanc.
+// Semaine « Tome de manga » (id ticket), version du 2026-12-14. La couleur
+// revient : en noir et blanc (3/2) la carte ressemblait a Film noir et Sigeir
+// est passe de 4 a 2. La jaquette qui glissait (« animation moche ») reste
+// retiree ; le trait manga passe par l'animation : onomatopees, lignes de
+// vitesse.
+// La phrase : le perso est en couverture d'un tome de manga.
 // Construction A, un objet reel. Ses codes : logo vertical sur le bord droit,
 // mention de la serie, numero du tome en bas a gauche, embleme de l'editeur ;
 // et les codes de la page : onomatopees en katakana, lignes de vitesse.

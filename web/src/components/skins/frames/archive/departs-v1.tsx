@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, rankTxt, rng } from "./kit";
-import { f2 } from "./trace";
-import "./departs.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, rankTxt, rng } from "../kit";
+import { f2 } from "../trace";
+import "./departs-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Grands departs » (id fete-de-la-musique), version du 2026-12-13

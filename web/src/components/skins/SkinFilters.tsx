@@ -12,7 +12,7 @@ import { KingyoDefs } from "./frames/kingyo";
 import { LanternesDefs } from "./frames/lanternes";
 import { VoeuDefs } from "./frames/voeu";
 import { EclipseDefs } from "./frames/eclipse";
-import { BoosterDefs } from "./frames/booster";
+import { GeneriqueDefs } from "./frames/generique";
 import { PostaleDefs } from "./frames/postale";
 import { PasseportDefs } from "./frames/passeport";
 import { FeuDefs } from "./frames/feu";
@@ -39,7 +39,7 @@ import { PlancheDefs } from "./frames/planche";
 import { VaporwaveDefs } from "./frames/vaporwave";
 import { RarityDefs } from "../rarity/skins";
 import { AutomneDefs } from "./frames/automne";
-import { DepartsDefs } from "./frames/departs";
+import { FullComboDefs } from "./frames/fullcombo";
 import { ArtificeDefs } from "./frames/artifice";
 import { GlaceDefs } from "./frames/glace";
 import { LaqueDefs } from "./frames/laque";
@@ -66,7 +66,7 @@ export function SkinFilters() {
         <NouvelAnDefs />
         <KoiDefs />
         <PysankaDefs />
-        <DepartsDefs />
+        <FullComboDefs />
         <ArtificeDefs />
         <PerlesDefs />
         <CelluloDefs />
@@ -82,7 +82,7 @@ export function SkinFilters() {
         <LanternesDefs />
         <VoeuDefs />
         <EclipseDefs />
-        <BoosterDefs />
+        <GeneriqueDefs />
         <PostaleDefs />
         <PasseportDefs />
         <FeuDefs />

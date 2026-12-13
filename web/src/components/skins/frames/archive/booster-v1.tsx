@@ -1,8 +1,8 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, starPts } from "./kit";
-import { f2, star } from "./trace";
-import "./booster.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, starPts } from "../kit";
+import { f2, star } from "../trace";
+import "./booster-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Booster » (id radio), version du 2026-12-13. Remplace le Phenix,

@@ -1,17 +1,15 @@
 /* Semaine « Tome de manga » (id ticket) : voir tome.tsx. */
 
 .sk-tm {
-  background: #f4f4f2;
+  background: #f3ece0;
 }
 
-/* ── La couverture, en noir et blanc comme une page imprimee */
+/* ── La couverture, en couleur : le 4 de Sigeir tenait a la couleur */
 .sk-tm .tm-cover {
   position: absolute;
   inset: 0;
 }
-.sk-tm .tm-cover img {
-  filter: grayscale(1) contrast(1.22) brightness(1.04);
-}
+
 
 /* Lignes de vitesse : seulement a la souris, elles se resserrent */
 .sk-tm .tm-speed {
@@ -142,8 +140,8 @@
   paint-order: stroke;
 }
 .sk-tm .tm-logo-shadow {
-  fill: #6e6e6e;
-  stroke: #6e6e6e;
+  fill: #d8323a;
+  stroke: #d8323a;
   stroke-width: 3.6;
   stroke-linejoin: round;
 }
@@ -175,9 +173,8 @@
   place-items: center;
   width: 1.7em;
   height: 1.7em;
-  border: 0.1em solid #fff;
   border-radius: 0.3em;
-  background: #0c0c0c;
+  background: #d8323a;
   box-shadow: 0 0.08em 0.25em rgba(0, 0, 0, 0.5);
   text-shadow: none;
 }
@@ -202,8 +199,7 @@
 }
 .sk-tm .tm-vol small {
   padding: 0.18em 0.4em 0.12em;
-  background: #0c0c0c;
-  box-shadow: 0 0 0 0.1em #fff;
+  background: #d8323a;
   color: #fff;
   font: 800 0.8em/1 "Bricolage Grotesque", sans-serif;
   letter-spacing: 0.24em;
@@ -214,7 +210,7 @@
   color: #fff;
   -webkit-text-stroke: 0.06em #0c0c0c;
   paint-order: stroke;
-  text-shadow: 0.05em 0.05em 0 #6e6e6e;
+  text-shadow: 0.05em 0.05em 0 #d8323a;
 }
 .sk-tm .tm-vol b.is-long {
   font-size: 2.6em;

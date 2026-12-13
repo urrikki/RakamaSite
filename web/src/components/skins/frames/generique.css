@@ -1,0 +1,195 @@
+/* Semaine « Generique » (id radio) : voir generique.tsx.
+   Le generique d'ouverture d'un anime : blanc, bleu ciel, un rouge. */
+
+.sk-op {
+  --op-sky: #4cc9ff;
+  --op-red: #ff3d5a;
+  --op-ink: #0d1b3a;
+  background: #0d1b3a;
+  color: #fff;
+  font-family: "Sora", sans-serif;
+}
+.sk-op .op-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(8, 16, 38, 0.85) 0, rgba(8, 16, 38, 0.5) 20%, transparent 42%);
+}
+
+/* ── Credits de l'equipe : role en petit, nom en grand, en blanc fin */
+.sk-op .op-credit {
+  position: absolute;
+  display: grid;
+  gap: 0.1em;
+  font-family: "Shippori Mincho", serif;
+  text-shadow:
+    0 0 0.2em rgba(0, 0, 0, 0.75),
+    0 0.05em 0.35em rgba(0, 0, 0, 0.6);
+  animation:
+    op-in 0.7s ease-out backwards,
+    op-relay 12s ease-in-out infinite;
+}
+.sk-op .op-credit small {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-size: 0.62em;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+/* Un filet fin apres le role, comme dans les generiques */
+.sk-op .op-credit small::after {
+  content: "";
+  width: 2.6em;
+  height: 0.08em;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 0.2em rgba(0, 0, 0, 0.6);
+}
+.sk-op .op-c2 small {
+  flex-direction: row-reverse;
+}
+.sk-op .op-credit b {
+  font-size: 0.95em;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.sk-op .op-c1 {
+  left: 1em;
+  top: 1em;
+  animation-delay: 0.1s, 3s;
+}
+.sk-op .op-c2 {
+  right: 1em;
+  top: 1em;
+  justify-items: end;
+  animation-delay: 0.5s, 7s;
+}
+.sk-op .op-c3 {
+  left: 1em;
+  top: 3.9em;
+  animation-delay: 0.9s, 11s;
+}
+.sk-op .op-c3 b {
+  font-family: "Sora", sans-serif;
+  font-size: 1.05em;
+}
+@keyframes op-in {
+  from {
+    opacity: 0;
+    transform: translateX(-0.6em);
+    letter-spacing: 0.4em;
+  }
+}
+/* Les credits se relaient : chacun s'efface un instant, tour a tour */
+@keyframes op-relay {
+  0%,
+  12%,
+  100% {
+    opacity: 1;
+  }
+  4%,
+  7% {
+    opacity: 0;
+  }
+}
+
+/* ── Le titre : etiquettes, trainee de lumiere, logo, episode */
+.sk-op .op-title {
+  position: absolute;
+  left: 0.9em;
+  right: 0.9em;
+  bottom: 0.9em;
+}
+.sk-op .op-tags {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  animation: op-in 0.6s 1.2s ease-out backwards;
+}
+.sk-op .op-tv {
+  padding: 0.15em 0.45em;
+  border-radius: 0.3em;
+  background: var(--op-red);
+  font: 900 0.62em/1.2 "Noto Sans JP", sans-serif;
+}
+.sk-op .op-air {
+  font: 800 0.6em/1 "Shippori Mincho", serif;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0.05em 0.3em rgba(0, 0, 0, 0.7);
+}
+/* La trainee de lumiere horizontale, derriere le logo */
+.sk-op .op-streak {
+  position: absolute;
+  left: -1.5em;
+  right: -1.5em;
+  top: 2.6em;
+  height: 0.22em;
+  border-radius: 1em;
+  background: linear-gradient(90deg, transparent, rgba(76, 201, 255, 0.85) 30%, #fff 50%, rgba(76, 201, 255, 0.85) 70%, transparent);
+  box-shadow: 0 0 0.6em rgba(76, 201, 255, 0.9);
+  mix-blend-mode: screen;
+  animation:
+    op-streak 0.8s 1.55s cubic-bezier(0.2, 0.8, 0.3, 1) backwards,
+    op-flicker 3.5s 2.5s ease-in-out infinite;
+}
+@keyframes op-streak {
+  from {
+    opacity: 0;
+    transform: scaleX(0.05);
+  }
+}
+@keyframes op-flicker {
+  50% {
+    opacity: 0.55;
+    transform: scaleX(0.92);
+  }
+}
+/* Le logo : lettres arrondies, contour bleu ciel puis contour sombre */
+.sk-op .op-logo {
+  position: relative;
+  margin-top: 0.15em;
+  font-family: "RocknRoll One", sans-serif;
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: #fff;
+  -webkit-text-stroke: 0.1em var(--op-sky);
+  paint-order: stroke;
+  text-shadow:
+    0.04em 0.04em 0 var(--op-ink),
+    -0.03em 0.04em 0 var(--op-ink),
+    0.04em -0.03em 0 var(--op-ink),
+    -0.03em -0.03em 0 var(--op-ink),
+    0 0.09em 0 var(--op-ink),
+    0 0 0.5em rgba(76, 201, 255, 0.6);
+  transform: rotate(-3deg);
+  transform-origin: 0 100%;
+  animation: op-slam 0.55s 1.35s cubic-bezier(0.3, 1.5, 0.4, 1) backwards;
+}
+@keyframes op-slam {
+  from {
+    opacity: 0;
+    transform: rotate(-3deg) scale(1.9);
+    filter: brightness(3);
+  }
+}
+.tcg.is-active .sk-op .op-logo {
+  animation: op-slam2 0.55s cubic-bezier(0.3, 1.5, 0.4, 1) both;
+}
+@keyframes op-slam2 {
+  from {
+    opacity: 0;
+    transform: rotate(-3deg) scale(1.9);
+    filter: brightness(3);
+  }
+}
+.sk-op .op-ep {
+  margin-top: 0.35em;
+  font: 800 0.72em/1.2 "Shippori Mincho", serif;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0.05em 0.3em rgba(0, 0, 0, 0.7);
+  animation: op-in 0.6s 1.9s ease-out backwards;
+}
+.sk-op .op-ep b {
+  margin-right: 0.15em;
+  color: var(--op-sky);
+}
