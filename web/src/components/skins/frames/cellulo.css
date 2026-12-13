@@ -1,0 +1,181 @@
+/* Semaine « Cellulo » (id broderie) : voir cellulo.tsx.
+   Decor peint de 10 % a 85 % ; marges de papier au-dessus et au-dessous. */
+
+.sk-cel {
+  background:
+    radial-gradient(120% 80% at 30% 20%, #f6f1e6, #e7dfcf),
+    #efe9dc;
+}
+.sk-cel .cel-board,
+.sk-cel .cel-holes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sk-cel .cel-print {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 4em;
+  text-align: center;
+  font: 700 0.55em/1 "Space Grotesk", sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #8b8578;
+}
+@container (max-width: 279px) {
+  .sk-cel .cel-print {
+    visibility: hidden;
+  }
+}
+
+/* ── La feuille : descend sur les tenons a l'apparition */
+.sk-cel .cel-sheet {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 0.12em 0.18em rgba(60, 50, 30, 0.35));
+  animation: cel-drop 0.9s cubic-bezier(0.25, 1.2, 0.4, 1) backwards;
+}
+@keyframes cel-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6%);
+  }
+  60% {
+    opacity: 1;
+  }
+}
+.sk-cel .cel-img {
+  -webkit-mask: var(--cel-paint) 0 0 / 100% 100% no-repeat;
+  mask: var(--cel-paint) 0 0 / 100% 100% no-repeat;
+}
+.sk-cel .cel-dust {
+  position: absolute;
+  inset: 0;
+  background: var(--cel-dust) 0 0 / 100% 100%;
+  opacity: 0.85;
+  -webkit-mask: radial-gradient(55% 38% at 50% 40%, transparent 40%, #000 90%);
+  mask: radial-gradient(55% 38% at 50% 40%, transparent 40%, #000 90%);
+}
+/* Reflet de l'acetate : glisse toutes les 7 s, suit la souris au survol */
+.sk-cel .cel-glare {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.34) 45%, rgba(255, 255, 255, 0.08) 50%, rgba(255, 255, 255, 0.22) 54%, transparent 60%) 100% 0 / 300% 100% no-repeat;
+  mix-blend-mode: screen;
+  -webkit-mask: radial-gradient(50% 34% at 50% 40%, rgba(0, 0, 0, 0.25) 50%, #000 100%);
+  mask: radial-gradient(50% 34% at 50% 40%, rgba(0, 0, 0, 0.25) 50%, #000 100%);
+  animation: cel-glare 7s 1.2s ease-in-out infinite;
+}
+@keyframes cel-glare {
+  0% {
+    background-position: 100% 0;
+  }
+  45%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+.tcg.is-active .sk-cel .cel-glare {
+  animation: none;
+  background-position: var(--mx) 0;
+}
+/* Trous de calage : bord d'acetate clair et ombre */
+.sk-cel .cel-holes rect,
+.sk-cel .cel-holes circle {
+  fill: rgba(40, 36, 30, 0.12);
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 0.55;
+}
+.sk-cel .cel-holes .cel-frame {
+  fill: none;
+  stroke: #2a55b8;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+  opacity: 0.75;
+}
+.sk-cel .cel-holes .cel-tape path:first-child {
+  fill: rgba(255, 248, 214, 0.42);
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 0.4;
+}
+.sk-cel .cel-holes .cel-tape path:last-child {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.45);
+  stroke-width: 0.35;
+}
+.sk-cel .cel-holes .cel-seal circle {
+  fill: none;
+  stroke: #c8281e;
+  stroke-width: 0.9;
+}
+.sk-cel .cel-holes .cel-seal circle + circle {
+  stroke-width: 0.45;
+}
+.sk-cel .cel-holes .cel-seal text {
+  font: 900 7.4px/1 "Noto Sans JP", sans-serif;
+  fill: #c8281e;
+}
+.sk-cel .cel-holes .cel-seal {
+  opacity: 0.85;
+}
+/* Bord de la feuille */
+.sk-cel .cel-edge {
+  position: absolute;
+  inset: 0.18em;
+  border-radius: 0.35em;
+  box-shadow:
+    inset 0 0 0 0.06em rgba(255, 255, 255, 0.75),
+    inset 0 0 0 0.14em rgba(0, 0, 0, 0.08);
+}
+
+/* ── Notes au crayon gras et nom au marqueur */
+.sk-cel .cel-cut {
+  position: absolute;
+  left: 0.45em;
+  top: 0.12em;
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  line-height: 1;
+  color: #cf2f23;
+  rotate: -4deg;
+  white-space: nowrap;
+}
+.sk-cel .cel-layer {
+  display: inline-grid;
+  place-items: center;
+  width: 1.05em;
+  height: 1.05em;
+  margin-left: 0.15em;
+  border: 0.08em solid currentColor;
+  border-radius: 50%;
+  font-size: 0.62em;
+  vertical-align: 0.25em;
+}
+.sk-cel .cel-ep {
+  position: absolute;
+  right: 0.55em;
+  top: 0.2em;
+  font: 700 1.45em/1 "Caveat", cursive;
+  color: #2a55b8;
+  rotate: 3deg;
+}
+.sk-cel .cel-foot {
+  position: absolute;
+  left: 0.8em;
+  right: 0.8em;
+  bottom: 0.35em;
+  text-align: center;
+}
+.sk-cel .cel-name {
+  font-family: "Permanent Marker", cursive;
+  line-height: 1.1;
+  color: #161616;
+  rotate: -1.5deg;
+}
+.sk-cel .cel-anime {
+  font: 700 1em/1.1 "Caveat", cursive;
+  color: #4a463e;
+}

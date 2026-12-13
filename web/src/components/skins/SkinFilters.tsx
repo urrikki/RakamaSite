@@ -1,5 +1,5 @@
 import { PaonDefs } from "./frames/paon";
-import { CanevasDefs } from "./frames/canevas";
+import { CelluloDefs } from "./frames/cellulo";
 import { CoupureDefs } from "./frames/coupure";
 import { GrattageDefs } from "./frames/grattage";
 import { ChatNuageDefs } from "./frames/chatnuage";
@@ -69,7 +69,7 @@ export function SkinFilters() {
         <LiveDefs />
         <ArtificeDefs />
         <PaonDefs />
-        <CanevasDefs />
+        <CelluloDefs />
         <CoupureDefs />
         <GrattageDefs />
         <ChatNuageDefs />
