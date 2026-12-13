@@ -29,102 +29,60 @@
     transform: rotate(360deg);
   }
 }
-.sk-ec .ec-mob g {
-  animation: ec-mob 3.6s ease-in-out infinite alternate;
+/* ── Le rang : l'etoile la plus brillante de la carte */
+.sk-ec .ec-halo {
+  fill: rgba(255, 230, 150, 0.35);
+  filter: blur(2px);
+  animation: ec-twinkle 3.2s ease-in-out infinite;
 }
-@keyframes ec-mob {
-  from {
-    transform: rotate(-5deg);
+@keyframes ec-twinkle {
+  0%,
+  100% {
+    opacity: 0.5;
   }
-  to {
-    transform: rotate(5deg);
+  50% {
+    opacity: 1;
   }
 }
-.sk-ec :is(.ec-sun, .ec-moon) {
-  position: absolute;
-  display: grid;
-  place-items: center;
+.sk-ec .ec-rank {
+  font: 700 10px "Cinzel", serif;
+  fill: #ffeab8;
+  paint-order: stroke;
+  stroke: #070b2c;
+  stroke-width: 2.4px;
+  stroke-linejoin: round;
 }
-.sk-ec :is(.ec-sun, .ec-moon) svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
+/* ── Le jour : la phase de lune allumee */
+.sk-ec .ec-today circle {
+  fill: none;
+  stroke: #fff3c4;
+  stroke-width: 1.2;
+  filter: drop-shadow(0 0 2px rgba(255, 230, 150, 0.9));
+  animation: ec-twinkle 3.2s ease-in-out infinite;
 }
-.sk-ec .ec-sun {
-  left: 13.2%;
-  top: 9.4%;
-  width: 6.4em;
-  height: 6.4em;
-  margin: -3.2em;
-}
-.sk-ec .ec-sun svg {
-  animation: ec-turn 60s linear infinite;
-}
-.sk-ec .ec-sun i {
-  position: absolute;
-  inset: 22%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #2c3f9c, #121a58 60%, #070b2c);
-  box-shadow: 0 0 0 0.16em #f7d778, 0 0 0 0.28em #070b2c, 0 0 1.4em 0.2em rgba(255, 214, 110, 0.7);
-}
-.sk-ec .ec-sun b {
-  position: relative;
+
+/* ── Le nom suit l'anneau, en or */
+.sk-ec .ec-name text {
   font-family: "Cinzel", serif;
   font-weight: 900;
-  line-height: 1;
-  color: #fff3c4;
-  white-space: nowrap;
-}
-.sk-ec .ec-moon {
-  left: 87.4%;
-  top: 9.2%;
-  width: 4.9em;
-  height: 4.9em;
-  margin: -2.45em;
-  animation: ec-moon 6s ease-in-out infinite alternate;
-}
-@keyframes ec-moon {
-  from {
-    transform: rotate(-7deg);
-  }
-  to {
-    transform: rotate(9deg);
-  }
-}
-/* ── Nom en or */
-.sk-ec .ec-name {
-  position: absolute;
-  left: 50%;
-  top: 91.8%;
-  font-family: "Cinzel", serif;
-  font-weight: 900;
-  line-height: 1;
-}
-.sk-ec .ec-name svg {
-  display: block;
-  width: 1px;
-  height: 1px;
-  overflow: visible;
-  text-anchor: middle;
 }
 .sk-ec .ec-under {
   fill: #070b2c;
   stroke: #070b2c;
-  stroke-width: 0.22em;
+  stroke-width: 4px;
   stroke-linejoin: round;
 }
 .sk-ec .ec-anime {
   position: absolute;
   left: 8%;
   right: 8%;
-  top: 97%;
+  top: 96.4%;
   translate: 0 -50%;
   text-align: center;
   font-family: "Cinzel", serif;
   font-weight: 700;
-  font-size: 0.95em;
+  font-size: 0.9em;
   line-height: 1.2;
   color: #ffeab8;
+  text-shadow: 0 0 0.3em #070b2c;
 }
