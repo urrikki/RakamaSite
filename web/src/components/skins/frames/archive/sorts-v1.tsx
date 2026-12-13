@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng, starPts } from "./kit";
-import { bez, disc, f2, poly, rad, star, taper, trace, type Pt } from "./trace";
-import "./sorts.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng, starPts } from "../kit";
+import { bez, disc, f2, poly, rad, star, taper, trace, type Pt } from "../trace";
+import "./sorts-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Grimoire » (id polaroid), refaite le 2026-12-12.
