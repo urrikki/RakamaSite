@@ -14,7 +14,7 @@ import { PerseiDefs } from "./frames/persei";
 import { RueDefs } from "./frames/rue";
 import { PhenixDefs } from "./frames/phenix";
 import { EteDefs } from "./frames/ete";
-import { JungleDefs } from "./frames/jungle";
+import { PasseportDefs } from "./frames/passeport";
 import { FeuDefs } from "./frames/feu";
 import { CelesteDefs } from "./frames/celeste";
 import { TrainDefs } from "./frames/train";
@@ -84,7 +84,7 @@ export function SkinFilters() {
         <RueDefs />
         <PhenixDefs />
         <EteDefs />
-        <JungleDefs />
+        <PasseportDefs />
         <FeuDefs />
         <CelesteDefs />
         <TrainDefs />

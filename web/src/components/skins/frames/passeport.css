@@ -1,0 +1,199 @@
+/* Semaine « Passeport » (id passeport) : voir passeport.tsx. */
+
+.sk-pp {
+  background: #f3ece0;
+  --pp-ink: #6b1630;
+}
+
+/* ── Le film holographique : il irise et suit la souris */
+.sk-pp .pp-holo {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at var(--mx, 30%) var(--my, 30%), rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0) 38%),
+    repeating-linear-gradient(125deg, rgba(246, 231, 168, 0) 0 1.4em, rgba(191, 230, 214, 0.5) 1.9em, rgba(244, 200, 220, 0.5) 2.5em, rgba(207, 224, 246, 0.45) 3.1em, rgba(246, 231, 168, 0) 3.7em);
+  background-size:
+    100% 100%,
+    200% 200%;
+  mix-blend-mode: soft-light;
+  animation: pp-holo 9s linear infinite;
+}
+@keyframes pp-holo {
+  to {
+    background-position:
+      0 0,
+      -7.4em -7.4em;
+  }
+}
+
+/* ── Le papier de securite */
+.sk-pp .pp-band {
+  fill: #f3ece0;
+  opacity: 0.95;
+}
+.sk-pp .pp-top {
+  opacity: 0.9;
+}
+.sk-pp .pp-gl {
+  fill: none;
+  stroke: #d9b9c2;
+  stroke-width: 0.35;
+}
+.sk-pp .pp-edge {
+  fill: none;
+  stroke: var(--pp-ink);
+  stroke-width: 0.6;
+}
+
+/* ── Le cachet sec */
+.sk-pp .pp-seal circle,
+.sk-pp .pp-seal path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 0.8;
+}
+.sk-pp .pp-seal {
+  mix-blend-mode: overlay;
+}
+.sk-pp .pp-seal-t {
+  font: 700 4.6px "Space Grotesk", sans-serif;
+  letter-spacing: 0.4px;
+  fill: rgba(255, 255, 255, 0.95);
+}
+
+/* ── L'en-tete */
+.sk-pp .pp-head {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 1.6%;
+  color: var(--pp-ink);
+}
+.sk-pp .pp-title {
+  font: 1.1em/1 "Cinzel", serif;
+  letter-spacing: 0.06em;
+}
+.sk-pp .pp-title b {
+  font-weight: 700;
+}
+.sk-pp .pp-title i {
+  font-style: normal;
+  font-size: 0.72em;
+  opacity: 0.8;
+}
+.sk-pp .pp-country {
+  margin-top: 0.2em;
+  font: 700 0.6em/1 "Space Grotesk", sans-serif;
+  letter-spacing: 0.16em;
+}
+.sk-pp .pp-type {
+  position: absolute;
+  right: 0;
+  top: 0.15em;
+  font: 700 0.8em/1 "Space Grotesk", sans-serif;
+  color: #1e1a22;
+}
+.sk-pp .pp-type span {
+  font-size: 0.6em;
+  font-weight: 500;
+  color: #5a5560;
+  margin: 0 0.15em 0 0.4em;
+}
+
+/* ── Les champs */
+.sk-pp .pp-data {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 73.4%;
+  color: #1e1a22;
+}
+.sk-pp .pp-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.sk-pp .pp-field span {
+  font: 500 0.5em/1.2 "Space Grotesk", sans-serif;
+  color: #5a5560;
+  white-space: nowrap;
+}
+.sk-pp .pp-field b {
+  font: 700 0.8em/1.15 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+}
+.sk-pp .pp-field .pp-name {
+  max-width: 76%;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.sk-pp .pp-row {
+  display: flex;
+  gap: 0.7em;
+  margin-top: 0.25em;
+}
+.sk-pp .pp-wide {
+  flex: 1;
+}
+.sk-pp .pp-ghost {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 2.3em;
+  height: 2.9em;
+  overflow: hidden;
+  opacity: 0.32;
+  filter: grayscale(1) contrast(1.4);
+  mix-blend-mode: multiply;
+}
+.sk-pp .pp-ghost img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── La bande lisible par machine */
+.sk-pp .pp-mrz {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 2.4%;
+  font: 700 0.765em/1.25 "Courier New", monospace;
+  white-space: pre;
+  color: #1e1a22;
+  overflow: hidden;
+}
+.sk-pp .pp-scan {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 0.15em;
+  background: #ff2a3a;
+  box-shadow: 0 0 0.4em 0.1em rgba(255, 42, 58, 0.7);
+  opacity: 0;
+  animation: pp-scan 7s ease-in-out infinite;
+}
+@keyframes pp-scan {
+  0%,
+  70% {
+    left: 0;
+    opacity: 0;
+  }
+  72% {
+    opacity: 1;
+  }
+  96% {
+    left: 100%;
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+.tcg.is-active .sk-pp .pp-holo {
+  opacity: 1;
+  mix-blend-mode: overlay;
+}
