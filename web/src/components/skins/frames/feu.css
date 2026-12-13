@@ -1,0 +1,212 @@
+/* Semaine « Feu de la Saint-Jean » (id synthwave) : voir feu.tsx. */
+
+.sk-fj {
+  background: #080410;
+}
+
+/* ── La nuit au-dessus, la lueur du feu en dessous */
+.sk-fj .fj-night,
+.sk-fj .fj-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sk-fj .fj-night {
+  background:
+    linear-gradient(180deg, rgba(8, 4, 16, 0.64) 0%, rgba(8, 4, 16, 0.3) 24%, rgba(8, 4, 16, 0) 48%),
+    radial-gradient(ellipse 90% 70% at 50% 60%, rgba(8, 4, 16, 0) 55%, rgba(8, 4, 16, 0.6) 100%);
+}
+.sk-fj .fj-glow {
+  background: linear-gradient(0deg, rgba(255, 120, 30, 0.95) 0%, rgba(255, 110, 30, 0.6) 40%, rgba(120, 40, 70, 0.5) 100%);
+  mix-blend-mode: soft-light;
+  animation: fj-flicker 1.7s steps(1) infinite;
+}
+.sk-fj .fj-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 45% at 50% 104%, rgba(255, 160, 60, 0.85), rgba(255, 100, 30, 0.35) 55%, rgba(255, 100, 30, 0) 80%);
+  mix-blend-mode: screen;
+}
+@keyframes fj-flicker {
+  0% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.86;
+  }
+  34% {
+    opacity: 0.97;
+  }
+  52% {
+    opacity: 0.8;
+  }
+  70% {
+    opacity: 1;
+  }
+  86% {
+    opacity: 0.9;
+  }
+}
+
+/* ── Les flammes : deux silhouettes par couche, en fondu, qui ondulent */
+.sk-fj .fj-t {
+  transform-box: view-box;
+  transform-origin: 50% 86%;
+  animation: fj-lick 1.3s ease-in-out infinite alternate;
+}
+.sk-fj .fj-t1 {
+  animation-duration: 0.9s;
+  mix-blend-mode: screen;
+}
+.sk-fj .fj-t2 {
+  animation-duration: 0.7s;
+  mix-blend-mode: screen;
+}
+.sk-fj .fj-t0 path {
+  fill: #c62d0c;
+  filter: blur(2.2px);
+}
+.sk-fj .fj-t1 path {
+  fill: #ff8a1e;
+  filter: blur(1.6px);
+}
+.sk-fj .fj-t2 path {
+  fill: #ffe27a;
+  filter: blur(1.1px);
+}
+.sk-fj .fj-b {
+  opacity: 0;
+  animation: fj-swap 0.8s ease-in-out infinite alternate;
+}
+.sk-fj .fj-t1 .fj-b {
+  animation-duration: 0.6s;
+}
+.sk-fj .fj-t2 .fj-b {
+  animation-duration: 0.45s;
+}
+@keyframes fj-swap {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fj-lick {
+  0% {
+    scale: 1 0.94;
+    translate: -0.15em 0;
+  }
+  100% {
+    scale: 1 1.05;
+    translate: 0.15em 0;
+  }
+}
+.sk-fj .fj-fire {
+  filter: drop-shadow(0 -0.2em 0.6em rgba(255, 120, 30, 0.65));
+}
+/* Le lit de braises */
+.sk-fj .fj-bed-base {
+  fill: #1e0804;
+}
+.sk-fj .fj-bed {
+  filter: drop-shadow(0 -0.06em 0.12em rgba(255, 120, 40, 0.8));
+}
+.sk-fj .fj-coals {
+  fill: #ff7a24;
+  filter: drop-shadow(0 0 1.2px #ff5a10);
+  animation: fj-flicker 2.3s steps(1) infinite;
+}
+
+/* ── Les braises qui montent */
+.sk-fj .fj-ember {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff4c0 0 25%, #ffb040 55%, #ff5a10);
+  box-shadow: 0 0 0.3em 0.05em rgba(255, 130, 40, 0.9);
+  pointer-events: none;
+  animation: fj-rise var(--t, 5s) ease-out infinite;
+}
+@keyframes fj-rise {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.9;
+  }
+  100% {
+    translate: var(--dx) -16em;
+    opacity: 0;
+  }
+}
+
+/* ── Le nom, trace en lumiere de braise */
+.sk-fj .fj-title {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 1.6%;
+  text-align: center;
+}
+.sk-fj .fj-name {
+  display: block;
+  width: 100%;
+  height: 4em;
+  overflow: visible;
+}
+.sk-fj .fj-name text {
+  font: 700 32px "Caveat", cursive;
+}
+.sk-fj .fj-ink {
+  fill: #fff8e4;
+  filter: drop-shadow(0 0 1.5px rgba(255, 190, 90, 1)) drop-shadow(0 0 5px rgba(255, 110, 20, 0.9));
+}
+.sk-fj .fj-trace {
+  fill: none;
+  stroke: #ffe39a;
+  stroke-width: 1.2px;
+  stroke-dasharray: 600;
+  stroke-dashoffset: 0;
+  filter: drop-shadow(0 0 2px #ffb040);
+  animation: fj-write 9s ease-in-out infinite;
+}
+@keyframes fj-write {
+  0% {
+    stroke-dashoffset: 600;
+    opacity: 1;
+  }
+  30%,
+  86% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+.sk-fj .fj-sub {
+  margin-top: -0.2em;
+  font: 700 0.8em/1.2 "Space Grotesk", sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffe2b8;
+  text-shadow:
+    0 0 0.2em #4a0e04,
+    0 0 0.5em #4a0e04;
+}
+
+/* A la souris : on souffle sur le feu */
+.tcg.is-active .sk-fj .fj-t {
+  animation-duration: 0.5s;
+}
+.tcg.is-active .sk-fj .fj-fire {
+  scale: 1 1.18;
+  transform-origin: 50% 100%;
+  transition: scale 0.4s ease-out;
+}
+.tcg.is-active .sk-fj .fj-ember {
+  animation-duration: calc(var(--t, 5s) * 0.45);
+}

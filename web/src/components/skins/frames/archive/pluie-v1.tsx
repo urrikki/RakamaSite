@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, rankTxt, rng } from "./kit";
-import { f2, poly, taper, type Pt } from "./trace";
-import "./pluie.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, rankTxt, rng } from "../kit";
+import { f2, poly, taper, type Pt } from "../trace";
+import "./pluie-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Orage » (id synthwave), version du 2026-12-13.
