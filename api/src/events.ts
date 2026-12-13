@@ -26,7 +26,7 @@ export const EVENTS: GameEvent[] = [
   { id: "epiphanie-2027", name: "Galette des rois", start: "2027-01-04", blurb: "Il a eu la fève : la couronne dorée se pose sur sa tête." },
   { id: "estampe-2027", name: "Laque japonaise", start: "2027-01-11", blurb: "Le perso est peint sur un rouleau de soie, sous des branches de cerisier laquées d'or qui perdent leurs pétales au vent." },
   { id: "ticket-2027", name: "Tome de manga", start: "2027-01-18", blurb: "En couverture de son propre tome. Tire la jaquette : la couverture cachée est dessous." },
-  { id: "neon-2027", name: "Néon", start: "2027-01-25", blurb: "Une ruelle d'enseignes à Tokyo, une nuit de pluie : les tubes s'allument un à un, et le nom se reflète dans la rue mouillée." },
+  { id: "neon-2027", name: "Flash info", start: "2027-01-25", blurb: "Édition spéciale : il fait l'ouverture du journal, en direct." },
   { id: "chandeleur-2027", name: "Clair-obscur", start: "2027-02-01", blurb: "Un portrait de maître ancien, sous une tenture de velours : la flamme d'une seule bougie éclaire le perso et vacille avec le vent." },
   { id: "saint-valentin-2027", name: "Saint-Valentin", start: "2027-02-08", blurb: "Sur une appli de rencontre : un profil à liker, et des cœurs qui s'envolent du bouton." },
   { id: "manga-2027", name: "Film noir", start: "2027-02-15", blurb: "Une nuit de pluie en noir et blanc : les stores barrent le perso de lumière, la fumée monte, le titre s'affiche." },

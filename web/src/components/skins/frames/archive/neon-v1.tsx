@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, starPts } from "./kit";
-import "./neon.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, starPts } from "../kit";
+import "./neon-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Neon » (id neon), refaite le 2026-12-12.

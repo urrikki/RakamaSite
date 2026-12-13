@@ -40,7 +40,7 @@ import { Sorts } from "./frames/sorts";
 import { Glace } from "./frames/glace";
 import { Laque } from "./frames/laque";
 import { Celeste } from "./frames/celeste";
-import { NeonVille } from "./frames/neon";
+import { Direct } from "./frames/direct";
 import { ChatNuage } from "./frames/chatnuage";
 import { Gothique } from "./frames/gothique";
 import "./skins.css";
@@ -105,7 +105,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   pixel: Vaporwave,
   estampe: Laque,
   ticket: Tome,
-  neon: NeonVille,
+  neon: Direct,
   manga: FilmNoir,
   pellicule: Riso,
   tarot: ArtNouveau,

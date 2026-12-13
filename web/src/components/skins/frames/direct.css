@@ -1,0 +1,208 @@
+/* Semaine « Flash info » (id neon) : voir direct.tsx. */
+
+.sk-dx {
+  background: #0b1f4a;
+  --dx-navy: #0b1f4a;
+  --dx-red: #e3202e;
+}
+.sk-dx .dx-cam {
+  transition: transform 2.4s ease-out;
+}
+.tcg.is-active .sk-dx .dx-cam {
+  transform: scale(1.07);
+}
+.sk-dx .dx-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, rgba(5, 12, 30, 0.6) 0, rgba(5, 12, 30, 0) 36%),
+    linear-gradient(180deg, rgba(5, 12, 30, 0.35) 0, rgba(5, 12, 30, 0) 14%);
+}
+
+/* ── Les deux coins du haut */
+.sk-dx .dx-live {
+  position: absolute;
+  left: 4%;
+  top: 3.4%;
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.28em 0.55em 0.24em;
+  border-radius: 0.14em;
+  background: var(--dx-red);
+  color: #fff;
+  font: 800 0.8em/1 Sora, sans-serif;
+  letter-spacing: 0.08em;
+  box-shadow: 0 0.1em 0.3em rgba(0, 0, 0, 0.45);
+}
+.sk-dx .dx-live i {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: #fff;
+  animation: dx-blink 1.2s steps(1) infinite;
+}
+@keyframes dx-blink {
+  50% {
+    opacity: 0.15;
+  }
+}
+.sk-dx .dx-bug {
+  position: absolute;
+  right: 4%;
+  top: 3%;
+  display: flex;
+  align-items: center;
+  gap: 0.15em;
+  color: rgba(255, 255, 255, 0.88);
+  font: 800 1.05em/1 Sora, sans-serif;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0.05em 0.25em rgba(0, 0, 0, 0.6);
+}
+.sk-dx .dx-bug b {
+  padding: 0.12em 0.22em 0.1em;
+  border-radius: 0.12em;
+  background: rgba(227, 32, 46, 0.9);
+  color: #fff;
+  font-size: 0.78em;
+  text-shadow: none;
+}
+
+/* ── Habillage : il entre comme a l'antenne, et se refait de temps en temps */
+.sk-dx .dx-third {
+  position: absolute;
+  left: 0;
+  bottom: 10.6%;
+  width: 90%;
+  display: grid;
+  justify-items: start;
+  gap: 0.12em;
+  filter: drop-shadow(0 0.12em 0.3em rgba(0, 0, 0, 0.5));
+}
+.sk-dx .dx-tag {
+  padding: 0.24em 0.65em 0.2em 1em;
+  background: var(--dx-red);
+  color: #fff;
+  font: 800 0.8em/1 Sora, sans-serif;
+  letter-spacing: 0.14em;
+  animation: dx-in-tag 16s 0.4s ease-out infinite backwards;
+}
+.sk-dx .dx-bar {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  background: linear-gradient(90deg, #0b1f4a 0, #18408a 100%);
+  color: #fff;
+  animation: dx-in-bar 16s 0.4s ease-out infinite backwards;
+}
+.sk-dx .dx-name {
+  flex: 1;
+  min-width: 0;
+  padding: 0.24em 0.5em 0.2em 0.7em;
+  font-family: Sora, sans-serif;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.sk-dx .dx-rank {
+  display: grid;
+  place-items: center;
+  padding: 0 0.5em;
+  background: var(--dx-red);
+  font: 800 0.9em/1 Sora, sans-serif;
+}
+.sk-dx .dx-sub {
+  max-width: 96%;
+  padding: 0.24em 0.65em 0.2em 1em;
+  background: #fff;
+  color: var(--dx-navy);
+  font: 700 0.82em/1.1 "Space Grotesk", sans-serif;
+  animation: dx-in-sub 16s 0.4s ease-out infinite backwards;
+}
+@keyframes dx-in-tag {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  4%,
+  95% {
+    clip-path: inset(0 0 0 0);
+  }
+  99%,
+  100% {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes dx-in-bar {
+  0%,
+  3% {
+    clip-path: inset(0 100% 0 0);
+  }
+  8%,
+  95% {
+    clip-path: inset(0 0 0 0);
+  }
+  99%,
+  100% {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes dx-in-sub {
+  0%,
+  6% {
+    clip-path: inset(0 100% 0 0);
+  }
+  11%,
+  95% {
+    clip-path: inset(0 0 0 0);
+  }
+  99%,
+  100% {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+/* ── Bandeau defilant */
+.sk-dx .dx-ticker {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8.6%;
+  display: flex;
+  background: var(--dx-navy);
+  border-top: 0.12em solid var(--dx-red);
+}
+.sk-dx .dx-clock {
+  display: grid;
+  grid-auto-flow: column;
+  place-items: center;
+  padding: 0 0.5em;
+  background: var(--dx-red);
+  color: #fff;
+  font: 700 0.95em/1 "Space Grotesk", sans-serif;
+}
+.sk-dx .dx-clock i {
+  font-style: normal;
+  animation: dx-blink 2s steps(1) infinite;
+}
+.sk-dx .dx-roll {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.sk-dx .dx-roll span {
+  white-space: pre;
+  padding-left: 0.6em;
+  color: #fff;
+  font: 700 0.8em/1 "Space Grotesk", sans-serif;
+  letter-spacing: 0.03em;
+  animation: dx-roll 30s linear infinite;
+}
+@keyframes dx-roll {
+  to {
+    transform: translateX(-50%);
+  }
+}

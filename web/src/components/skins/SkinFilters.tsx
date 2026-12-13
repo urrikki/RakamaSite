@@ -46,7 +46,7 @@ import { LaqueDefs } from "./frames/laque";
 import { GaletteDefs } from "./frames/galette";
 import { AventDefs } from "./frames/avent";
 import { TorcheDefs } from "./frames/torche";
-import { NeonVilleDefs } from "./frames/neon";
+import { DirectDefs } from "./frames/direct";
 import { GothiqueDefs } from "./frames/gothique";
 import { NouvelAnDefs } from "./frames/nouvelan";
 import { KoiDefs } from "./frames/koi";
@@ -112,7 +112,7 @@ export function SkinFilters() {
         <AventDefs />
         <TorcheDefs />
         <GothiqueDefs />
-        <NeonVilleDefs />
+        <DirectDefs />
 
         {/* Kintsugi : or a 4 arrets des fissures */}
         <linearGradient id="sk-kin-gold" x1="0" y1="0" x2="1" y2="1">
