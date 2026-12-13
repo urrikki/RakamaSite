@@ -1,0 +1,179 @@
+/* Semaine « Tome de manga » (id ticket) : voir tome.tsx. */
+
+.sk-tm {
+  background: #f3ece0;
+}
+
+/* ── Couverture cachee, a une seule encre rouge */
+.sk-tm .tm-under {
+  position: absolute;
+  inset: 0;
+  background: #f6efe2;
+}
+.sk-tm .tm-ink img {
+  filter: grayscale(1) contrast(1.5) brightness(1.12);
+}
+.sk-tm .tm-red {
+  position: absolute;
+  inset: 0;
+  background: #d8323a;
+  mix-blend-mode: screen;
+  opacity: 0.92;
+}
+.sk-tm .tm-stamp {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  font: 800 0.8em/1 "Bricolage Grotesque", sans-serif;
+  letter-spacing: 0.12em;
+  color: #8e1018;
+}
+.sk-tm .tm-stamp b {
+  display: grid;
+  place-items: center;
+  width: 1.6em;
+  height: 1.6em;
+  border: 0.12em solid currentColor;
+  border-radius: 0.3em;
+}
+
+/* ── La jaquette : elle glisse de temps en temps, et suit la main */
+.sk-tm .tm-jacket {
+  position: absolute;
+  inset: 0;
+  box-shadow: -0.5em 0 1em rgba(40, 10, 10, 0.55);
+  animation: tm-slide 13s 2.2s ease-in-out infinite;
+}
+@keyframes tm-slide {
+  0%,
+  58% {
+    transform: none;
+  }
+  68%,
+  82% {
+    transform: translateX(62%) rotate(1.2deg);
+  }
+  93%,
+  100% {
+    transform: none;
+  }
+}
+.tcg.is-active .sk-tm .tm-jacket {
+  animation: none;
+  transform: translateX(clamp(0%, calc((var(--mx, 0%) - 45%) * 1.4), 72%));
+  transition: transform 0.18s ease-out;
+}
+
+.sk-tm .tm-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(270deg, rgba(10, 6, 8, 0.6) 0, rgba(10, 6, 8, 0) 32%),
+    linear-gradient(0deg, rgba(10, 6, 8, 0.6) 0, rgba(10, 6, 8, 0) 24%);
+}
+
+/* Logo vertical du tome */
+.sk-tm .tm-logo-main,
+.sk-tm .tm-logo-shadow {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+}
+.sk-tm .tm-logo-main {
+  fill: #fff;
+  stroke: #120a0c;
+  stroke-width: 3.6;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.sk-tm .tm-logo-shadow {
+  fill: #d8323a;
+  stroke: #d8323a;
+  stroke-width: 3.6;
+  stroke-linejoin: round;
+}
+.sk-tm .tm-series {
+  font: 700 8px "Bricolage Grotesque", sans-serif;
+  letter-spacing: 1.2px;
+  fill: #fff;
+  stroke: rgba(18, 10, 12, 0.85);
+  stroke-width: 2;
+  paint-order: stroke;
+  text-transform: uppercase;
+}
+
+/* Embleme de l'editeur, en haut a gauche */
+.sk-tm .tm-pub {
+  position: absolute;
+  left: 4.5%;
+  top: 3.6%;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  color: #fff;
+  font: 800 0.8em/1 "Bricolage Grotesque", sans-serif;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0.05em 0.2em rgba(0, 0, 0, 0.8);
+}
+.sk-tm .tm-pub b {
+  display: grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 0.3em;
+  background: #d8323a;
+  box-shadow: 0 0.08em 0.25em rgba(0, 0, 0, 0.5);
+  text-shadow: none;
+}
+.sk-tm .tm-pub span {
+  display: grid;
+  line-height: 1.05;
+}
+.sk-tm .tm-pub small {
+  font-size: 0.72em;
+  letter-spacing: 0.32em;
+  opacity: 0.9;
+}
+
+/* Numero du tome, en bas a gauche */
+.sk-tm .tm-vol {
+  position: absolute;
+  left: 4.5%;
+  bottom: 3.4%;
+  display: grid;
+  justify-items: start;
+  line-height: 0.86;
+}
+.sk-tm .tm-vol small {
+  padding: 0.18em 0.4em 0.12em;
+  background: #d8323a;
+  color: #fff;
+  font: 800 0.8em/1 "Bricolage Grotesque", sans-serif;
+  letter-spacing: 0.24em;
+}
+.sk-tm .tm-vol b {
+  font: 800 4.2em/0.9 "Bricolage Grotesque", sans-serif;
+  letter-spacing: -0.04em;
+  color: #fff;
+  -webkit-text-stroke: 0.06em #120a0c;
+  paint-order: stroke;
+  text-shadow: 0.05em 0.05em 0 #d8323a;
+}
+.sk-tm .tm-vol b.is-long {
+  font-size: 2.6em;
+}
+.sk-tm .tm-vol i {
+  font-style: normal;
+  font-size: 0.45em;
+  vertical-align: 0.9em;
+  margin-right: 0.04em;
+}
+
+.sk-tm .tm-gloss {
+  opacity: calc(0.25 + var(--hyp, 0) * 0.6);
+}

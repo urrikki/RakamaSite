@@ -35,7 +35,7 @@ import { Steampunk } from "./frames/steampunk";
 import { ArtNouveau } from "./frames/artnouveau";
 import { Riso } from "./frames/riso";
 import { FilmNoir } from "./frames/filmnoir";
-import { Planche } from "./frames/planche";
+import { Tome } from "./frames/tome";
 import { Sorts } from "./frames/sorts";
 import { Glace } from "./frames/glace";
 import { Laque } from "./frames/laque";
@@ -61,7 +61,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 3. Vaporwave : voir frames/vaporwave.tsx
 
 // ── 4. Laque japonaise : voir frames/laque.tsx
-// ── 5. Planche de manga : voir frames/planche.tsx
+// ── 5. Planche de manga : voir frames/tome.tsx
 // ── 6. Neon : voir NeonVille (import plus haut)
 // ── 7. Film noir : voir frames/filmnoir.tsx
 // ── 8. Risographie : voir frames/riso.tsx
@@ -104,7 +104,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   givre: Glace,
   pixel: Vaporwave,
   estampe: Laque,
-  ticket: Planche,
+  ticket: Tome,
   neon: NeonVille,
   manga: FilmNoir,
   pellicule: Riso,

@@ -25,7 +25,7 @@ export const EVENTS: GameEvent[] = [
   { id: "nouvel-an-2027", name: "Nouvel An 2027", start: "2026-12-28", blurb: "Le réveillon façon 1927 : or et laque noire, perles, champagne et feux d'artifice autour du perso." },
   { id: "epiphanie-2027", name: "Galette des rois", start: "2027-01-04", blurb: "Il a eu la fève : la couronne dorée se pose sur sa tête." },
   { id: "estampe-2027", name: "Laque japonaise", start: "2027-01-11", blurb: "Le perso est peint sur un rouleau de soie, sous des branches de cerisier laquées d'or qui perdent leurs pétales au vent." },
-  { id: "ticket-2027", name: "Planche de manga", start: "2027-01-18", blurb: "La page couleur d'un shonen : les traits de vitesse foncent vers le perso, le grondement enfle, et son nom éclate dans une bulle." },
+  { id: "ticket-2027", name: "Tome de manga", start: "2027-01-18", blurb: "En couverture de son propre tome. Tire la jaquette : la couverture cachée est dessous." },
   { id: "neon-2027", name: "Néon", start: "2027-01-25", blurb: "Une ruelle d'enseignes à Tokyo, une nuit de pluie : les tubes s'allument un à un, et le nom se reflète dans la rue mouillée." },
   { id: "chandeleur-2027", name: "Clair-obscur", start: "2027-02-01", blurb: "Un portrait de maître ancien, sous une tenture de velours : la flamme d'une seule bougie éclaire le perso et vacille avec le vent." },
   { id: "saint-valentin-2027", name: "Saint-Valentin", start: "2027-02-08", blurb: "Sur une appli de rencontre : un profil à liker, et des cœurs qui s'envolent du bouton." },

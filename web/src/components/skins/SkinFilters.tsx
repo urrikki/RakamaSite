@@ -34,7 +34,7 @@ import { ArtNouveauDefs } from "./frames/artnouveau";
 import { ClairObscurDefs } from "./frames/clairobscur";
 import { RisoDefs } from "./frames/riso";
 import { FilmNoirDefs } from "./frames/filmnoir";
-import { PlancheDefs } from "./frames/planche";
+import { TomeDefs } from "./frames/tome";
 import { SortsDefs } from "./frames/sorts";
 import { VaporwaveDefs } from "./frames/vaporwave";
 import { RarityDefs } from "../rarity/skins";
@@ -104,7 +104,7 @@ export function SkinFilters() {
         <ClairObscurDefs />
         <RisoDefs />
         <FilmNoirDefs />
-        <PlancheDefs />
+        <TomeDefs />
         <SortsDefs />
         <GlaceDefs />
         <LaqueDefs />

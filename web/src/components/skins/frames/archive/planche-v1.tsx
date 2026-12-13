@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import { f2, poly, type Pt } from "./trace";
-import "./planche.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import { f2, poly, type Pt } from "../trace";
+import "./planche-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Planche de manga » (id ticket), refaite le 2026-12-12.
