@@ -52,7 +52,7 @@ export const EVENTS: GameEvent[] = [
   { id: "passeport-2027", name: "Passeport", start: "2027-07-05", blurb: "Sa page d'identité, sous le film holographique." },
   { id: "14-juillet-2027", name: "14 Juillet", start: "2027-07-12", blurb: "Le soir du 14 juillet, sous le feu d'artifice. Son nom écrit au cierge magique." },
   { id: "carte-a-jouer-2027", name: "Carte postale", start: "2027-07-19", blurb: "Une carte postale de vacances, signée de sa main." },
-  { id: "radio-2027", name: "Phénix", start: "2027-07-26", blurb: "L'oiseau de feu renaît : ses ailes battent au-dessus du perso, les braises montent, l'œuf d'or couve dans le nid." },
+  { id: "radio-2027", name: "Booster", start: "2027-07-26", blurb: "Imprimé sur un paquet de cartes qu'on déchire. Une rare garantie !" },
   { id: "graffiti-2027", name: "Street art", start: "2027-08-02", blurb: "Le perso perce un mur de briques couvert de graffitis : couronne, taches de peinture qui coulent, bombes qui sifflent." },
   { id: "photomaton-2027", name: "Étoiles filantes", start: "2027-08-09", blurb: "La nuit d'août au bord du feu de camp : la Voie lactée, la tente allumée, le télescope, et un vœu à chaque étoile." },
   { id: "riso-2027", name: "Lucioles", start: "2027-08-16", blurb: "Une clairière enchantée : les vieux arbres, les champignons qui brillent et le bocal de lucioles pendu à sa branche." },

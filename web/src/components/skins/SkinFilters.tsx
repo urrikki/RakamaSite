@@ -12,7 +12,7 @@ import { FeteDefs } from "./frames/fete";
 import { ClairiereDefs } from "./frames/clairiere";
 import { PerseiDefs } from "./frames/persei";
 import { RueDefs } from "./frames/rue";
-import { PhenixDefs } from "./frames/phenix";
+import { BoosterDefs } from "./frames/booster";
 import { PostaleDefs } from "./frames/postale";
 import { PasseportDefs } from "./frames/passeport";
 import { FeuDefs } from "./frames/feu";
@@ -82,7 +82,7 @@ export function SkinFilters() {
         <ClairiereDefs />
         <PerseiDefs />
         <RueDefs />
-        <PhenixDefs />
+        <BoosterDefs />
         <PostaleDefs />
         <PasseportDefs />
         <FeuDefs />

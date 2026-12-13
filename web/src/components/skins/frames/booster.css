@@ -1,0 +1,192 @@
+/* Semaine « Booster » (id radio) : voir booster.tsx. */
+
+.sk-bo {
+  background: #1b2350;
+  --bo-navy: #1b2350;
+  --bo-gold: #ffd23a;
+}
+
+/* ── Le film metallise */
+.sk-bo .bo-foil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(105deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, 0.5) 48%, rgba(255, 255, 255, 0) 60%),
+    repeating-linear-gradient(60deg, rgba(255, 255, 255, 0) 0 0.5em, rgba(255, 255, 255, 0.07) 0.5em 0.6em);
+  background-size:
+    260% 100%,
+    100% 100%;
+  background-position:
+    calc(100% - var(--mx, 30%)) 0,
+    0 0;
+  mix-blend-mode: soft-light;
+}
+.sk-bo .bo-foil::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 0.5em 0 0.8em -0.4em rgba(255, 255, 255, 0.45),
+    inset -0.5em 0 0.8em -0.4em rgba(0, 0, 0, 0.45);
+}
+
+/* ── Les soudures */
+.sk-bo .bo-seal {
+  fill: url(#bo-foil);
+}
+.sk-bo .bo-ridge {
+  fill: none;
+  stroke: rgba(40, 44, 60, 0.35);
+  stroke-width: 0.6;
+}
+.sk-bo .bo-cut {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.85);
+  stroke-width: 0.8;
+  stroke-dasharray: 2.4 1.8;
+  filter: drop-shadow(0 0 0.6px rgba(0, 0, 0, 0.8));
+}
+.sk-bo .bo-notch {
+  fill: #0e1022;
+}
+.sk-bo .bo-tear {
+  position: absolute;
+  left: 4.4%;
+  top: 7.4%;
+  font: 700 0.5em/1 "Space Grotesk", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 0 0.3em rgba(0, 0, 0, 0.9);
+}
+/* La languette se dechire de gauche a droite, se souleve et retombe */
+.sk-bo .bo-tab {
+  position: absolute;
+  inset: 0;
+  transform-origin: 100% 0;
+  animation: bo-tear 11s ease-in-out infinite;
+}
+@keyframes bo-tear {
+  0%,
+  68% {
+    rotate: 0deg;
+    translate: 0 0;
+    opacity: 1;
+  }
+  78% {
+    rotate: -9deg;
+    translate: 0 -0.2em;
+    opacity: 1;
+  }
+  88% {
+    rotate: -14deg;
+    translate: 0.8em -1.6em;
+    opacity: 0;
+  }
+  96% {
+    rotate: 0deg;
+    translate: 0 0;
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* ── Le logo du jeu */
+.sk-bo .bo-logo {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 8.6%;
+  text-align: center;
+}
+.sk-bo .bo-brand {
+  display: inline-block;
+  padding: 0.15em 0.6em;
+  border-radius: 0.6em;
+  background: var(--bo-navy);
+  font: 800 0.55em/1 "Space Grotesk", sans-serif;
+  letter-spacing: 0.14em;
+  color: var(--bo-gold);
+}
+.sk-bo .bo-name {
+  margin-top: 0.02em;
+  font-family: "Bangers", cursive;
+  line-height: 0.95;
+  letter-spacing: 0.04em;
+  color: var(--bo-gold);
+  -webkit-text-stroke: 0.09em var(--bo-navy);
+  paint-order: stroke fill;
+  text-shadow:
+    0.03em 0.05em 0 var(--bo-navy),
+    0.06em 0.1em 0 var(--bo-navy),
+    0.09em 0.15em 0 #0e1022,
+    0 0 0.3em rgba(0, 0, 0, 0.4);
+  transform: rotate(-3deg);
+}
+
+/* ── L'etoile « carte rare garantie » */
+.sk-bo .bo-star {
+  position: absolute;
+  right: 3%;
+  bottom: 9.6%;
+  width: 5.4em;
+  height: 5.4em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  rotate: 12deg;
+  color: var(--bo-navy);
+  text-align: center;
+  animation: bo-pulse 2.4s ease-in-out infinite;
+}
+@keyframes bo-pulse {
+  50% {
+    scale: 1.06;
+  }
+}
+.sk-bo .bo-star svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-bo .bo-burst {
+  fill: var(--bo-gold);
+  stroke: var(--bo-navy);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0.08em 0.1em rgba(0, 0, 0, 0.5));
+}
+.sk-bo .bo-star span {
+  position: relative;
+  font: 800 0.5em/1 "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+}
+.sk-bo .bo-star b {
+  position: relative;
+  font-family: "Bangers", cursive;
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--bo-navy);
+}
+
+/* ── Les mentions */
+.sk-bo .bo-small {
+  position: absolute;
+  left: 4%;
+  right: 30%;
+  bottom: 7.4%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1em;
+  font: 700 0.8em/1.1 "Space Grotesk", sans-serif;
+  color: #fff;
+  text-shadow:
+    0 0 0.2em var(--bo-navy),
+    0 0 0.5em var(--bo-navy);
+}

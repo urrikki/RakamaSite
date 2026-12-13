@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import { bez, curl, disc, f2, rad, taper, trace, type Pt } from "./trace";
-import "./phenix.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import { bez, curl, disc, f2, rad, taper, trace, type Pt } from "../trace";
+import "./phenix-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Phenix » (id radio), creee le 2026-12-12 a la place de l'Appareil

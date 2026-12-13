@@ -15,7 +15,7 @@ import { Fete } from "./frames/fete";
 import { Clairiere } from "./frames/clairiere";
 import { Persei } from "./frames/persei";
 import { Rue } from "./frames/rue";
-import { Phenix } from "./frames/phenix";
+import { Booster } from "./frames/booster";
 import { Postale } from "./frames/postale";
 import { Passeport } from "./frames/passeport";
 import { Feu } from "./frames/feu";
@@ -83,7 +83,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 24. Tempete : voir frames/feu.tsx
 // ── 25. Station : voir frames/passeport.tsx
 // ── 26. Casino : voir frames/postale.tsx
-// ── 27. Horlogerie : voir frames/phenix.tsx
+// ── 27. Horlogerie : voir frames/booster.tsx
 // ── 28. Forge : voir frames/rue.tsx
 // ── 29. Miroir : voir frames/persei.tsx
 // ── 30. Byzance : voir frames/clairiere.tsx
@@ -126,7 +126,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   synthwave: Feu,
   passeport: Passeport,
   "carte-a-jouer": Postale,
-  radio: Phenix,
+  radio: Booster,
   graffiti: Rue,
   photomaton: Persei,
   riso: Clairiere,
