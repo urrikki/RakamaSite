@@ -21,7 +21,7 @@ export const EVENTS: GameEvent[] = [
   { id: "polaroid-2026", name: "Grimoire", start: "2026-11-30", blurb: "Le grimoire s'ouvre et le sort réussit : le perso apparaît entre les cercles de runes, les bougies et la boule de cristal." },
   { id: "givre-2026", name: "Palais de glace", start: "2026-12-07", blurb: "Un miroir de cristal facetté, serti d'argent, où la lumière se diffracte." },
   { id: "pixel-2026", name: "Vaporwave", start: "2026-12-14", blurb: "Un coucher de soleil de cassette VHS, entre deux palmiers." },
-  { id: "noel-2026", name: "Noël", start: "2026-12-21", blurb: "Une boule de verre dans le sapin : la guirlande clignote, la neige tombe, et une poussière d'or fait le tour du verre." },
+  { id: "noel-2026", name: "Noël", start: "2026-12-21", blurb: "Un calendrier de l'Avent : chaque jour, une porte s'ouvre et la lumière en sort." },
   { id: "nouvel-an-2027", name: "Nouvel An 2027", start: "2026-12-28", blurb: "Le réveillon façon 1927 : or et laque noire, perles, champagne et feux d'artifice autour du perso." },
   { id: "epiphanie-2027", name: "Les Rois mages", start: "2027-01-04", blurb: "Trois rois suivent l'étoile du berger : la caravane avance sur la crête des dunes, sous un ciel d'or et de nuit." },
   { id: "estampe-2027", name: "Laque japonaise", start: "2027-01-11", blurb: "Le perso est peint sur un rouleau de soie, sous des branches de cerisier laquées d'or qui perdent leurs pétales au vent." },

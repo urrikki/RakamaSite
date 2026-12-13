@@ -44,7 +44,7 @@ import { BastilleDefs } from "./frames/bastille";
 import { GlaceDefs } from "./frames/glace";
 import { LaqueDefs } from "./frames/laque";
 import { MagesDefs } from "./frames/mages";
-import { NoelDefs } from "./frames/noel";
+import { AventDefs } from "./frames/avent";
 import { TorcheDefs } from "./frames/torche";
 import { NeonVilleDefs } from "./frames/neon";
 import { GothiqueDefs } from "./frames/gothique";
@@ -109,7 +109,7 @@ export function SkinFilters() {
         <GlaceDefs />
         <LaqueDefs />
         <MagesDefs />
-        <NoelDefs />
+        <AventDefs />
         <TorcheDefs />
         <GothiqueDefs />
         <NeonVilleDefs />

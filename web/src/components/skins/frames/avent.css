@@ -1,0 +1,278 @@
+/* Fete de Noel : le calendrier de l'Avent. Voir avent.tsx. */
+
+.sk-av {
+  background: #2a0c08;
+}
+
+/* Le haut s'assombrit pour le titre dore, le bas pour la mention d'edition */
+.sk-av .av-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(36, 8, 4, 0.78) 0, rgba(36, 8, 4, 0.42) 12%, rgba(36, 8, 4, 0) 23%),
+    linear-gradient(0deg, rgba(36, 8, 4, 0.72) 0, rgba(36, 8, 4, 0) 10%);
+}
+
+/* ── Portes predecoupees */
+.sk-av .av-cut-shadow {
+  fill: none;
+  stroke: rgba(40, 10, 0, 0.38);
+  stroke-width: 1;
+  transform: translate(0.35px, 0.55px);
+}
+.sk-av .av-cut {
+  fill: none;
+  stroke: rgba(255, 241, 207, 0.72);
+  stroke-width: 0.55;
+  stroke-dasharray: 2.4 1.2;
+  stroke-linejoin: round;
+}
+.sk-av .av-leaf {
+  stroke-dasharray: none;
+}
+.sk-av .av-num {
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  font-style: italic;
+  text-anchor: middle;
+  fill: url(#av-gold);
+  stroke: rgba(58, 18, 5, 0.75);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  filter: drop-shadow(0 0.5px 0.8px rgba(0, 0, 0, 0.55));
+}
+
+/* ── Paillettes du vernis */
+.sk-av .av-glit {
+  fill: #ffe7a1;
+  opacity: 0.75;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: av-twinkle 3.4s ease-in-out infinite;
+}
+@keyframes av-twinkle {
+  0%,
+  100% {
+    opacity: 0.12;
+    transform: scale(0.45);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ── La porte du jour */
+.sk-av .av-day {
+  position: absolute;
+  --t: 14s;
+  --d: 1.2s;
+}
+.sk-av .av-hole,
+.sk-av .av-front,
+.sk-av .av-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.2em;
+}
+.sk-av .av-day.is-arch .av-hole,
+.sk-av .av-day.is-arch .av-front,
+.sk-av .av-day.is-arch .av-back {
+  border-radius: var(--r) var(--r) 0.2em 0.2em;
+}
+.sk-av .av-hole {
+  background: radial-gradient(ellipse at 50% 42%, #6b3512 0, #3a1607 55%, #1a0702 100%);
+  box-shadow:
+    inset 0 0.18em 0.45em rgba(0, 0, 0, 0.85),
+    0 0 0 0.06em rgba(255, 241, 207, 0.85);
+}
+.sk-av .av-treat {
+  position: absolute;
+  left: 18%;
+  top: 14%;
+  width: 64%;
+  height: 72%;
+  filter: drop-shadow(0 0 0.25em rgba(255, 205, 90, 0.85));
+}
+.sk-av .av-flap {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 50%;
+  transform-style: preserve-3d;
+  transform: perspective(18em) rotateY(-122deg);
+  animation: av-open var(--t) var(--d) ease-in-out infinite backwards;
+}
+.sk-av .av-front {
+  overflow: hidden;
+  backface-visibility: hidden;
+  box-shadow: 0 0 0 0.06em rgba(255, 241, 207, 0.9);
+}
+.sk-av .av-copy {
+  position: absolute;
+}
+.sk-av .av-copy img {
+  width: 100%;
+  height: 100%;
+}
+.sk-av .av-front-num {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: italic 900 var(--fs) / 1 "Playfair Display", serif;
+  color: #f6cf6c;
+  -webkit-text-stroke: 0.06em #3a1205;
+  paint-order: stroke;
+}
+.sk-av .av-back {
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  background:
+    repeating-linear-gradient(90deg, rgba(120, 90, 50, 0.08) 0 0.06em, transparent 0.06em 0.22em),
+    linear-gradient(160deg, #f6ead0, #dccaa2);
+  box-shadow: inset 0 0 0 0.08em #c9b184;
+}
+@keyframes av-open {
+  0%,
+  7% {
+    transform: perspective(18em) rotateY(0deg);
+  }
+  19% {
+    transform: perspective(18em) rotateY(-130deg);
+  }
+  22%,
+  90% {
+    transform: perspective(18em) rotateY(-122deg);
+  }
+  97%,
+  100% {
+    transform: perspective(18em) rotateY(0deg);
+  }
+}
+
+/* La lumiere qui sort de la porte et chauffe l'image autour */
+.sk-av .av-glow {
+  position: absolute;
+  width: 17em;
+  height: 17em;
+  margin: -8.5em 0 0 -8.5em;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 214, 120, 0.95), rgba(255, 170, 60, 0.45) 45%, rgba(255, 150, 40, 0) 100%);
+  mix-blend-mode: soft-light;
+  animation: av-lit 14s 1.2s ease-in-out infinite backwards;
+}
+.sk-av .av-rise {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 0;
+  height: 0;
+  animation: av-lit 14s 1.2s ease-in-out infinite backwards;
+}
+.sk-av .av-rise svg {
+  position: absolute;
+  left: -0.4em;
+  top: -0.4em;
+  fill: #fff0b8;
+  filter: drop-shadow(0 0 0.2em #ffc94d);
+  opacity: 0;
+  animation: av-rise 3.15s ease-out infinite;
+}
+@keyframes av-rise {
+  0% {
+    transform: translate(0, 0) scale(0.3);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(var(--x) * 1.8), -4.6em) scale(1) rotate(60deg);
+    opacity: 0;
+  }
+}
+@keyframes av-lit {
+  0%,
+  9% {
+    opacity: 0;
+  }
+  21%,
+  88% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 0.82;
+  }
+  95%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ── Titre en dorure */
+.sk-av .av-kicker {
+  font-family: Cinzel, serif;
+  font-weight: 700;
+  font-size: 8.4px;
+  letter-spacing: 1.7px;
+  text-anchor: middle;
+  fill: #f8e2a2;
+  stroke: rgba(40, 8, 2, 0.7);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.sk-av .av-name {
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  font-style: italic;
+  text-anchor: middle;
+  fill: url(#av-gold);
+}
+.sk-av .av-name-under {
+  fill: #2c0a03;
+  stroke: #2c0a03;
+  stroke-width: 3.4;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+
+/* ── Mention d'edition, imprimee en bas */
+.sk-av .av-print {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 0.32em;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.55em;
+  font: 700 0.82em/1.2 Cinzel, serif;
+  letter-spacing: 0.06em;
+  color: #f5e6c4;
+  text-shadow: 0 0.06em 0.2em rgba(0, 0, 0, 0.9);
+}
+.sk-av .av-print span {
+  max-width: 72%;
+}
+.sk-av .av-print b {
+  color: #f6cf6c;
+}
+
+/* ── A la souris, la porte s'ouvre en grand et la lumiere monte */
+.tcg.is-active .sk-av .av-flap {
+  animation: none;
+  transform: perspective(18em) rotateY(-150deg);
+  transition: transform 0.6s ease-out;
+}
+.tcg.is-active .sk-av .av-glow,
+.tcg.is-active .sk-av .av-rise {
+  animation: none;
+  opacity: 1;
+}
+.tcg.is-active .sk-av .av-glit {
+  animation-duration: 1.6s;
+}
