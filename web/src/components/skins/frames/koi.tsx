@@ -1,20 +1,21 @@
-import type { ReactElement } from "react";
+import type { CSSProperties, ReactElement } from "react";
 import type { Card as CardT } from "../../../types";
-import { Stops, Win, fit, rankTxt, rng } from "./kit";
+import { Stops, Win, rankTxt, rng } from "./kit";
+import { f2 } from "./trace";
 import "./koi.css";
 
 // ─────────────────────────────────────────────────────────────
-// Fete « Saint-Valentin », version du 2026-12-13.
-// La phrase : le perso est propose sur une appli de rencontre, et la souris
-// decide.
+// Fete « Saint-Valentin », version du 2026-12-13, retouchee le meme jour.
+// La phrase : le perso est propose sur une appli de rencontre.
 // Construction A, un ecran qui existe. Ses codes : les segments de photos en
 // haut (le jour en cours), le logo de l'appli, le prenom en gras suivi d'un
 // nombre (ici le rang, a la place de l'age), le compte verifie, la ligne de
-// presentation, les trois boutons ronds, le tampon quand on glisse la photo,
-// l'ecran « C'est un match ! ».
+// presentation, les trois boutons ronds.
 // Le nom : le titre du profil. Le rang : la ou l'appli ecrit l'age.
-// Animation : la photo hesite a gauche, part a droite, et c'est un match. A la
-// souris, la photo suit la main, et passer sur le coeur declenche le match.
+// Animation, seulement sur les boutons (consigne d'Urrikki : la photo qui
+// glisse et le perso coupe dans un coeur etaient insupportables) : les boutons
+// arrivent, le coeur bat, des coeurs s'en echappent et flottent. Au survol du
+// coeur, il en part une gerbe.
 // Squelette : rien sur les cotes, tout le texte a gauche au-dessus des boutons.
 // Ancienne version : frames/archive/valentin-v1.tsx.
 // ─────────────────────────────────────────────────────────────
@@ -37,10 +38,15 @@ const BIO = [
   "Cherche quelqu'un qui lit les génériques.",
 ];
 
-/** Coeurs qui montent pendant le match : x, taille, depart */
-const RISE = (() => {
+/** Coeurs qui flottent depuis le bouton : decalage (em), taille (em), duree, retard, blanc */
+const FLOAT = (() => {
   const r = rng(214);
-  return Array.from({ length: 11 }, (_, i) => [4 + i * 8.6 + r() * 4, 1 + r() * 1.7, r() * 1.6]);
+  return Array.from({ length: 9 }, (_, i) => [r() * 1.6, 0.8 + r() * 0.9, 4.2 + r() * 2.2, i * 0.78 + r() * 0.4, i % 3 === 1 ? 1 : 0]);
+})();
+/** La gerbe du survol */
+const BURST = (() => {
+  const r = rng(51);
+  return Array.from({ length: 10 }, (_, i) => [(r() - 0.3) * 2.2, 0.9 + r() * 0.8, 1.3 + r() * 0.7, i * 0.12, i % 2]);
 })();
 
 export function KoiDefs(): ReactElement {
@@ -72,33 +78,7 @@ export function Koi({ card, day, seed }: P) {
   const size = Math.max(0.95, Math.min(split ? 2 : 2.3, room(split ? rest.join(" ") : card.name))).toFixed(2);
   return (
     <div className="sk sk-koi">
-      {/* Derriere la photo : l'ecran du match */}
-      <div className="koi-match" aria-hidden>
-        <svg className="koi-rings" viewBox="-60 -60 120 120">
-          {[0, 1, 2, 3].map((i) => (
-            <use key={i} href="#koi-heart" x="-66" y="-60" width="132" height="121" style={{ animationDelay: `${-i * 0.9}s` }} />
-          ))}
-        </svg>
-        {RISE.map(([x, s, d], i) => (
-          <svg key={i} className="koi-rise" viewBox="0 0 24 22" style={{ left: `${x}%`, width: `${s}em`, animationDelay: `${-d * 2}s` }}>
-            <use href="#koi-heart" />
-          </svg>
-        ))}
-        <div className="koi-us">
-          <svg viewBox="0 0 24 22">
-            <use href="#koi-heart" />
-          </svg>
-          <div className="koi-face">
-            <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
-          </div>
-        </div>
-        <div className="koi-its">C'est un match !</div>
-        <div className="koi-too" style={{ fontSize: fit(first, 1.15, 14) }}>
-          {first} t'a mis un cœur aussi.
-        </div>
-      </div>
-
-      {/* La photo, qu'on glisse a gauche ou a droite */}
+      {/* La photo du profil */}
       <div className="koi-photo">
         <Win x={0} y={0} w={220} h={307}>
           <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
@@ -116,12 +96,6 @@ export function Koi({ card, day, seed }: P) {
           </svg>
           i
         </div>
-        <span className="koi-stamp is-yes" aria-hidden>
-          J'aime
-        </span>
-        <span className="koi-stamp is-no" aria-hidden>
-          Non
-        </span>
         <div className="koi-id">
           <div className="koi-who" style={{ fontSize: `${size}em` }}>
             {split ? (
@@ -144,7 +118,7 @@ export function Koi({ card, day, seed }: P) {
         </div>
       </div>
 
-      {/* Les boutons restent en place quand la photo part */}
+      {/* Les boutons, et les coeurs qui s'echappent du bouton coeur */}
       <div className="koi-bar">
         <span className="koi-btn koi-no">
           <Icon d="M5.5 5.5 L18.5 18.5 M18.5 5.5 L5.5 18.5" />
@@ -153,6 +127,13 @@ export function Koi({ card, day, seed }: P) {
           <Icon d="M12 2.6 L14.9 8.9 L21.8 9.7 L16.7 14.4 L18.1 21.2 L12 17.8 L5.9 21.2 L7.3 14.4 L2.2 9.7 L9.1 8.9 Z" />
         </span>
         <span className="koi-btn koi-yes">
+          <span className="koi-float" aria-hidden>
+            {[...FLOAT, ...BURST].map(([x, s, d, w, white], i) => (
+              <svg key={i} viewBox="0 0 24 22" className={`${i >= FLOAT.length ? "is-burst" : ""} ${white ? "is-white" : ""}`} style={{ "--x": `${f2(x)}em`, width: `${f2(s)}em`, animationDuration: `${f2(d)}s`, animationDelay: `${f2(w)}s` } as CSSProperties}>
+                <use href="#koi-heart" />
+              </svg>
+            ))}
+          </span>
           <svg viewBox="0 0 24 22" aria-hidden>
             <use href="#koi-heart" />
           </svg>
