@@ -23,7 +23,7 @@ export const EVENTS: GameEvent[] = [
   { id: "pixel-2026", name: "Vaporwave", start: "2026-12-14", blurb: "Un coucher de soleil de cassette VHS, entre deux palmiers." },
   { id: "noel-2026", name: "Noël", start: "2026-12-21", blurb: "Un calendrier de l'Avent : chaque jour, une porte s'ouvre et la lumière en sort." },
   { id: "nouvel-an-2027", name: "Nouvel An 2027", start: "2026-12-28", blurb: "Le réveillon façon 1927 : or et laque noire, perles, champagne et feux d'artifice autour du perso." },
-  { id: "epiphanie-2027", name: "Les Rois mages", start: "2027-01-04", blurb: "Trois rois suivent l'étoile du berger : la caravane avance sur la crête des dunes, sous un ciel d'or et de nuit." },
+  { id: "epiphanie-2027", name: "Galette des rois", start: "2027-01-04", blurb: "Il a eu la fève : la couronne dorée se pose sur sa tête." },
   { id: "estampe-2027", name: "Laque japonaise", start: "2027-01-11", blurb: "Le perso est peint sur un rouleau de soie, sous des branches de cerisier laquées d'or qui perdent leurs pétales au vent." },
   { id: "ticket-2027", name: "Planche de manga", start: "2027-01-18", blurb: "La page couleur d'un shonen : les traits de vitesse foncent vers le perso, le grondement enfle, et son nom éclate dans une bulle." },
   { id: "neon-2027", name: "Néon", start: "2027-01-25", blurb: "Une ruelle d'enseignes à Tokyo, une nuit de pluie : les tubes s'allument un à un, et le nom se reflète dans la rue mouillée." },

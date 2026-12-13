@@ -43,7 +43,7 @@ import { KaraokeDefs } from "./frames/karaoke";
 import { BastilleDefs } from "./frames/bastille";
 import { GlaceDefs } from "./frames/glace";
 import { LaqueDefs } from "./frames/laque";
-import { MagesDefs } from "./frames/mages";
+import { GaletteDefs } from "./frames/galette";
 import { AventDefs } from "./frames/avent";
 import { TorcheDefs } from "./frames/torche";
 import { NeonVilleDefs } from "./frames/neon";
@@ -108,7 +108,7 @@ export function SkinFilters() {
         <SortsDefs />
         <GlaceDefs />
         <LaqueDefs />
-        <MagesDefs />
+        <GaletteDefs />
         <AventDefs />
         <TorcheDefs />
         <GothiqueDefs />

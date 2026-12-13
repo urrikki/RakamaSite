@@ -1,0 +1,115 @@
+/* Fete de l'Epiphanie : la couronne de la galette. Voir galette.tsx. */
+
+.sk-fv {
+  background: #2b1708;
+}
+
+/* Lumiere doree sous la couronne */
+.sk-fv .fv-warm {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 24% at 50% 22%, rgba(255, 206, 110, 0.75), rgba(255, 190, 90, 0) 100%),
+    linear-gradient(180deg, rgba(40, 20, 4, 0.5) 0, rgba(40, 20, 4, 0) 16%);
+  mix-blend-mode: soft-light;
+}
+
+.sk-fv .fv-shadow {
+  fill: rgba(30, 12, 0, 0.55);
+  transform: translate(0, 2.4px);
+  filter: blur(1.6px);
+}
+
+/* La couronne tombe du haut et rebondit */
+.sk-fv .fv-fall {
+  animation: fv-drop 1.15s 0.35s cubic-bezier(0.32, 1.42, 0.5, 1) backwards;
+}
+@keyframes fv-drop {
+  from {
+    transform: translateY(-74px) rotate(-4deg);
+  }
+}
+.sk-fv .fv-tilt {
+  transform-box: view-box;
+  transform-origin: 50% 8%;
+  transform: rotate(-2.2deg) translateY(-1px);
+  transition: transform 0.35s ease-out;
+}
+
+.sk-fv .fv-rank {
+  font: 800 8.6px Cinzel, serif;
+  text-anchor: middle;
+  fill: #fff4dc;
+  stroke: #4d050c;
+  stroke-width: 1.4;
+  paint-order: stroke;
+}
+.sk-fv .fv-name {
+  font-family: Cinzel, serif;
+  font-weight: 900;
+  text-anchor: middle;
+  letter-spacing: 0.4px;
+  fill: #8e1b12;
+  stroke: rgba(255, 246, 200, 0.55);
+  stroke-width: 0.9;
+  paint-order: stroke;
+}
+.sk-fv .fv-anime {
+  font: 700 8px Cinzel, serif;
+  text-anchor: middle;
+  letter-spacing: 0.3px;
+  fill: #5a2c08;
+}
+
+/* Reflet sur le carton dore */
+.sk-fv .fv-shine {
+  transform-box: view-box;
+  transform: translateX(-20%);
+  animation: fv-shine 6s 1.6s ease-in-out infinite;
+  mix-blend-mode: overlay;
+}
+@keyframes fv-shine {
+  0% {
+    transform: translateX(-20%);
+  }
+  30%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+.sk-fv .fv-glint {
+  fill: #fffbe6;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fv-glint 3.6s ease-in-out infinite;
+}
+@keyframes fv-glint {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  82% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+}
+
+/* A la souris : la couronne penche, le reflet suit la main */
+.tcg.is-active .sk-fv .fv-tilt {
+  transform: rotate(calc(-2.2deg + var(--ry, 0deg) * -0.35)) translateY(-1px);
+}
+.tcg.is-active .sk-fv .fv-shine {
+  animation: none;
+  transform: translateX(var(--mx, 50%));
+  transition: transform 0.12s linear;
+}
+
+/* La feve brille, plus souvent que les eclats de la couronne */
+.sk-fv .fv-feve {
+  animation-duration: 2.4s;
+  animation-delay: 1.8s;
+}

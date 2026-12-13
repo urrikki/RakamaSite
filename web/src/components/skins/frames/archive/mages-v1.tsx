@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng, starPts } from "./kit";
-import { f2, grain, trace, type Pt } from "./trace";
-import "./mages.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng, starPts } from "../kit";
+import { f2, grain, trace, type Pt } from "../trace";
+import "./mages-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Les Rois mages » (id epiphanie), creee le 2026-12-12 a la place du

@@ -1,6 +1,6 @@
 import type { ReactElement } from "react";
 import type { Card as CardT } from "../../types";
-import { Mages } from "./frames/mages";
+import { Galette } from "./frames/galette";
 import { Avent } from "./frames/avent";
 import { Torche } from "./frames/torche";
 import { ClairObscur } from "./frames/clairobscur";
@@ -23,7 +23,7 @@ export const HOLIDAY_SKINS: Record<string, (p: P) => ReactElement> = {
   thanksgiving: Automne,
   noel: Avent,
   "nouvel-an": NouvelAn,
-  epiphanie: Mages,
+  epiphanie: Galette,
   chandeleur: ClairObscur,
   "saint-valentin": Koi,
   paques: Eclosion,
