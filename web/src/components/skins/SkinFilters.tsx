@@ -15,7 +15,7 @@ import { RueDefs } from "./frames/rue";
 import { PhenixDefs } from "./frames/phenix";
 import { EteDefs } from "./frames/ete";
 import { JungleDefs } from "./frames/jungle";
-import { RaijinDefs } from "./frames/raijin";
+import { PluieDefs } from "./frames/pluie";
 import { CelesteDefs } from "./frames/celeste";
 import { DesertDefs } from "./frames/desert";
 import { ForaineDefs } from "./frames/foraine";
@@ -39,7 +39,7 @@ import { SortsDefs } from "./frames/sorts";
 import { VaporwaveDefs } from "./frames/vaporwave";
 import { RarityDefs } from "../rarity/skins";
 import { AutomneDefs } from "./frames/automne";
-import { SceneDefs } from "./frames/scene";
+import { KaraokeDefs } from "./frames/karaoke";
 import { BastilleDefs } from "./frames/bastille";
 import { GlaceDefs } from "./frames/glace";
 import { LaqueDefs } from "./frames/laque";
@@ -49,7 +49,7 @@ import { TorcheDefs } from "./frames/torche";
 import { NeonVilleDefs } from "./frames/neon";
 import { GothiqueDefs } from "./frames/gothique";
 import { NouvelAnDefs } from "./frames/nouvelan";
-import { ValentinDefs } from "./frames/valentin";
+import { KoiDefs } from "./frames/koi";
 import { EclosionDefs } from "./frames/eclosion";
 // Filtres SVG partages par les skins de cartes (rendus une seule fois dans la page).
 // Utilises en CSS : filter: url(#sk-thermal), etc.
@@ -64,9 +64,9 @@ export function SkinFilters() {
         <RarityDefs />
         <AutomneDefs />
         <NouvelAnDefs />
-        <ValentinDefs />
+        <KoiDefs />
         <EclosionDefs />
-        <SceneDefs />
+        <KaraokeDefs />
         <BastilleDefs />
         <PaonDefs />
         <CanevasDefs />
@@ -85,7 +85,7 @@ export function SkinFilters() {
         <PhenixDefs />
         <EteDefs />
         <JungleDefs />
-        <RaijinDefs />
+        <PluieDefs />
         <CelesteDefs />
         <DesertDefs />
         <ForaineDefs />

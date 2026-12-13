@@ -1,0 +1,466 @@
+/* ═══════════════ Saint-Valentin : voir koi.tsx ═══════════════
+   Une boucle de 15,6 s, commune a la photo, aux tampons, au bouton et au match. */
+
+.sk.sk-koi {
+  background: #ff3f6c;
+  font-family: "Sora", sans-serif;
+  --koi-t: 15.6s;
+  --koi-d: 1.4s;
+}
+.sk-koi svg {
+  display: block;
+  overflow: visible;
+}
+
+/* ── La photo */
+.sk-koi .koi-photo {
+  position: absolute;
+  inset: -0.06em;
+  overflow: hidden;
+  background: #3a0a1e;
+  transform-origin: 50% 115%;
+  box-shadow: 0 0 1.6em rgba(70, 0, 28, 0.5);
+  animation:
+    koi-in 0.7s cubic-bezier(0.2, 1.2, 0.35, 1) both,
+    koi-swipe var(--koi-t) var(--koi-d) infinite;
+}
+@keyframes koi-in {
+  from {
+    transform: translateY(34%) scale(0.86);
+    opacity: 0;
+  }
+}
+/* Elle hesite a gauche, revient, part a droite ; la suivante monte d'en bas */
+@keyframes koi-swipe {
+  0%,
+  38.33% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  44.17%,
+  46.67% {
+    transform: translateX(-11%) rotate(-5deg);
+    border-radius: 1.2em;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  53.33%,
+  55.83% {
+    transform: translateX(13%) rotate(6deg);
+    border-radius: 1.2em;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5);
+  }
+  59.58% {
+    transform: translateX(135%) rotate(24deg);
+    border-radius: 1.2em;
+    animation-timing-function: step-end;
+  }
+  86.67% {
+    transform: translateY(106%);
+    border-radius: 1.2em;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  93.33%,
+  100% {
+    transform: none;
+  }
+}
+.sk-koi .koi-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(40, 4, 20, 0.5) 0, transparent 15%),
+    linear-gradient(0deg, rgba(34, 3, 17, 0.9) 0, rgba(34, 3, 17, 0.72) 17%, rgba(34, 3, 17, 0.4) 27%, transparent 39%);
+}
+
+/* ── Les codes de l'appli */
+.sk-koi .koi-steps {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 2.2%;
+  display: flex;
+  gap: 0.32em;
+}
+.sk-koi .koi-steps b {
+  flex: 1;
+  height: 0.28em;
+  border-radius: 1em;
+  background: rgba(255, 255, 255, 0.42);
+}
+.sk-koi .koi-steps b.is-on {
+  background: #fff;
+}
+.sk-koi .koi-logo {
+  position: absolute;
+  left: 5%;
+  top: 4.4%;
+  display: flex;
+  align-items: center;
+  gap: 0.06em;
+  font-weight: 800;
+  font-size: 1.75em;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  filter: drop-shadow(0 0.05em 0.16em rgba(50, 0, 20, 0.6));
+}
+.sk-koi .koi-logo svg {
+  width: 0.68em;
+  margin-top: 0.2em;
+  fill: #ff3d72;
+}
+.sk-koi .koi-id {
+  position: absolute;
+  left: 5.6%;
+  right: 5%;
+  bottom: 16.6%;
+}
+.sk-koi .koi-who {
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+  text-shadow: 0 0.04em 0.3em rgba(34, 3, 17, 0.55);
+}
+.sk-koi .koi-ok {
+  display: inline-block !important;
+  width: 0.6em;
+  margin: 0 0.22em 0 0.18em;
+  vertical-align: -0.02em;
+}
+.sk-koi .koi-ok path {
+  fill: #ff3d72;
+  stroke: #fff;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  paint-order: fill stroke;
+}
+.sk-koi .koi-rank {
+  font-weight: 300;
+  font-size: 0.72em;
+  letter-spacing: -0.03em;
+}
+.sk-koi .koi-job {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  font-weight: 600;
+  font-size: 0.95em;
+}
+.sk-koi .koi-job span {
+  min-width: 0;
+}
+.sk-koi .koi-job svg {
+  flex: none;
+  width: 1.05em;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.sk-koi .koi-bio {
+  margin-top: 0.25em;
+  font-size: 0.9em;
+  color: #ffd3de;
+}
+
+/* ── Les boutons */
+.sk-koi .koi-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2.6%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5em;
+  /* Sans profondeur, Chrome donne le survol a la photo des que la carte s'incline */
+  transform: translateZ(1px);
+}
+.sk-koi .koi-btn {
+  display: grid;
+  place-items: center;
+  width: 3.5em;
+  height: 3.5em;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0.2em 0.7em rgba(40, 0, 18, 0.45);
+  pointer-events: auto;
+  transition: scale 0.2s cubic-bezier(0.3, 2, 0.5, 1);
+}
+.sk-koi .koi-btn:hover {
+  scale: 1.16;
+}
+.sk-koi .koi-btn svg {
+  width: 1.75em;
+  fill: none;
+  stroke: #ff3d72;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sk-koi .koi-star {
+  width: 2.6em;
+  height: 2.6em;
+}
+.sk-koi .koi-star svg {
+  width: 1.4em;
+  fill: #5b1233;
+  stroke: none;
+}
+.sk-koi .koi-yes {
+  background: linear-gradient(135deg, #ff2a6d, #ff7a52);
+  animation: koi-press var(--koi-t) var(--koi-d) infinite;
+}
+.sk-koi .koi-yes svg {
+  fill: #fff;
+  stroke: none;
+  margin-top: 0.1em;
+}
+@keyframes koi-press {
+  0%,
+  53.33%,
+  59.17%,
+  100% {
+    transform: none;
+  }
+  55.83% {
+    transform: scale(0.82);
+  }
+  57.5% {
+    transform: scale(1.2);
+  }
+}
+
+/* ── Les tampons */
+.sk-koi .koi-stamp {
+  position: absolute;
+  top: 11%;
+  padding: 0.08em 0.32em 0.12em;
+  border: 0.12em solid currentColor;
+  border-radius: 0.22em;
+  font-weight: 800;
+  font-size: 2.7em;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0;
+}
+.sk-koi .koi-stamp.is-yes {
+  left: 7%;
+  rotate: -14deg;
+  background: #ff2f6e;
+  animation: koi-yes var(--koi-t) var(--koi-d) infinite;
+}
+.sk-koi .koi-stamp.is-no {
+  right: 7%;
+  rotate: 14deg;
+  background: #4a0c29;
+  animation: koi-no var(--koi-t) var(--koi-d) infinite;
+}
+@keyframes koi-yes {
+  0%,
+  48.33% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+  52.5%,
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+  60.83%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+@keyframes koi-no {
+  0%,
+  40% {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+  43.33%,
+  46.67% {
+    opacity: 1;
+    transform: none;
+  }
+  49.17%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+/* ── Le match */
+.sk-koi .koi-match {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(155deg, #ff2a6d 10%, #ff7a52 92%);
+  text-align: center;
+}
+.sk-koi .koi-rings {
+  position: absolute;
+  left: -20%;
+  top: -4%;
+  width: 140%;
+}
+.sk-koi .koi-rings use {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.3;
+  transform-origin: 0 0;
+  animation: koi-ring 3.6s linear infinite;
+}
+@keyframes koi-ring {
+  from {
+    transform: scale(0.25);
+    opacity: 0.8;
+  }
+  to {
+    transform: none;
+    opacity: 0;
+  }
+}
+.sk-koi .koi-rise {
+  position: absolute;
+  bottom: -8%;
+  fill: #ffd0da;
+  animation: koi-rise 3.4s linear infinite;
+}
+@keyframes koi-rise {
+  to {
+    transform: translateY(-34em) rotate(24deg);
+    opacity: 0;
+  }
+}
+.sk-koi .koi-us {
+  position: absolute;
+  left: 13%;
+  top: 11%;
+  width: 74%;
+  animation: koi-pop var(--koi-t) var(--koi-d) infinite;
+}
+.sk-koi .koi-us > svg {
+  width: 100%;
+  fill: #fff;
+  filter: drop-shadow(0 0.5em 0.9em rgba(120, 0, 40, 0.4));
+}
+.sk-koi .koi-face {
+  --h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22' preserveAspectRatio='none'%3E%3Cpath d='M12 21 C5 15.5 1 11.6 1 7 A5.8 5.8 0 0 1 12 4.4 A5.8 5.8 0 0 1 23 7 C23 11.6 19 15.5 12 21 Z'/%3E%3C/svg%3E");
+  position: absolute;
+  inset: 3.6% 3.4% 4.4%;
+  -webkit-mask: var(--h) 0 0 / 100% 100% no-repeat;
+  mask: var(--h) 0 0 / 100% 100% no-repeat;
+}
+.sk-koi .koi-face img {
+  object-position: center 42%;
+}
+@keyframes koi-pop {
+  0%,
+  57.5% {
+    transform: scale(0.2);
+    animation-timing-function: cubic-bezier(0.2, 1.9, 0.4, 1);
+  }
+  62.5% {
+    transform: none;
+  }
+  65.83%,
+  72.5%,
+  79.17% {
+    transform: none;
+  }
+  68.33%,
+  75%,
+  81.67% {
+    transform: scale(1.06);
+  }
+  85%,
+  100% {
+    transform: none;
+  }
+}
+.sk-koi .koi-its {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 62%;
+  font-family: "Kaushan Script", cursive;
+  font-size: 2.95em;
+  line-height: 1.1;
+  rotate: -5deg;
+  text-shadow: 0 0.06em 0.22em rgba(130, 0, 40, 0.45);
+  animation: koi-write var(--koi-t) var(--koi-d) infinite;
+}
+@keyframes koi-write {
+  0%,
+  60.83% {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  67.5%,
+  100% {
+    clip-path: inset(-20% 0 -20% 0);
+  }
+}
+.sk-koi .koi-too {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 75%;
+  font-weight: 600;
+  animation: koi-write var(--koi-t) var(--koi-d) infinite;
+}
+
+/* ── La main : la photo suit la souris, les boutons repondent */
+.tcg.is-active .sk-koi :is(.koi-photo, .koi-stamp, .koi-yes) {
+  animation: none;
+}
+.tcg.is-active .sk-koi .koi-photo {
+  transform: translateX(calc((var(--mx) - 50%) * 0.26)) rotate(calc(var(--ry) * 0.42));
+  border-radius: 1.2em;
+  transition: transform 0.28s ease-out;
+}
+.tcg.is-active .sk-koi .koi-stamp.is-yes {
+  opacity: calc((var(--mx) - 62%) * 7);
+}
+.tcg.is-active .sk-koi .koi-stamp.is-no {
+  opacity: calc((38% - var(--mx)) * 7);
+}
+.tcg.is-active .sk-koi:has(.koi-yes:hover) .koi-photo {
+  transform: translateX(135%) rotate(24deg);
+  transition: transform 0.45s cubic-bezier(0.5, 0, 0.8, 0.6);
+}
+.tcg.is-active .sk-koi:not(:has(.koi-yes:hover)) .koi-us {
+  animation: none;
+  transform: scale(0.2);
+}
+.tcg.is-active .sk-koi:has(.koi-yes:hover) .koi-us {
+  animation: koi-hit 0.7s 0.2s cubic-bezier(0.2, 1.9, 0.4, 1) backwards;
+}
+@keyframes koi-hit {
+  from {
+    transform: scale(0.2);
+  }
+}
+.tcg.is-active .sk-koi :is(.koi-its, .koi-too) {
+  animation: none;
+}
+.tcg.is-active .sk-koi:not(:has(.koi-yes:hover)) :is(.koi-its, .koi-too) {
+  opacity: 0;
+}
+.tcg.is-active .sk-koi:has(.koi-no:hover) .koi-photo {
+  animation: koi-nope 0.42s ease-out;
+}
+@keyframes koi-nope {
+  20%,
+  60% {
+    transform: translateX(-9%) rotate(-4deg);
+  }
+  40%,
+  80% {
+    transform: translateX(-3%) rotate(-1deg);
+  }
+}

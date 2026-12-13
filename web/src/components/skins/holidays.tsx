@@ -5,10 +5,10 @@ import { Noel } from "./frames/noel";
 import { Torche } from "./frames/torche";
 import { ClairObscur } from "./frames/clairobscur";
 import { Automne } from "./frames/automne";
-import { Scene } from "./frames/scene";
+import { Karaoke } from "./frames/karaoke";
 import { Bastille } from "./frames/bastille";
 import { NouvelAn } from "./frames/nouvelan";
-import { Valentin } from "./frames/valentin";
+import { Koi } from "./frames/koi";
 import { Eclosion } from "./frames/eclosion";
 
 // ─────────────────────────────────────────────────────────────
@@ -25,9 +25,9 @@ export const HOLIDAY_SKINS: Record<string, (p: P) => ReactElement> = {
   "nouvel-an": NouvelAn,
   epiphanie: Mages,
   chandeleur: ClairObscur,
-  "saint-valentin": Valentin,
+  "saint-valentin": Koi,
   paques: Eclosion,
-  "fete-de-la-musique": Scene,
+  "fete-de-la-musique": Karaoke,
   "14-juillet": Bastille,
   halloween: Torche,
 };

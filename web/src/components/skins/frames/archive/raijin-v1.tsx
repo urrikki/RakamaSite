@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import { cumulus, curl, disc, f2, poly, rad, taper, type Pt } from "./trace";
-import "./raijin.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import { cumulus, curl, disc, f2, poly, rad, taper, type Pt } from "../trace";
+import "./raijin-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Orage » (id synthwave), refaite le 2026-12-12.

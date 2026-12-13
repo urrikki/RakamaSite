@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import { MIRROR, bez, f2, poly, trace, type Pt } from "./trace";
-import "./valentin.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import { MIRROR, bez, f2, poly, trace, type Pt } from "../trace";
+import "./valentin-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Fete de la Saint-Valentin, refaite le 2026-12-12.

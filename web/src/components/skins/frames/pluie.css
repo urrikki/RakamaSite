@@ -1,0 +1,370 @@
+/* ═══════════════ Orage : voir pluie.tsx ═══════════════
+   --p1, --p2, --p3 : trois passages de la main, le deuxieme et le troisieme en retard.
+   La buee revient donc derriere la souris. */
+
+@property --pluie-x1 { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --pluie-y1 { syntax: "<percentage>"; inherits: true; initial-value: 40%; }
+@property --pluie-x2 { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --pluie-y2 { syntax: "<percentage>"; inherits: true; initial-value: 40%; }
+@property --pluie-x3 { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --pluie-y3 { syntax: "<percentage>"; inherits: true; initial-value: 40%; }
+@property --pluie-w { syntax: "<percentage>"; inherits: true; initial-value: 125%; }
+
+.sk.sk-pluie {
+  background: #16243a;
+  --pluie-x1: var(--mx);
+  --pluie-y1: var(--my);
+  --pluie-x2: var(--mx);
+  --pluie-y2: var(--my);
+  --pluie-x3: var(--mx);
+  --pluie-y3: var(--my);
+  transition:
+    --pluie-x2 0.5s ease-out,
+    --pluie-y2 0.5s ease-out,
+    --pluie-x3 1.5s ease-out,
+    --pluie-y3 1.5s ease-out;
+}
+.sk-pluie i,
+.sk-pluie b {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+
+/* ── La buee */
+.sk-pluie .pluie-mist,
+.sk-pluie .pluie-breath {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  -webkit-mask: var(--mist) 0 0 / 100% 100% no-repeat;
+  mask: var(--mist) 0 0 / 100% 100% no-repeat;
+}
+.sk-pluie .pluie-mist .fr-win,
+.sk-pluie .pluie-breath .fr-win {
+  filter: blur(0.55em) saturate(0.85);
+}
+.sk-pluie .pluie-mist > i,
+.sk-pluie .pluie-breath > i {
+  inset: 0;
+  background: linear-gradient(180deg, rgba(66, 92, 128, 0.66) 0, rgba(60, 86, 124, 0.5) 40%, rgba(27, 42, 72, 0.72) 74%, rgba(18, 29, 56, 0.86) 100%);
+}
+.sk-pluie .pluie-city {
+  mix-blend-mode: screen;
+  filter: blur(0.07em);
+}
+/* Au survol, la souris essuie : trois ronds qui se suivent */
+.tcg.is-active .sk-pluie .pluie-mist {
+  --o: transparent 0 2.7em, #000 4.3em;
+  -webkit-mask:
+    var(--mist) 0 0 / 100% 100% no-repeat,
+    radial-gradient(circle at var(--pluie-x1) var(--pluie-y1), var(--o)),
+    radial-gradient(circle at var(--pluie-x2) var(--pluie-y2), var(--o)),
+    radial-gradient(circle at var(--pluie-x3) var(--pluie-y3), var(--o));
+  -webkit-mask-composite: source-in;
+  mask:
+    var(--mist) 0 0 / 100% 100% no-repeat,
+    radial-gradient(circle at var(--pluie-x1) var(--pluie-y1), var(--o)),
+    radial-gradient(circle at var(--pluie-x2) var(--pluie-y2), var(--o)),
+    radial-gradient(circle at var(--pluie-x3) var(--pluie-y3), var(--o));
+  mask-composite: intersect;
+}
+
+/* La buee remonte sur le perso, l'eclair l'allume, une main passe en biais */
+.sk-pluie .pluie-breath {
+  --e: linear-gradient(104deg, transparent 0 var(--pluie-w), #000 calc(var(--pluie-w) + 14%));
+  -webkit-mask: var(--e);
+  mask: var(--e);
+  --pluie-w: 125%;
+  opacity: 0;
+  animation:
+    pluie-first 2.1s cubic-bezier(0.5, 0, 0.3, 1) backwards,
+    pluie-breath 13s 2.1s infinite;
+}
+.sk-pluie .pluie-breath > i {
+  background: linear-gradient(180deg, rgba(120, 148, 184, 0.56), rgba(86, 114, 152, 0.56));
+}
+@keyframes pluie-first {
+  0%,
+  42% {
+    opacity: 1;
+    --pluie-w: -20%;
+  }
+  100% {
+    opacity: 1;
+    --pluie-w: 125%;
+  }
+}
+@keyframes pluie-breath {
+  0%,
+  44% {
+    opacity: 0;
+    --pluie-w: -20%;
+  }
+  66%,
+  74% {
+    opacity: 1;
+    --pluie-w: -20%;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.25, 1);
+  }
+  82%,
+  100% {
+    opacity: 1;
+    --pluie-w: 125%;
+  }
+}
+.tcg.is-active .sk-pluie .pluie-breath {
+  animation: none;
+}
+
+/* ── L'eclair */
+.sk-pluie .pluie-bolt {
+  opacity: 0;
+  filter: drop-shadow(0 0 0.25em #fff) drop-shadow(0 0 0.8em #6ea8ff);
+  animation: pluie-bolt 13s 2.1s infinite;
+}
+.sk-pluie .pluie-flash {
+  inset: 0;
+  background: radial-gradient(120% 90% at 84% 4%, rgba(244, 249, 255, 0.92), rgba(160, 200, 255, 0.5) 45%, rgba(120, 165, 255, 0.16));
+  opacity: 0;
+  animation: pluie-flash 13s 2.1s infinite;
+}
+@keyframes pluie-bolt {
+  0%,
+  67.9%,
+  71.4%,
+  100% {
+    opacity: 0;
+  }
+  68%,
+  68.6% {
+    opacity: 1;
+  }
+  69% {
+    opacity: 0.25;
+  }
+  69.5% {
+    opacity: 1;
+  }
+}
+@keyframes pluie-flash {
+  0%,
+  67.9%,
+  76%,
+  100% {
+    opacity: 0;
+  }
+  68%,
+  68.6% {
+    opacity: 1;
+  }
+  69.1% {
+    opacity: 0.2;
+  }
+  69.6% {
+    opacity: 1;
+  }
+}
+
+/* ── Les gouttes : une petite lentille, image a l'envers, bord sombre, point de lumiere */
+.sk-pluie .pluie-drops b,
+.sk-pluie .pluie-run b {
+  background-size: 5.5em auto;
+  border-radius: 48% 52% 50% 50% / 44% 44% 56% 56%;
+  rotate: 180deg;
+  box-shadow:
+    inset 0 0.07em 0.12em rgba(255, 255, 255, 0.75),
+    inset 0 -0.1em 0.2em rgba(6, 14, 34, 0.7),
+    0 -0.06em 0.12em rgba(6, 14, 34, 0.55);
+}
+.sk-pluie .pluie-drops b {
+  translate: -50% -50%;
+}
+.sk-pluie .pluie-drops b::after,
+.sk-pluie .pluie-run b::after {
+  content: "";
+  position: absolute;
+  right: 20%;
+  bottom: 17%;
+  width: 26%;
+  height: 18%;
+  border-radius: 50%;
+  background: #fff;
+}
+
+/* ── Les coulures */
+.sk-pluie .pluie-run {
+  position: absolute;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.sk-pluie .pluie-run i {
+  left: 22%;
+  right: 22%;
+  top: 0;
+  bottom: 0;
+  border-radius: 1em;
+  background: linear-gradient(90deg, rgba(8, 18, 42, 0.5), rgba(196, 220, 250, 0.2) 45%, rgba(240, 248, 255, 0.42) 80%, rgba(8, 18, 42, 0.3));
+  -webkit-mask: linear-gradient(180deg, transparent, #000 30%);
+  mask: linear-gradient(180deg, transparent, #000 30%);
+  transform-origin: 50% 0;
+  animation: pluie-trail var(--t) var(--d) infinite;
+}
+.sk-pluie .pluie-run b {
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1 / 1.35;
+  top: 100%;
+  translate: 0 -50%;
+  animation: pluie-run var(--t) var(--d) infinite;
+}
+/* Le doigt a laisse trop d'eau : les lettres coulent */
+.sk-pluie .pluie-drip {
+  top: 78%;
+  width: 0.05em;
+  height: 0.62em;
+  border-radius: 1em;
+  background: linear-gradient(180deg, rgba(241, 248, 255, 0.95), rgba(241, 248, 255, 0.5));
+  transform-origin: 50% 0;
+  rotate: 5deg;
+  animation: pluie-drip 2.6s 3.3s cubic-bezier(0.3, 0, 0.4, 1) backwards;
+}
+.sk-pluie .pluie-drip::after {
+  content: "";
+  position: absolute;
+  left: -0.025em;
+  bottom: -0.05em;
+  width: 0.1em;
+  height: 0.13em;
+  border-radius: 50%;
+  background: #f1f8ff;
+}
+.sk-pluie .pluie-drip:nth-of-type(1) {
+  left: 13%;
+  height: 0.5em;
+}
+.sk-pluie .pluie-drip:nth-of-type(2) {
+  left: 52%;
+  height: 0.28em;
+  animation-delay: 3.9s;
+}
+.sk-pluie .pluie-drip:nth-of-type(3) {
+  left: 84%;
+  height: 0.4em;
+  animation-delay: 3.6s;
+}
+@keyframes pluie-drip {
+  from {
+    transform: scaleY(0);
+  }
+}
+/* Une goutte colle, glisse, recolle : jamais une chute reguliere */
+@keyframes pluie-run {
+  0%,
+  12% {
+    top: 0;
+    opacity: 1;
+  }
+  22%,
+  34% {
+    top: 22%;
+  }
+  42%,
+  50% {
+    top: 46%;
+  }
+  54%,
+  58% {
+    top: 60%;
+  }
+  72% {
+    top: 100%;
+    opacity: 1;
+  }
+  76%,
+  100% {
+    top: 100%;
+    opacity: 0;
+  }
+}
+@keyframes pluie-trail {
+  0%,
+  12% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+  22%,
+  34% {
+    transform: scaleY(0.22);
+  }
+  42%,
+  50% {
+    transform: scaleY(0.46);
+  }
+  54%,
+  58% {
+    transform: scaleY(0.6);
+  }
+  72%,
+  76% {
+    transform: none;
+    opacity: 1;
+  }
+  100% {
+    transform: none;
+    opacity: 0;
+  }
+}
+
+/* ── Ecrit au doigt dans la buee */
+.sk-pluie .pluie-hand {
+  position: absolute;
+  left: 5.5%;
+  right: 3%;
+  bottom: 3.4%;
+}
+.sk-pluie .pluie-name,
+.sk-pluie .pluie-rank {
+  font-family: "Caveat Brush", cursive;
+  color: #f1f8ff;
+  text-shadow:
+    0 0.035em 0 rgba(8, 18, 42, 0.5),
+    0 0 0.12em rgba(8, 18, 42, 0.55);
+}
+.sk-pluie .pluie-name {
+  rotate: -5deg;
+  transform-origin: 0 100%;
+  line-height: 0.82;
+  margin-bottom: 0.2em;
+}
+.sk-pluie .pluie-name span {
+  position: relative;
+  display: block;
+  width: max-content;
+  padding: 0.05em 0.1em 0.12em 0;
+  animation: pluie-write 0.7s calc(1.9s + var(--i) * 0.55s) ease-in-out backwards;
+}
+@keyframes pluie-write {
+  from {
+    clip-path: inset(-10% 100% -90% 0);
+  }
+  to {
+    clip-path: inset(-10% -4% -90% 0);
+  }
+}
+.sk-pluie .pluie-anime {
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  font-size: 1.35em;
+  line-height: 1.15;
+  color: #dbe9fb;
+  text-shadow: 0 0 0.25em rgba(8, 18, 42, 0.9);
+}
+.sk-pluie .pluie-rank {
+  position: absolute;
+  right: 5%;
+  top: 2.4%;
+  font-size: 2.1em;
+  line-height: 1;
+  rotate: 5deg;
+}

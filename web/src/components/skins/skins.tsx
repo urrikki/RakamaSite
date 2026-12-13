@@ -18,7 +18,7 @@ import { Rue } from "./frames/rue";
 import { Phenix } from "./frames/phenix";
 import { Ete } from "./frames/ete";
 import { Jungle } from "./frames/jungle";
-import { Raijin } from "./frames/raijin";
+import { Pluie } from "./frames/pluie";
 import { Desert } from "./frames/desert";
 import { Foraine } from "./frames/foraine";
 import { Pirates } from "./frames/pirates";
@@ -80,7 +80,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 21. Montgolfiere : voir frames/foraine.tsx
 // ── 22. Celeste : voir Celeste (import plus haut)
 // ── 23. Egypte : voir frames/desert.tsx
-// ── 24. Tempete : voir frames/raijin.tsx
+// ── 24. Tempete : voir frames/pluie.tsx
 // ── 25. Station : voir frames/jungle.tsx
 // ── 26. Casino : voir frames/ete.tsx
 // ── 27. Horlogerie : voir frames/phenix.tsx
@@ -123,7 +123,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   vinyle: Foraine,
   atlas: Celeste,
   cahier: Desert,
-  synthwave: Raijin,
+  synthwave: Pluie,
   passeport: Jungle,
   "carte-a-jouer": Ete,
   radio: Phenix,

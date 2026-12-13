@@ -1,0 +1,375 @@
+/* ═══════════════ Fete de la musique : voir karaoke.tsx ═══════════════
+   --k : avancee du chant. Les barres, la voix et les paroles lisent la meme valeur. */
+
+@property --k {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 62%;
+}
+
+.sk.sk-kok {
+  background: #120a36;
+  font-family: "RocknRoll One", "Sora", sans-serif;
+}
+.sk-kok i,
+.sk-kok b {
+  display: block;
+  pointer-events: none;
+}
+.sk-kok > i {
+  position: absolute;
+  inset: 0;
+}
+/* Les neons de la salle, sur les bords de l'image */
+.sk-kok .kok-room {
+  mix-blend-mode: soft-light;
+}
+/* Ils battent l'un apres l'autre, au rythme de la chanson */
+.sk-kok .kok-room::before,
+.sk-kok .kok-room::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(90% 75% at 0% 38%, #ff1478, rgba(255, 20, 120, 0.55) 42%, transparent 74%);
+  animation: kok-neon 1.83s ease-in-out infinite alternate;
+}
+.sk-kok .kok-room::after {
+  background: radial-gradient(90% 75% at 100% 46%, #0f62ff, rgba(15, 98, 255, 0.55) 42%, transparent 74%);
+  animation-delay: -1.83s;
+}
+@keyframes kok-neon {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+.sk-kok .kok-shade {
+  background:
+    linear-gradient(180deg, rgba(16, 8, 58, 0.82) 0, rgba(16, 8, 58, 0.56) 12%, rgba(16, 8, 58, 0.2) 21%, transparent 30%),
+    linear-gradient(0deg, rgba(16, 8, 58, 0.78) 0, rgba(16, 8, 58, 0.42) 14%, rgba(16, 8, 58, 0.14) 24%, transparent 33%);
+}
+
+.sk-kok .kok-play {
+  position: absolute;
+  inset: 0;
+  --k: 62%;
+  animation:
+    kok-sing 11s 0.9s linear infinite,
+    kok-play 11s 0.9s linear infinite;
+}
+@keyframes kok-sing {
+  0%,
+  6% {
+    --k: -12%;
+  }
+  30% {
+    --k: 37%;
+  }
+  36% {
+    --k: 41%;
+  }
+  66%,
+  100% {
+    --k: 100%;
+  }
+}
+@keyframes kok-play {
+  0%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* ── La partition */
+.sk-kok .kok-staff {
+  fill: none;
+  stroke: #cfd6ff;
+  stroke-width: 0.35;
+  opacity: 0.4;
+}
+.sk-kok .kok-off rect {
+  fill: rgba(224, 230, 255, 0.34);
+  stroke: #fff;
+  stroke-width: 0.7;
+}
+.sk-kok .kok-on {
+  clip-path: inset(0 calc(100% - var(--k)) 0 0);
+  filter: drop-shadow(0 0 0.3em #ffae1f);
+}
+.sk-kok .kok-on rect {
+  fill: url(#kok-gold);
+  stroke: #fffbe0;
+  stroke-width: 0.7;
+}
+.sk-kok .kok-head {
+  position: absolute;
+  left: var(--k);
+  top: 7.4%;
+  width: 0.14em;
+  height: 14.5%;
+  translate: -50% 0;
+  background: linear-gradient(180deg, transparent, #ff4f9f 18%, #ff4f9f 82%, transparent);
+}
+.sk-kok .kok-voice {
+  clip-path: inset(0 calc(99% - var(--k)) 0 calc(var(--k) - 4.5%));
+  filter: drop-shadow(0 0 0.25em #fff) drop-shadow(0 0 0.5em #ff3d94);
+}
+.sk-kok .kok-voice rect {
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: 2;
+}
+.sk-kok .kok-stars {
+  fill: #fff;
+}
+.sk-kok .kok-num {
+  position: absolute;
+  left: 5%;
+  top: 2%;
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+  font-size: 1.55em;
+  line-height: 1.1;
+  color: #ffd84d;
+  -webkit-text-stroke: 0.16em #1a0d4e;
+  paint-order: stroke fill;
+}
+.sk-kok .kok-num small {
+  font-size: 0.55em;
+  color: #fff;
+}
+
+/* ── Les paroles : blanches au contour bleu, puis roses au contour blanc */
+.sk-kok .kok-lyrics {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 3%;
+}
+.sk-kok .kok-line {
+  position: relative;
+  width: max-content;
+  max-width: 100%;
+}
+.sk-kok .kok-name {
+  line-height: 1.16;
+  white-space: nowrap;
+  --edge: #2036d8;
+  --ink: #fff;
+}
+.sk-kok .kok-name span {
+  position: relative;
+  display: block;
+  width: max-content;
+  padding: 0 0.14em;
+  color: transparent;
+}
+/* Le texte est en SVG pour un contour aux angles ronds */
+.sk-kok .kok-name svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-kok .kok-name text {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-width: 0.035em;
+  stroke-linejoin: round;
+}
+.sk-kok .kok-name text.is-edge {
+  stroke: var(--edge);
+  stroke-width: 0.26em;
+}
+.sk-kok .kok-name.is-rest {
+  filter: drop-shadow(0 0.05em 0.14em rgba(8, 2, 40, 0.75));
+}
+.sk-kok .kok-name.is-sung {
+  position: absolute;
+  inset: 0;
+  --edge: #fff;
+  --ink: #ff2383;
+}
+.sk-kok .is-sung span {
+  clip-path: inset(-20% calc(100% - var(--in)) -20% -10%);
+}
+.sk-kok .kok-anime {
+  margin-top: 0.3em;
+  padding: 0.1em 0.3em;
+  text-align: right;
+  font-size: 1.15em;
+  color: #fff;
+  -webkit-text-stroke: 0.22em #1b2bb0;
+  paint-order: stroke fill;
+}
+/* Trois points avant le depart */
+.sk-kok .kok-dots {
+  display: flex;
+  gap: 0.5em;
+  margin: 0 0 0.35em 0.4em;
+}
+.sk-kok .kok-dots b {
+  width: 0.72em;
+  height: 0.72em;
+  border-radius: 50%;
+  background: #ff2e8a;
+  box-shadow: 0 0 0 0.14em #fff;
+  opacity: 0;
+  animation: kok-dot 11s 0.9s linear infinite;
+}
+.sk-kok .kok-dots b:nth-child(1) {
+  --out: 1;
+}
+.sk-kok .kok-dots b:nth-child(2) {
+  animation-name: kok-dot2;
+}
+.sk-kok .kok-dots b:nth-child(3) {
+  animation-name: kok-dot3;
+}
+@keyframes kok-dot {
+  0%,
+  6% {
+    opacity: 1;
+  }
+  6.1%,
+  96.9% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes kok-dot2 {
+  0%,
+  4% {
+    opacity: 1;
+  }
+  4.1%,
+  97.9% {
+    opacity: 0;
+  }
+  98%,
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes kok-dot3 {
+  0%,
+  2% {
+    opacity: 1;
+  }
+  2.1%,
+  98.9% {
+    opacity: 0;
+  }
+  99%,
+  100% {
+    opacity: 1;
+  }
+}
+
+/* ── La note : la partition s'efface, le score tombe a sa place */
+.sk-kok .kok-score {
+  position: absolute;
+  inset: 0;
+  animation: kok-clear 11s 0.9s linear infinite;
+}
+@keyframes kok-clear {
+  0%,
+  69% {
+    opacity: 1;
+  }
+  71%,
+  93% {
+    opacity: 0;
+  }
+  96%,
+  100% {
+    opacity: 1;
+  }
+}
+.sk-kok .kok-end {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8.6%;
+  height: 17%;
+  opacity: 0;
+  animation: kok-end 11s 0.9s infinite;
+}
+@keyframes kok-end {
+  0%,
+  71% {
+    opacity: 0;
+    transform: scale(2.4);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.6, 1);
+  }
+  74% {
+    opacity: 1;
+    transform: scale(0.92);
+  }
+  76%,
+  91% {
+    opacity: 1;
+    transform: none;
+  }
+  93%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+.sk-kok .kok-end svg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  overflow: visible;
+}
+.sk-kok .kok-rays {
+  width: 20em;
+  -webkit-mask: radial-gradient(closest-side, #000 20%, transparent);
+  mask: radial-gradient(closest-side, #000 20%, transparent);
+  animation: kok-turn 24s linear infinite;
+}
+@keyframes kok-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sk-kok .kok-mark {
+  width: 20em;
+}
+.sk-kok .kok-mark text {
+  font-size: 44px;
+  letter-spacing: -0.5px;
+}
+.sk-kok .kok-mark .is-out {
+  fill: none;
+  stroke: #c11264;
+  stroke-width: 9;
+  stroke-linejoin: round;
+}
+.sk-kok .kok-mark .is-in {
+  fill: url(#kok-gold);
+  stroke: #fff;
+  stroke-width: 2.4;
+  paint-order: stroke fill;
+}
+.sk-kok .kok-pt {
+  font-size: 22px;
+}
+
+/* ── A la souris : on chante ou l'on veut */
+.tcg.is-active .sk-kok .kok-play {
+  animation: none;
+  --k: var(--mx);
+}
+.tcg.is-active .sk-kok :is(.kok-score, .kok-end, .kok-dots b) {
+  animation: none;
+}
