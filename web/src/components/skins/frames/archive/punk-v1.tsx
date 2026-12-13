@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng, starPts } from "./kit";
-import { disc, f2, poly, star, taper, bez, trace, type Pt } from "./trace";
-import "./punk.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng, starPts } from "../kit";
+import { disc, f2, poly, star, taper, bez, trace, type Pt } from "../trace";
+import "./punk-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Fanzine punk » (id cassette), refaite le 2026-12-12.
