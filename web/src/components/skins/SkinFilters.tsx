@@ -10,7 +10,7 @@ import { CraieDefs } from "./frames/craie";
 import { PunkDefs } from "./frames/punk";
 import { FeteDefs } from "./frames/fete";
 import { ClairiereDefs } from "./frames/clairiere";
-import { PerseiDefs } from "./frames/persei";
+import { PerseidesDefs } from "./frames/perseides";
 import { EclipseDefs } from "./frames/eclipse";
 import { BoosterDefs } from "./frames/booster";
 import { PostaleDefs } from "./frames/postale";
@@ -80,7 +80,7 @@ export function SkinFilters() {
         <PunkDefs />
         <FeteDefs />
         <ClairiereDefs />
-        <PerseiDefs />
+        <PerseidesDefs />
         <EclipseDefs />
         <BoosterDefs />
         <PostaleDefs />

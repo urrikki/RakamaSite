@@ -1,0 +1,133 @@
+/* Semaine « Etoiles filantes » (id photomaton) : voir perseides.tsx. */
+
+.sk-ps2 {
+  background: #04061a;
+}
+.sk-ps2 .ps2-night,
+.sk-ps2 .ps2-bolide {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* La nuit ne prend que le haut ; le bas s'assombrit pour le voeu */
+.sk-ps2 .ps2-night {
+  background:
+    linear-gradient(180deg, rgba(4, 6, 26, 0.9) 0%, rgba(4, 6, 26, 0.62) 26%, rgba(4, 6, 26, 0) 46%),
+    linear-gradient(0deg, rgba(4, 6, 26, 0.82) 0%, rgba(4, 6, 26, 0.42) 18%, rgba(4, 6, 26, 0) 34%);
+}
+/* Le bolide : un eclair blanc toutes les 9 s */
+.sk-ps2 .ps2-bolide {
+  background: radial-gradient(ellipse 90% 70% at 70% 10%, rgba(230, 240, 255, 0.9), rgba(230, 240, 255, 0) 70%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  animation: ps2-bolide 9s ease-out infinite;
+}
+@keyframes ps2-bolide {
+  0%,
+  80% {
+    opacity: 0;
+  }
+  82% {
+    opacity: 1;
+  }
+  90%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ── Les filets d'etoiles : ils s'effacent avant le visage */
+.sk-ps2 .ps2-sky {
+  -webkit-mask: linear-gradient(180deg, #000 0%, #000 20%, transparent 44%);
+  mask: linear-gradient(180deg, #000 0%, #000 20%, transparent 44%);
+}
+.sk-ps2 .ps2-sky path {
+  fill: none;
+  stroke: #eef2ff;
+  stroke-linecap: round;
+}
+.sk-ps2 .ps2-sky path:nth-child(5n) {
+  stroke: #ffd9a8;
+}
+.sk-ps2 .ps2-sky path:nth-child(7n) {
+  stroke: #b8ccff;
+}
+.sk-ps2 .ps2-turn {
+  transform-box: view-box;
+  animation: ps2-turn 40s ease-in-out infinite alternate;
+}
+@keyframes ps2-turn {
+  from {
+    rotate: -2deg;
+  }
+  to {
+    rotate: 3deg;
+  }
+}
+
+/* ── Les filantes */
+.sk-ps2 .ps2-meteors path {
+  fill: none;
+  stroke: url(#ps2-meteor);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.5 1;
+  stroke-dashoffset: -0.5;
+  filter: drop-shadow(0 0 1.2px #dfe8ff);
+  animation: ps2-fall var(--t, 5s) linear infinite;
+}
+@keyframes ps2-fall {
+  0% {
+    stroke-dashoffset: 0.5;
+    opacity: 1;
+  }
+  16% {
+    stroke-dashoffset: -1;
+    opacity: 1;
+  }
+  17%,
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+
+/* ── Le voeu */
+.sk-ps2 .ps2-wish {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 3.6%;
+  color: #fff;
+  text-shadow: 0 0 0.4em rgba(4, 6, 26, 0.9);
+}
+.sk-ps2 .ps2-name {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.05;
+}
+.sk-ps2 .ps2-swoosh {
+  display: block;
+  width: 86%;
+  height: 0.6em;
+  overflow: visible;
+}
+.sk-ps2 .ps2-swoosh path {
+  fill: none;
+  stroke: url(#ps2-meteor);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 1.5px #dfe8ff);
+}
+.sk-ps2 .ps2-sub {
+  margin-top: 0.1em;
+  font: 600 0.8em/1.2 "Josefin Sans", sans-serif;
+  letter-spacing: 0.04em;
+  color: #dfe6ff;
+}
+
+/* A la souris : le pic de la pluie */
+.tcg.is-active .sk-ps2 .ps2-meteors path {
+  animation-duration: calc(var(--t, 5s) * 0.3);
+}
