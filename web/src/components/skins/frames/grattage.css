@@ -1,0 +1,190 @@
+/* Semaine « Ticket a gratter » (id azulejo) : voir grattage.tsx.
+   Bandeau du haut 0-16.5 %, bas du ticket a partir de 89.5 %. */
+
+.sk-tkg {
+  background: #c9ccd2;
+}
+
+/* ── La pellicule argentee : tout sauf la zone grattee et la piece de la souris */
+.sk-tkg .tkg-film {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    var(--tkg-print) 0 0 / 4.4em 4.4em repeat,
+    linear-gradient(135deg, #b9bdc4 0%, #eef0f3 22%, #a4a9b1 44%, #dfe2e6 62%, #9da2aa 82%, #d6d9de 100%);
+  -webkit-mask:
+    linear-gradient(#000 0 0),
+    var(--tkg-hole) 0 0 / 100% 100% no-repeat,
+    radial-gradient(circle var(--tkg-coin, 0em) at var(--mx, 50%) var(--my, 50%), #000 70%, transparent 100%);
+  -webkit-mask-composite: source-out, source-over;
+  mask:
+    linear-gradient(#000 0 0),
+    var(--tkg-hole) 0 0 / 100% 100% no-repeat,
+    radial-gradient(circle var(--tkg-coin, 0em) at var(--mx, 50%) var(--my, 50%), #000 70%, transparent 100%);
+  mask-composite: subtract, add;
+  box-shadow: inset 0 0 0.3em rgba(0, 0, 0, 0.3);
+}
+/* A l'apparition, la pellicule entiere part par a-coups de piece */
+.sk-tkg .tkg-cover {
+  -webkit-mask: none;
+  mask: none;
+  opacity: 0;
+  animation: tkg-scratch 1.2s steps(6) backwards;
+}
+@keyframes tkg-scratch {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+/* Reflet qui passe sur l'argent */
+.sk-tkg .tkg-glint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.75) 50%, transparent 60%) 0 0 / 300% 100% no-repeat;
+  mix-blend-mode: overlay;
+  animation: tkg-glint 5s ease-in-out infinite;
+}
+@keyframes tkg-glint {
+  0%,
+  60% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: 0% 0;
+  }
+}
+.sk-tkg .tkg-here {
+  position: absolute;
+  font: 900 0.8em/1 "Fredoka", sans-serif;
+  letter-spacing: 0.12em;
+  color: #6d737c;
+  text-shadow: 0 0.06em 0 rgba(255, 255, 255, 0.7);
+}
+.sk-tkg .tkg-here-a {
+  left: 4%;
+  top: 18.5%;
+}
+.sk-tkg .tkg-here-b {
+  right: 4%;
+  top: 85.5%;
+}
+.sk-tkg .tkg-crumbs rect {
+  fill: #b6bac1;
+  stroke: rgba(0, 0, 0, 0.25);
+  stroke-width: 0.2;
+}
+.tcg.is-active .sk-tkg {
+  --tkg-coin: 3em;
+}
+
+/* ── Le bandeau du haut */
+.sk-tkg .tkg-top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 16.5%;
+  text-align: center;
+  color: #fff;
+  filter: drop-shadow(0 0.15em 0.2em rgba(0, 0, 0, 0.45));
+}
+.sk-tkg .tkg-top svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sk-tkg .tkg-kicker {
+  position: relative;
+  padding-top: 0.35em;
+  font: 700 0.8em/1 "Fredoka", sans-serif;
+  letter-spacing: 0.06em;
+  color: #ffe9a8;
+}
+.sk-tkg .tkg-logo {
+  position: relative;
+  margin: 0.05em 2.8em 0;
+  font-family: "Shrikhand", cursive;
+  line-height: 1.1;
+  color: #ffd84a;
+  -webkit-text-stroke: 0.06em #6a0a0e;
+  paint-order: stroke fill;
+  text-shadow:
+    0.05em 0.06em 0 #6a0a0e,
+    0.09em 0.11em 0 #3e0508;
+}
+.sk-tkg .tkg-price {
+  position: absolute;
+  right: 3%;
+  top: 18%;
+  width: 2.4em;
+  height: 2.4em;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff6c8, #ffd040 45%, #c8901a);
+  box-shadow:
+    inset 0 0 0 0.12em #fff3b0,
+    0 0.08em 0 #6a0a0e;
+  font: 700 0.95em/1 "Fredoka", sans-serif;
+  color: #8a0e14;
+  rotate: 12deg;
+}
+.sk-tkg .tkg-price b {
+  font-size: 1.4em;
+}
+
+/* ── Le bas du ticket */
+.sk-tkg .tkg-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 10.5%;
+  padding: 0.25em 4.5% 0;
+  background: linear-gradient(180deg, #fbf7ec, #efe8d6);
+  border-top: 0.2em solid #e0221e;
+  box-shadow: 0 -0.15em 0.25em rgba(0, 0, 0, 0.35);
+  color: #2a1a10;
+}
+.sk-tkg .tkg-rule {
+  font: 700 0.8em/1.15 "Fredoka", sans-serif;
+  color: #c41a1a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sk-tkg .tkg-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6em;
+  margin-top: 0.1em;
+  font: 500 0.8em/1.2 "Fredoka", sans-serif;
+}
+.sk-tkg .tkg-serie {
+  min-width: 0;
+}
+.sk-tkg .tkg-num {
+  white-space: nowrap;
+  font-weight: 700;
+}
+.sk-tkg .tkg-code {
+  position: absolute;
+  right: 4.5%;
+  top: -2.35em;
+  width: 7em;
+  padding: 0.2em 0.3em 0.1em;
+  background: #fff;
+  text-align: center;
+  font: 0.8em/1 "Courier New", monospace;
+  color: #141414;
+}
+.sk-tkg .tkg-code svg {
+  display: block;
+  width: 100%;
+  height: 1.1em;
+}

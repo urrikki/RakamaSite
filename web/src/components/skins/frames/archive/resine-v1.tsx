@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { FULL, Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import { bez, curl, dir, disc, f2, taper, trace, type Pt } from "./trace";
-import "./resine.css";
+import type { Card as CardT } from "../../../../types";
+import { FULL, Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import { bez, curl, dir, disc, f2, taper, trace, type Pt } from "../trace";
+import "./resine-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Ambre » (id azulejo), refaite le 2026-12-12.
