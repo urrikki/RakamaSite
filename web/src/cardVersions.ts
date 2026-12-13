@@ -25,7 +25,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string }> = {
   "comics-2027": { name: "Affiche de cirque", since: "2026-12-13T13:11:00" },
   "hublot-2027": { name: "Finale", since: "2026-12-13T13:14:00" },
   "bureau-2027": { name: "Planche contact", since: "2026-12-13T13:18:00" },
-  "wanted-2027": { name: "Tapis rouge", since: "2026-12-13T13:21:00" },
+  "wanted-2027": { name: "Avant-première", since: "2026-12-13T18:54:00" },
   "vinyle-2027": { name: "Vinyle", since: "2026-12-13T13:25:00" },
   "atlas-2027": { name: "Céleste", since: "2026-12-13T13:28:00" },
   "cahier-2027": { name: "Train du soir", since: "2026-12-13T13:34:00" },
