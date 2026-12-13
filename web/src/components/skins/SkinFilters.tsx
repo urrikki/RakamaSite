@@ -9,7 +9,7 @@ import { LacDefs } from "./frames/lac";
 import { CraieDefs } from "./frames/craie";
 import { PunkDefs } from "./frames/punk";
 import { FeteDefs } from "./frames/fete";
-import { ClairiereDefs } from "./frames/clairiere";
+import { LanternesDefs } from "./frames/lanternes";
 import { PerseidesDefs } from "./frames/perseides";
 import { EclipseDefs } from "./frames/eclipse";
 import { BoosterDefs } from "./frames/booster";
@@ -79,7 +79,7 @@ export function SkinFilters() {
         <CraieDefs />
         <PunkDefs />
         <FeteDefs />
-        <ClairiereDefs />
+        <LanternesDefs />
         <PerseidesDefs />
         <EclipseDefs />
         <BoosterDefs />

@@ -1,0 +1,154 @@
+/* Semaine « Lanternes celestes » (id riso) : voir lanternes.tsx. */
+
+.sk-ln {
+  background: #0a0e2a;
+}
+.sk-ln .ln-night,
+.sk-ln .ln-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* Le ciel de nuit ne prend que le haut */
+.sk-ln .ln-night {
+  background: linear-gradient(180deg, rgba(10, 14, 42, 0.86) 0%, rgba(10, 14, 42, 0.55) 22%, rgba(10, 14, 42, 0) 44%);
+}
+/* La lueur chaude de la lanterne du voeu sur l'image */
+.sk-ln .ln-glow {
+  background: radial-gradient(ellipse 60% 42% at 22% 80%, rgba(255, 160, 70, 0.6), rgba(255, 160, 70, 0) 75%);
+  mix-blend-mode: soft-light;
+  transition: opacity 1.2s ease;
+}
+
+/* ── La nuee */
+.sk-ln .ln-far g {
+  animation: ln-rise var(--t, 20s) linear infinite;
+}
+@keyframes ln-rise {
+  0% {
+    translate: 0 14px;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    translate: 0 -46px;
+    opacity: 0;
+  }
+}
+
+/* ── La lanterne du voeu */
+.sk-ln .ln-near {
+  position: absolute;
+  left: 4%;
+  top: 56%;
+  width: 37%;
+  height: 39%;
+  transform-origin: 50% 0%;
+  animation: ln-bob 6s ease-in-out infinite alternate;
+  transition: translate 1.6s cubic-bezier(0.3, 0, 0.2, 1);
+}
+@keyframes ln-bob {
+  from {
+    rotate: -2deg;
+  }
+  to {
+    rotate: 2deg;
+  }
+}
+.sk-ln .ln-body {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-ln .ln-ribs {
+  fill: none;
+  stroke: rgba(120, 40, 10, 0.38);
+  stroke-width: 0.7;
+}
+.sk-ln .ln-creases {
+  fill: none;
+  stroke: rgba(150, 60, 20, 0.3);
+  stroke-width: 0.45;
+  stroke-linecap: round;
+}
+.sk-ln .ln-rim {
+  fill: none;
+  stroke: rgba(255, 240, 200, 0.7);
+  stroke-width: 0.9;
+}
+.sk-ln .ln-ring {
+  fill: none;
+  stroke: #5a2a10;
+  stroke-width: 1.6;
+}
+.sk-ln .ln-wire {
+  fill: none;
+  stroke: #4a230e;
+  stroke-width: 0.6;
+}
+.sk-ln .ln-flame {
+  fill: #fff3c0;
+  filter: drop-shadow(0 0 3px #ffb45c);
+}
+.sk-ln .ln-flick {
+  fill: #fff4c8;
+  mix-blend-mode: soft-light;
+  opacity: 0.5;
+  animation: ln-flick 2.3s steps(1) infinite;
+}
+@keyframes ln-flick {
+  0% {
+    opacity: 0.5;
+  }
+  17% {
+    opacity: 0.75;
+  }
+  31% {
+    opacity: 0.4;
+  }
+  48% {
+    opacity: 0.65;
+  }
+  66% {
+    opacity: 0.35;
+  }
+  83% {
+    opacity: 0.7;
+  }
+}
+
+/* Le voeu ecrit sur le papier */
+.sk-ln .ln-wish {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 22%;
+  text-align: center;
+  color: #7c1b0b;
+}
+.sk-ln .ln-name {
+  font-family: "Caveat Brush", cursive;
+  line-height: 0.95;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.sk-ln .ln-sub {
+  margin-top: 0.2em;
+  font: 700 0.8em/1.15 "Kalam", cursive;
+  color: #6a1a0a;
+}
+
+/* A la souris : on lache la lanterne */
+.tcg.is-active .sk-ln .ln-near {
+  translate: 0 -12%;
+}
+.tcg.is-active .sk-ln .ln-glow {
+  opacity: 1.4;
+}

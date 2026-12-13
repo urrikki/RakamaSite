@@ -55,7 +55,7 @@ export const EVENTS: GameEvent[] = [
   { id: "radio-2027", name: "Booster", start: "2027-07-26", blurb: "Imprimé sur un paquet de cartes qu'on déchire. Une rare garantie !" },
   { id: "graffiti-2027", name: "Éclipse", start: "2027-08-02", blurb: "Le 2 août 2027, l'éclipse totale : la nuit tombe en plein jour." },
   { id: "photomaton-2027", name: "Étoiles filantes", start: "2027-08-09", blurb: "Nuit des Perséides : le ciel tourne, les étoiles filent. Fais un vœu." },
-  { id: "riso-2027", name: "Lucioles", start: "2027-08-16", blurb: "Une clairière enchantée : les vieux arbres, les champignons qui brillent et le bocal de lucioles pendu à sa branche." },
+  { id: "riso-2027", name: "Lanternes célestes", start: "2027-08-16", blurb: "Mille lanternes montent dans la nuit. Sur la plus proche, son nom en vœu." },
   { id: "rpg-2027", name: "Matsuri", start: "2027-08-23", blurb: "La fête d'un soir d'été au Japon : les lanternes se balancent, le masque de renard, les poissons rouges et le stand de dangos." },
   { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Une couverture collée à la main : papiers déchirés, crâne à crête, épingles à nourrice et la cassette qui tourne." },
   { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "Dernier jour d'école : la classe a couvert le tableau de dessins à la craie, et le perso est au milieu." },
