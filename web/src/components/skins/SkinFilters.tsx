@@ -10,7 +10,7 @@ import { TableauNoirDefs } from "./frames/tableaunoir";
 import { FanzineDefs } from "./frames/fanzine";
 import { KingyoDefs } from "./frames/kingyo";
 import { LanternesDefs } from "./frames/lanternes";
-import { PerseidesDefs } from "./frames/perseides";
+import { VoeuDefs } from "./frames/voeu";
 import { EclipseDefs } from "./frames/eclipse";
 import { BoosterDefs } from "./frames/booster";
 import { PostaleDefs } from "./frames/postale";
@@ -19,7 +19,7 @@ import { FeuDefs } from "./frames/feu";
 import { CelesteDefs } from "./frames/celeste";
 import { TrainDefs } from "./frames/train";
 import { VinyleDefs } from "./frames/vinyle";
-import { TapisDefs } from "./frames/tapis";
+import { AvantPremiereDefs } from "./frames/avantpremiere";
 import { ContactDefs } from "./frames/contact";
 import { ChampionDefs } from "./frames/champion";
 import { AfficheDefs } from "./frames/affiche";
@@ -39,7 +39,7 @@ import { PlancheDefs } from "./frames/planche";
 import { VaporwaveDefs } from "./frames/vaporwave";
 import { RarityDefs } from "../rarity/skins";
 import { AutomneDefs } from "./frames/automne";
-import { LiveDefs } from "./frames/live";
+import { LecteurDefs } from "./frames/lecteur";
 import { ArtificeDefs } from "./frames/artifice";
 import { GlaceDefs } from "./frames/glace";
 import { LaqueDefs } from "./frames/laque";
@@ -66,7 +66,7 @@ export function SkinFilters() {
         <NouvelAnDefs />
         <KoiDefs />
         <PysankaDefs />
-        <LiveDefs />
+        <LecteurDefs />
         <ArtificeDefs />
         <PerlesDefs />
         <CelluloDefs />
@@ -80,7 +80,7 @@ export function SkinFilters() {
         <FanzineDefs />
         <KingyoDefs />
         <LanternesDefs />
-        <PerseidesDefs />
+        <VoeuDefs />
         <EclipseDefs />
         <BoosterDefs />
         <PostaleDefs />
@@ -89,7 +89,7 @@ export function SkinFilters() {
         <CelesteDefs />
         <TrainDefs />
         <VinyleDefs />
-        <TapisDefs />
+        <AvantPremiereDefs />
         <ContactDefs />
         <ChampionDefs />
         <AfficheDefs />

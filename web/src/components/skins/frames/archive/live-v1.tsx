@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt, rng } from "./kit";
-import { f2 } from "./trace";
-import "./live.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt, rng } from "../kit";
+import { f2 } from "../trace";
+import "./live-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Fete de la musique » (id fete-de-la-musique), version du

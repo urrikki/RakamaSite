@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt, rng } from "./kit";
-import { f2 } from "./trace";
-import "./perseides.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt, rng } from "../kit";
+import { f2 } from "../trace";
+import "./perseides-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Etoiles filantes » (id photomaton), version du 2026-12-13.

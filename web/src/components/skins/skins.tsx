@@ -13,7 +13,7 @@ import { TableauNoir } from "./frames/tableaunoir";
 import { Fanzine } from "./frames/fanzine";
 import { Kingyo } from "./frames/kingyo";
 import { Lanternes } from "./frames/lanternes";
-import { Perseides } from "./frames/perseides";
+import { Voeu } from "./frames/voeu";
 import { Eclipse } from "./frames/eclipse";
 import { Booster } from "./frames/booster";
 import { Postale } from "./frames/postale";
@@ -21,7 +21,7 @@ import { Passeport } from "./frames/passeport";
 import { Feu } from "./frames/feu";
 import { Train } from "./frames/train";
 import { Vinyle } from "./frames/vinyle";
-import { Tapis } from "./frames/tapis";
+import { AvantPremiere } from "./frames/avantpremiere";
 import { Contact } from "./frames/contact";
 import { Champion } from "./frames/champion";
 import { Affiche } from "./frames/affiche";
@@ -76,7 +76,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 17. Jukebox : voir frames/affiche.tsx
 // ── 18. Nacre : voir frames/champion.tsx
 // ── 19. Robot : voir frames/contact.tsx
-// ── 20. Sablier : voir frames/tapis.tsx
+// ── 20. Sablier : voir frames/avantpremiere.tsx
 // ── 21. Montgolfiere : voir frames/vinyle.tsx
 // ── 22. Celeste : voir Celeste (import plus haut)
 // ── 23. Egypte : voir frames/train.tsx
@@ -85,7 +85,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 26. Casino : voir frames/postale.tsx
 // ── 27. Horlogerie : voir frames/booster.tsx
 // ── 28. Forge : voir frames/eclipse.tsx
-// ── 29. Miroir : voir frames/perseides.tsx
+// ── 29. Miroir : voir frames/voeu.tsx
 // ── 30. Byzance : voir frames/lanternes.tsx
 // ── 31. Echiquier : voir frames/kingyo.tsx
 // ── 32. Viking : voir frames/fanzine.tsx
@@ -119,7 +119,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   comics: Affiche,
   hublot: Champion,
   bureau: Contact,
-  wanted: Tapis,
+  wanted: AvantPremiere,
   vinyle: Vinyle,
   atlas: Celeste,
   cahier: Train,
@@ -128,7 +128,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   "carte-a-jouer": Postale,
   radio: Booster,
   graffiti: Eclipse,
-  photomaton: Perseides,
+  photomaton: Voeu,
   riso: Lanternes,
   rpg: Kingyo,
   cassette: Fanzine,

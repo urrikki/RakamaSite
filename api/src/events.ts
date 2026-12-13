@@ -54,7 +54,7 @@ export const EVENTS: GameEvent[] = [
   { id: "carte-a-jouer-2027", name: "Carte postale", start: "2027-07-19", blurb: "Une carte postale de vacances, signée de sa main." },
   { id: "radio-2027", name: "Booster", start: "2027-07-26", blurb: "Imprimé sur un paquet de cartes qu'on déchire. Une rare garantie !" },
   { id: "graffiti-2027", name: "Éclipse", start: "2027-08-02", blurb: "Le 2 août 2027, l'éclipse totale : la nuit tombe en plein jour." },
-  { id: "photomaton-2027", name: "Étoiles filantes", start: "2027-08-09", blurb: "Nuit des Perséides : le ciel tourne, les étoiles filent. Fais un vœu." },
+  { id: "photomaton-2027", name: "Étoiles filantes", start: "2027-08-09", blurb: "Le perso est le cinq étoiles qu'on vient de tirer ; une étoile filante dorée l'annonçait." },
   { id: "riso-2027", name: "Lanternes célestes", start: "2027-08-16", blurb: "Mille lanternes montent dans la nuit. Sur la plus proche, son nom en vœu." },
   { id: "rpg-2027", name: "Matsuri", start: "2027-08-23", blurb: "Pêche aux poissons rouges : il est au fond du bassin, l'épuisette en papier attend." },
   { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Photocopié, découpé, collé : son nom en lettres de magazine." },

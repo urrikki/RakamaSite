@@ -1,0 +1,274 @@
+/* Semaine « Fete de la musique » (id fete-de-la-musique) : voir lecteur.tsx.
+   L'ecran « lecture en cours » d'une appli de musique : noir, blanc, un vert. */
+
+.sk-lec {
+  --lec-green: #1ed760;
+  background: #121212;
+  color: #fff;
+  font-family: "Sora", sans-serif;
+}
+
+/* ── La pochette plein ecran, qui bouge doucement en boucle */
+.sk-lec .lec-canvas {
+  position: absolute;
+  inset: 0;
+  animation: lec-canvas 16s ease-in-out infinite alternate;
+}
+@keyframes lec-canvas {
+  to {
+    transform: scale(1.07) translate(-1.5%, 1%);
+  }
+}
+/* Degrade de l'appli : un voile en haut pour l'en-tete, du noir en bas pour les commandes */
+.sk-lec .lec-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.5), transparent 15%),
+    linear-gradient(180deg, transparent 52%, rgba(12, 12, 12, 0.6) 63%, rgba(12, 12, 12, 0.94) 79%, #121212);
+}
+
+.sk-lec .lec-ico {
+  width: 1.35em;
+  height: 1.35em;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+.sk-lec svg path {
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── En-tete */
+.sk-lec .lec-top {
+  position: absolute;
+  left: 0.9em;
+  right: 0.9em;
+  top: 0.85em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-shadow: 0 0.05em 0.3em rgba(0, 0, 0, 0.5);
+}
+.sk-lec .lec-from {
+  text-align: center;
+  line-height: 1.25;
+}
+.sk-lec .lec-from small {
+  display: block;
+  font-size: 0.55em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.sk-lec .lec-from b {
+  font-size: 0.8em;
+  font-weight: 700;
+}
+.sk-lec .lec-dots path {
+  stroke-width: 3.2;
+}
+
+/* ── Le lecteur : monte du bas a l'apparition */
+.sk-lec .lec-panel {
+  position: absolute;
+  left: 1.2em;
+  right: 1.2em;
+  bottom: 4.1em;
+  animation: lec-up 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+@keyframes lec-up {
+  from {
+    opacity: 0;
+    transform: translateY(18%);
+  }
+}
+.sk-lec .lec-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.sk-lec .lec-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.sk-lec .lec-heart {
+  width: 1.55em;
+  height: 1.55em;
+  flex: none;
+  color: var(--lec-green);
+}
+.sk-lec .lec-artist {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 0.15em;
+  font-size: 0.95em;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.72);
+}
+.sk-lec .lec-badge {
+  flex: none;
+  padding: 0.05em 0.3em;
+  border-radius: 0.2em;
+  background: rgba(255, 255, 255, 0.75);
+  color: #121212;
+  font-size: 0.84em;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Barre de lecture : avance en boucle ; au survol, suit la main */
+.sk-lec .lec-bar {
+  position: relative;
+  height: 0.28em;
+  margin-top: 1em;
+  border-radius: 1em;
+  background: rgba(255, 255, 255, 0.26);
+}
+.sk-lec .lec-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #fff;
+  transform-origin: 0 50%;
+  transform: scaleX(0.42);
+  animation: lec-fill 40s linear infinite;
+}
+.sk-lec .lec-knob {
+  position: absolute;
+  inset: 0;
+  transform: translateX(42%);
+  animation: lec-knob 40s linear infinite;
+}
+.sk-lec .lec-knob i {
+  position: absolute;
+  left: -0.4em;
+  top: 50%;
+  width: 0.8em;
+  height: 0.8em;
+  margin-top: -0.4em;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0.05em 0.25em rgba(0, 0, 0, 0.5);
+}
+@keyframes lec-fill {
+  from {
+    transform: scaleX(0.3);
+  }
+  to {
+    transform: scaleX(0.96);
+  }
+}
+@keyframes lec-knob {
+  from {
+    transform: translateX(30%);
+  }
+  to {
+    transform: translateX(96%);
+  }
+}
+.tcg.is-active .sk-lec .lec-fill {
+  animation: none;
+  transform: none;
+  width: var(--mx);
+  right: auto;
+}
+.tcg.is-active .sk-lec .lec-knob {
+  animation: none;
+  transform: none;
+  left: var(--mx);
+}
+.sk-lec .lec-times {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.45em;
+  font-size: 0.6em;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* Commandes */
+.sk-lec .lec-ctrl {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.35em;
+}
+.sk-lec .lec-ctrl .lec-ico {
+  width: 1.45em;
+  height: 1.45em;
+}
+.sk-lec .lec-ctrl .lec-big {
+  width: 1.75em;
+  height: 1.75em;
+}
+.sk-lec .lec-on {
+  color: var(--lec-green);
+}
+.sk-lec .lec-play {
+  display: grid;
+  place-items: center;
+  width: 3.4em;
+  height: 3.4em;
+  border-radius: 50%;
+  background: #fff;
+  color: #121212;
+}
+.sk-lec .lec-play svg {
+  width: 1.6em;
+  height: 1.6em;
+}
+
+/* La carte « Paroles » depasse du bas ; la ligne s'allume mot a mot */
+.sk-lec .lec-lyrics {
+  position: absolute;
+  left: 0.7em;
+  right: 0.7em;
+  bottom: -0.8em;
+  height: 4em;
+  padding: 0.6em 0.8em 0;
+  border-radius: 0.75em;
+  box-shadow: 0 -0.2em 0.8em rgba(0, 0, 0, 0.45);
+  animation: lec-up 0.8s 0.15s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+.sk-lec .lec-lyrics b {
+  display: block;
+  font-size: 0.8em;
+  font-weight: 700;
+}
+.sk-lec .lec-line {
+  display: block;
+  margin-top: 0.2em;
+  font-size: 1em;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  background: linear-gradient(90deg, #fff 50%, rgba(0, 0, 0, 0.45) 50%) 100% 0 / 200% 100% no-repeat;
+  background-position: 40% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: lec-sing 7s 0.9s linear infinite;
+}
+@keyframes lec-sing {
+  from {
+    background-position: 100% 0;
+  }
+  80%,
+  to {
+    background-position: 0% 0;
+  }
+}
+@container (max-width: 279px) {
+  .sk-lec .lec-from small,
+  .sk-lec .lec-times {
+    visibility: hidden;
+  }
+}

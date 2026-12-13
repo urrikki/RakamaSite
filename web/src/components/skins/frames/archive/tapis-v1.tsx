@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt } from "./kit";
-import { f2 } from "./trace";
-import "./tapis.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt } from "../kit";
+import { f2 } from "../trace";
+import "./tapis-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Tapis rouge » (id wanted), version du 2026-12-13. Remplace les
