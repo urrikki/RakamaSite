@@ -1,0 +1,183 @@
+/* Semaine « 14 Juillet » (id 14-juillet) : voir artifice.tsx. */
+
+.sk-fa {
+  background: #06081a;
+  --fa-cycle: 4.8s;
+}
+.sk-fa .fa-night,
+.sk-fa .fa-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sk-fa .fa-night {
+  background:
+    linear-gradient(180deg, rgba(6, 8, 26, 0.86) 0%, rgba(6, 8, 26, 0.5) 24%, rgba(6, 8, 26, 0) 48%),
+    linear-gradient(0deg, rgba(6, 8, 26, 0.82) 0%, rgba(6, 8, 26, 0.45) 16%, rgba(6, 8, 26, 0) 34%);
+}
+
+/* ── L'eclair colore de chaque gerbe sur l'image */
+.sk-fa .fa-flash {
+  opacity: 0;
+  mix-blend-mode: soft-light;
+  animation: fa-flash var(--fa-cycle) ease-out infinite;
+}
+.sk-fa .fa-flash.fa-b {
+  background: radial-gradient(circle at var(--x) var(--y), rgba(74, 125, 255, 1), rgba(74, 125, 255, 0) 80%);
+}
+.sk-fa .fa-flash.fa-w {
+  background: radial-gradient(circle at var(--x) var(--y), rgba(255, 246, 224, 1), rgba(255, 246, 224, 0) 80%);
+}
+.sk-fa .fa-flash.fa-r {
+  background: radial-gradient(circle at var(--x) var(--y), rgba(255, 59, 78, 1), rgba(255, 59, 78, 0) 80%);
+}
+@keyframes fa-flash {
+  0% {
+    opacity: 0;
+  }
+  5% {
+    opacity: 1;
+  }
+  40%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ── Les gerbes : elles eclatent, s'ouvrent, retombent et s'eteignent */
+.sk-fa .fa-burst {
+  transform-box: fill-box;
+  transform-origin: 50% 46%;
+  animation: fa-burst var(--fa-cycle) cubic-bezier(0.15, 0.7, 0.3, 1) infinite;
+}
+@keyframes fa-burst {
+  0% {
+    scale: 0.1;
+    translate: 0 0;
+    opacity: 0;
+  }
+  4% {
+    scale: 0.55;
+    opacity: 1;
+  }
+  32% {
+    scale: 1;
+    translate: 0 0;
+    opacity: 1;
+  }
+  62% {
+    scale: 1.05;
+    translate: 0 4px;
+    opacity: 0;
+  }
+  100% {
+    scale: 1.05;
+    opacity: 0;
+  }
+}
+.sk-fa .fa-rays {
+  fill: none;
+  stroke-width: 0.55;
+  stroke-dasharray: 2.2 1;
+  stroke-linecap: round;
+}
+.sk-fa .fa-core {
+  fill: #fffaf0;
+}
+.sk-fa .fa-b .fa-dots {
+  fill: #9cb8ff;
+}
+.sk-fa .fa-b .fa-rays {
+  stroke: rgba(74, 125, 255, 0.6);
+}
+.sk-fa .fa-w .fa-dots {
+  fill: #fffaf0;
+}
+.sk-fa .fa-w .fa-rays {
+  stroke: rgba(255, 230, 190, 0.55);
+}
+.sk-fa .fa-r .fa-dots {
+  fill: #ff8a96;
+}
+.sk-fa .fa-r .fa-rays {
+  stroke: rgba(255, 59, 78, 0.6);
+}
+.sk-fa .fa-b {
+  filter: drop-shadow(0 0 1.5px #4a7dff);
+}
+.sk-fa .fa-w {
+  filter: drop-shadow(0 0 1.5px #ffe7b0);
+}
+.sk-fa .fa-r {
+  filter: drop-shadow(0 0 1.5px #ff3b4e);
+}
+
+/* ── Le nom, trait de lumiere au cierge */
+.sk-fa .fa-name text {
+  font: 700 34px "Caveat", cursive;
+}
+.sk-fa .fa-glow {
+  fill: none;
+  stroke: #ffcf7a;
+  stroke-width: 3.6px;
+  stroke-linejoin: round;
+  opacity: 0.55;
+  filter: blur(2px);
+  animation: fa-shimmer 0.9s steps(2) infinite;
+}
+.sk-fa .fa-line {
+  fill: #fffdf4;
+  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 3px rgba(255, 200, 110, 0.9));
+}
+@keyframes fa-shimmer {
+  50% {
+    opacity: 0.8;
+  }
+}
+.sk-fa .fa-sub {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 3.2%;
+  text-align: right;
+  font: 700 0.8em/1.2 "Space Grotesk", sans-serif;
+  letter-spacing: 0.04em;
+  color: #e8ecff;
+  text-shadow: 0 0 0.3em #06081a;
+}
+
+/* ── Le cierge */
+.sk-fa .fa-stick {
+  fill: none;
+  stroke: #8a8a94;
+  stroke-width: 1.4;
+}
+.sk-fa .fa-head {
+  fill: #fff;
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #ffb64a);
+}
+.sk-fa .fa-sparks {
+  fill: none;
+  stroke: #fff4d0;
+  stroke-width: 0.6;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 1px #ffc060);
+  transform-box: view-box;
+  animation: fa-crackle 0.24s steps(1) infinite;
+}
+.sk-fa .fa-sparks2 {
+  animation-delay: -0.12s;
+}
+@keyframes fa-crackle {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+/* A la souris : le bouquet final */
+.tcg.is-active .sk-fa {
+  --fa-cycle: 1.6s;
+}

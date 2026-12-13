@@ -6,7 +6,7 @@ import { Torche } from "./frames/torche";
 import { Bougie } from "./frames/bougie";
 import { Automne } from "./frames/automne";
 import { Live } from "./frames/live";
-import { Bastille } from "./frames/bastille";
+import { Artifice } from "./frames/artifice";
 import { NouvelAn } from "./frames/nouvelan";
 import { Koi } from "./frames/koi";
 import { Pysanka } from "./frames/pysanka";
@@ -28,6 +28,6 @@ export const HOLIDAY_SKINS: Record<string, (p: P) => ReactElement> = {
   "saint-valentin": Koi,
   paques: Pysanka,
   "fete-de-la-musique": Live,
-  "14-juillet": Bastille,
+  "14-juillet": Artifice,
   halloween: Torche,
 };

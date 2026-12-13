@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import { bez, disc, f2, rad, taper, trace, type Pt } from "./trace";
-import "./bastille.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import { bez, disc, f2, rad, taper, trace, type Pt } from "../trace";
+import "./bastille-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « 14 Juillet », refaite le 2026-12-12.

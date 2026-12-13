@@ -50,7 +50,7 @@ export const EVENTS: GameEvent[] = [
   { id: "fete-de-la-musique-2027", name: "Fête de la musique", start: "2027-06-21", blurb: "En concert : la foule agite ses bâtons lumineux et brandit son nom." },
   { id: "synthwave-2027", name: "Feu de la Saint-Jean", start: "2027-06-28", blurb: "La nuit de la Saint-Jean, éclairé par le grand feu. Les braises écrivent son nom." },
   { id: "passeport-2027", name: "Passeport", start: "2027-07-05", blurb: "Sa page d'identité, sous le film holographique." },
-  { id: "14-juillet-2027", name: "14 Juillet", start: "2027-07-12", blurb: "Paris le soir de la fête : la Patrouille, le feu d'artifice, la tour Eiffel qui scintille et le drapeau au vent." },
+  { id: "14-juillet-2027", name: "14 Juillet", start: "2027-07-12", blurb: "Le soir du 14 juillet, sous le feu d'artifice. Son nom écrit au cierge magique." },
   { id: "carte-a-jouer-2027", name: "Plage", start: "2027-07-19", blurb: "L'après-midi parfaite : le parasol, la planche de surf, les hibiscus, le crabe qui se dandine et les vagues sur le sable." },
   { id: "radio-2027", name: "Phénix", start: "2027-07-26", blurb: "L'oiseau de feu renaît : ses ailes battent au-dessus du perso, les braises montent, l'œuf d'or couve dans le nid." },
   { id: "graffiti-2027", name: "Street art", start: "2027-08-02", blurb: "Le perso perce un mur de briques couvert de graffitis : couronne, taches de peinture qui coulent, bombes qui sifflent." },
