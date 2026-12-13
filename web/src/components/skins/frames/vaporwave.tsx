@@ -5,7 +5,8 @@ import { bez, dir, f2, poly, rad, taper, type Pt } from "./trace";
 import "./vaporwave.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Vaporwave » (id pixel), creee le 2026-12-09, completee le 2026-12-12.
+// Semaine « Vaporwave » (id pixel), creee le 2026-12-09, completee le 2026-12-12,
+// palmiers rabattus le 2026-12-13 (« les palmiers cachent un peu trop le perso »).
 // Avis : Urrikki 3/5, Sigeir 4/5. Le soleil et l'horizon cachaient la bouche du
 // perso, et le haut etait vide.
 // Theme : un coucher de soleil de cassette VHS. Emotion : la nostalgie d'un ete
@@ -68,8 +69,8 @@ function palm(base: Pt, crown: Pt, bow: number, w: number, L: number, angles: nu
   return { trunk: taper(trunk, width), rings, fronds: angles.map((a, i) => frond(crown, a, L * (i % 2 ? 0.84 : 1), 0.4)) };
 }
 const PALMS = {
-  l: palm([3, 312], [12, 46], -9, 12, 58, [-230, -190, 60, -150, -104, -72, -44, -20]),
-  r: palm([217, 312], [208, 64], 8, 11, 48, [50, 10, 120, -30, -76, -108, -136, -160]),
+  l: palm([3, 312], [-3, 30], -6, 10, 44, [-230, -190, 60, -150, -104, -72, -44, -20]),
+  r: palm([217, 312], [223, 44], 6, 9, 38, [50, 10, 120, -30, -76, -108, -136, -160]),
 };
 
 /** Montagnes en fil de fer, au pied de l'horizon */
