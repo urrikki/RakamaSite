@@ -68,7 +68,7 @@ export const EVENTS: GameEvent[] = [
   { id: "halloween-2027", name: "Halloween", start: "2027-10-25", blurb: "Tout est dans le noir : ta souris est la lampe torche. Dans l’ombre, des yeux te regardent, et la pile va lâcher." },
   { id: "billet-2027", name: "Billet de banque", start: "2027-11-01", blurb: "Son portrait en couleur sur un billet de la Banque de Rakama, avec guilloches et lampe UV." },
   { id: "broderie-2027", name: "Cellulo", start: "2027-11-08", blurb: "Peint sur un cellulo d'animation, enfilé sur la barre de calage, le plan noté au crayon gras." },
-  { id: "annees-folles-2027", name: "Verre de Lalique", start: "2027-11-15", blurb: "Le grand panneau d'un paquebot des années 1920 : deux paons font la roue autour du perso, en verre et en or." },
+  { id: "annees-folles-2027", name: "Rideau de perles", start: "2027-11-15", blurb: "Derrière le rideau de perles d'or d'un cabaret des années 20." },
 ];
 
 const DAY_MS = 24 * 3600 * 1000;

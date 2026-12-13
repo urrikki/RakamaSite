@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt } from "./kit";
-import { MIRROR, bez, dir, disc, f2, rad, taper, trace, type Pt } from "./trace";
-import "./paon.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt } from "../kit";
+import { MIRROR, bez, dir, disc, f2, rad, taper, trace, type Pt } from "../trace";
+import "./paon-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Verre de Lalique » (id annees-folles), refaite le 2026-12-12.

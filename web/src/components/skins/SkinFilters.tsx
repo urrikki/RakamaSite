@@ -1,4 +1,4 @@
-import { PaonDefs } from "./frames/paon";
+import { PerlesDefs } from "./frames/perles";
 import { CelluloDefs } from "./frames/cellulo";
 import { CoupureDefs } from "./frames/coupure";
 import { GrattageDefs } from "./frames/grattage";
@@ -68,7 +68,7 @@ export function SkinFilters() {
         <PysankaDefs />
         <LiveDefs />
         <ArtificeDefs />
-        <PaonDefs />
+        <PerlesDefs />
         <CelluloDefs />
         <CoupureDefs />
         <GrattageDefs />
