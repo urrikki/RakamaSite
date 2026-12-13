@@ -19,7 +19,7 @@ import { PluieDefs } from "./frames/pluie";
 import { CelesteDefs } from "./frames/celeste";
 import { DesertDefs } from "./frames/desert";
 import { ForaineDefs } from "./frames/foraine";
-import { PiratesDefs } from "./frames/pirates";
+import { TapisDefs } from "./frames/tapis";
 import { ContactDefs } from "./frames/contact";
 import { ChampionDefs } from "./frames/champion";
 import { AfficheDefs } from "./frames/affiche";
@@ -89,7 +89,7 @@ export function SkinFilters() {
         <CelesteDefs />
         <DesertDefs />
         <ForaineDefs />
-        <PiratesDefs />
+        <TapisDefs />
         <ContactDefs />
         <ChampionDefs />
         <AfficheDefs />

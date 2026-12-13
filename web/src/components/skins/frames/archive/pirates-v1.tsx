@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt } from "./kit";
-import { curl, dir, disc, f2, taper, trace, type Pt } from "./trace";
-import "./pirates.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt } from "../kit";
+import { curl, dir, disc, f2, taper, trace, type Pt } from "../trace";
+import "./pirates-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Pirates » (id wanted), creee le 2026-12-12 a la place de la Pose

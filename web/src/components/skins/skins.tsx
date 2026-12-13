@@ -21,7 +21,7 @@ import { Jungle } from "./frames/jungle";
 import { Pluie } from "./frames/pluie";
 import { Desert } from "./frames/desert";
 import { Foraine } from "./frames/foraine";
-import { Pirates } from "./frames/pirates";
+import { Tapis } from "./frames/tapis";
 import { Contact } from "./frames/contact";
 import { Champion } from "./frames/champion";
 import { Affiche } from "./frames/affiche";
@@ -76,7 +76,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 17. Jukebox : voir frames/affiche.tsx
 // ── 18. Nacre : voir frames/champion.tsx
 // ── 19. Robot : voir frames/contact.tsx
-// ── 20. Sablier : voir frames/pirates.tsx
+// ── 20. Sablier : voir frames/tapis.tsx
 // ── 21. Montgolfiere : voir frames/foraine.tsx
 // ── 22. Celeste : voir Celeste (import plus haut)
 // ── 23. Egypte : voir frames/desert.tsx
@@ -119,7 +119,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   comics: Affiche,
   hublot: Champion,
   bureau: Contact,
-  wanted: Pirates,
+  wanted: Tapis,
   vinyle: Foraine,
   atlas: Celeste,
   cahier: Desert,
