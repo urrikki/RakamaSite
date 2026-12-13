@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, starPts } from "./kit";
-import { MIRROR, bez, dir, disc, f2, rad, star, taper, trace, type Pt } from "./trace";
-import "./banque.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, starPts } from "../kit";
+import { MIRROR, bez, dir, disc, f2, rad, star, taper, trace, type Pt } from "../trace";
+import "./banque-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Billet de banque » (id billet), refaite le 2026-12-12.

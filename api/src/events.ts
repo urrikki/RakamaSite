@@ -66,7 +66,7 @@ export const EVENTS: GameEvent[] = [
   { id: "azulejo-2027", name: "Ticket à gratter", start: "2027-10-11", blurb: "Un ticket de grattage à son nom : on gratte l'argent, il apparaît dessous." },
   { id: "origami-2027", name: "Mignon", start: "2027-10-18", blurb: "Un chat-nuage tout doux porte son nom." },
   { id: "halloween-2027", name: "Halloween", start: "2027-10-25", blurb: "Tout est dans le noir : ta souris est la lampe torche. Dans l’ombre, des yeux te regardent, et la pile va lâcher." },
-  { id: "billet-2027", name: "Billet de banque", start: "2027-11-01", blurb: "La plus grosse coupure de la Banque de Rakama : rosaces guillochées, fil holographique, lauriers et pièces d'or." },
+  { id: "billet-2027", name: "Billet de banque", start: "2027-11-01", blurb: "Son portrait en couleur sur un billet de la Banque de Rakama, avec guilloches et lampe UV." },
   { id: "broderie-2027", name: "Point de croix", start: "2027-11-08", blurb: "L'ouvrage de grand-mère : une guirlande de roses et d'oiseaux brodée croix par croix, l'aiguille encore dans la toile." },
   { id: "annees-folles-2027", name: "Verre de Lalique", start: "2027-11-15", blurb: "Le grand panneau d'un paquebot des années 1920 : deux paons font la roue autour du perso, en verre et en or." },
 ];

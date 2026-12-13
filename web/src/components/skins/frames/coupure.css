@@ -1,0 +1,224 @@
+/* Semaine « Billet de banque » (id billet) : voir coupure.tsx.
+   Papier du haut 0-12 % (fondu jusqu'a 19 %), papier du bas a partir de 81 %
+   (fondu depuis 73 %). */
+
+.sk-bq {
+  background: #e9efe6;
+  color: #0e403b;
+}
+
+/* ── Le portrait : tailles d'encre plus legeres sur le visage, bords teintes */
+.sk-bq .bq-lines,
+.sk-bq .bq-grade,
+.sk-bq .bq-paper,
+.sk-bq .bq-art,
+.sk-bq .bq-uv {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.sk-bq .bq-lines {
+  background: var(--bq-lines) 0 0 / 100% 100%;
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+  -webkit-mask: radial-gradient(58% 40% at 50% 38%, rgba(0, 0, 0, 0.3), #000 100%);
+  mask: radial-gradient(58% 40% at 50% 38%, rgba(0, 0, 0, 0.3), #000 100%);
+}
+.sk-bq .bq-grade {
+  background: radial-gradient(75% 60% at 50% 42%, transparent 45%, rgba(30, 110, 100, 0.55));
+  mix-blend-mode: soft-light;
+}
+.sk-bq .bq-paper {
+  background: var(--bq-paper) 0 0 / 100% 100%;
+  -webkit-mask: linear-gradient(180deg, #000 0 14%, transparent 20% 75%, #000 82%);
+  mask: linear-gradient(180deg, #000 0 14%, transparent 20% 75%, #000 82%);
+}
+
+/* ── Fil de securite a fenetres */
+.sk-bq .bq-thread {
+  position: absolute;
+  left: 11.6%;
+  top: 14%;
+  bottom: 20%;
+  width: 0.32em;
+  background: linear-gradient(180deg, #5d636c, #c9ced6 20%, #6f757e 40%, #b4b9c2 60%, #575d66 80%, #c2c7cf) 0 var(--my, 50%) / 100% 300%;
+  -webkit-mask: repeating-linear-gradient(180deg, #000 0 1.1em, transparent 1.1em 1.9em);
+  mask: repeating-linear-gradient(180deg, #000 0 1.1em, transparent 1.1em 1.9em);
+  box-shadow: 0 0 0.1em rgba(0, 0, 0, 0.4);
+}
+
+/* ── Pastille holographique (centre 30, 236 ; rayon 16) */
+.sk-bq .bq-holo {
+  position: absolute;
+  left: 1.4em;
+  top: 22em;
+  width: 3.2em;
+  height: 3.2em;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.85), transparent 45%),
+    linear-gradient(120deg, #c9cdd6, #e6dcf2 18%, #d6ecf0 34%, #efe8d2 50%, #dcd6ef 66%, #cfe6dc 82%, #c9cdd6) 0 0 / 300% 300%;
+  box-shadow:
+    inset 0 0 0 0.12em rgba(255, 255, 255, 0.7),
+    inset 0 0 0.4em rgba(0, 0, 0, 0.25),
+    0 0.06em 0.15em rgba(0, 0, 0, 0.35);
+  animation: bq-holo 6s ease-in-out infinite alternate;
+}
+.sk-bq .bq-holo span {
+  font: 900 1.7em/1 "Cinzel", serif;
+  color: rgba(255, 255, 255, 0.55);
+  text-shadow:
+    0.04em 0.05em 0 rgba(60, 70, 90, 0.35),
+    -0.03em -0.03em 0 rgba(255, 255, 255, 0.8);
+}
+@keyframes bq-holo {
+  to {
+    background-position:
+      0 0,
+      100% 100%;
+  }
+}
+.tcg.is-active .sk-bq .bq-holo {
+  animation: none;
+  background-position:
+    0 0,
+    var(--mx) var(--my);
+}
+
+/* ── Haut du billet */
+.sk-bq .bq-top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 13%;
+}
+.sk-bq .bq-bank {
+  padding-top: 0.85em;
+  padding-left: 1.6em;
+  font: 800 0.8em/1 "Cinzel", serif;
+  color: #0e403b;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.sk-bq .bq-serial {
+  font: 700 0.8em/1 "Space Grotesk", sans-serif;
+  letter-spacing: 0.08em;
+  color: #c0301e;
+  white-space: nowrap;
+}
+.sk-bq .bq-top .bq-serial {
+  position: absolute;
+  left: 2em;
+  top: 2.5em;
+}
+.sk-bq .bq-day {
+  position: absolute;
+  left: 1.6em;
+  top: 4.0em;
+  font: 700 0.8em/1 "Cinzel", serif;
+  color: #0e403b;
+  letter-spacing: 0.04em;
+}
+/* Valeur : encre a couleur changeante, frappee a l'apparition */
+.sk-bq .bq-value {
+  position: absolute;
+  right: 0.45em;
+  top: 0.4em;
+  font-family: "Bodoni Moda", serif;
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(110deg, #c9a43a, #0d6152 25%, #0a4d44 50%, #13806c 75%, #c9a43a) 0 0 / 300% 100%;
+  background-position: var(--mx, 50%) 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-stroke: 0.012em #0a3d36;
+  filter: drop-shadow(0 0.03em 0 rgba(255, 255, 255, 0.8));
+  animation: bq-strike 0.7s 0.3s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+}
+.sk-bq .bq-value small {
+  font: 900 0.6em/1 "Cinzel", serif;
+  vertical-align: 0.5em;
+}
+@keyframes bq-strike {
+  from {
+    opacity: 0;
+    transform: scale(1.5);
+  }
+}
+
+/* ── Bas du billet */
+.sk-bq .bq-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 19%;
+  padding: 0 1em;
+  text-align: center;
+}
+.sk-bq .bq-micro {
+  margin: 1.35em 0.6em 0;
+  font: 700 0.42em/1 "Space Grotesk", sans-serif;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  overflow: hidden;
+  color: #2c7f74;
+}
+.sk-bq .bq-name {
+  margin-top: 0.15em;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #0e403b;
+  text-shadow:
+    0 0.05em 0 rgba(255, 255, 255, 0.85),
+    0 -0.03em 0 rgba(0, 0, 0, 0.25);
+}
+.sk-bq .bq-anime {
+  font: italic 0.95em/1.2 "IM Fell English", serif;
+  color: #285c5a;
+}
+.sk-bq .bq-serial-b {
+  position: absolute;
+  right: 1.3em;
+  bottom: 0.55em;
+}
+@container (max-width: 279px) {
+  .sk-bq .bq-micro {
+    visibility: hidden;
+  }
+}
+
+/* ── Lampe UV : passe toutes les 10 s, suit la souris au survol */
+.sk-bq .bq-uv {
+  background:
+    var(--bq-fluo) 0 0 / 100% 100%,
+    rgba(70, 30, 190, 0.4);
+  mix-blend-mode: screen;
+  -webkit-mask: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent) 0 -70% / 100% 40% no-repeat;
+  mask: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent) 0 -70% / 100% 40% no-repeat;
+  animation: bq-uv 10s 4s linear infinite;
+}
+@keyframes bq-uv {
+  0% {
+    -webkit-mask-position: 0 -70%;
+    mask-position: 0 -70%;
+  }
+  22%,
+  100% {
+    -webkit-mask-position: 0 170%;
+    mask-position: 0 170%;
+  }
+}
+.tcg.is-active .sk-bq .bq-uv {
+  animation: none;
+  -webkit-mask: radial-gradient(circle 5em at var(--mx) var(--my), #000 35%, transparent 100%);
+  mask: radial-gradient(circle 5em at var(--mx) var(--my), #000 35%, transparent 100%);
+}
