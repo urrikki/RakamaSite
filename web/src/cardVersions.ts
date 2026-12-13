@@ -13,7 +13,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string }> = {
   "chandeleur-2027": { name: "Clair-obscur", since: "2026-12-13T12:41:00" },
   "manga-2027": { name: "Film noir", since: "2026-12-10" },
   "pellicule-2027": { name: "Risographie", since: "2026-12-13T12:43:00" },
-  "tarot-2027": { name: "Art nouveau", since: "2026-12-12T18:20:00" },
+  "tarot-2027": { name: "Art nouveau", since: "2026-12-13T12:44:00" },
   "blueprint-2027": { name: "Steampunk", since: "2026-12-12T18:22:00" },
   "aquarelle-2027": { name: "Serre botanique", since: "2026-12-12T18:24:00" },
   "paques-2027": { name: "Pâques", since: "2026-12-12T18:25:00" },
