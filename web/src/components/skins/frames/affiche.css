@@ -1,0 +1,115 @@
+/* Semaine « Affiche de cirque » (id comics) : voir affiche.tsx. */
+
+.sk-cq {
+  background: #efdfb8;
+}
+/* Le papier : impression jaunie, bords uses, bas de l'affiche sur papier nu */
+.sk-cq .cq-paper {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(239, 223, 184, 0) 66%, rgba(239, 223, 184, 0.92) 79%, #efdfb8 88%),
+    radial-gradient(ellipse 75% 70% at 50% 42%, rgba(120, 92, 40, 0) 60%, rgba(120, 92, 40, 0.36) 100%);
+}
+.sk-cq .cq-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f0d9a8;
+  mix-blend-mode: multiply;
+  opacity: 0.4;
+}
+.sk-cq .cq-folds {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 49.4%, rgba(80, 50, 20, 0.22) 49.8%, rgba(255, 250, 235, 0.4) 50.3%, transparent 50.8%),
+    linear-gradient(180deg, transparent 49.5%, rgba(80, 50, 20, 0.2) 49.8%, rgba(255, 250, 235, 0.36) 50.2%, transparent 50.6%);
+  mix-blend-mode: soft-light;
+}
+
+/* ── Le projecteur de piste */
+.sk-cq .cq-spot {
+  position: absolute;
+  top: -10%;
+  left: 20%;
+  width: 60%;
+  height: 120%;
+  pointer-events: none;
+  background: radial-gradient(ellipse 50% 46% at 50% 44%, rgba(255, 244, 210, 0.75), rgba(255, 244, 210, 0) 70%);
+  mix-blend-mode: soft-light;
+  animation: cq-sweep 9s ease-in-out infinite;
+  transition: translate 0.4s ease-out;
+}
+@keyframes cq-sweep {
+  0%,
+  100% {
+    translate: -48% 0;
+  }
+  50% {
+    translate: 48% 0;
+  }
+}
+.tcg.is-active .sk-cq .cq-spot {
+  animation: none;
+  translate: calc((var(--mx, 50%) - 50%) * 1.66) 0;
+}
+
+/* ── Le haut de l'affiche */
+.sk-cq .cq-head text {
+  paint-order: stroke;
+  stroke-linejoin: round;
+}
+.sk-cq .cq-pres {
+  font: 700 8px "Josefin Sans", sans-serif;
+  letter-spacing: 1.8px;
+  fill: #1c2a4a;
+  stroke: #f4e6c4;
+  stroke-width: 2.8px;
+}
+.sk-cq .cq-star {
+  fill: #c8202f;
+  stroke: #1c2a4a;
+  stroke-width: 0.7;
+}
+.sk-cq .cq-name {
+  font-family: Shrikhand, cursive;
+  letter-spacing: 0.5px;
+  fill: #c8202f;
+  stroke: #f4e6c4;
+  stroke-width: 1.6px;
+}
+.sk-cq .cq-name-deep {
+  fill: #1c2a4a;
+  stroke: #1c2a4a;
+  stroke-width: 3.6px;
+  transform: translate(1.4px, 2.4px);
+}
+
+/* ── Le bas de l'affiche */
+.sk-cq .cq-foot {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 3%;
+  text-align: center;
+  color: #1c2a4a;
+}
+.sk-cq .cq-small {
+  font: 700 0.8em/1.2 "Josefin Sans", sans-serif;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.sk-cq .cq-anime {
+  font-family: "Abril Fatface", serif;
+  line-height: 1.08;
+  text-transform: uppercase;
+  color: #c8202f;
+  text-shadow: 0.04em 0.05em 0 #1c2a4a;
+}
+.sk-cq .cq-bill {
+  margin-top: 0.2em;
+}

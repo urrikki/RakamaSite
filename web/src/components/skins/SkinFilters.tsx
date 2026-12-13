@@ -22,7 +22,7 @@ import { ForaineDefs } from "./frames/foraine";
 import { PiratesDefs } from "./frames/pirates";
 import { IlesDefs } from "./frames/iles";
 import { GrandBleuDefs } from "./frames/grandbleu";
-import { PopArtDefs } from "./frames/popart";
+import { AfficheDefs } from "./frames/affiche";
 import { KintsugiDefs } from "./frames/kintsugi";
 import { MagazineDefs } from "./frames/magazine";
 import { HanamiDefs } from "./frames/hanami";
@@ -92,7 +92,7 @@ export function SkinFilters() {
         <PiratesDefs />
         <IlesDefs />
         <GrandBleuDefs />
-        <PopArtDefs />
+        <AfficheDefs />
         <KintsugiDefs />
         <MagazineDefs />
         <HanamiDefs />

@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import { f2, poly, rad, type Pt } from "./trace";
-import "./popart.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import { f2, poly, rad, type Pt } from "../trace";
+import "./popart-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Super-heros » (id comics), creee le 2026-12-12 a la place du Genga
