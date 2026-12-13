@@ -3,7 +3,7 @@ import { CanevasDefs } from "./frames/canevas";
 import { BanqueDefs } from "./frames/banque";
 import { ResineDefs } from "./frames/resine";
 import { ChatNuageDefs } from "./frames/chatnuage";
-import { VincentDefs } from "./frames/vincent";
+import { TsukimiDefs } from "./frames/tsukimi";
 import { EncreDefs } from "./frames/encre";
 import { MiroirDeauDefs } from "./frames/miroirdeau";
 import { TableauNoirDefs } from "./frames/tableaunoir";
@@ -73,7 +73,7 @@ export function SkinFilters() {
         <BanqueDefs />
         <ResineDefs />
         <ChatNuageDefs />
-        <VincentDefs />
+        <TsukimiDefs />
         <EncreDefs />
         <MiroirDeauDefs />
         <TableauNoirDefs />

@@ -61,7 +61,7 @@ export const EVENTS: GameEvent[] = [
   { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "La rentrée : il est dessiné à la craie, son nom écrit dessous." },
   { id: "metro-2027", name: "Miroir d'eau", start: "2027-09-13", blurb: "Sous le saule, au matin, il se reflète dans l'eau. Une goutte tombe." },
   { id: "encre-2027", name: "Encre et aquarelle", start: "2027-09-20", blurb: "Peint à l'aquarelle sous un prunier en fleurs, son nom calligraphié à l'encre." },
-  { id: "fiche-2027", name: "Impressionnisme", start: "2027-09-27", blurb: "Le perso dans la nuit étoilée : les astres tournent, le cyprès monte en flamme et les tournesols se balancent." },
+  { id: "fiche-2027", name: "Clair de lune", start: "2027-09-27", blurb: "La pleine lune d'automne se lève sur les herbes argentées." },
   { id: "vitrail-2027", name: "Gothique", start: "2027-10-04", blurb: "La galerie des gargouilles d'une cathédrale, la nuit. Arc brisé, vitraux en losanges, et deux bêtes de pierre qui se réveillent." },
   { id: "azulejo-2027", name: "Ambre", start: "2027-10-11", blurb: "Pris dans la résine depuis quarante millions d'années avec une libellule, un scarabée d'émeraude et des fougères." },
   { id: "origami-2027", name: "Mignon", start: "2027-10-18", blurb: "Un chat-nuage couché au pied de la carte porte le nom sur son ventre ; caresse-le, il ronronne et des cœurs jaillissent." },

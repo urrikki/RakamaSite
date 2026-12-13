@@ -1,9 +1,9 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import { bez, disc, f2, rad, taper, type Pt } from "./trace";
-import { REACH, T, brushTiles } from "./touches";
-import "./vincent.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import { bez, disc, f2, rad, taper, type Pt } from "../trace";
+import { REACH, T, brushTiles } from "../touches";
+import "./vincent-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Impressionnisme » (id fiche), refaite le 2026-12-12.

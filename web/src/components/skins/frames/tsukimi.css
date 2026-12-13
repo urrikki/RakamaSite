@@ -1,0 +1,126 @@
+/* Semaine « Clair de lune » (id fiche) : voir tsukimi.tsx. */
+
+.sk-tsu {
+  background: #070c1c;
+}
+.sk-tsu .tsu-night,
+.sk-tsu .tsu-light,
+.sk-tsu .tsu-ground {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* La nuit : le haut s'assombrit, l'image passe au bleu de lune */
+.sk-tsu .tsu-night {
+  background: linear-gradient(180deg, rgba(7, 12, 30, 0.74) 0%, rgba(7, 12, 30, 0.36) 24%, rgba(7, 12, 30, 0) 42%);
+}
+/* La lueur de la lune sur l'image */
+.sk-tsu .tsu-light {
+  background:
+    radial-gradient(ellipse 70% 50% at 22% 16%, rgba(255, 246, 220, 0.5), rgba(255, 246, 220, 0) 70%),
+    linear-gradient(rgba(80, 110, 180, 0.55), rgba(80, 110, 180, 0.55));
+  mix-blend-mode: soft-light;
+}
+
+/* Le sol sombre, sous le nom */
+.sk-tsu .tsu-ground {
+  background: linear-gradient(0deg, rgba(3, 6, 15, 0.86) 0%, rgba(3, 6, 15, 0.6) 13%, rgba(3, 6, 15, 0) 28%);
+}
+
+/* ── La lune */
+.sk-tsu .tsu-halo {
+  animation: tsu-breathe 6s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes tsu-breathe {
+  from {
+    opacity: 0.8;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.sk-tsu .tsu-cloud {
+  fill: none;
+  stroke: rgba(190, 205, 235, 0.42);
+  stroke-width: 5;
+  stroke-linecap: round;
+  filter: blur(2px);
+}
+.sk-tsu .tsu-cloud-b {
+  stroke-width: 2.2;
+  opacity: 0.7;
+}
+.sk-tsu .tsu-clouds {
+  animation: tsu-drift 40s linear infinite;
+}
+@keyframes tsu-drift {
+  from {
+    translate: -30px 0;
+  }
+  to {
+    translate: 110px 0;
+  }
+}
+
+/* ── Les herbes */
+.sk-tsu .tsu-sway {
+  transform-box: view-box;
+  transform-origin: 110px 320px;
+  animation: tsu-sway var(--t, 6s) ease-in-out infinite alternate;
+}
+@keyframes tsu-sway {
+  from {
+    skew: -2deg 0deg;
+  }
+  to {
+    skew: 2.5deg 0deg;
+  }
+}
+.sk-tsu .tsu-gust {
+  transform-box: view-box;
+  transform-origin: 110px 320px;
+  transition: skew 1.4s ease-out;
+}
+.tcg.is-active .sk-tsu .tsu-gust {
+  skew: -9deg 0deg;
+}
+.sk-tsu .tsu-plume {
+  fill: none;
+  stroke: rgba(236, 230, 212, 0.85);
+  stroke-width: 0.4;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 1px rgba(255, 246, 220, 0.6));
+}
+
+/* ── Le nom en argent sur les herbes */
+.sk-tsu .tsu-title {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 4%;
+  text-align: center;
+  color: #f4f1e6;
+  text-shadow: 0 0 0.5em rgba(3, 6, 15, 0.95);
+}
+.sk-tsu .tsu-kicker {
+  font: 800 0.9em/1 "Shippori Mincho", serif;
+  letter-spacing: 0.4em;
+  color: #e8dcb4;
+}
+.sk-tsu .tsu-name {
+  font-family: "Shippori Mincho", serif;
+  font-weight: 800;
+  line-height: 1.1;
+  background: linear-gradient(180deg, #ffffff, #cfd6e6 60%, #a8b2c8);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 0.3em rgba(3, 6, 15, 0.95));
+}
+.sk-tsu .tsu-sub {
+  font: 700 0.8em/1.2 "Shippori Mincho", serif;
+  color: #d6dbe6;
+}
