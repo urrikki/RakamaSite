@@ -25,7 +25,7 @@ import { Pirates } from "./frames/pirates";
 import { Iles } from "./frames/iles";
 import { GrandBleu } from "./frames/grandbleu";
 import { PopArt } from "./frames/popart";
-import { Holi } from "./frames/holi";
+import { Kintsugi } from "./frames/kintsugi";
 import { Magazine } from "./frames/magazine";
 import { Hanami } from "./frames/hanami";
 import { Topo } from "./frames/topo";
@@ -72,7 +72,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 13. TresorMap : voir frames/topo.tsx
 // ── 14. Volcan : voir frames/hanami.tsx
 // ── 15. Enluminure : voir frames/magazine.tsx
-// ── 16. Joaillerie : voir frames/holi.tsx
+// ── 16. Joaillerie : voir frames/kintsugi.tsx
 // ── 17. Jukebox : voir frames/popart.tsx
 // ── 18. Nacre : voir frames/grandbleu.tsx
 // ── 19. Robot : voir frames/iles.tsx
@@ -115,7 +115,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   timbre: Topo,
   thermique: Hanami,
   journal: Magazine,
-  kintsugi: Holi,
+  kintsugi: Kintsugi,
   comics: PopArt,
   hublot: GrandBleu,
   bureau: Iles,

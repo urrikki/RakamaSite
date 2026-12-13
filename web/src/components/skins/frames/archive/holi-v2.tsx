@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import { bez, f2, rad, taper, type Pt } from "./trace";
-import "./holi.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import { bez, f2, rad, taper, type Pt } from "../trace";
+import "./holi-v2.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Fete des couleurs » (id kintsugi), refaite le 2026-12-12.

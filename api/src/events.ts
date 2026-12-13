@@ -39,7 +39,7 @@ export const EVENTS: GameEvent[] = [
   { id: "timbre-2027", name: "Relevé topographique", start: "2027-04-05", blurb: "Il devient le terrain : courbes de niveau, relief, altitude. Survole pour la vue satellite." },
   { id: "thermique-2027", name: "Hanami", start: "2027-04-12", blurb: "Sous les cerisiers en fleur, dans la pluie de pétales." },
   { id: "journal-2027", name: "Une de magazine", start: "2027-04-19", blurb: "Le perso fait la couverture d’un magazine d’anime : titre, dossier spécial, gros titre, pastille collector et code-barres." },
-  { id: "kintsugi-2027", name: "Fête des couleurs", start: "2027-04-26", blurb: "La bataille de poudres de Holi : les nuages de couleur jaillissent de tous les bords et retombent en grains." },
+  { id: "kintsugi-2027", name: "Kintsugi", start: "2027-04-26", blurb: "Brisé, puis réparé à l'or : plus précieux qu'avant." },
   { id: "comics-2027", name: "Super-héros", start: "2027-05-03", blurb: "La couverture d'un comics : la ville la nuit, les projecteurs, les BOUM et les PAF, et le nom en relief comme un titre de série." },
   { id: "hublot-2027", name: "Grand bleu", start: "2027-05-10", blurb: "Une plongée sur un récif : la tortue passe, les poissons-clowns ondulent, les coraux bordent le sable." },
   { id: "bureau-2027", name: "Îles célestes", start: "2027-05-17", blurb: "Un royaume au-dessus des nuages, au soleil couchant : le château et ses cascades, le moulin, le dirigeable." },
