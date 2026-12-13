@@ -5,7 +5,7 @@ import { ResineDefs } from "./frames/resine";
 import { ChatNuageDefs } from "./frames/chatnuage";
 import { VincentDefs } from "./frames/vincent";
 import { SumiDefs } from "./frames/sumi";
-import { LacDefs } from "./frames/lac";
+import { MiroirDeauDefs } from "./frames/miroirdeau";
 import { TableauNoirDefs } from "./frames/tableaunoir";
 import { FanzineDefs } from "./frames/fanzine";
 import { KingyoDefs } from "./frames/kingyo";
@@ -75,7 +75,7 @@ export function SkinFilters() {
         <ChatNuageDefs />
         <VincentDefs />
         <SumiDefs />
-        <LacDefs />
+        <MiroirDeauDefs />
         <TableauNoirDefs />
         <FanzineDefs />
         <KingyoDefs />

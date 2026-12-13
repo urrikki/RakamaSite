@@ -59,7 +59,7 @@ export const EVENTS: GameEvent[] = [
   { id: "rpg-2027", name: "Matsuri", start: "2027-08-23", blurb: "Pêche aux poissons rouges : il est au fond du bassin, l'épuisette en papier attend." },
   { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Photocopié, découpé, collé : son nom en lettres de magazine." },
   { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "La rentrée : il est dessiné à la craie, son nom écrit dessous." },
-  { id: "metro-2027", name: "Miroir d'eau", start: "2027-09-13", blurb: "Un étang sacré au crépuscule : le perso s'y reflète entre les saules, le torii, les lotus et les lanternes qui dérivent." },
+  { id: "metro-2027", name: "Miroir d'eau", start: "2027-09-13", blurb: "Sous le saule, au matin, il se reflète dans l'eau. Une goutte tombe." },
   { id: "encre-2027", name: "Encre et aquarelle", start: "2027-09-20", blurb: "Un paysage à l'encre de Chine : bambous, prunier en fleurs, grues et montagnes autour du perso peint au lavis." },
   { id: "fiche-2027", name: "Impressionnisme", start: "2027-09-27", blurb: "Le perso dans la nuit étoilée : les astres tournent, le cyprès monte en flamme et les tournesols se balancent." },
   { id: "vitrail-2027", name: "Gothique", start: "2027-10-04", blurb: "La galerie des gargouilles d'une cathédrale, la nuit. Arc brisé, vitraux en losanges, et deux bêtes de pierre qui se réveillent." },
