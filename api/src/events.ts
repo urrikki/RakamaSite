@@ -62,7 +62,7 @@ export const EVENTS: GameEvent[] = [
   { id: "metro-2027", name: "Miroir d'eau", start: "2027-09-13", blurb: "Sous le saule, au matin, il se reflète dans l'eau. Une goutte tombe." },
   { id: "encre-2027", name: "Encre et aquarelle", start: "2027-09-20", blurb: "Peint à l'aquarelle sous un prunier en fleurs, son nom calligraphié à l'encre." },
   { id: "fiche-2027", name: "Clair de lune", start: "2027-09-27", blurb: "La pleine lune d'automne se lève sur les herbes argentées." },
-  { id: "vitrail-2027", name: "Gothique", start: "2027-10-04", blurb: "La galerie des gargouilles d'une cathédrale, la nuit. Arc brisé, vitraux en losanges, et deux bêtes de pierre qui se réveillent." },
+  { id: "vitrail-2027", name: "Gothique", start: "2027-10-04", blurb: "Le cadre gothique des grandes cartes, en fer noirci et verre bleu de cathédrale." },
   { id: "azulejo-2027", name: "Ambre", start: "2027-10-11", blurb: "Pris dans la résine depuis quarante millions d'années avec une libellule, un scarabée d'émeraude et des fougères." },
   { id: "origami-2027", name: "Mignon", start: "2027-10-18", blurb: "Un chat-nuage couché au pied de la carte porte le nom sur son ventre ; caresse-le, il ronronne et des cœurs jaillissent." },
   { id: "halloween-2027", name: "Halloween", start: "2027-10-25", blurb: "Tout est dans le noir : ta souris est la lampe torche. Dans l’ombre, des yeux te regardent, et la pile va lâcher." },

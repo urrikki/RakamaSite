@@ -48,9 +48,9 @@
   --gth-metal: #e8c063;
 }
 .gth[data-tier="NOIR"] {
-  --gth-name: #f1edf7;
-  --gth-anime: #b3aac2;
-  --gth-ink: #ece6f6;
+  --gth-name: #eef2fa;
+  --gth-anime: #a9b5cc;
+  --gth-ink: #e6ecf8;
   --gth-metal: #c9ccd6;
 }
 
@@ -197,11 +197,11 @@
   mix-blend-mode: color-dodge;
   animation: gth-hue 6s ease-in-out infinite alternate;
 }
-/* NOIR : argent et amethyste, meme respiration de teinte */
+/* NOIR : argent et bleu de Chartres, meme respiration de teinte */
 .gth[data-tier="NOIR"] .gth-foil {
   display: block;
   opacity: calc(0.08 + var(--hyp) * 0.4);
-  background-image: repeating-linear-gradient(110deg, #8a3cff 0%, #e6e8f0 7%, #5b2bb5 14%, #b9bcc8 21%, #8a3cff 28%);
+  background-image: repeating-linear-gradient(110deg, #3a6cff 0%, #e6e8f0 7%, #1d3fa8 14%, #b9bcc8 21%, #3a6cff 28%);
   background-size: 300% 300%;
   background-position: var(--mx) var(--my);
   mix-blend-mode: color-dodge;
@@ -253,7 +253,7 @@
   left: calc(85.91% - 2.8em);
 }
 .gth[data-tier="NOIR"] .gth-pulse {
-  background: radial-gradient(circle, rgba(138, 60, 255, 0.5), transparent 66%);
+  background: radial-gradient(circle, rgba(74, 120, 255, 0.5), transparent 66%);
 }
 @keyframes gth-pulse {
   to {

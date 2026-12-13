@@ -42,7 +42,7 @@ import { Laque } from "./frames/laque";
 import { Celeste } from "./frames/celeste";
 import { Direct } from "./frames/direct";
 import { ChatNuage } from "./frames/chatnuage";
-import { Gothique } from "./frames/gothique";
+import { Cathedrale } from "./frames/cathedrale";
 import "./skins.css";
 
 // ─────────────────────────────────────────────────────────────
@@ -93,7 +93,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 34. Arabesque : voir frames/miroirdeau.tsx
 // ── 35. Chine : voir frames/encre.tsx
 // ── 36. Alchimie : voir frames/tsukimi.tsx
-// ── 37. Gothique : voir frames/gothique.tsx
+// ── 37. Gothique : voir frames/cathedrale.tsx
 // ── 38. Aurore : voir frames/resine.tsx
 // ── 39. Mignon : voir frames/chatnuage.tsx
 // ── 40. Venise : voir frames/banque.tsx
@@ -136,7 +136,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   metro: MiroirDeau,
   encre: Encre,
   fiche: Tsukimi,
-  vitrail: Gothique,
+  vitrail: Cathedrale,
   azulejo: Resine,
   origami: ChatNuage,
   billet: Banque,

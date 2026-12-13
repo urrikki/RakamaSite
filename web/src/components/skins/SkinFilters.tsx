@@ -47,7 +47,7 @@ import { GaletteDefs } from "./frames/galette";
 import { AventDefs } from "./frames/avent";
 import { TorcheDefs } from "./frames/torche";
 import { DirectDefs } from "./frames/direct";
-import { GothiqueDefs } from "./frames/gothique";
+import { CathedraleDefs } from "./frames/cathedrale";
 import { NouvelAnDefs } from "./frames/nouvelan";
 import { KoiDefs } from "./frames/koi";
 import { PysankaDefs } from "./frames/pysanka";
@@ -111,7 +111,7 @@ export function SkinFilters() {
         <GaletteDefs />
         <AventDefs />
         <TorcheDefs />
-        <GothiqueDefs />
+        <CathedraleDefs />
         <DirectDefs />
 
         {/* Kintsugi : or a 4 arrets des fissures */}

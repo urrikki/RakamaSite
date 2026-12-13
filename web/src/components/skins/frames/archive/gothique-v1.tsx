@@ -1,7 +1,7 @@
 import type { ReactElement, ReactNode } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rng, type Stop } from "./kit";
-import "./gothique.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rng, type Stop } from "../kit";
+import "./gothique-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Gothique » (id vitrail), refaite le 2026-12-12.

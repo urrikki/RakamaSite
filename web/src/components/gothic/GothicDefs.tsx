@@ -11,8 +11,8 @@ import { BOTTOM, CX, archPath, archPoints, cuspedPath, outlinePoints, wave, type
 // Repere : viewBox 0 0 220 307 (22em x 30.7em, 10 unites = 1em).
 // ─────────────────────────────────────────────────────────────
 
-// NOIR : la semaine Gothique des evenements (fer noirci, amethyste, argent), meme
-// structure que le MYTH mais sans cierges ni rouge
+// NOIR : la semaine Gothique des evenements (fer noirci, verre bleu de Chartres,
+// argent), meme structure que le MYTH mais sans cierges ; losanges marques
 export type Tier = "C" | "R" | "SR" | "SSR" | "UR" | "MYTH" | "NOIR";
 const TIERS: Tier[] = ["C", "R", "SR", "SSR", "UR", "MYTH", "NOIR"];
 const LVL: Record<Tier, number> = { C: 0, R: 1, SR: 2, SSR: 3, UR: 4, MYTH: 5, NOIR: 5 };
@@ -180,7 +180,7 @@ const LOOK: Record<Tier, Look> = {
     plateEdge: "#e8c063",
     gem: ["#ffd6de", "#ff2d55", "#5c0014"],
   },
-  // Fer noirci, verre d'amethyste, argent
+  // Fer noirci, verre bleu de Chartres, argent
   NOIR: {
     mat: [
       [0, "#060608"],
@@ -193,15 +193,15 @@ const LOOK: Record<Tier, Look> = {
     ],
     clair: "#c9ccd6",
     profond: "#020203",
-    field: ["#1b1026", "#040306"],
+    field: ["#0c1530", "#020409"],
     grain: 0.1,
-    lozenge: "#2c2140",
-    glass: ["#eadcff", "#8a3cff", "#3a0f73", "#12031f"],
-    glow: ["#8a3cff", 0.5],
-    enamel: "#07060a",
-    plate: ["#141119", "#211c2b", "#0b0a0e"],
+    lozenge: "#7d8fbd",
+    glass: ["#dbe6ff", "#3a6cff", "#10287a", "#040c2a"],
+    glow: ["#4a78ff", 0.5],
+    enamel: "#05070d",
+    plate: ["#0e1322", "#18213a", "#080b14"],
     plateEdge: "#c9ccd6",
-    gem: ["#f1e8ff", "#9b59ff", "#2a0a52"],
+    gem: ["#e6eeff", "#4a78ff", "#0c1f5c"],
   },
 };
 
@@ -599,7 +599,7 @@ function IconKeystone({ t }: { t: Tier }) {
       <circle cx={CX} cy="27" r="17" fill={gold} stroke="#1e1303" strokeWidth="0.8" />
       <circle cx={CX} cy="27" r="13.8" fill={enamel} stroke="#fff0bf" strokeWidth="0.6" />
       {/* couronne fermee */}
-      <path d="M98.6 12.6 C98.6 6 104 3.9 110 4.4 C116 3.9 121.4 6 121.4 12.6 Z" fill={t === "NOIR" ? "#2a0f4a" : "#6b0d24"} />
+      <path d="M98.6 12.6 C98.6 6 104 3.9 110 4.4 C116 3.9 121.4 6 121.4 12.6 Z" fill={t === "NOIR" ? "#0f1a3a" : "#6b0d24"} />
       <g fill="none" stroke={gold} strokeWidth="1.3" strokeLinecap="round">
         <path d="M98.8 12.6 C98.8 6.2 104 4.1 110 4.5 C116 4.1 121.2 6.2 121.2 12.6" />
       </g>
@@ -779,7 +779,15 @@ function TierGradients({ t }: { t: Tier }) {
       )}
       {L.lozenge && (
         <pattern id={`gth-loz-${t}`} width="12" height="12" patternUnits="userSpaceOnUse">
-          <path d="M6 0.5 L11.5 6 L6 11.5 L0.5 6 Z" fill="none" stroke={L.lozenge} strokeWidth="0.5" opacity="0.6" />
+          {t === "NOIR" ? (
+            <>
+              <path d="M6 0.5 L11.5 6 L6 11.5 L0.5 6 Z" fill="none" stroke="#000" strokeWidth="1.3" opacity="0.7" />
+              <path d="M6 0.5 L11.5 6 L6 11.5 L0.5 6 Z" fill="none" stroke={L.lozenge} strokeWidth="0.6" />
+              <circle cx="6" cy="0.5" r="0.7" fill="#c9ccd6" />
+            </>
+          ) : (
+            <path d="M6 0.5 L11.5 6 L6 11.5 L0.5 6 Z" fill="none" stroke={L.lozenge} strokeWidth="0.5" opacity="0.6" />
+          )}
         </pattern>
       )}
     </>
@@ -844,7 +852,7 @@ export function Fleuron({ t }: { t: Tier }) {
   if (lvl >= 5) {
     return (
       <svg viewBox="0 0 24 24" aria-hidden>
-        <Rose cx={12} cy={12} r={10.5} fill={t === "NOIR" ? "#8a3cff" : "#ff2d55"} edge={t === "NOIR" ? "#c9ccd6" : "#e8c063"} />
+        <Rose cx={12} cy={12} r={10.5} fill={t === "NOIR" ? "#3a6cff" : "#ff2d55"} edge={t === "NOIR" ? "#c9ccd6" : "#e8c063"} />
       </svg>
     );
   }
