@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng, starPts } from "./kit";
-import { bez, disc, f2, poly, rad, star, taper, trace, type Pt } from "./trace";
-import "./rue.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng, starPts } from "../kit";
+import { bez, disc, f2, poly, rad, star, taper, trace, type Pt } from "../trace";
+import "./rue-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Street art » (id graffiti), refaite le 2026-12-12.

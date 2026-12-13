@@ -1,0 +1,188 @@
+/* Semaine « Eclipse » (id graffiti) : voir eclipse.tsx. */
+
+.sk-el {
+  background: #05081a;
+  --el-cycle: 12s;
+}
+.sk-el .el-dark,
+.sk-el .el-rim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* ── La nuit en plein jour (etat de repos : pleine totalite) */
+.sk-el .el-dark {
+  background:
+    radial-gradient(ellipse 58% 40% at 48% 52%, rgba(5, 8, 24, 0) 45%, rgba(5, 8, 24, 0.35) 100%),
+    linear-gradient(180deg, rgba(5, 8, 24, 0.8) 0%, rgba(5, 8, 24, 0.4) 24%, rgba(5, 8, 24, 0) 40%, rgba(5, 8, 24, 0) 76%, rgba(5, 8, 24, 0.45) 100%);
+  animation: el-night var(--el-cycle) ease-in-out infinite;
+}
+/* Le couchant tout autour de l'horizon */
+.sk-el .el-rim {
+  background:
+    linear-gradient(0deg, rgba(255, 140, 70, 0.6) 0%, rgba(255, 120, 90, 0.22) 16%, rgba(255, 120, 90, 0) 30%),
+    linear-gradient(90deg, rgba(255, 140, 80, 0.25) 0%, rgba(255, 140, 80, 0) 14%, rgba(255, 140, 80, 0) 86%, rgba(255, 140, 80, 0.25) 100%);
+  mix-blend-mode: screen;
+  animation: el-night var(--el-cycle) ease-in-out infinite;
+}
+@keyframes el-night {
+  0%,
+  92%,
+  100% {
+    opacity: 0.25;
+  }
+  22%,
+  70% {
+    opacity: 1;
+  }
+}
+
+/* ── Le ciel */
+.sk-el .el-stars {
+  animation: el-on var(--el-cycle) ease-in-out infinite;
+}
+.sk-el .el-stars circle {
+  fill: #fff;
+  filter: drop-shadow(0 0 1.2px #cfe0ff);
+}
+.sk-el .el-corona {
+  animation: el-on var(--el-cycle) ease-in-out infinite;
+}
+.sk-el .el-corona path {
+  fill: none;
+  stroke: rgba(240, 245, 255, 0.85);
+  stroke-width: 0.6;
+  stroke-linecap: round;
+  filter: blur(0.25px);
+}
+.sk-el .el-corona .el-outer {
+  stroke: rgba(220, 232, 255, 0.45);
+  stroke-width: 0.45;
+}
+@keyframes el-on {
+  0%,
+  16%,
+  76%,
+  100% {
+    opacity: 0;
+  }
+  24%,
+  70% {
+    opacity: 1;
+  }
+}
+/* La pose multiple des phases d'avant */
+.sk-el .el-ph-sun {
+  fill: #fff2d0;
+  filter: drop-shadow(0 0 1.5px rgba(255, 220, 150, 0.9));
+}
+.sk-el .el-ph-moon {
+  fill: #05081a;
+}
+.sk-el .el-phases {
+  opacity: 0.9;
+}
+.sk-el .el-sun {
+  fill: #fff6d8;
+  filter: drop-shadow(0 0 3px #fff2c0) drop-shadow(0 0 8px rgba(255, 230, 160, 0.8));
+}
+.sk-el .el-moon circle:first-child {
+  fill: #04050b;
+}
+.sk-el .el-prom {
+  fill: #ff6b8a;
+  filter: drop-shadow(0 0 1px #ff6b8a);
+}
+.sk-el .el-chromo {
+  fill: none;
+  stroke: rgba(255, 120, 150, 0.7);
+  stroke-width: 0.5;
+}
+.sk-el .el-dust {
+  fill: #fff;
+}
+.sk-el .el-moon {
+  animation: el-moon var(--el-cycle) ease-in-out infinite;
+}
+@keyframes el-moon {
+  0% {
+    translate: -26px 3px;
+  }
+  22%,
+  70% {
+    translate: 0 0;
+  }
+  92% {
+    translate: 26px -3px;
+  }
+  100% {
+    translate: 30px -3px;
+  }
+}
+/* L'anneau de diamant, juste a la fin de la totalite */
+.sk-el .el-diamond {
+  fill: #fff;
+  opacity: 0;
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 6px #fff4c8);
+  animation: el-diamond var(--el-cycle) ease-out infinite;
+}
+@keyframes el-diamond {
+  0%,
+  69% {
+    opacity: 0;
+    scale: 0.5;
+  }
+  72% {
+    opacity: 1;
+    scale: 1.8;
+  }
+  78%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+.sk-el .el-diamond {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* ── Le nom, dans le ciel */
+.sk-el .el-title {
+  position: absolute;
+  left: 6%;
+  right: 34%;
+  top: 4.6%;
+  color: #fff;
+  text-shadow: 0 0 0.4em rgba(5, 8, 24, 0.9);
+}
+.sk-el .el-date {
+  font: 600 0.55em/1.2 "Josefin Sans", sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #ffd9a8;
+}
+.sk-el .el-name {
+  margin-top: 0.15em;
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.sk-el .el-sub {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 3.4%;
+  font: 600 0.8em/1.2 "Josefin Sans", sans-serif;
+  letter-spacing: 0.06em;
+  color: #ffe6cc;
+  text-shadow: 0 0 0.4em rgba(5, 8, 24, 0.9);
+}
+
+/* A la souris : on reste en pleine totalite */
+.tcg.is-active .sk-el :is(.el-dark, .el-rim, .el-corona, .el-stars, .el-moon, .el-diamond) {
+  animation: none;
+}
