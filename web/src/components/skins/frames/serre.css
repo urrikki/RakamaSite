@@ -106,70 +106,44 @@
     transform: translate(0.6em, -1.6em) rotate(2deg);
   }
 }
-/* ── Ombre du sous-bois, sous le nom */
-.sk-vg .vg-floor {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(180deg, rgba(3, 26, 19, 0) 74%, rgba(3, 26, 19, 0.56) 86%, rgba(2, 20, 14, 0.62) 100%);
-}
-/* ── Le rang pend a l'arche, le nom est dans le feuillage */
+/* ── Etiquettes */
 .sk-vg .vg-rank {
   position: absolute;
-  left: 84.5%;
-  top: 14%;
-  translate: -50% 0;
-  display: grid;
-  place-items: center;
-  min-width: 2.7em;
-  aspect-ratio: 1;
-  padding: 0.2em;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #2f9466, #0e4a34 72%);
+  right: 5%;
+  top: 5.6%;
+  rotate: 5deg;
+  padding: 0.3em 0.5em;
+  background: linear-gradient(#1f7a52, #0e4a34);
   border: 0.12em solid #f4ecd0;
+  border-radius: 0.35em;
   box-shadow: 0 0.14em 0.3em rgba(0, 0, 0, 0.5);
   font-family: "Playfair Display", serif;
   font-weight: 900;
   line-height: 1;
   color: #fffbe6;
-  transform-origin: 50% -1.2em;
-  animation: vg-tag 5.4s ease-in-out infinite;
-}
-@keyframes vg-tag {
-  0%,
-  100% {
-    rotate: -5deg;
-  }
-  50% {
-    rotate: 5deg;
-  }
 }
 .sk-vg .vg-name {
   position: absolute;
-  left: 9%;
-  right: 9%;
-  top: 87.6%;
+  left: 11%;
+  right: 11%;
+  top: 86.9%;
   translate: 0 -50%;
   text-align: center;
   font-family: "Playfair Display", serif;
   font-style: italic;
   font-weight: 900;
   line-height: 1.2;
-  color: #fff6d8;
-  text-shadow:
-    0 0.04em 0 #0a2a1e,
-    0 0 0.4em rgba(2, 20, 14, 0.9);
+  color: #0e3a2a;
 }
 .sk-vg .vg-anime {
   position: absolute;
   left: 13%;
   right: 13%;
-  top: 94.4%;
+  top: 93.2%;
   translate: 0 -50%;
   text-align: center;
   font-family: "Marcellus SC", serif;
   font-size: 0.92em;
   letter-spacing: 0.05em;
-  color: #bfe6b4;
-  text-shadow: 0 0 0.4em rgba(2, 20, 14, 0.95);
+  color: #2c6a4c;
 }
