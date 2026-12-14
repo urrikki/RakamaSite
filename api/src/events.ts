@@ -41,7 +41,7 @@ export const EVENTS: GameEvent[] = [
   { id: "journal-2027", name: "Une de magazine", start: "2027-04-19", blurb: "Le perso fait la couverture d’un magazine d’anime : titre, dossier spécial, gros titre, pastille collector et code-barres." },
   { id: "kintsugi-2027", name: "Kintsugi", start: "2027-04-26", blurb: "Brisé, puis réparé à l'or : plus précieux qu'avant." },
   { id: "comics-2027", name: "Affiche de cirque", start: "2027-05-03", blurb: "Tête d'affiche du Grand Cirque Rakama. Tous les soirs." },
-  { id: "hublot-2027", name: "Concert", start: "2027-05-10", blurb: "Le perso est l'idole sur scène, et toute la salle brandit sa couleur." },
+  { id: "hublot-2027", name: "Invocation", start: "2027-05-10", blurb: "Le perso vient d'être invoqué, debout dans le cercle magique." },
   { id: "bureau-2027", name: "Planche contact", start: "2027-05-17", blurb: "La photo choisie, entourée au crayon gras. Passe la loupe dessus." },
   { id: "wanted-2027", name: "Avant-première", start: "2027-05-24", blurb: "Le perso est la vedette de l'affiche de son film, le soir de l'avant-première." },
   { id: "vinyle-2027", name: "Vinyle", start: "2027-05-31", blurb: "Son 33 tours japonais, avec l'obi. Le disque sort de la pochette." },
