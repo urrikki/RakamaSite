@@ -1,0 +1,176 @@
+/* ═══════════════ Paques (semaine « paques ») : voir oeuf.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-po {
+  background: radial-gradient(120% 90% at 50% 40%, #6a1818, #5a1414 60%, #4a1010);
+}
+.sk-po .po-band {
+  position: absolute;
+  left: 6.4%;
+  right: 6.4%;
+  top: 76%;
+  height: 7.4%;
+  display: grid;
+  place-items: center;
+  background: #1a1110;
+  border-top: 0.12em solid #f2a516;
+  border-bottom: 0.12em solid #f2a516;
+}
+.sk-po .po-band b {
+  max-width: 94%;
+  font-family: "Alegreya SC", serif;
+  font-weight: 800;
+  font-size: 1.3em;
+  line-height: 1.1;
+  color: #f2a516;
+}
+.sk-po .po-anime {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 85.6%;
+  text-align: center;
+  font-family: "Alegreya SC", serif;
+  font-weight: 800;
+  font-size: 0.85em;
+  color: #f7efe1;
+}
+.sk-po .po-meta {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 90.4%;
+  text-align: center;
+  font-family: "Alegreya SC", serif;
+  font-weight: 800;
+  font-size: 0.8em;
+  color: #f2a516;
+}
+
+/* La teinture se repand sur la cire, les spirales coulent, les etoiles tournent */
+@property --po-r {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 160%;
+}
+.sk-po .po-art {
+  -webkit-mask-image: radial-gradient(circle at 50% 42%, #000 var(--po-r), transparent calc(var(--po-r) + 14%));
+  mask-image: radial-gradient(circle at 50% 42%, #000 var(--po-r), transparent calc(var(--po-r) + 14%));
+  animation: po-dye 3s cubic-bezier(0.3, 0.1, 0.2, 1) both;
+}
+@keyframes po-dye {
+  from {
+    --po-r: 0%;
+  }
+}
+.sk-po .po-flow path {
+  stroke-dasharray: 5 2.2;
+  animation: po-flow 3s linear infinite;
+}
+@keyframes po-flow {
+  to {
+    stroke-dashoffset: -14.4;
+  }
+}
+.sk-po .po-star {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: po-spin 18s linear infinite;
+}
+.sk-po .po-star.r {
+  animation-direction: reverse;
+}
+@keyframes po-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* L'oeuf va eclore : il tremble sur sa pointe, se fele par les bords, perd des eclats.
+   Un cycle de 7 s ; au survol il s'agite deux fois plus vite. */
+.sk-po .po-egg {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 73%;
+  animation: po-shake 7s ease-in-out 2s infinite;
+}
+@keyframes po-shake {
+  0%,
+  62%,
+  86%,
+  100% {
+    transform: rotate(0);
+  }
+  65% {
+    transform: rotate(-1.6deg);
+  }
+  68% {
+    transform: rotate(1.6deg);
+  }
+  71% {
+    transform: rotate(-1.2deg);
+  }
+  74% {
+    transform: rotate(1deg);
+  }
+  77% {
+    transform: rotate(-0.6deg);
+  }
+  80% {
+    transform: rotate(0.3deg);
+  }
+}
+.sk-po .po-cracks path {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: po-crack 7s ease-out 2s infinite;
+}
+@keyframes po-crack {
+  0%,
+  66% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  78%,
+  92% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+.sk-po .po-chip {
+  opacity: 0;
+  animation: po-chip 7s ease-in 2s infinite;
+}
+@keyframes po-chip {
+  0%,
+  74% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0);
+  }
+  76% {
+    opacity: 1;
+  }
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), 46px) rotate(var(--r));
+  }
+}
+.tcg.is-active .sk-po :is(.po-egg, .po-cracks path, .po-chip) {
+  animation-duration: 3.5s;
+  animation-delay: 0s;
+}
+.tcg[data-lite] .sk-po :is(.po-art, .po-flow path, .po-star, .po-egg, .po-cracks path, .po-chip) {
+  animation: none;
+}
+@container (max-width: 279px) {
+  .sk-po .po-anime,
+  .sk-po .po-meta {
+    font-size: 0.8em;
+  }
+}

@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, rankTxt, rng, starPts } from "./kit";
-import { f2, type Pt } from "./trace";
-import "./pysanka.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, rankTxt, rng, starPts } from "../kit";
+import { f2, type Pt } from "../trace";
+import "./pysanka-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Fete de Paques, version du 2026-12-13 : il eclot d'une pysanka.
