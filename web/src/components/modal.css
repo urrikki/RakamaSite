@@ -112,6 +112,30 @@
   flex-wrap: wrap;
   gap: 10px;
 }
+/* Choix du papier des cartes Fanzine : pastilles de couleur */
+.paper-pick {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.paper-pick span {
+  margin-right: 4px;
+  opacity: 0.8;
+}
+.paper-pick button {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  padding: 0;
+}
+.paper-pick button.on {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
 .modal-link {
   margin-top: 10px;
   font-size: 13px;

@@ -7,6 +7,7 @@ import { GothicDefs } from "./components/gothic/GothicDefs";
 import { onSoundChange, setSoundOn, soundOn } from "./sound";
 import { Toaster } from "./toast";
 import { useEvents } from "./useEvents";
+import { useFanzinePaper } from "./fanzinePaper";
 import Login from "./pages/Login";
 import Shop from "./pages/Shop";
 import Collection from "./pages/Collection";
@@ -19,6 +20,7 @@ import Ratings from "./pages/Ratings";
 
 export default function App() {
   const { me, loading } = useStore();
+  useFanzinePaper(me?.name);
 
   if (loading) {
     return (

@@ -24,6 +24,8 @@ import "./fanzine.css";
 // Notes du 14 au soir : en noir et blanc la carte a « perdu toute sa vitalite »
 // (Urrikki, 2). Le papier devient bleu cyan fluo : couleur franche, pas de
 // jaune, et le duo cyan et rose des affiches punk avec la bande du nom.
+// Puis acceptee 5/4 : chaque joueur choisit son papier (fanzinePaper.ts, depuis
+// la fiche d'une carte Fanzine) ; jaune par defaut pour Urrikki, blanc pour Sigeir.
 // Animation : a l'apparition la photocopie sort de haut en bas, puis les
 // papiers se collent un a un ; toutes les 6 s les lettres sautillent en
 // image par image. Un reflet suit la souris sur le papier.

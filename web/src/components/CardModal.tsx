@@ -8,6 +8,7 @@ import { eventName } from "../eventNames";
 import { RARITY_META, type Card as CardT } from "../types";
 import FrameEditor from "./FrameEditor";
 import { sfx } from "../sound";
+import { PAPERS, setPaper, useFanzinePaper } from "../fanzinePaper";
 import "./modal.css";
 
 const ORIGIN: Record<string, string> = {
@@ -39,6 +40,7 @@ export default function CardModal({
   const [flipped, setFlipped] = useState(false);
   const [confirmGrind, setConfirmGrind] = useState(false);
   const [framing, setFraming] = useState(false);
+  const paper = useFanzinePaper(me?.name);
   const inShowcase = me?.showcase.includes(card.uid) ?? false;
 
   useEffect(() => {
@@ -180,6 +182,22 @@ export default function CardModal({
             )}
           </dl>
 
+          {card.eventId?.startsWith("cassette-") && (
+            <div className="paper-pick" role="radiogroup" aria-label="Couleur du papier des cartes Fanzine">
+              <span>Papier du fanzine</span>
+              {PAPERS.map((p) => (
+                <button
+                  key={p.id}
+                  role="radio"
+                  aria-checked={paper === p.id}
+                  title={p.label}
+                  className={paper === p.id ? "on" : ""}
+                  style={{ background: `linear-gradient(170deg, ${p.a}, ${p.b})` }}
+                  onClick={() => setPaper(p.id)}
+                />
+              ))}
+            </div>
+          )}
           {!readOnly && (
             <div className="modal-actions">
               <button className={`btn ${card.favorite ? "gold" : "ghost"}`} onClick={toggleFav}>

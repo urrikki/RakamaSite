@@ -1,10 +1,10 @@
 /* ═══════════════ Fanzine punk (semaine « cassette ») : voir fanzine.tsx ═══════════════
-   Papier bleu cyan fluo, photocopie en multiply. Bande rose du nom vers 77 %, etiquette vers 92 %. */
+   Papier au choix du joueur (voir fanzinePaper.ts), jaune fluo par defaut ; photocopie en multiply. Bande rose du nom vers 77 %, etiquette vers 92 %. */
 
 .sk.sk-fz {
   background:
     var(--fz-paper) 0 0 / 9em 9em repeat,
-    linear-gradient(170deg, #7fd8ff, #5cc4f5);
+    linear-gradient(170deg, var(--fz-a, #fff670), var(--fz-b, #fdee52));
   color: #111;
 }
 /* La photocopie : noir de toner sur le papier, qui sort de haut en bas */
