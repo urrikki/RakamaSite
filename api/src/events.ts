@@ -36,7 +36,7 @@ export const EVENTS: GameEvent[] = [
   { id: "tarot-2027", name: "Art nouveau", start: "2027-03-01", blurb: "Une façade de 1900 couverte de mosaïque : des milliers de tesselles dorées s'allument quand on passe devant." },
   { id: "blueprint-2027", name: "Timbre-poste", start: "2027-03-08", blurb: "Il a son timbre. Tiens-le devant la lampe pour voir le filigrane." },
   { id: "aquarelle-2027", name: "Serre botanique", start: "2027-03-15", blurb: "Une serre tropicale au petit matin : la verrière de fer, des massifs fleuris dans les coins, et son nom sur la vitre du bas." },
-  { id: "paques-2027", name: "Pâques", start: "2027-03-22", blurb: "Une pysanka peinte : l'œuf tremble, se fêle et vole en éclats ; seul reste le morceau de coquille où son nom est peint." },
+  { id: "paques-2027", name: "Pâques", start: "2027-03-22", blurb: "Un grand œuf de confiserie aux rayures pastel cache la carte, se fend et s'envole en éclats ; seul reste le morceau où son nom est écrit." },
   { id: "versus-2027", name: "Arène", start: "2027-03-29", blurb: "L’écran de sélection d’un jeu de combat : le perso est le combattant choisi, avec sa fiche et sa barre de vie." },
   { id: "timbre-2027", name: "Relevé topographique", start: "2027-04-05", blurb: "Il devient le terrain : courbes de niveau, relief, altitude. Survole pour la vue satellite." },
   { id: "thermique-2027", name: "Hanami", start: "2027-04-12", blurb: "Sous les cerisiers en fleur, dans la pluie de pétales." },

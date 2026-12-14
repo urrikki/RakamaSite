@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt, rng } from "./kit";
-import "./oeuf.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt, rng } from "../kit";
+import "./oeuf-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Fete de Paques, reprise le 2026-12-14 de la pysanka du 7 decembre (5 chez
