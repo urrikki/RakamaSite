@@ -11,11 +11,11 @@ import { Encre } from "./frames/encre";
 import { MiroirDeau } from "./frames/miroirdeau";
 import { TableauNoir } from "./frames/tableaunoir";
 import { Fanzine } from "./frames/fanzine";
-import { Kingyo } from "./frames/kingyo";
+import { Boss } from "./frames/boss";
 import { Lanternes } from "./frames/lanternes";
 import { Voeu } from "./frames/voeu";
 import { Eclipse } from "./frames/eclipse";
-import { Generique } from "./frames/generique";
+import { Stream } from "./frames/stream";
 import { Postale } from "./frames/postale";
 import { Passeport } from "./frames/passeport";
 import { Feu } from "./frames/feu";
@@ -23,7 +23,7 @@ import { Train } from "./frames/train";
 import { Vinyle } from "./frames/vinyle";
 import { AvantPremiere } from "./frames/avantpremiere";
 import { Contact } from "./frames/contact";
-import { Champion } from "./frames/champion";
+import { Concert } from "./frames/concert";
 import { Affiche } from "./frames/affiche";
 import { Kintsugi } from "./frames/kintsugi";
 import { Magazine } from "./frames/magazine";
@@ -74,7 +74,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 15. Enluminure : voir frames/magazine.tsx
 // ── 16. Joaillerie : voir frames/kintsugi.tsx
 // ── 17. Jukebox : voir frames/affiche.tsx
-// ── 18. Nacre : voir frames/champion.tsx
+// ── 18. Nacre : voir frames/concert.tsx
 // ── 19. Robot : voir frames/contact.tsx
 // ── 20. Sablier : voir frames/avantpremiere.tsx
 // ── 21. Montgolfiere : voir frames/vinyle.tsx
@@ -83,11 +83,11 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 24. Tempete : voir frames/feu.tsx
 // ── 25. Station : voir frames/passeport.tsx
 // ── 26. Casino : voir frames/postale.tsx
-// ── 27. Horlogerie : voir frames/generique.tsx
+// ── 27. Horlogerie : voir frames/stream.tsx
 // ── 28. Forge : voir frames/eclipse.tsx
 // ── 29. Miroir : voir frames/voeu.tsx
 // ── 30. Byzance : voir frames/lanternes.tsx
-// ── 31. Echiquier : voir frames/kingyo.tsx
+// ── 31. Echiquier : voir frames/boss.tsx
 // ── 32. Viking : voir frames/fanzine.tsx
 // ── 33. Ruche : voir frames/tableaunoir.tsx
 // ── 34. Arabesque : voir frames/miroirdeau.tsx
@@ -117,7 +117,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   journal: Magazine,
   kintsugi: Kintsugi,
   comics: Affiche,
-  hublot: Champion,
+  hublot: Concert,
   bureau: Contact,
   wanted: AvantPremiere,
   vinyle: Vinyle,
@@ -126,11 +126,11 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   synthwave: Feu,
   passeport: Passeport,
   "carte-a-jouer": Postale,
-  radio: Generique,
+  radio: Stream,
   graffiti: Eclipse,
   photomaton: Voeu,
   riso: Lanternes,
-  rpg: Kingyo,
+  rpg: Boss,
   cassette: Fanzine,
   tableau: TableauNoir,
   metro: MiroirDeau,

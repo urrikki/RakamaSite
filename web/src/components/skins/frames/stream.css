@@ -1,0 +1,305 @@
+/* Semaine « En live » (id radio) : voir stream.tsx.
+   Un stream en direct : rose vif, rouge du LIVE, blanc. */
+
+.sk-sr {
+  --sr-pink: #ff4f9a;
+  --sr-red: #ff2b4a;
+  background: #0e0a16;
+  color: #fff;
+  font-family: "Sora", sans-serif;
+}
+
+/* Degrade sombre en bas pour le chat et le nom ; voile leger en haut */
+.sk-sr .sr-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(10, 6, 18, 0.55), transparent 15%),
+    linear-gradient(0deg, rgba(10, 6, 18, 0.94) 0, rgba(10, 6, 18, 0.72) 22%, transparent 48%);
+}
+
+/* ── En haut : LIVE, spectateurs, duree */
+.sk-sr .sr-top {
+  position: absolute;
+  left: 0.8em;
+  right: 0.8em;
+  top: 0.8em;
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  font: 800 0.72em/1 "Sora", sans-serif;
+}
+.sk-sr .sr-live {
+  padding: 0.3em 0.5em;
+  border-radius: 0.3em;
+  background: var(--sr-red);
+  letter-spacing: 0.08em;
+  box-shadow: 0 0 0.6em rgba(255, 43, 74, 0.7);
+  animation:
+    sr-on 0.4s 0.15s steps(2) backwards,
+    sr-beat 1.6s 1s ease-in-out infinite;
+}
+@keyframes sr-on {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sr-beat {
+  50% {
+    box-shadow: 0 0 0.15em rgba(255, 43, 74, 0.4);
+  }
+}
+.sk-sr .sr-viewers {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  padding: 0.3em 0.5em;
+  border-radius: 0.3em;
+  background: rgba(10, 6, 18, 0.65);
+}
+.sk-sr .sr-viewers svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: none;
+  stroke: var(--sr-red);
+  stroke-width: 2.4;
+}
+.sk-sr .sr-time {
+  margin-left: auto;
+  padding: 0.3em 0.5em;
+  border-radius: 0.3em;
+  background: rgba(10, 6, 18, 0.65);
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ── Le train de la hype : une barre en sept wagons, allumes jusqu'au jour */
+.sk-sr .sr-hype {
+  position: absolute;
+  left: 0.8em;
+  top: 2.75em;
+  width: 52%;
+  font: 700 0.6em/1 "Sora", sans-serif;
+  text-shadow: 0 0.05em 0.25em rgba(0, 0, 0, 0.9);
+  animation: sr-in 0.5s 0.6s ease-out backwards;
+}
+.sk-sr .sr-hype b {
+  color: var(--sr-pink);
+}
+.sk-sr .sr-hype-bar {
+  display: flex;
+  gap: 0.2em;
+  margin-top: 0.35em;
+}
+.sk-sr .sr-hype-bar i {
+  flex: 1;
+  height: 0.55em;
+  border-radius: 0.2em;
+  background: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0.05em 0.2em rgba(0, 0, 0, 0.6);
+}
+.sk-sr .sr-hype-bar i.on {
+  background: linear-gradient(180deg, #ff9cc8, var(--sr-pink));
+  box-shadow: 0 0 0.4em rgba(255, 79, 154, 0.7);
+  animation: sr-on 0.3s steps(2) backwards;
+}
+
+/* ── L'alerte « nouvel abonne » : elle tombe au survol */
+.sk-sr .sr-alert {
+  position: absolute;
+  left: 50%;
+  top: 3.3em;
+  translate: -50% 0;
+  white-space: nowrap;
+  padding: 0.45em 0.8em;
+  border-radius: 2em;
+  background: linear-gradient(90deg, var(--sr-pink), #ff8fc2);
+  box-shadow:
+    0 0.2em 0.8em rgba(255, 79, 154, 0.6),
+    0 0 0 0.12em #fff inset;
+  font: 700 0.75em/1 "Sora", sans-serif;
+  opacity: 0;
+  transform: translateY(-1.5em) scale(0.8);
+}
+.sk-sr .sr-alert b {
+  font-weight: 800;
+}
+.tcg.is-active .sk-sr .sr-alert {
+  animation: sr-alert 2.4s cubic-bezier(0.3, 1.4, 0.4, 1) forwards;
+}
+@keyframes sr-alert {
+  12%,
+  80% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-0.6em);
+  }
+}
+
+/* ── Les coeurs qui montent sur le bord droit */
+.sk-sr .sr-hearts svg {
+  position: absolute;
+  bottom: 22%;
+  fill: var(--sr-pink);
+  filter: drop-shadow(0 0 0.2em rgba(255, 79, 154, 0.8));
+  opacity: 0;
+  animation: sr-rise 4s ease-out infinite;
+}
+.sk-sr .sr-hearts svg.is-hover {
+  animation: none;
+}
+.tcg.is-active .sk-sr .sr-hearts svg.is-hover {
+  animation: sr-rise 1.6s ease-out 2;
+}
+@keyframes sr-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  15% {
+    opacity: 1;
+    transform: translate(-0.3em, -1.5em) scale(1);
+  }
+  60% {
+    transform: translate(0.4em, -7em);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-0.2em, -11em) scale(0.85);
+  }
+}
+/* Au repos (grilles), deux coeurs restent poses */
+.tcg[data-lite] .sk-sr .sr-hearts svg:nth-child(-n + 2) {
+  opacity: 1;
+  transform: translateY(-3em);
+}
+
+/* ── En bas : le chat, le titre du live, le nom de la chaine */
+.sk-sr .sr-bottom {
+  position: absolute;
+  padding-top: 0;
+  left: 0.9em;
+  right: 0.9em;
+  bottom: 0.9em;
+}
+.sk-sr .sr-chat {
+  height: 4.6em;
+  width: 66%;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(180deg, transparent, #000 40%);
+  mask: linear-gradient(180deg, transparent, #000 40%);
+  font: 600 0.66em/1.45 "Sora", sans-serif;
+  text-shadow: 0 0.05em 0.25em rgba(0, 0, 0, 0.9);
+}
+.sk-sr .sr-chat-run {
+  animation: sr-chat 30s linear infinite;
+}
+.sk-sr .sr-chat p {
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sk-sr .sr-chat b {
+  font-weight: 800;
+}
+/* Badges devant les pseudos : abonne (couleur du pseudo), moderateur (vert) */
+.sk-sr .sr-badge {
+  display: inline-block;
+  width: 0.85em;
+  height: 0.85em;
+  margin-right: 0.25em;
+  vertical-align: -0.1em;
+  border-radius: 0.2em;
+  box-shadow: inset 0 0 0 0.12em rgba(255, 255, 255, 0.55);
+}
+.sk-sr .sr-badge.is-mod {
+  background: #2fd46b;
+}
+/* Le bouton « Suivre » : les coeurs en partent */
+.sk-sr .sr-follow {
+  position: absolute;
+  right: 0;
+  top: 2.2em;
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+  padding: 0.45em 0.7em;
+  border-radius: 0.4em;
+  background: var(--sr-pink);
+  box-shadow: 0 0.15em 0.6em rgba(255, 79, 154, 0.55);
+  font: 800 0.72em/1 "Sora", sans-serif;
+  animation: sr-in 0.5s 0.9s ease-out backwards;
+}
+.sk-sr .sr-follow svg {
+  width: 1.1em;
+  height: 1.1em;
+  fill: #fff;
+  animation: sr-beat2 1.2s 1.5s ease-in-out infinite;
+}
+@keyframes sr-beat2 {
+  15% {
+    transform: scale(1.25);
+  }
+  30% {
+    transform: scale(1);
+  }
+}
+.sk-sr .sr-tags {
+  display: flex;
+  gap: 0.3em;
+  margin-top: 0.35em;
+}
+.sk-sr .sr-tags span {
+  padding: 0.25em 0.55em;
+  border-radius: 2em;
+  background: rgba(255, 255, 255, 0.16);
+  font: 700 0.58em/1 "Sora", sans-serif;
+  color: rgba(255, 255, 255, 0.9);
+}
+@keyframes sr-chat {
+  to {
+    transform: translateY(-50%);
+  }
+}
+.sk-sr .sr-title {
+  margin-top: 0.5em;
+  font: 600 0.72em/1.25 "Sora", sans-serif;
+  color: rgba(255, 255, 255, 0.85);
+  animation: sr-in 0.5s 0.5s ease-out backwards;
+}
+.sk-sr .sr-name {
+  display: flex;
+  align-items: center;
+  gap: 0.15em;
+  margin-top: 0.05em;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-shadow: 0 0.05em 0.35em rgba(0, 0, 0, 0.8);
+  animation: sr-in 0.6s 0.3s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+/* Le badge de chaine verifiee */
+.sk-sr .sr-name svg {
+  flex: none;
+  width: 0.55em;
+  height: 0.55em;
+  fill: var(--sr-pink);
+}
+.sk-sr .sr-name .sr-tick {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+@keyframes sr-in {
+  from {
+    opacity: 0;
+    transform: translateX(-0.8em);
+  }
+}

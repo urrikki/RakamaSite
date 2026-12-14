@@ -1,0 +1,262 @@
+/* Semaine « Boss final » (id rpg) : voir boss.tsx.
+   L'entree du boss : rouge, or, blanc. */
+
+.sk-bf {
+  --bf-red: #e5243b;
+  --bf-gold: #f2c869;
+  background: #120608;
+  color: #fff;
+  font-family: "Sora", sans-serif;
+}
+.tcg.is-active .sk-bf {
+  animation: bf-shake 0.42s linear;
+}
+@keyframes bf-shake {
+  20% {
+    transform: translate(0.25em, -0.15em);
+  }
+  40% {
+    transform: translate(-0.25em, 0.15em);
+  }
+  60% {
+    transform: translate(0.15em, 0.1em);
+  }
+  80% {
+    transform: translate(-0.1em, -0.1em);
+  }
+}
+
+/* Degrade sombre en bas pour le titre et la barre ; voile leger en haut */
+.sk-bf .bf-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(18, 4, 8, 0.55), transparent 18%),
+    linear-gradient(0deg, rgba(14, 3, 6, 0.95) 0, rgba(14, 3, 6, 0.72) 17%, transparent 42%);
+}
+/* Les bords battent en rouge, comme un ecran en danger */
+.sk-bf .bf-edge {
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 0 0 1.6em rgba(229, 36, 59, 0.55),
+    inset 0 0 0.25em rgba(229, 36, 59, 0.8);
+  mix-blend-mode: screen;
+  animation: bf-pulse 2.4s ease-in-out infinite;
+}
+@keyframes bf-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ── La bande WARNING : rouge, bordee de hachures, qui clignote puis defile */
+.sk-bf .bf-warn {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5.5%;
+  height: 2.2em;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(-45deg, var(--bf-red) 0 0.35em, transparent 0.35em 0.7em) top / 100% 0.3em no-repeat,
+    repeating-linear-gradient(-45deg, var(--bf-red) 0 0.35em, transparent 0.35em 0.7em) bottom / 100% 0.3em no-repeat,
+    linear-gradient(90deg, rgba(229, 36, 59, 0.25), rgba(229, 36, 59, 0.6) 50%, rgba(229, 36, 59, 0.25));
+  animation: bf-blink 0.32s steps(1) 3 backwards;
+}
+@keyframes bf-blink {
+  0% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.sk-bf .bf-warn-run {
+  display: flex;
+  white-space: nowrap;
+  animation: bf-run 9s linear infinite;
+}
+.sk-bf .bf-warn-run span {
+  padding-right: 1.2em;
+  font: 900 1.15em/1 "Cinzel", serif;
+  letter-spacing: 0.22em;
+  color: #fff;
+  text-shadow:
+    0 0 0.3em var(--bf-red),
+    0 0.06em 0 #5a0a14;
+}
+@keyframes bf-run {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.sk-bf .bf-phase {
+  position: absolute;
+  right: 0.9em;
+  top: calc(5.5% + 2.6em);
+  padding: 0.2em 0.55em;
+  border: 0.08em solid var(--bf-gold);
+  background: rgba(18, 4, 8, 0.75);
+  font: 700 0.68em/1.2 "Marcellus SC", serif;
+  letter-spacing: 0.14em;
+  color: var(--bf-gold);
+  text-transform: uppercase;
+  animation: bf-fade 0.5s 1.1s ease-out backwards;
+}
+.sk-bf .bf-phase b {
+  color: #fff;
+}
+
+/* ── Le titre du boss : surnom dore, nom en tres grand */
+.sk-bf .bf-title {
+  position: absolute;
+  left: 0.9em;
+  right: 0.9em;
+  bottom: 4.6em;
+  text-align: center;
+}
+.sk-bf .bf-epithet {
+  font: 400 0.78em/1.2 "Marcellus SC", serif;
+  letter-spacing: 0.12em;
+  color: var(--bf-gold);
+  text-shadow: 0 0.06em 0.3em rgba(0, 0, 0, 0.9);
+  animation: bf-fade 0.6s 0.7s ease-out backwards;
+}
+/* Un filet dore de chaque cote du surnom */
+.sk-bf .bf-epithet::before,
+.sk-bf .bf-epithet::after {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 1.6em;
+  height: 0.08em;
+  margin: 0 0.5em;
+  background: var(--bf-gold);
+}
+.sk-bf .bf-name {
+  margin-top: 0.1em;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: #fff;
+  text-shadow:
+    0 0 0.35em rgba(229, 36, 59, 0.9),
+    0 0.05em 0 #5a0a14,
+    0 0.08em 0.4em rgba(0, 0, 0, 0.9);
+  animation: bf-name 0.9s 0.45s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+@keyframes bf-name {
+  from {
+    opacity: 0;
+    letter-spacing: 0.5em;
+    filter: blur(0.15em);
+  }
+}
+@keyframes bf-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── La barre de vie */
+.sk-bf .bf-hud {
+  position: absolute;
+  left: 0.9em;
+  right: 0.9em;
+  bottom: 1.1em;
+}
+.sk-bf .bf-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.6em;
+  margin-bottom: 0.3em;
+  font: 700 0.72em/1.2 "Sora", sans-serif;
+  text-shadow: 0 0.05em 0.25em rgba(0, 0, 0, 0.9);
+}
+.sk-bf .bf-anime {
+  min-width: 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+.sk-bf .bf-lvl {
+  flex: none;
+  color: var(--bf-gold);
+  font-family: "Marcellus SC", serif;
+  letter-spacing: 0.08em;
+}
+.sk-bf .bf-bar {
+  position: relative;
+  height: 0.85em;
+  border: 0.1em solid var(--bf-gold);
+  background: rgba(10, 2, 4, 0.85);
+  box-shadow:
+    0 0 0 0.1em rgba(0, 0, 0, 0.7),
+    0 0 0.6em rgba(229, 36, 59, 0.45);
+}
+.sk-bf .bf-bar i {
+  position: absolute;
+  inset: 0.08em;
+  transform-origin: 0 50%;
+}
+/* La partie claire : ce que le boss vient de perdre, qui fond en retard */
+.sk-bf .bf-lag {
+  background: #f6d9a0;
+}
+.sk-bf .bf-hp {
+  background: linear-gradient(180deg, #ff6d7b, var(--bf-red) 45%, #8f0f22);
+  animation: bf-fill 1s 1.2s cubic-bezier(0.3, 0.7, 0.3, 1) backwards;
+}
+@keyframes bf-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* Le coup, au survol */
+.tcg.is-active .sk-bf .bf-hp {
+  animation: bf-hit 0.15s ease-out forwards;
+}
+.tcg.is-active .sk-bf .bf-lag {
+  animation: bf-hit 0.7s 0.45s ease-in forwards;
+}
+@keyframes bf-hit {
+  to {
+    transform: scaleX(0.74);
+  }
+}
+
+/* Le nombre de degats : il saute au survol seulement */
+.sk-bf .bf-dmg {
+  position: absolute;
+  right: 1.4em;
+  bottom: 2.9em;
+  font: 900 1.5em/1 "Cinzel", serif;
+  color: #fff3c4;
+  -webkit-text-stroke: 0.06em #8f0f22;
+  paint-order: stroke;
+  text-shadow: 0 0 0.3em var(--bf-red);
+  opacity: 0;
+}
+.tcg.is-active .sk-bf .bf-dmg {
+  animation: bf-dmg 1s ease-out forwards;
+}
+@keyframes bf-dmg {
+  0% {
+    opacity: 0;
+    transform: translateY(0.4em) scale(0.6);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(-0.6em) scale(1.25);
+  }
+  35% {
+    transform: translateY(-0.8em) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-1.6em);
+  }
+}

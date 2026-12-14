@@ -8,11 +8,11 @@ import { EncreDefs } from "./frames/encre";
 import { MiroirDeauDefs } from "./frames/miroirdeau";
 import { TableauNoirDefs } from "./frames/tableaunoir";
 import { FanzineDefs } from "./frames/fanzine";
-import { KingyoDefs } from "./frames/kingyo";
+import { BossDefs } from "./frames/boss";
 import { LanternesDefs } from "./frames/lanternes";
 import { VoeuDefs } from "./frames/voeu";
 import { EclipseDefs } from "./frames/eclipse";
-import { GeneriqueDefs } from "./frames/generique";
+import { StreamDefs } from "./frames/stream";
 import { PostaleDefs } from "./frames/postale";
 import { PasseportDefs } from "./frames/passeport";
 import { FeuDefs } from "./frames/feu";
@@ -21,7 +21,7 @@ import { TrainDefs } from "./frames/train";
 import { VinyleDefs } from "./frames/vinyle";
 import { AvantPremiereDefs } from "./frames/avantpremiere";
 import { ContactDefs } from "./frames/contact";
-import { ChampionDefs } from "./frames/champion";
+import { ConcertDefs } from "./frames/concert";
 import { AfficheDefs } from "./frames/affiche";
 import { KintsugiDefs } from "./frames/kintsugi";
 import { MagazineDefs } from "./frames/magazine";
@@ -78,11 +78,11 @@ export function SkinFilters() {
         <MiroirDeauDefs />
         <TableauNoirDefs />
         <FanzineDefs />
-        <KingyoDefs />
+        <BossDefs />
         <LanternesDefs />
         <VoeuDefs />
         <EclipseDefs />
-        <GeneriqueDefs />
+        <StreamDefs />
         <PostaleDefs />
         <PasseportDefs />
         <FeuDefs />
@@ -91,7 +91,7 @@ export function SkinFilters() {
         <VinyleDefs />
         <AvantPremiereDefs />
         <ContactDefs />
-        <ChampionDefs />
+        <ConcertDefs />
         <AfficheDefs />
         <KintsugiDefs />
         <MagazineDefs />

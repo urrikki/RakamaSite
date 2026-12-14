@@ -1,0 +1,287 @@
+/* Semaine « Concert » (id hublot) : voir concert.tsx.
+   Le concert d'idoles : rose des penlights, orange du final, blanc. */
+
+.sk-cz {
+  --cz-pink: #ff5cb4;
+  --cz-glow: rgba(255, 92, 180, 0.9);
+  --cz-orange: #ff9a1f;
+  background: #0b0614;
+  color: #fff;
+  font-family: "Sora", sans-serif;
+}
+/* Le final, au survol : toute la salle passe a l'orange vif */
+.tcg.is-active .sk-cz {
+  --cz-pink: #ffb04a;
+  --cz-glow: rgba(255, 154, 31, 0.95);
+}
+
+/* Voile en haut pour le titre ; le bas est tenu par la foule */
+.sk-cz .cz-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(11, 6, 20, 0.8), rgba(11, 6, 20, 0.35) 22%, transparent 34%),
+    linear-gradient(0deg, rgba(11, 6, 20, 0.7), transparent 30%);
+}
+
+/* ── Les faisceaux des projecteurs, partis du haut, etroits, en lumiere ajoutee */
+.sk-cz .cz-beams i {
+  position: absolute;
+  top: 1.2em;
+  width: 34%;
+  height: 92%;
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(255, 92, 180, 0.28) 55%, transparent);
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  transform-origin: 50% 0;
+  animation:
+    cz-on 0.5s steps(3) backwards,
+    cz-sweep 6s ease-in-out infinite alternate;
+}
+.sk-cz .cz-beams i:nth-child(1) {
+  left: -14%;
+  rotate: 22deg;
+  animation-delay: 0.05s, 0s;
+}
+.sk-cz .cz-beams i:nth-child(2) {
+  left: 6%;
+  rotate: 8deg;
+  opacity: 0.35;
+  animation-delay: 0.15s, -2s;
+}
+.sk-cz .cz-beams i:nth-child(3) {
+  right: 6%;
+  rotate: -8deg;
+  opacity: 0.35;
+  animation-delay: 0.25s, -4s;
+}
+.sk-cz .cz-beams i:nth-child(4) {
+  right: -14%;
+  rotate: -22deg;
+  animation-delay: 0.35s, -1s;
+}
+@keyframes cz-on {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes cz-sweep {
+  from {
+    transform: rotate(-9deg);
+  }
+  to {
+    transform: rotate(9deg);
+  }
+}
+
+/* ── La rampe de projecteurs en haut */
+.sk-cz .cz-truss {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 1.6em;
+  overflow: visible;
+}
+.sk-cz .cz-bars {
+  fill: none;
+  stroke: #2a2236;
+  stroke-width: 1.4;
+}
+.sk-cz .cz-lamp {
+  fill: #1a1424;
+  stroke: #4a4058;
+  stroke-width: 0.6;
+}
+.sk-cz .cz-bulb {
+  fill: #fff;
+  filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 3px var(--cz-pink));
+  animation: cz-on 0.5s steps(3) backwards;
+}
+
+/* ── Les penlights lointaines : des points roses qui oscillent */
+.sk-cz .cz-far i {
+  position: absolute;
+  border-radius: 1em;
+  background: #fff;
+  box-shadow:
+    0 0 0.2em var(--cz-glow),
+    0 0 0.5em var(--cz-glow);
+  animation:
+    cz-light 0.4s 1s steps(2) backwards,
+    cz-far 0.9s ease-in-out infinite alternate;
+}
+@keyframes cz-far {
+  from {
+    transform: translateX(-0.2em) rotate(-12deg);
+  }
+  to {
+    transform: translateX(0.2em) rotate(12deg);
+  }
+}
+
+/* ── Le titre de la tournee */
+.sk-cz .cz-head {
+  position: absolute;
+  left: 0.8em;
+  right: 0.8em;
+  top: 2.1em;
+  text-align: center;
+}
+.sk-cz .cz-tour {
+  font: 800 0.66em/1 "Sora", sans-serif;
+  letter-spacing: 0.3em;
+  color: var(--cz-pink);
+  text-shadow: 0 0 0.5em var(--cz-glow);
+  transition: color 0.3s;
+  animation: cz-fade 0.5s 0.5s ease-out backwards;
+}
+.sk-cz .cz-name {
+  margin-top: 0.12em;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #fff;
+  text-shadow:
+    0 0 0.08em #fff,
+    0 0 0.25em var(--cz-glow),
+    0 0 0.7em var(--cz-glow),
+    0 0.05em 0.3em rgba(0, 0, 0, 0.6);
+  animation: cz-pop 0.6s 0.3s cubic-bezier(0.3, 1.6, 0.4, 1) backwards;
+}
+@keyframes cz-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+.sk-cz .cz-date {
+  display: flex;
+  justify-content: center;
+  gap: 0.3em;
+  margin-top: 0.3em;
+  font: 700 0.68em/1.2 "Sora", sans-serif;
+  text-shadow: 0 0.05em 0.3em rgba(0, 0, 0, 0.9);
+  animation: cz-fade 0.5s 0.7s ease-out backwards;
+}
+.sk-cz .cz-date span {
+  min-width: 0;
+}
+@keyframes cz-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ── Les penlights : un bras sombre, un baton lumineux, agites en rythme */
+.sk-cz .cz-arms i {
+  position: absolute;
+  bottom: 2.9em;
+  width: 0.62em;
+  margin-left: -0.31em;
+  border-radius: 0.3em 0.3em 0 0;
+  background: #0b0614;
+  transform-origin: 50% 100%;
+  animation:
+    cz-light 0.3s steps(2) backwards,
+    cz-wave 0.9s ease-in-out infinite alternate;
+}
+/* Le poing qui tient le baton */
+.sk-cz .cz-arms i::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.3em;
+  width: 0.85em;
+  height: 0.8em;
+  margin-left: -0.425em;
+  border-radius: 0.35em;
+  background: #0b0614;
+}
+.sk-cz .cz-arms i::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 0.42em;
+  height: 2.2em;
+  margin-left: -0.21em;
+  border-radius: 0.25em;
+  background: linear-gradient(90deg, var(--cz-pink), #fff 50%, var(--cz-pink));
+  box-shadow:
+    0 0 0.35em var(--cz-glow),
+    0 0 1em var(--cz-glow);
+  transition:
+    background 0.3s,
+    box-shadow 0.3s;
+}
+@keyframes cz-light {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes cz-wave {
+  from {
+    transform: rotate(-14deg);
+  }
+  to {
+    transform: rotate(14deg);
+  }
+}
+/* Au repos (grilles), les bras sont penches tour a tour */
+.tcg[data-lite] .sk-cz .cz-arms i:nth-child(odd) {
+  transform: rotate(-10deg);
+}
+.tcg[data-lite] .sk-cz .cz-arms i:nth-child(even) {
+  transform: rotate(10deg);
+}
+
+/* ── La foule en ombre chinoise et sa ligne du bas */
+.sk-cz .cz-crowd {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 5em;
+  fill: #0b0614;
+}
+.sk-cz .cz-foot {
+  position: absolute;
+  left: 0.9em;
+  right: 0.9em;
+  bottom: 0.75em;
+  display: flex;
+  justify-content: space-between;
+  font: 800 0.66em/1 "Sora", sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+}
+.sk-cz .cz-rank {
+  color: var(--cz-pink);
+  text-shadow: 0 0 0.4em var(--cz-glow);
+}
+
+/* ── Les rubans argentes du final : seulement au survol */
+.sk-cz .cz-tapes i {
+  position: absolute;
+  top: -8%;
+  width: 0.35em;
+  height: 1.8em;
+  background: linear-gradient(90deg, #8d93a3, #fff 45%, #b9bfcc 60%, #6f7585);
+  opacity: 0;
+}
+.tcg.is-active .sk-cz .cz-tapes i {
+  animation: cz-tape 2s ease-in forwards;
+}
+@keyframes cz-tape {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--rot)) rotateY(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(32em) rotate(calc(var(--rot) * -1)) rotateY(720deg);
+  }
+}

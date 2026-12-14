@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import "./generique.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import "./generique-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Generique » (id radio), version du 2026-12-14. Remplace Booster

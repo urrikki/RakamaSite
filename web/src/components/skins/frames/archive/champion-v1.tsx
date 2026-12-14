@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt, rng } from "./kit";
-import { f2 } from "./trace";
-import "./champion.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt, rng } from "../kit";
+import { f2 } from "../trace";
+import "./champion-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Finale » (id hublot), version du 2026-12-13. Remplace le Grand
