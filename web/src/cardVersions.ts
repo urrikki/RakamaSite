@@ -57,7 +57,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string; aNoter
   "broderie-2027": { name: "Cellulo", since: "2026-12-13T17:24:00" },
   "annees-folles-2027": { name: "Rideau de perles", since: "2026-12-13T17:27:00" },
   "noel-2026": { name: "Noël", since: "2026-12-14T10:40:00" },
-  "estampe-2027": { name: "Laque japonaise", since: "2026-12-13T12:33:00" },
+  "estampe-2027": { name: "Laque japonaise", since: "2026-12-14T10:55:00", aNoter: true },
   "neon-2027": { name: "Flash info", since: "2026-12-13T12:37:00" },
   "saint-valentin-2027": { name: "Saint-Valentin", since: "2026-12-13T11:34:00" },
   "polaroid-2026": { name: "Grimoire", since: "2026-12-13T17:31:00" },
