@@ -1,10 +1,10 @@
 /* ═══════════════ Fanzine punk (semaine « cassette ») : voir fanzine.tsx ═══════════════
-   Papier blanc casse de photocopieuse, photocopie en multiply. Bande rose du nom vers 77 %, etiquette vers 92 %. */
+   Papier bleu cyan fluo, photocopie en multiply. Bande rose du nom vers 77 %, etiquette vers 92 %. */
 
 .sk.sk-fz {
   background:
     var(--fz-paper) 0 0 / 9em 9em repeat,
-    linear-gradient(170deg, #f4f2ec, #e6e3da);
+    linear-gradient(170deg, #7fd8ff, #5cc4f5);
   color: #111;
 }
 /* La photocopie : noir de toner sur le papier, qui sort de haut en bas */

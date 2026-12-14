@@ -13,10 +13,12 @@ import "./oeuf.css";
 // Les feles partent du bord et restent hors du visage.
 // 2026-12-14, notes 3/3 : Sigeir voit mal le perso et veut l'oeuf qui casse
 // vraiment. Le cycle va donc au bout : l'oeuf tremble, se fele et eclate.
-// Notes suivantes (2/3) : une fois l'oeuf casse, plus rien de Paques. Donc le
-// haut de la coquille vole en morceaux peints, le perso sort de l'oeuf qui
-// s'agrandit, et le bas de la coquille reste devant lui, sous le menton, coupe
-// peinte au bord casse. Au survol, l'oeuf eclate et reste ouvert.
+// Notes du 14 au soir (1/1) : la coupe de coquille restee devant le perso est
+// « immonde ». Consigne de Sigeir : l'oeuf se casse et devoile toute la carte,
+// et un seul morceau de coquille reste, celui ou le nom est ecrit. Donc : tout
+// l'oeuf vole en morceaux, l'image remplit l'interieur de la frise, et le nom,
+// l'anime et le rang sont peints sur un eclat de coquille en bas, present
+// avant comme apres. Au survol, l'oeuf eclate et reste ouvert.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
@@ -28,8 +30,8 @@ const toCard = ([x, y]: Pt): Pt => [BOX.x + (x / 100) * BOX.w, BOX.y + (y / 100)
 const EGG_CARD = EGG.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, x, y) => toCard([+x, +y]).map((v) => v.toFixed(1)).join(" "));
 
 /** L'image occupe tout l'interieur de la frise ; le masque de l'oeuf grossit pour l'ouvrir */
-// jusqu'a la bande du nom : les textes du bas restent sur le fond rouge
-const IN = { x: 12, y: 12, w: 196, h: 221 };
+// tout l'interieur de la frise ; l'eclat du nom passe devant
+const IN = { x: 12, y: 12, w: 196, h: 283 };
 const EGG_MASK: CSSProperties = (() => {
   const m = `url("data:image/svg+xml;utf8,${encodeURIComponent(
     `<svg xmlns='http://www.w3.org/2000/svg' viewBox='${IN.x} ${IN.y} ${IN.w} ${IN.h}' preserveAspectRatio='none'><path d='${EGG_CARD}'/></svg>`,
@@ -99,16 +101,14 @@ const CENTER = toCard([50, 60]);
 const ORIGIN = `${(((CENTER[0] - IN.x) / IN.w) * 100).toFixed(1)}% ${(((CENTER[1] - IN.y) / IN.h) * 100).toFixed(1)}%`;
 
 const f1 = (p: Pt) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`;
-/** Agrandit un point autour du centre de l'oeuf */
-const grow = (p: Pt, k: number): Pt => [CENTER[0] + (p[0] - CENTER[0]) * k, CENTER[1] + (p[1] - CENTER[1]) * k];
 
 /** Le haut de la coquille vole en gros morceaux peints : un bout de contour et une pointe vers l'interieur */
-const SHARDS = Array.from({ length: 8 }, (_, i) => {
-  const arc = i < 4 ? 0 : 3;
-  const t0 = arc === 0 ? (i % 4) * 0.2 : 0.2 + (i % 4) * 0.2;
+const SHARDS = Array.from({ length: 12 }, (_, i) => {
+  const arc = Math.floor(i / 3);
+  const t0 = (i % 3) * 0.3 + 0.02;
   const a = toCard(bez(...ARCS[arc], t0));
-  const m = toCard(bez(...ARCS[arc], t0 + 0.11));
-  const b = toCard(bez(...ARCS[arc], t0 + 0.22));
+  const m = toCard(bez(...ARCS[arc], t0 + 0.13));
+  const b = toCard(bez(...ARCS[arc], t0 + 0.26));
   const ox = m[0] - CENTER[0];
   const oy = m[1] - CENTER[1];
   const n = Math.hypot(ox, oy);
@@ -117,41 +117,28 @@ const SHARDS = Array.from({ length: 8 }, (_, i) => {
   return { x: m[0], y: m[1], d, dx: (ox / n) * 30, dy: (oy / n) * 30 - 10, r: (i % 2 ? 1 : -1) * (120 + i * 31) };
 });
 
-/** Le bas de la coquille reste : une coupe peinte au bord casse, sous le menton (le bord vers 85 %
-    de la hauteur de l'oeuf), un peu plus large que l'oeuf */
-const CUP = (() => {
-  const K = 1.08;
-  const RIM = 85;
-  // contour du bas, de droite a gauche, echantillonne finement puis garde sous le bord
-  const dense: Pt[] = [];
-  for (const arc of [1, 2]) for (let k = 0; k <= 40; k++) dense.push(bez(...ARCS[arc], k / 40));
-  const side = dense.filter((p) => p[1] >= RIM).map((p) => grow(toCard(p), K));
-  const left = side[side.length - 1];
-  const right = side[0];
-  // bord casse, de gauche a droite
-  const r = rng(321);
-  const rim: Pt[] = [];
-  const nz = 9;
-  for (let k = 1; k < nz; k++) {
-    const x = left[0] + ((right[0] - left[0]) * k) / nz;
-    const y = left[1] + ((right[1] - left[1]) * k) / nz + (k % 2 ? -5 - r() * 4 : 1 + r() * 3);
-    rim.push([x, y]);
+/** L'eclat de coquille du nom : bords casses en haut et en bas, peint comme la pysanka */
+const TAG = (() => {
+  const r = rng(77);
+  const top: Pt[] = [];
+  const bot: Pt[] = [];
+  const n = 14;
+  for (let k = 0; k <= n; k++) {
+    const x = 16 + (188 * k) / n;
+    // le haut se bombe un peu, comme la coquille
+    const bow = Math.sin((Math.PI * k) / n) * 5;
+    top.push([x, 226 - bow + (k % 2 ? -2.5 - r() * 2 : 1 + r() * 2)]);
+    bot.push([x, 290 + (k % 2 ? 2 + r() * 2 : -1 - r() * 2)]);
   }
-  const outline = `M${[...side, ...rim].map(f1).join(" L")} Z`;
-  // frise de dents de loup sur une bande noire, a 93 % de la hauteur de l'oeuf
-  const at = (ey: number) => {
-    const row = dense.filter((p) => Math.abs(p[1] - ey) < 1.2).map((p) => grow(toCard(p), K));
-    return [Math.min(...row.map((p) => p[0])), Math.max(...row.map((p) => p[0])), grow(toCard([50, ey]), K)[1]] as const;
-  };
-  const [bx0, bx1, by] = at(93);
-  const nt = 8;
-  const step = (bx1 - bx0 - 6) / nt;
+  const outline = `M${[...top, ...bot.reverse()].map(f1).join(" L")} Z`;
+  const nt = 14;
+  const step = 176 / nt;
   let teeth = "";
   for (let k = 0; k < nt; k++) {
-    const x = bx0 + 3 + k * step;
-    teeth += `M${x.toFixed(1)} ${(by - 3).toFixed(1)} L${(x + step).toFixed(1)} ${(by - 3).toFixed(1)} L${(x + step / 2).toFixed(1)} ${(by + 3).toFixed(1)} Z `;
+    const x = 22 + k * step;
+    teeth += `M${x.toFixed(1)} 272 L${(x + step).toFixed(1)} 272 L${(x + step / 2).toFixed(1)} 280 Z `;
   }
-  return { outline, teeth, band: [bx0, by - 4, bx1 - bx0, 8] as const };
+  return { outline, teeth };
 })();
 
 /** Fele de longueur len, en zigzag, depuis le point t de l'arc n */
@@ -261,12 +248,6 @@ export function Oeuf({ card, day }: P) {
           </g>
         ))}
       </Layer>
-      <Layer className="po-cup">
-        <path d={CUP.outline} fill="#c62828" stroke="#1a1110" strokeWidth="3" strokeLinejoin="round" />
-        <rect x={CUP.band[0]} y={CUP.band[1]} width={CUP.band[2]} height={CUP.band[3]} fill="#1a1110" />
-        <path d={CUP.teeth} fill="#f2a516" />
-        <path d={CUP.outline} fill="none" stroke="#f2a516" strokeWidth="1" strokeLinejoin="round" />
-      </Layer>
       <Layer className="po-shards">
         {SHARDS.map((s, i) => (
           <g key={i} transform={`translate(${s.x.toFixed(1)} ${s.y.toFixed(1)})`}>
@@ -281,6 +262,12 @@ export function Oeuf({ card, day }: P) {
             />
           </g>
         ))}
+      </Layer>
+      <Layer className="po-tag">
+        <path d={TAG.outline} fill="#000" opacity="0.45" transform="translate(1.5 2.5)" />
+        <path d={TAG.outline} fill="#1a1110" stroke="#f2a516" strokeWidth="1.4" strokeLinejoin="round" />
+        <rect x="18" y="270" width="184" height="12" fill="#c62828" />
+        <path d={TAG.teeth} fill="#f2a516" />
       </Layer>
       <div className="po-band">
         <b className="fr-line" style={{ fontSize: fit(card.name, 1.3, 17) }}>

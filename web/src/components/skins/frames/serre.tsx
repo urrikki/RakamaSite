@@ -20,6 +20,11 @@ import "./serre.css";
 // traverse de fer ; la charpente se voit (traverse rivetee, reflets sur les
 // vitres) ; massifs du bas allages d'un tiers, toutes les feuilles
 // plus petites.
+// Notes du 14 au soir (3/3) : « descends la serre », la traverse coupait le bas
+// des visages ; les coins font vides (ce qui gênait, c'etaient les plantes sur
+// le visage, pas le nombre de plantes) ; le nom dore ne suit pas les couleurs de
+// la carte. Donc : traverse et vitre du nom descendues sous le menton, tous les
+// massifs remis (a peine plus petits), nom creme comme l'email des etiquettes.
 // Animation : les feuillages respirent, deux papillons volettent, des poussieres
 // de lumiere montent.
 // ─────────────────────────────────────────────────────────────
@@ -103,10 +108,9 @@ const BR: Put[] = [
   ["palm", 224, 308, 1.1, -170, 2], ["ban", 226, 296, 1.1, -176, 1], ["palm", 160, 316, 0.8, -160, 1], ["palm", 224, 262, 1.05, -108, 2], ["ban", 216, 270, 0.96, -94, 2], ["palm", 214, 266, 0.95, -138, 1], ["fern", 222, 226, 0.9, -124, 0], ["ban", 200, 278, 0.74, -136, 1], ["mon", 226, 216, 0.74, -152, 1], ["mon", 214, 262, 1, -126, 0], ["fern", 190, 270, 0.8, -148, 0],
   ["orc", 200, 226, 0.78, 8], ["orc", 212, 206, 0.6, -24], ["hib", 180, 251, 0.76, 60],
 ];
-/** Feuilles reduites d'un cinquieme ; en bas, une feuille sur trois retiree (les fleurs restent) */
-const lighter = (put: Put[], bottom: boolean): Put[] =>
-  put.filter((p, i) => !bottom || p[0] === "hib" || p[0] === "orc" || i % 3 !== 2).map(([k, x, y, s, a, tone]) => [k, x, y, s * 0.78, a, tone]);
-const MASSIFS: [string, Put[]][] = [["tl", lighter(TL, false)], ["tr", lighter(TR, false)], ["bl", lighter(BL, true)], ["br", lighter(BR, true)]];
+/** Tous les massifs, a peine plus petits pour degager le visage */
+const lighter = (put: Put[]): Put[] => put.map(([k, x, y, s, a, tone]) => [k, x, y, s * 0.92, a, tone]);
+const MASSIFS: [string, Put[]][] = [["tl", lighter(TL)], ["tr", lighter(TR)], ["bl", lighter(BL)], ["br", lighter(BR)]];
 const REF: Record<string, [string, string]> = { mon: ["vg-mon", "-12 -34 72 68"], ban: ["vg-ban", "-4 -24 104 60"], palm: ["vg-palm", "-6 -44 100 84"], fern: ["vg-fern", "-6 -30 80 70"], hib: ["vg-hib", "-24 -24 48 48"], orc: ["vg-orc", "-24 -24 48 48"] };
 
 const MOTES = (() => {
@@ -200,11 +204,11 @@ export function SerreDefs(): ReactElement {
         {/* Reflets du matin sur les vitres des cotes */}
         <path d="M14 120 L40 96 L40 104 L14 128 Z M14 140 L40 116 L40 119 L14 143 Z M180 170 L206 146 L206 154 L180 178 Z M180 190 L206 166 L206 169 L180 193 Z" fill="#fffbe6" opacity="0.32" />
         {/* La traverse basse : au-dessus, la verriere claire ; en dessous, la vitre sombre du nom */}
-        <path d="M5.4 246 H214.6" fill="none" stroke="#0c2a22" strokeWidth="4.4" />
-        <path d="M5.4 246 H214.6" fill="none" stroke="#4f8c72" strokeWidth="3" />
-        <path d="M5.4 244.8 H214.6" fill="none" stroke="#d3f0de" strokeWidth="0.7" opacity="0.7" />
+        <path d="M5.4 262 H214.6" fill="none" stroke="#0c2a22" strokeWidth="4.4" />
+        <path d="M5.4 262 H214.6" fill="none" stroke="#4f8c72" strokeWidth="3" />
+        <path d="M5.4 260.8 H214.6" fill="none" stroke="#d3f0de" strokeWidth="0.7" opacity="0.7" />
         {[30, 70, 110, 150, 190].map((x) => (
-          <circle key={x} cx={x} cy="246" r="1.1" fill="#d3f0de" opacity="0.8" />
+          <circle key={x} cx={x} cy="262" r="1.1" fill="#d3f0de" opacity="0.8" />
         ))}
       </symbol>
       <symbol id="vg-wing" viewBox="-2 -18 26 34" overflow="visible">
@@ -261,7 +265,7 @@ export function Serre({ card }: P) {
       <b className="vg-rank" title="Rang de favori AniList" style={{ fontSize: fit(rankTxt(card.rank), 1.3, 4.6, 0.95) }}>
         {rankTxt(card.rank)}
       </b>
-      <div className="vg-name fr-line" style={{ fontSize: fit(card.name, 2.1, 12, 1.2) }}>
+      <div className="vg-name fr-line" style={{ fontSize: fit(card.name, 1.9, 13, 1.15) }}>
         {card.name}
       </div>
       <div className="vg-anime fr-line">{card.anime || "—"}</div>

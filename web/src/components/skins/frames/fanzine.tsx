@@ -21,6 +21,9 @@ import "./fanzine.css";
 // attire par la coupure de journal en haut a droite. Le papier devient blanc
 // casse de photocopieuse, la coupure est retiree ; le numero du fanzine (le
 // jour) passe sur le papier du rang.
+// Notes du 14 au soir : en noir et blanc la carte a « perdu toute sa vitalite »
+// (Urrikki, 2). Le papier devient bleu cyan fluo : couleur franche, pas de
+// jaune, et le duo cyan et rose des affiches punk avec la bande du nom.
 // Animation : a l'apparition la photocopie sort de haut en bas, puis les
 // papiers se collent un a un ; toutes les 6 s les lettres sautillent en
 // image par image. Un reflet suit la souris sur le papier.
