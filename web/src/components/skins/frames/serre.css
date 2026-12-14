@@ -8,7 +8,7 @@
   inset: 0;
   background:
     radial-gradient(ellipse 70% 30% at 50% 0%, rgba(255, 252, 214, 0.55), transparent 100%),
-    radial-gradient(ellipse 62% 52% at 50% 45%, transparent 56%, rgba(10, 56, 40, 0.5) 88%, rgba(4, 34, 26, 0.82) 112%);
+    radial-gradient(ellipse 62% 52% at 50% 45%, transparent 64%, rgba(10, 56, 40, 0.35) 92%, rgba(4, 34, 26, 0.6) 116%);
 }
 /* ── Chaque massif respire depuis son coin */
 .sk-vg .vg-bush {
@@ -71,7 +71,6 @@
   left: 93%;
   top: 58%;
   scale: 0.72;
-  filter: hue-rotate(190deg);
   animation-delay: -6s;
   animation-direction: reverse;
 }
@@ -122,18 +121,32 @@
   line-height: 1;
   color: #fffbe6;
 }
+/* La vitre du bas, sous la traverse : verre teinte de vert sombre, ou le nom est dore a la feuille */
+.sk-vg .vg-pane {
+  position: absolute;
+  left: 2.5%;
+  right: 2.5%;
+  top: 80.6%;
+  bottom: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(6, 40, 30, 0.55), rgba(4, 30, 22, 0.86));
+}
 .sk-vg .vg-name {
   position: absolute;
-  left: 11%;
-  right: 11%;
-  top: 86.9%;
+  left: 8%;
+  right: 8%;
+  top: 87.4%;
   translate: 0 -50%;
   text-align: center;
   font-family: "Playfair Display", serif;
   font-style: italic;
   font-weight: 900;
-  line-height: 1.2;
-  color: #0e3a2a;
+  line-height: 1.25;
+  background: linear-gradient(180deg, #fff6c8, #e8c25a 45%, #a8782a 60%, #f4dc8a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0.06em 0 rgba(0, 0, 0, 0.6));
 }
 .sk-vg .vg-anime {
   position: absolute;
@@ -145,5 +158,5 @@
   font-family: "Marcellus SC", serif;
   font-size: 0.92em;
   letter-spacing: 0.05em;
-  color: #2c6a4c;
+  color: #d3f0de;
 }

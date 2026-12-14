@@ -1,13 +1,13 @@
 /* ═══════════════ Fanzine punk (semaine « cassette ») : voir fanzine.tsx ═══════════════
-   Papier jaune fluo, photocopie en multiply. Bande rose du nom vers 77 %, etiquette vers 92 %. */
+   Papier blanc casse de photocopieuse, photocopie en multiply. Bande rose du nom vers 77 %, etiquette vers 92 %. */
 
 .sk.sk-fz {
   background:
     var(--fz-paper) 0 0 / 9em 9em repeat,
-    linear-gradient(170deg, #fff670, #fdee52);
+    linear-gradient(170deg, #f4f2ec, #e6e3da);
   color: #111;
 }
-/* La photocopie : noir de toner sur le jaune, qui sort de haut en bas */
+/* La photocopie : noir de toner sur le papier, qui sort de haut en bas */
 .sk-fz .fz-photo {
   mix-blend-mode: multiply;
   animation: fz-copy 1.3s linear backwards;
@@ -75,6 +75,9 @@
     opacity: 0;
     scale: 1.25;
   }
+}
+.sk-fz .fz-rank small {
+  font-size: 0.7em;
 }
 .sk-fz .fz-rank {
   position: absolute;
@@ -154,37 +157,6 @@
   animation-delay: 1.6s;
 }
 
-/* Coupure de journal collee en haut a droite : le numero du fanzine = le jour */
-.sk-fz .fz-clip {
-  position: absolute;
-  right: 4%;
-  top: 5%;
-  width: 24%;
-  padding: 0.3em 0.4em 0.4em;
-  background: #f4f1e6;
-  color: #111;
-  rotate: 5deg;
-  box-shadow: 0.06em 0.1em 0 rgba(0, 0, 0, 0.3);
-  clip-path: polygon(0 3%, 30% 0, 62% 4%, 100% 0, 98% 40%, 100% 100%, 64% 97%, 28% 100%, 0 97%, 3% 50%);
-  animation: fz-slap 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) 1.7s backwards;
-}
-.sk-fz .fz-clip b {
-  display: block;
-  font: 900 0.8em/1 "Abril Fatface", serif;
-  letter-spacing: 0.04em;
-}
-.sk-fz .fz-clip span {
-  display: block;
-  font: 0.8em/1.1 "Special Elite", monospace;
-  border-bottom: 0.08em solid #111;
-  margin-bottom: 0.2em;
-}
-.sk-fz .fz-col i {
-  display: block;
-  height: 0.12em;
-  margin-top: 0.16em;
-  background: #6a6a6a;
-}
 /* Ruban de masquage aux deux bouts de la bande rose */
 .sk-fz .fz-tape {
   position: absolute;

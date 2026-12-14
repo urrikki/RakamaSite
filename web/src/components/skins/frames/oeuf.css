@@ -134,8 +134,8 @@
   }
   48%,
   80% {
-    -webkit-mask-size: 340% 340%;
-    mask-size: 340% 340%;
+    -webkit-mask-size: 128% 128%;
+    mask-size: 128% 128%;
   }
 }
 .sk-po .po-shell {
@@ -151,6 +151,25 @@
   42%,
   84% {
     opacity: 0;
+  }
+}
+.sk-po .po-cup {
+  opacity: 0;
+  transform-origin: 50% 75%;
+  animation: po-cup 10s cubic-bezier(0.3, 0, 0.2, 1) 1.5s infinite;
+}
+@keyframes po-cup {
+  0%,
+  41%,
+  88%,
+  100% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  42.5%,
+  84% {
+    opacity: 1;
+    transform: scale(1);
   }
 }
 .sk-po .po-cracks path {
@@ -219,12 +238,12 @@
   }
 }
 /* Survol : l'oeuf eclate une fois et reste ouvert */
-.tcg.is-active .sk-po :is(.po-egg, .po-img, .po-shell, .po-cracks path, .po-chip) {
+.tcg.is-active .sk-po :is(.po-egg, .po-img, .po-shell, .po-cracks path, .po-chip, .po-cup) {
   animation: none;
 }
 .tcg.is-active .sk-po .po-img {
-  -webkit-mask-size: 340% 340%;
-  mask-size: 340% 340%;
+  -webkit-mask-size: 128% 128%;
+  mask-size: 128% 128%;
   transition:
     mask-size 0.7s cubic-bezier(0.3, 0, 0.2, 1),
     -webkit-mask-size 0.7s cubic-bezier(0.3, 0, 0.2, 1);
@@ -232,6 +251,12 @@
 .tcg.is-active .sk-po .po-shell {
   opacity: 0;
   transition: opacity 0.15s;
+}
+.tcg.is-active .sk-po .po-cup {
+  animation: none;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.2s;
 }
 .tcg.is-active .sk-po .po-shard {
   animation: po-burst 1.2s cubic-bezier(0.2, 0.6, 0.4, 1) both;
@@ -249,7 +274,7 @@
     transform: translate(var(--dx), var(--dy)) rotate(var(--r));
   }
 }
-.tcg[data-lite] .sk-po :is(.po-art, .po-flow path, .po-star, .po-egg, .po-img, .po-shell, .po-cracks path, .po-chip, .po-shard) {
+.tcg[data-lite] .sk-po :is(.po-art, .po-flow path, .po-star, .po-egg, .po-img, .po-shell, .po-cracks path, .po-chip, .po-shard, .po-cup) {
   animation: none;
 }
 @container (max-width: 279px) {

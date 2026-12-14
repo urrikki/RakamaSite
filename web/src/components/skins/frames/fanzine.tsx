@@ -17,6 +17,10 @@ import "./fanzine.css";
 // sur une bande de papier rose dechire ; l'anime est tape a la machine
 // sur une etiquette blanche ; le rang ecrit au marqueur sur un bout de
 // papier scotche en haut a gauche.
+// 2026-12-14, notes 3/3 : Sigeir n'aime pas le fond jaune, Urrikki a l'oeil
+// attire par la coupure de journal en haut a droite. Le papier devient blanc
+// casse de photocopieuse, la coupure est retiree ; le numero du fanzine (le
+// jour) passe sur le papier du rang.
 // Animation : a l'apparition la photocopie sort de haut en bas, puis les
 // papiers se collent un a un ; toutes les 6 s les lettres sautillent en
 // image par image. Un reflet suit la souris sur le papier.
@@ -110,12 +114,6 @@ export function FanzineDefs(): ReactElement {
   );
 }
 
-/** Fausses lignes de texte de la coupure de journal */
-const COLUMN = Array.from({ length: 9 }, (_, i) => {
-  const w = [92, 80, 96, 70, 88, 94, 60, 90, 84][i];
-  return <i key={i} style={{ width: `${w}%` }} />;
-});
-
 export function Fanzine({ card, day, seed }: P) {
   const name = card.name.length > 22 ? card.name.slice(0, 21) + "…" : card.name;
   const size = Math.max(0.92, Math.min(1.9, 17 / Math.max(name.length, 1)));
@@ -128,7 +126,9 @@ export function Fanzine({ card, day, seed }: P) {
       <i className="fz-dust" style={{ backgroundImage: DUST }} />
       <i className="fz-staple fz-staple-a" />
       <i className="fz-staple fz-staple-b" />
-      <div className="fz-rank">{rankTxt(card.rank)}</div>
+      <div className="fz-rank">
+        {rankTxt(card.rank)} <small>n°{day}</small>
+      </div>
       <div className="fz-strip">
         <div className="fz-name" style={{ fontSize: `${size}em` }} aria-label={card.name}>
           {letters(name, seed).map((l, i) =>
@@ -159,11 +159,6 @@ export function Fanzine({ card, day, seed }: P) {
         </div>
       </div>
       <div className="fz-label fr-line">{card.anime || "—"}</div>
-      <div className="fz-clip">
-        <b>FANZINE</b>
-        <span>N° {day}</span>
-        <div className="fz-col">{COLUMN}</div>
-      </div>
       <i className="fz-tape fz-tape-a" />
       <i className="fz-tape fz-tape-b" />
     </div>

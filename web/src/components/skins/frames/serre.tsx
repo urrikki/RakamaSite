@@ -14,6 +14,12 @@ import "./serre.css";
 //   - fleurs : hibiscus roses et orchidees blanches, par grappes ;
 //   - haut droite : l'etiquette d'email du jardinier (le rang) ;
 //   - bas : le nom sur la grande etiquette de la collection.
+// 2026-12-14, notes 2/3 : l'etiquette du nom « detonne », on voit mal le
+// perso, les feuilles prennent trop de place et on voit mal la serre. Donc :
+// plus d'etiquette, le nom est dore a la feuille sur la vitre du bas, sous la
+// traverse de fer ; la charpente se voit (traverse rivetee, reflets sur les
+// vitres) ; massifs du bas allages d'un tiers, toutes les feuilles
+// plus petites.
 // Animation : les feuillages respirent, deux papillons volettent, des poussieres
 // de lumiere montent.
 // ─────────────────────────────────────────────────────────────
@@ -97,7 +103,10 @@ const BR: Put[] = [
   ["palm", 224, 308, 1.1, -170, 2], ["ban", 226, 296, 1.1, -176, 1], ["palm", 160, 316, 0.8, -160, 1], ["palm", 224, 262, 1.05, -108, 2], ["ban", 216, 270, 0.96, -94, 2], ["palm", 214, 266, 0.95, -138, 1], ["fern", 222, 226, 0.9, -124, 0], ["ban", 200, 278, 0.74, -136, 1], ["mon", 226, 216, 0.74, -152, 1], ["mon", 214, 262, 1, -126, 0], ["fern", 190, 270, 0.8, -148, 0],
   ["orc", 200, 226, 0.78, 8], ["orc", 212, 206, 0.6, -24], ["hib", 180, 251, 0.76, 60],
 ];
-const MASSIFS: [string, Put[]][] = [["tl", TL], ["tr", TR], ["bl", BL], ["br", BR]];
+/** Feuilles reduites d'un cinquieme ; en bas, une feuille sur trois retiree (les fleurs restent) */
+const lighter = (put: Put[], bottom: boolean): Put[] =>
+  put.filter((p, i) => !bottom || p[0] === "hib" || p[0] === "orc" || i % 3 !== 2).map(([k, x, y, s, a, tone]) => [k, x, y, s * 0.78, a, tone]);
+const MASSIFS: [string, Put[]][] = [["tl", lighter(TL, false)], ["tr", lighter(TR, false)], ["bl", lighter(BL, true)], ["br", lighter(BR, true)]];
 const REF: Record<string, [string, string]> = { mon: ["vg-mon", "-12 -34 72 68"], ban: ["vg-ban", "-4 -24 104 60"], palm: ["vg-palm", "-6 -44 100 84"], fern: ["vg-fern", "-6 -30 80 70"], hib: ["vg-hib", "-24 -24 48 48"], orc: ["vg-orc", "-24 -24 48 48"] };
 
 const MOTES = (() => {
@@ -131,9 +140,6 @@ export function SerreDefs(): ReactElement {
       <radialGradient id="vg-white" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="20">
         <Stops s={[[0, "#e9a2d0"], [0.3, "#fbe6f3"], [0.75, "#ffffff"], [1, "#f3e6f4"]]} />
       </radialGradient>
-      <linearGradient id="vg-card" x1="0" y1="0" x2="0" y2="1">
-        <Stops s={[[0, "#fffdf2"], [0.7, "#f6eed6"], [1, "#e2d3a8"]]} />
-      </linearGradient>
       {/* Les feuilles prennent leur ton de --l (degrade) */}
       <symbol id="vg-mon" viewBox="-12 -34 72 68" overflow="visible">
         <path d="M0 0 Q-6 2 -12 0" stroke="#1d5a3a" strokeWidth="2.2" fill="none" />
@@ -191,16 +197,20 @@ export function SerreDefs(): ReactElement {
           <path d="M110 10 V-4 M84 12.6 L78 -4 M136 12.6 L142 -4 M60 20 L48 -4 M160 20 L172 -4 M38 34 L18 2 M182 34 L202 2 M20 54 L-4 30 M200 54 L224 30" strokeWidth="2.2" />
         </g>
         <path d="M4.6 307 V92 C15 37 60 9.2 110 9.2 C160 9.2 204 37 213.8 92 V307" fill="none" stroke="#d3f0de" strokeWidth="0.9" opacity="0.8" />
+        {/* Reflets du matin sur les vitres des cotes */}
+        <path d="M14 120 L40 96 L40 104 L14 128 Z M14 140 L40 116 L40 119 L14 143 Z M180 170 L206 146 L206 154 L180 178 Z M180 190 L206 166 L206 169 L180 193 Z" fill="#fffbe6" opacity="0.32" />
+        {/* La traverse basse : au-dessus, la verriere claire ; en dessous, la vitre sombre du nom */}
+        <path d="M5.4 246 H214.6" fill="none" stroke="#0c2a22" strokeWidth="4.4" />
+        <path d="M5.4 246 H214.6" fill="none" stroke="#4f8c72" strokeWidth="3" />
+        <path d="M5.4 244.8 H214.6" fill="none" stroke="#d3f0de" strokeWidth="0.7" opacity="0.7" />
+        {[30, 70, 110, 150, 190].map((x) => (
+          <circle key={x} cx={x} cy="246" r="1.1" fill="#d3f0de" opacity="0.8" />
+        ))}
       </symbol>
       <symbol id="vg-wing" viewBox="-2 -18 26 34" overflow="visible">
         <path d={trace(WING)} fill="#1f8fd0" stroke="#0a1c34" strokeWidth="1.6" strokeLinejoin="round" />
         <path d="M2 -1 L12 -11 M3 0 L14 -5 M2 3 L9 9" stroke="#9fe4ff" strokeWidth="1.4" strokeLinecap="round" />
         <circle cx="17" cy="-11" r="1.4" fill="#fff" />
-      </symbol>
-      <symbol id="vg-label" viewBox="0 0 220 307">
-        <path d="M30 250 H190 L204 262 V286 L190 298 H30 L16 286 V262 Z" fill="#000" opacity="0.4" transform="translate(1.4 2.6)" />
-        <path d="M30 250 H190 L204 262 V286 L190 298 H30 L16 286 V262 Z" fill="url(#vg-card)" stroke="#123a2c" strokeWidth="2.2" strokeLinejoin="round" />
-        <path d="M32 253.6 H188 L200.4 264 V284 L188 294.4 H32 L19.6 284 V264 Z" fill="none" stroke="#2e7a56" strokeWidth="0.8" />
       </symbol>
     </>
   );
@@ -216,6 +226,7 @@ export function Serre({ card }: P) {
       <Layer>
         <use href="#vg-house" />
       </Layer>
+      <i className="vg-pane" />
       {MASSIFS.map(([k, put]) => (
         <Layer key={k} className={`vg-bush vg-${k}`}>
           {put.map(([id, x, y, s, a, t = 0], i) => {
@@ -250,9 +261,6 @@ export function Serre({ card }: P) {
       <b className="vg-rank" title="Rang de favori AniList" style={{ fontSize: fit(rankTxt(card.rank), 1.3, 4.6, 0.95) }}>
         {rankTxt(card.rank)}
       </b>
-      <Layer>
-        <use href="#vg-label" />
-      </Layer>
       <div className="vg-name fr-line" style={{ fontSize: fit(card.name, 2.1, 12, 1.2) }}>
         {card.name}
       </div>
