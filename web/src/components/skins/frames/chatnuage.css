@@ -1,8 +1,8 @@
 /* ═══════════════ Mignon (semaine « origami ») : voir chatnuage.tsx ═══════════════ */
 
 .sk.sk-cn {
-  background: #dbeaff;
-  color: #2f4f86;
+  background: #ffd9e8;
+  color: #8f2f5c;
 }
 .sk-cn .cn-photo {
   filter: brightness(1.06) saturate(1.08);
@@ -16,16 +16,16 @@
 /* Lumiere de bonbon : rose en haut a gauche, lilas a droite, voile au pied */
 .sk-cn .cn-light {
   background:
-    radial-gradient(90% 60% at 0% 0%, rgba(140, 190, 255, 0.55), transparent 70%),
-    radial-gradient(80% 60% at 100% 22%, rgba(255, 214, 120, 0.42), transparent 70%),
-    radial-gradient(120% 42% at 50% 92%, rgba(200, 225, 255, 0.7), transparent 75%);
+    radial-gradient(90% 60% at 0% 0%, rgba(255, 150, 196, 0.62), transparent 70%),
+    radial-gradient(80% 60% at 100% 22%, rgba(196, 150, 255, 0.5), transparent 70%),
+    radial-gradient(120% 42% at 50% 92%, rgba(255, 190, 220, 0.7), transparent 75%);
   mix-blend-mode: soft-light;
 }
 .sk-cn .cn-light::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(60% 34% at 12% 4%, rgba(230, 242, 255, 0.55), transparent 80%);
+  background: radial-gradient(60% 34% at 12% 4%, rgba(255, 226, 240, 0.55), transparent 80%);
 }
 .sk-cn .cn-lace {
   background: var(--cn-lace) center / 100% 100% no-repeat;
@@ -84,7 +84,7 @@
   overflow: visible;
 }
 .sk-cn .cn-head {
-  filter: drop-shadow(0 -0.15em 0.5em rgba(47, 79, 134, 0.35));
+  filter: drop-shadow(0 -0.15em 0.5em rgba(143, 47, 92, 0.35));
 }
 /* Queue : pivote a sa base (203, 292) */
 .sk-cn .cn-tail {
@@ -111,7 +111,7 @@
   font-size: 1.02em;
   line-height: 1;
   color: #fff;
-  -webkit-text-stroke: 0.16em #2c5aa0;
+  -webkit-text-stroke: 0.16em #a81f55;
   paint-order: stroke fill;
 }
 .sk-cn .cn-ear {
@@ -203,10 +203,10 @@
 .sk-cn .cn-name {
   font-weight: 700;
   line-height: 1.12;
-  color: #2c5aa0;
+  color: #a1275f;
 }
 .sk-cn .cn-anime {
   font-weight: 500;
   font-size: 0.95em;
-  color: #3c5a7d;
+  color: #7d3c5e;
 }

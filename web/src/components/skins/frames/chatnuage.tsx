@@ -5,11 +5,7 @@ import { Stops, Win, fit, rankTxt, rng } from "./kit";
 import "./chatnuage.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Mignon » (id origami), version du 2026-12-12, repeinte le
-// 2026-12-13 : 5 chez Urrikki, 3 chez Sigeir (« ca va que pour les femmes »).
-// Meme carte, mais moins rose : bleu ciel, creme et jaune beurre, joues et
-// interieur des oreilles peche. Les couleurs roses citees plus bas sont
-// devenues ces bleus.
+// Semaine « Mignon » (id origami), version du 2026-12-12.
 // Reprend ce qui plaisait dans l'ancien biscuit (rarity/mignon.tsx, encore
 // utilise par le style des UR / MYTH) : pastel, dentelle, oreilles de chat,
 // nuage du nom, coeurs. Mais l'image passe en plein bord, baignee d'une
@@ -24,7 +20,7 @@ import "./chatnuage.css";
 
 type P = { card: CardT; day: number; seed: number };
 
-const INK = "#2f4f86";
+const INK = "#8f2f5c";
 const dataSvg = (svg: string) => `url("data:image/svg+xml;utf8,${encodeURIComponent(svg)}")`;
 
 /** Dentelle : festons tout autour, oeillets et piqures */
@@ -36,7 +32,7 @@ const LACE = (() => {
   for (let i = 1; i < m; i++) pts.push([0, (i * 307) / m], [220, (i * 307) / m]);
   const c = (r: number, a: string) => pts.map(([x, y]) => `<circle cx='${x.toFixed(1)}' cy='${y.toFixed(1)}' r='${r}' ${a}/>`).join("");
   return dataSvg(
-    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 307' preserveAspectRatio='none' width='660' height='921'>${c(9.6, "fill='#8fb8e9' opacity='0.55'")}${c(8.8, "fill='#f7fbff'")}${c(6.2, "fill='none' stroke='#a9c9f3' stroke-width='0.8' stroke-dasharray='1.3 1.5'")}${c(2.6, "fill='#b9d5f7'")}</svg>`,
+    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 307' preserveAspectRatio='none' width='660' height='921'>${c(9.6, "fill='#e98fb4' opacity='0.55'")}${c(8.8, "fill='#fff7fb'")}${c(6.2, "fill='none' stroke='#f3a9c6' stroke-width='0.8' stroke-dasharray='1.3 1.5'")}${c(2.6, "fill='#f7b9d2'")}</svg>`,
   );
 })();
 
@@ -52,7 +48,7 @@ const FLOAT = (() => {
   const r = rng(22);
   return Array.from({ length: 12 }, (_, i) => {
     const left = i % 2 === 0;
-    return { x: left ? 3 + r() * 13 : 84 + r() * 12, s: 0.8 + r() * 1.3, d: 7 + r() * 5, w: -r() * 12, star: i % 4 === 3, c: ["#7fb0ff", "#ffd36e", "#a8d8ff", "#fff3b8"][i % 4] };
+    return { x: left ? 3 + r() * 13 : 84 + r() * 12, s: 0.8 + r() * 1.3, d: 7 + r() * 5, w: -r() * 12, star: i % 4 === 3, c: ["#ff7fab", "#ffb0cf", "#d9a8ff", "#fff3b8"][i % 4] };
   });
 })();
 /** Coeurs de la caresse : depart sur la tete du chat */
@@ -69,39 +65,39 @@ export function ChatNuageDefs(): ReactElement {
     <>
       <style>{`.sk-cn{--cn-lace:${LACE}}`}</style>
       <linearGradient id="cn-fur" x1="0" y1="205" x2="0" y2="312" gradientUnits="userSpaceOnUse">
-        <Stops s={[[0, "#ffffff"], [0.45, "#fbfdff"], [0.75, "#e9f2ff"], [1, "#cfe0f6"]]} />
+        <Stops s={[[0, "#ffffff"], [0.45, "#fff9fc"], [0.75, "#ffe6f1"], [1, "#f6cdf0"]]} />
       </linearGradient>
       <radialGradient id="cn-balloon" cx="0.34" cy="0.26" r="0.9">
-        <Stops s={[[0, "#d6ebff"], [0.35, "#7fb4ff"], [0.8, "#3f7fe0"], [1, "#23549e"]]} />
+        <Stops s={[[0, "#ffc3d9"], [0.35, "#ff7dab"], [0.8, "#f5447f"], [1, "#c92a66"]]} />
       </radialGradient>
       {/* Corps, derriere le visage */}
       <symbol id="cn-body" viewBox="0 0 220 307" overflow="visible">
         <path d={BODY} fill="url(#cn-fur)" stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
-        <g fill="none" stroke="#b4cdf0" strokeWidth="1.4" strokeLinecap="round">
+        <g fill="none" stroke="#f0b4d2" strokeWidth="1.4" strokeLinecap="round">
           <path d="M17 268 C22 267 26 269 29 272 M203 268 C198 267 194 269 191 272" />
           <path d="M100 235 l2.4 5 M110 233.6 v5.6 M120 235 l-2.4 5" />
         </g>
         {/* Joues */}
-        <g fill="#ffc2a8" opacity="0.6">
+        <g fill="#ff9cc0" opacity="0.6">
           <ellipse cx="74" cy="254.5" rx="7.4" ry="4" />
           <ellipse cx="146" cy="254.5" rx="7.4" ry="4" />
         </g>
         {/* Moustaches */}
         <path d="M62 250 L48 247.5 M62 255 L48 256 M158 250 L172 247.5 M158 255 L172 256" stroke={INK} strokeWidth="1" strokeLinecap="round" opacity="0.55" />
         {/* Truffe et bouche en omega */}
-        <path d="M107.6 250 h4.8 l-2.4 2.6 Z" fill="#f08a6a" stroke="#f08a6a" strokeWidth="1" strokeLinejoin="round" />
+        <path d="M107.6 250 h4.8 l-2.4 2.6 Z" fill="#f0608f" stroke="#f0608f" strokeWidth="1" strokeLinejoin="round" />
         <path d="M103.6 254 C104.4 257.6 109 257.6 110 253.6 C111 257.6 115.6 257.6 116.4 254" fill="none" stroke={INK} strokeWidth="1.5" strokeLinecap="round" />
       </symbol>
       <symbol id="cn-eye" viewBox="-6 -7 12 14" overflow="visible">
-        <ellipse rx="4" ry="5.2" fill="#1f2a44" />
-        <ellipse cy="2.4" rx="2.6" ry="2" fill="#5a7fb8" />
+        <ellipse rx="4" ry="5.2" fill="#4a1a36" />
+        <ellipse cy="2.4" rx="2.6" ry="2" fill="#b8548a" />
         <circle cx="-1.3" cy="-2" r="1.6" fill="#fff" />
         <circle cx="1.6" cy="1.4" r="0.8" fill="#fff" />
       </symbol>
       <symbol id="cn-tail" viewBox="0 0 220 307" overflow="visible">
         <path d={TAIL} fill="none" stroke={INK} strokeWidth="14.2" strokeLinecap="round" />
-        <path d={TAIL} fill="none" stroke="#f8fbff" strokeWidth="11" strokeLinecap="round" />
-        <path d="M208 262 C208 250 206 240 201 230" fill="none" stroke="#cfe0f6" strokeWidth="2" strokeLinecap="round" />
+        <path d={TAIL} fill="none" stroke="#fff6fb" strokeWidth="11" strokeLinecap="round" />
+        <path d="M208 262 C208 250 206 240 201 230" fill="none" stroke="#f6cfe2" strokeWidth="2" strokeLinecap="round" />
         <path d={BALLOON} fill="url(#cn-balloon)" stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
         <path d="M172.5 176 C172 170.5 175.5 168 179.5 168" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" opacity="0.85" />
       </symbol>
@@ -134,7 +130,7 @@ export function ChatNuage({ card }: P) {
             <g key={String(flip)} transform={flip ? "translate(220 0) scale(-1 1)" : undefined}>
               <g className={`cn-ear ${flip ? "r" : "l"}`}>
                 <path d={EAR} fill="url(#cn-fur)" stroke={INK} strokeWidth="1.6" strokeLinejoin="round" />
-                <path d={EAR_IN} fill="#ffc2a8" stroke="#ffc2a8" strokeWidth="1.6" strokeLinejoin="round" />
+                <path d={EAR_IN} fill="#ff9cc0" stroke="#ff9cc0" strokeWidth="1.6" strokeLinejoin="round" />
               </g>
             </g>
           ))}
@@ -144,10 +140,10 @@ export function ChatNuage({ card }: P) {
               <use href="#cn-eye" x="84" y="238" width="12" height="14" />
               <use href="#cn-eye" x="124" y="238" width="12" height="14" />
             </g>
-            <path className="cn-happy" d="M84.6 248 Q90 240.6 95.4 248 M124.6 248 Q130 240.6 135.4 248" fill="none" stroke="#1f2a44" strokeWidth="2" strokeLinecap="round" />
+            <path className="cn-happy" d="M84.6 248 Q90 240.6 95.4 248 M124.6 248 Q130 240.6 135.4 248" fill="none" stroke="#4a1a36" strokeWidth="2" strokeLinecap="round" />
             {PURR.map(([x, y, s], i) => (
               <g key={i} transform={`translate(110 238) scale(${s})`}>
-                <path className="cn-purr" d={HEART} fill={i % 2 ? "#5f9bff" : "#ffc2a8"} stroke="#fff" strokeWidth="0.7" style={{ "--x": `${x / s}px`, "--y": `${y / s}px`, animationDelay: `${i * 0.13}s` } as CSSProperties} />
+                <path className="cn-purr" d={HEART} fill={i % 2 ? "#ff5f92" : "#ff9cc0"} stroke="#fff" strokeWidth="0.7" style={{ "--x": `${x / s}px`, "--y": `${y / s}px`, animationDelay: `${i * 0.13}s` } as CSSProperties} />
               </g>
             ))}
           </g>

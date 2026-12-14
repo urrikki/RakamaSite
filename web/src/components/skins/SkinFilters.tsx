@@ -44,7 +44,7 @@ import { ArtificeDefs } from "./frames/artifice";
 import { GlaceDefs } from "./frames/glace";
 import { LaqueDefs } from "./frames/laque";
 import { GaletteDefs } from "./frames/galette";
-import { AventDefs } from "./frames/avent";
+import { NoelDefs } from "./frames/noel";
 import { TorcheDefs } from "./frames/torche";
 import { DirectDefs } from "./frames/direct";
 import { CathedraleDefs } from "./frames/cathedrale";
@@ -109,7 +109,7 @@ export function SkinFilters() {
         <GlaceDefs />
         <LaqueDefs />
         <GaletteDefs />
-        <AventDefs />
+        <NoelDefs />
         <TorcheDefs />
         <CathedraleDefs />
         <DirectDefs />
