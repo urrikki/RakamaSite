@@ -2,14 +2,17 @@
 // - une note donnee avant ce jour parle d'une carte qui n'existe plus, elle ne compte pas ;
 //   l'heure est facultative : elle sert quand la carte est refaite le jour meme de ses notes ;
 // - le nom est celui de la carte affichee, meme si l'API n'a pas encore ete redeployee.
-// A mettre a jour a chaque refonte (swap.cjs du skill cartes-evenement le fait).
+// - aNoter : Claude attend les notes de cette version ; la carte va dans l'onglet « A noter »
+//   et le bouton « Copier pour Claude » ne copie qu'elles. publie.cjs l'allume a chaque refonte
+//   et l'eteint sur les cartes deja notees quand il publie la serie suivante.
+// A mettre a jour a chaque refonte (publie.cjs du skill cartes-evenement le fait).
 
-export const CARD_VERSIONS: Record<string, { name: string; since: string }> = {
+export const CARD_VERSIONS: Record<string, { name: string; since: string; aNoter?: boolean }> = {
   "thanksgiving-2026": { name: "Forêt d'automne", since: "2026-12-09" },
   "pixel-2026": { name: "Vaporwave", since: "2026-12-13T12:18:00" },
   "nouvel-an-2027": { name: "Nouvel An 2027", since: "2026-12-13T12:25:00" },
   "epiphanie-2027": { name: "Galette des rois", since: "2026-12-13T12:31:00" },
-  "ticket-2027": { name: "Tome de manga", since: "2026-12-13T21:28:00" },
+  "ticket-2027": { name: "Tome de manga", since: "2026-12-13T21:28:00", aNoter: true },
   "chandeleur-2027": { name: "Clair-obscur", since: "2026-12-13T12:41:00" },
   "manga-2027": { name: "Film noir", since: "2026-12-10" },
   "pellicule-2027": { name: "Risographie", since: "2026-12-13T12:43:00" },
@@ -29,12 +32,12 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string }> = {
   "vinyle-2027": { name: "Vinyle", since: "2026-12-13T13:25:00" },
   "atlas-2027": { name: "Céleste", since: "2026-12-13T13:28:00" },
   "cahier-2027": { name: "Train du soir", since: "2026-12-13T13:34:00" },
-  "fete-de-la-musique-2027": { name: "Full Combo", since: "2026-12-13T21:29:00" },
+  "fete-de-la-musique-2027": { name: "Full Combo", since: "2026-12-13T21:29:00", aNoter: true },
   "synthwave-2027": { name: "Feu de la Saint-Jean", since: "2026-12-13T13:42:00" },
   "passeport-2027": { name: "Passeport", since: "2026-12-13T13:44:00" },
   "14-juillet-2027": { name: "14 Juillet", since: "2026-12-13T13:50:00" },
   "carte-a-jouer-2027": { name: "Carte postale", since: "2026-12-13T13:53:00" },
-  "radio-2027": { name: "Générique", since: "2026-12-13T21:29:00" },
+  "radio-2027": { name: "Générique", since: "2026-12-13T21:29:00", aNoter: true },
   "graffiti-2027": { name: "Éclipse", since: "2026-12-13T14:00:00" },
   "photomaton-2027": { name: "Cinq étoiles", since: "2026-12-13T20:48:00" },
   "riso-2027": { name: "Lanternes célestes", since: "2026-12-13T16:37:00" },

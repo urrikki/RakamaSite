@@ -4,6 +4,16 @@
   flex-wrap: wrap;
   align-items: center;
 }
+.rt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -4px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+.rt-empty {
+  padding: 40px 0;
+  text-align: center;
+}
 .rt-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(520px, 1fr));

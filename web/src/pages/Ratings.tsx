@@ -15,7 +15,11 @@ import "./ratings.css";
 
 // Avis sur le design des cartes : chaque joueur note de 1 a 5 et dit ce qu'il aime ou non.
 // Chaque carte se montre animee, avec trois persos au choix (voir previewPersos).
-// Le bouton « Copier pour Claude » met tous les avis en texte pour refaire les cartes.
+// Trois onglets :
+// - A noter : les cartes que Claude vient de refaire (aNoter dans cardVersions) ;
+// - A refaire : les autres, tant qu'un joueur leur donne moins de 4 ;
+// - Acceptees : 4 ou 5 chez les deux joueurs, on n'y touche plus.
+// Le bouton « Copier pour Claude » ne copie que les cartes a noter.
 
 interface Rating {
   userId: string;
@@ -31,6 +35,13 @@ interface Item {
   name: string;
   persos: Perso[];
 }
+
+type Tab = "noter" | "refaire" | "ok";
+const TABS: { id: Tab; label: string }[] = [
+  { id: "noter", label: "À noter" },
+  { id: "refaire", label: "À refaire" },
+  { id: "ok", label: "Acceptées" },
+];
 
 interface Draft {
   stars: number;
@@ -53,6 +64,7 @@ export default function Ratings() {
   const { data } = useEvents();
   const [ratings, setRatings] = useState<Rating[] | null>(null);
   const [onlyTodo, setOnlyTodo] = useState(false);
+  const [tab, setTab] = useState<Tab | null>(null);
   // Brouillons communs a la liste et a la vue en grand : rien ne se perd en passant de l'une a l'autre
   const [drafts, setDrafts] = useState<Record<string, Draft>>({});
   const [open, setOpen] = useState<{ id: string; who: number } | null>(null);
@@ -73,8 +85,21 @@ export default function Ratings() {
   for (const r of ratings ?? []) byItem.set(r.itemId, [...(byItem.get(r.itemId) ?? []), r]);
   const mine = (id: string) => byItem.get(id)?.find((r) => r.userId === me.id);
   const others = (id: string) => (byItem.get(id) ?? []).filter((r) => r.userId !== me.id);
-  const shown = onlyTodo ? items.filter((i) => !mine(i.id)) : items;
-  const done = items.filter((i) => mine(i.id)).length;
+  // Les joueurs : tous ceux qui ont deja note une carte, meme une ancienne version
+  const players = new Set([me.id, ...(ratings ?? []).map((r) => r.userId)]);
+  const tabOf = (id: string): Tab => {
+    if (CARD_VERSIONS[id]?.aNoter) return "noter";
+    const rs = byItem.get(id) ?? [];
+    const accepted = [...players].every((p) => (rs.find((r) => r.userId === p)?.stars ?? 0) >= 4);
+    return accepted ? "ok" : "refaire";
+  };
+  const count = (t: Tab) => items.filter((i) => tabOf(i.id) === t).length;
+  // Par defaut : les cartes a noter s'il y en a, sinon celles a refaire
+  const active: Tab = tab ?? (count("noter") ? "noter" : "refaire");
+  const inTab = items.filter((i) => tabOf(i.id) === active);
+  const shown = onlyTodo ? inTab.filter((i) => !mine(i.id)) : inTab;
+  const done = inTab.filter((i) => mine(i.id)).length;
+  const toRate = items.filter((i) => tabOf(i.id) === "noter");
 
   const draftOf = (id: string): Draft => drafts[id] ?? mine(id) ?? EMPTY;
   const edit = (id: string, change: Partial<Draft>) => setDrafts((ds) => ({ ...ds, [id]: { ...draftOf(id), ...change } }));
@@ -103,8 +128,8 @@ export default function Ratings() {
   };
 
   const copyAll = async () => {
-    const lines = ["# Avis sur les cartes Rakama", ""];
-    for (const it of items) {
+    const lines = ["# Avis sur les cartes Rakama (cartes à noter)", ""];
+    for (const it of toRate) {
       const rs = byItem.get(it.id);
       if (!rs?.length) continue;
       lines.push(`## ${it.name} (${it.id})`, `Persos montrés : ${it.persos.map((p) => p.name).join(", ")}`);
@@ -138,22 +163,39 @@ export default function Ratings() {
           <div className="kicker">Pour améliorer les cartes</div>
           <h1 className="title">Avis</h1>
           <p className="subtitle">
-            Change de perso sous la carte, clique dessus pour la voir en grand, puis note-la. {done}/{items.length} notées
+            {active === "noter"
+              ? "Les cartes que Claude vient de refaire : change de perso sous la carte, clique dessus pour la voir en grand, puis note-la."
+              : active === "refaire"
+                ? "Les cartes qui n’ont pas encore 4 chez vous deux : Claude les refera, quelques-unes à la fois."
+                : "4 ou 5 chez vous deux : ces cartes sont finies, on n’y touche plus."}{" "}
+            {done}/{inTab.length} notées par toi
             {pending > 0 && <b className="rt-pending"> · {pending} à enregistrer</b>}
           </p>
         </div>
         <div className="rt-tools">
           <button className={`chip ${onlyTodo ? "on" : ""}`} onClick={() => setOnlyTodo((v) => !v)}>
-            Pas encore notées
+            Pas encore notées par moi
           </button>
-          <button className="btn sm" onClick={copyAll} disabled={!ratings?.length}>
+          <button className="btn sm" onClick={copyAll} disabled={!toRate.some((i) => byItem.get(i.id)?.length)}>
             Copier pour Claude
           </button>
         </div>
       </div>
 
+      <div className="rt-tabs" role="tablist">
+        {TABS.map((t) => (
+          <button key={t.id} role="tab" aria-selected={active === t.id} className={`chip ${active === t.id ? "on" : ""}`} onClick={() => setTab(t.id)}>
+            {t.label} <span className="n">{ratings ? count(t.id) : "…"}</span>
+          </button>
+        ))}
+      </div>
+
       {!ratings ? (
         <div className="spinner" />
+      ) : shown.length === 0 ? (
+        <p className="muted rt-empty">
+          {active === "noter" ? "Rien à noter pour l’instant : Claude n’a pas refait de carte depuis vos dernières notes." : onlyTodo ? "Tu as tout noté ici." : "Aucune carte ici."}
+        </p>
       ) : (
         <div className="rt-list">
           {shown.map((it) => (
