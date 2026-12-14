@@ -76,7 +76,7 @@ export default function Ratings() {
   }, []);
 
   const items: Item[] = useMemo(
-    () => (data?.events ?? []).map((e, i) => ({ id: e.id, name: CARD_VERSIONS[e.id]?.name ?? e.name, persos: persosFor(i) })),
+    () => (data?.events ?? []).map((e, i) => ({ id: e.id, name: CARD_VERSIONS[e.id]?.name ?? e.name, persos: persosFor(i, e.id) })),
     [data],
   );
 

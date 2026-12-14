@@ -12,6 +12,8 @@ export interface GameEvent {
   name: string;
   start: string; // lundi, YYYY-MM-DD
   blurb: string;
+  /** "female" : les packs de la semaine ne donnent que des persos feminins (Mignon, demande d'Urrikki le 2026-12-14) */
+  only?: "female";
 }
 
 export const EVENTS: GameEvent[] = [
@@ -64,7 +66,7 @@ export const EVENTS: GameEvent[] = [
   { id: "fiche-2027", name: "Clair de lune", start: "2027-09-27", blurb: "La pleine lune d'automne se lève sur les herbes argentées." },
   { id: "vitrail-2027", name: "Gothique", start: "2027-10-04", blurb: "Le cadre gothique des grandes cartes, en fer noirci et verre bleu de cathédrale." },
   { id: "azulejo-2027", name: "Ticket à gratter", start: "2027-10-11", blurb: "Un ticket de grattage à son nom : on gratte l'argent, il apparaît dessous." },
-  { id: "origami-2027", name: "Mignon", start: "2027-10-18", blurb: "Un chat-nuage tout doux porte son nom." },
+  { id: "origami-2027", name: "Mignon", start: "2027-10-18", blurb: "Un chat-nuage tout doux porte son nom. Cette semaine, que des persos féminins.", only: "female" },
   { id: "halloween-2027", name: "Halloween", start: "2027-10-25", blurb: "Tout est dans le noir : ta souris est la lampe torche. Dans l’ombre, des yeux te regardent, et la pile va lâcher." },
   { id: "billet-2027", name: "Billet de banque", start: "2027-11-01", blurb: "Son portrait en couleur sur un billet de la Banque de Rakama, avec guilloches et lampe UV." },
   { id: "broderie-2027", name: "Cellulo", start: "2027-11-08", blurb: "Peint sur un cellulo d'animation, enfilé sur la barre de calage, le plan noté au crayon gras." },

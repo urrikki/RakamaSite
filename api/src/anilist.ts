@@ -8,6 +8,8 @@ export interface AniChar {
   favourites: number;
   name: { full: string };
   image: { large: string };
+  /** "Female", "Male", "Non-binary" ou null ; absent des pages mises en cache avant le 2026-12-14 */
+  gender?: string | null;
   media?: { nodes: { title: { romaji: string; english?: string | null } }[] };
 }
 
@@ -58,7 +60,7 @@ const PAGE_QUERY = `
 query ($page: Int) {
   Page(page: $page, perPage: 50) {
     characters(sort: FAVOURITES_DESC) {
-      id favourites
+      id favourites gender
       name { full }
       image { large }
       media(sort: FAVOURITES_DESC, perPage: 1) { nodes { title { romaji english } } }
@@ -70,7 +72,11 @@ const inflight = new Map<number, Promise<AniChar[]>>();
 // Pages deja lues, gardees en memoire : un tirage ne relit pas SQLite ni ne re-parse le JSON
 const memo = new Map<number, { at: number; chars: AniChar[] }>();
 
-export async function getCharPage(page: number): Promise<AniChar[]> {
+/** La page a-t-elle ete lue depuis l'ajout du sexe des persos ? */
+const hasGender = (chars: AniChar[]) => !chars.length || "gender" in chars[0];
+
+/** withGender : attendre une page relue si celle du cache n'a pas encore le sexe des persos */
+export async function getCharPage(page: number, withGender = false): Promise<AniChar[]> {
   let entry = memo.get(page);
   if (!entry) {
     const row = db.prepare("SELECT fetched_at, data FROM char_pages WHERE page = ?").get(page) as
@@ -82,6 +88,11 @@ export async function getCharPage(page: number): Promise<AniChar[]> {
     }
   }
   if (!entry) return refreshCharPage(page);
+  if (!hasGender(entry.chars)) {
+    if (withGender) return refreshCharPage(page);
+    refreshCharPage(page).catch(() => {});
+    return entry.chars;
+  }
   // Page perimee : on la sert tout de suite et on la rafraichit en fond,
   // pour qu'une ouverture de packs n'attende jamais la file AniList.
   if (Date.now() - entry.at >= CHAR_PAGE_TTL_MS) refreshCharPage(page).catch(() => {});

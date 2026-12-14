@@ -43,27 +43,30 @@ interface Picked {
   rank: number;
 }
 
-export async function pickCharacter(bands: typeof PAGE_BANDS_NORMAL): Promise<Picked> {
-  for (let attempt = 0; attempt < 3; attempt++) {
+/** keep : ne tirer que les persos qui passent ce filtre (ex. semaine reservee aux persos feminins) */
+export async function pickCharacter(bands: typeof PAGE_BANDS_NORMAL, keep?: (c: AniChar) => boolean): Promise<Picked> {
+  for (let attempt = 0; attempt < (keep ? 6 : 3); attempt++) {
     const r = Math.random();
     const band = bands.find((b) => r < b.upTo) ?? bands[bands.length - 1];
     const page = band.from + Math.floor(Math.random() * (band.to - band.from + 1));
     let chars: AniChar[] = [];
     try {
-      chars = await getCharPage(page);
+      chars = await getCharPage(page, !!keep);
     } catch {
       continue;
     }
-    if (!chars.length) continue;
+    // Le rang reste la place du perso dans la page entiere, meme filtree
+    const pool = chars.map((c, i) => ({ c, i })).filter(({ c }) => !keep || keep(c));
+    if (!pool.length) continue;
     // Plus un perso est populaire, plus il est rare de tomber dessus
-    const weights = chars.map((c) => 100000 / ((c.favourites ?? 0) + 500));
-    const idx = weightedIndex(weights);
-    return { char: chars[idx], rank: (page - 1) * 50 + idx + 1 };
+    const weights = pool.map(({ c }) => 100000 / ((c.favourites ?? 0) + 500));
+    const { c, i } = pool[weightedIndex(weights)];
+    return { char: c, rank: (page - 1) * 50 + i + 1 };
   }
-  const fallback = await getCharPage(1);
+  const fallback = (await getCharPage(1, !!keep)).map((c, i) => ({ c, i })).filter(({ c }) => !keep || keep(c));
   if (!fallback.length) throw new GameError("AniList ne répond pas. Réessaie dans un instant.", 503);
-  const idx = Math.floor(Math.random() * fallback.length);
-  return { char: fallback[idx], rank: idx + 1 };
+  const { c, i } = fallback[Math.floor(Math.random() * fallback.length)];
+  return { char: c, rank: i + 1 };
 }
 
 function weightedIndex(weights: number[]): number {
@@ -336,7 +339,8 @@ export async function openEventPacks(userId: string, eventId: string, count: num
     const available = eventPacksAvailable(userId, eventId);
     const n = Math.min(count, available);
     if (n <= 0) throw new GameError("Aucun pack de cet événement à ouvrir.", 402);
-    const picks = await Promise.all(Array.from({ length: n }, () => pickCharacter(PAGE_BANDS_EVENT)));
+    const keep = ev.only === "female" ? (c: AniChar) => c.gender === "Female" : undefined;
+    const picks = await Promise.all(Array.from({ length: n }, () => pickCharacter(PAGE_BANDS_EVENT, keep)));
     // Chaque pack de la semaine porte son numero (J1 a J7) : la serie se collectionne
     const before = (
       db.prepare("SELECT opened FROM event_claims WHERE user_id = ? AND event_id = ?").get(userId, eventId) as

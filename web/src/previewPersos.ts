@@ -41,5 +41,10 @@ const VIVID: Perso[] = [
   { name: "Arataka Reigen", anime: "Mob Psycho 100", image: "https://s4.anilist.co/file/anilistcdn/character/large/b89334-OPj1hCzvrt7X.png" },
 ];
 
+/** Semaines dont les packs ne donnent que des persos feminins : la page Avis montre des persos feminins */
+const FEMALE: Perso[] = [DARK[4], LIGHT[4], VIVID[3]];
+const ONLY_FEMALE = new Set(["origami-2027"]);
+
 /** Les trois persos de la carte n° i : toujours sombre, clair, colore */
-export const persosFor = (i: number): Perso[] => [DARK[i % 8], LIGHT[(i * 3) % 8], VIVID[(i * 5) % 8]];
+export const persosFor = (i: number, eventId?: string): Perso[] =>
+  eventId && ONLY_FEMALE.has(eventId) ? FEMALE : [DARK[i % 8], LIGHT[(i * 3) % 8], VIVID[(i * 5) % 8]];
