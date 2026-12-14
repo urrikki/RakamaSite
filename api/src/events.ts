@@ -59,7 +59,7 @@ export const EVENTS: GameEvent[] = [
   { id: "photomaton-2027", name: "Cinq étoiles", start: "2027-08-09", blurb: "Le perso est le cinq étoiles qu'on vient de tirer." },
   { id: "riso-2027", name: "Lanternes célestes", start: "2027-08-16", blurb: "Mille lanternes montent dans la nuit. Sur la plus proche, son nom en vœu." },
   { id: "rpg-2027", name: "Boss final", start: "2027-08-23", blurb: "Le perso est le boss final, au moment où le combat commence." },
-  { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Photocopié, découpé, collé : son nom en lettres de magazine." },
+  { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Photocopié sur papier cyan, découpé, collé : son nom en lettres de magazine." },
   { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "La rentrée : il est dessiné à la craie, son nom écrit dessous." },
   { id: "metro-2027", name: "Miroir d'eau", start: "2027-09-13", blurb: "Sous le saule, au matin, il se reflète dans l'eau. Une goutte tombe." },
   { id: "encre-2027", name: "Encre et aquarelle", start: "2027-09-20", blurb: "Peint à l'aquarelle sous un prunier en fleurs, son nom calligraphié à l'encre." },
