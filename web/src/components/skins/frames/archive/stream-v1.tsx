@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rng } from "./kit";
-import { f2 } from "./trace";
-import "./stream.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rng } from "../kit";
+import { f2 } from "../trace";
+import "./stream-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « En live » (id radio), version du 2026-12-14. Remplace Generique

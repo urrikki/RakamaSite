@@ -15,7 +15,7 @@ import { Boss } from "./frames/boss";
 import { Lanternes } from "./frames/lanternes";
 import { Voeu } from "./frames/voeu";
 import { Eclipse } from "./frames/eclipse";
-import { Stream } from "./frames/stream";
+import { Tokyo } from "./frames/tokyo";
 import { Postale } from "./frames/postale";
 import { Passeport } from "./frames/passeport";
 import { Feu } from "./frames/feu";
@@ -23,7 +23,7 @@ import { Train } from "./frames/train";
 import { Vinyle } from "./frames/vinyle";
 import { AvantPremiere } from "./frames/avantpremiere";
 import { Contact } from "./frames/contact";
-import { Concert } from "./frames/concert";
+import { Invocation } from "./frames/invocation";
 import { Affiche } from "./frames/affiche";
 import { Kintsugi } from "./frames/kintsugi";
 import { Magazine } from "./frames/magazine";
@@ -74,7 +74,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 15. Enluminure : voir frames/magazine.tsx
 // ── 16. Joaillerie : voir frames/kintsugi.tsx
 // ── 17. Jukebox : voir frames/affiche.tsx
-// ── 18. Nacre : voir frames/concert.tsx
+// ── 18. Nacre : voir frames/invocation.tsx
 // ── 19. Robot : voir frames/contact.tsx
 // ── 20. Sablier : voir frames/avantpremiere.tsx
 // ── 21. Montgolfiere : voir frames/vinyle.tsx
@@ -83,7 +83,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 24. Tempete : voir frames/feu.tsx
 // ── 25. Station : voir frames/passeport.tsx
 // ── 26. Casino : voir frames/postale.tsx
-// ── 27. Horlogerie : voir frames/stream.tsx
+// ── 27. Horlogerie : voir frames/tokyo.tsx
 // ── 28. Forge : voir frames/eclipse.tsx
 // ── 29. Miroir : voir frames/voeu.tsx
 // ── 30. Byzance : voir frames/lanternes.tsx
@@ -117,7 +117,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   journal: Magazine,
   kintsugi: Kintsugi,
   comics: Affiche,
-  hublot: Concert,
+  hublot: Invocation,
   bureau: Contact,
   wanted: AvantPremiere,
   vinyle: Vinyle,
@@ -126,7 +126,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   synthwave: Feu,
   passeport: Passeport,
   "carte-a-jouer": Postale,
-  radio: Stream,
+  radio: Tokyo,
   graffiti: Eclipse,
   photomaton: Voeu,
   riso: Lanternes,

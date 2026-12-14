@@ -12,7 +12,7 @@ import { BossDefs } from "./frames/boss";
 import { LanternesDefs } from "./frames/lanternes";
 import { VoeuDefs } from "./frames/voeu";
 import { EclipseDefs } from "./frames/eclipse";
-import { StreamDefs } from "./frames/stream";
+import { TokyoDefs } from "./frames/tokyo";
 import { PostaleDefs } from "./frames/postale";
 import { PasseportDefs } from "./frames/passeport";
 import { FeuDefs } from "./frames/feu";
@@ -21,7 +21,7 @@ import { TrainDefs } from "./frames/train";
 import { VinyleDefs } from "./frames/vinyle";
 import { AvantPremiereDefs } from "./frames/avantpremiere";
 import { ContactDefs } from "./frames/contact";
-import { ConcertDefs } from "./frames/concert";
+import { InvocationDefs } from "./frames/invocation";
 import { AfficheDefs } from "./frames/affiche";
 import { KintsugiDefs } from "./frames/kintsugi";
 import { MagazineDefs } from "./frames/magazine";
@@ -82,7 +82,7 @@ export function SkinFilters() {
         <LanternesDefs />
         <VoeuDefs />
         <EclipseDefs />
-        <StreamDefs />
+        <TokyoDefs />
         <PostaleDefs />
         <PasseportDefs />
         <FeuDefs />
@@ -91,7 +91,7 @@ export function SkinFilters() {
         <VinyleDefs />
         <AvantPremiereDefs />
         <ContactDefs />
-        <ConcertDefs />
+        <InvocationDefs />
         <AfficheDefs />
         <KintsugiDefs />
         <MagazineDefs />

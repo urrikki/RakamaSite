@@ -26,13 +26,23 @@
   }
 }
 
-/* Degrade sombre en bas pour le titre et la barre ; voile leger en haut */
+/* Degrade sombre en bas pour le titre et la barre ; voile leger en haut ;
+   l'image prend la lumiere rouge des flammes par en dessous */
 .sk-bf .bf-shade {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(18, 4, 8, 0.55), transparent 18%),
-    linear-gradient(0deg, rgba(14, 3, 6, 0.95) 0, rgba(14, 3, 6, 0.72) 17%, transparent 42%);
+    radial-gradient(ellipse 75% 58% at 50% 38%, transparent 55%, rgba(26, 2, 8, 0.78) 100%),
+    linear-gradient(180deg, rgba(18, 4, 8, 0.6), transparent 18%),
+    linear-gradient(0deg, rgba(14, 2, 6, 0.96) 0, rgba(20, 2, 8, 0.8) 18%, rgba(20, 2, 8, 0.3) 32%, transparent 42%);
+}
+.sk-bf .bf-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 90% 55% at 50% 105%, rgba(255, 70, 40, 0.55), transparent 70%);
+  mix-blend-mode: screen;
+  pointer-events: none;
 }
 /* Les bords battent en rouge, comme un ecran en danger */
 .sk-bf .bf-edge {
@@ -48,6 +58,93 @@
   50% {
     opacity: 0.35;
   }
+}
+
+/* ── L'aura du boss : trois plans de flammes qui vacillent, en lumiere ajoutee */
+.sk-bf .bf-fire {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-bf .bf-flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  mix-blend-mode: screen;
+  animation:
+    bf-rise 1s ease-out backwards,
+    bf-flick 1.3s ease-in-out infinite alternate;
+}
+/* Les flammes sont floues : une lumiere qui brille, pas des formes decoupees */
+.sk-bf .bf-flame0 {
+  opacity: 0.45;
+  filter: blur(3px);
+}
+.sk-bf .bf-flame1 {
+  opacity: 0.5;
+  filter: blur(1.6px);
+  animation-duration: 1s, 0.9s;
+  animation-delay: 0.1s, -0.4s;
+}
+.sk-bf .bf-flame2 {
+  opacity: 0.6;
+  filter: blur(0.7px);
+  animation-duration: 1s, 0.65s;
+  animation-delay: 0.2s, -0.2s;
+}
+@keyframes bf-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes bf-flick {
+  from {
+    transform: scale(1, 1);
+  }
+  to {
+    transform: scale(1.02, 1.08) skewX(1.5deg);
+  }
+}
+/* Les fissures de lave du sol */
+.sk-bf .bf-cracks {
+  fill: none;
+  stroke: #ffb347;
+  stroke-width: 1.3;
+  stroke-linejoin: bevel;
+  filter: drop-shadow(0 0 1.5px #ff5a2a) drop-shadow(0 0 4px #e5243b);
+  animation: bf-lava 2.2s ease-in-out infinite;
+}
+@keyframes bf-lava {
+  50% {
+    stroke: #ff7a2a;
+    opacity: 0.75;
+  }
+}
+/* Braises */
+.sk-bf .bf-embers i {
+  position: absolute;
+  bottom: 6%;
+  border-radius: 50%;
+  background: #ffd98a;
+  box-shadow:
+    0 0 0.2em #ff9a3c,
+    0 0 0.5em #e5243b;
+  opacity: 0;
+  animation: bf-ember 3s linear infinite;
+}
+@keyframes bf-ember {
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), -17em) scale(0.4);
+  }
+}
+.tcg[data-lite] .sk-bf .bf-embers i:nth-child(3n) {
+  opacity: 0.9;
+  transform: translateY(-6em);
 }
 
 /* ── La bande WARNING : rouge, bordee de hachures, qui clignote puis defile */
@@ -110,13 +207,34 @@
   color: #fff;
 }
 
-/* ── Le titre du boss : surnom dore, nom en tres grand */
+/* ── Le titre du boss : surnom dore, nom en tres grand, sur un coup de pinceau rouge */
 .sk-bf .bf-title {
   position: absolute;
   left: 0.9em;
   right: 0.9em;
-  bottom: 4.6em;
+  bottom: 5em;
   text-align: center;
+}
+.sk-bf .bf-slash {
+  position: absolute;
+  left: -1.2em;
+  right: -1.2em;
+  bottom: -0.6em;
+  width: calc(100% + 2.4em);
+  height: 4.4em;
+  fill: #b5122a;
+  filter: drop-shadow(0 0.1em 0.3em rgba(0, 0, 0, 0.7));
+  transform-origin: 0 50%;
+  animation: bf-slash 0.45s 0.35s cubic-bezier(0.2, 0.8, 0.3, 1) backwards;
+}
+@keyframes bf-slash {
+  from {
+    transform: scaleX(0);
+  }
+}
+.sk-bf .bf-epithet,
+.sk-bf .bf-name {
+  position: relative;
 }
 .sk-bf .bf-epithet {
   font: 400 0.78em/1.2 "Marcellus SC", serif;
@@ -202,6 +320,40 @@
   inset: 0.08em;
   transform-origin: 0 50%;
 }
+.sk-bf .bf-barrow {
+  display: flex;
+  align-items: center;
+  gap: 0.35em;
+}
+.sk-bf .bf-barrow .bf-bar {
+  flex: 1;
+  height: 1.05em;
+}
+.sk-bf .bf-skull {
+  flex: none;
+  width: 1.5em;
+  height: 1.5em;
+  padding: 0.15em;
+  border: 0.1em solid var(--bf-gold);
+  background: #2a0a10;
+  fill: #f6e7c8;
+  fill-rule: evenodd;
+  rotate: 45deg;
+}
+.sk-bf .bf-skull path {
+  transform: rotate(-45deg);
+  transform-origin: 12px 12px;
+}
+.sk-bf .bf-x {
+  flex: none;
+  font: 900 0.9em/1 "Cinzel", serif;
+  color: var(--bf-gold);
+  text-shadow: 0 0 0.3em rgba(0, 0, 0, 0.9);
+}
+/* Sous la barre rouge, la barre suivante (violette) : le boss a trois vies */
+.sk-bf .bf-under {
+  background: linear-gradient(180deg, #b77bff, #6d2fc4);
+}
 /* La partie claire : ce que le boss vient de perdre, qui fond en retard */
 .sk-bf .bf-lag {
   background: #f6d9a0;
@@ -232,7 +384,7 @@
 .sk-bf .bf-dmg {
   position: absolute;
   right: 1.4em;
-  bottom: 2.9em;
+  bottom: 9.4em;
   font: 900 1.5em/1 "Cinzel", serif;
   color: #fff3c4;
   -webkit-text-stroke: 0.06em #8f0f22;
