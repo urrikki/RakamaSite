@@ -1,0 +1,187 @@
+/* ═══════════════ Plage (semaine « riso ») : voir plage.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-bh {
+  background: #efcf8e;
+  color: #6a4a22;
+}
+/* chaleur d'aout sur l'image, et l'eclat du soleil en haut a droite */
+.sk-bh .bh-heat,
+.sk-bh .bh-sun {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sk-bh .bh-heat {
+  background:
+    radial-gradient(ellipse 80% 60% at 100% 0%, rgba(255, 210, 110, 0.6), transparent 70%),
+    linear-gradient(180deg, rgba(80, 200, 230, 0.18), transparent 40%);
+  mix-blend-mode: soft-light;
+}
+.sk-bh .bh-sun {
+  background:
+    radial-gradient(circle at 92% 6%, rgba(255, 255, 240, 0.95) 0 3%, rgba(255, 240, 180, 0.5) 7%, transparent 22%),
+    radial-gradient(circle at 70% 22%, rgba(255, 250, 220, 0.35) 0 1.4%, transparent 2.4%),
+    radial-gradient(circle at 58% 32%, rgba(255, 220, 160, 0.22) 0 2.4%, transparent 3.6%);
+  mix-blend-mode: screen;
+  animation: bh-sun 6s ease-in-out infinite alternate;
+}
+@keyframes bh-sun {
+  to {
+    opacity: 0.75;
+  }
+}
+.tcg.is-active .sk-bh .bh-sun {
+  animation: none;
+  opacity: 1;
+  filter: brightness(1.25);
+}
+
+/* ── Les palmes se balancent */
+.sk-bh .bh-sway {
+  transform-origin: 0 0;
+  animation: bh-sway 5s ease-in-out infinite alternate;
+}
+@keyframes bh-sway {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+/* ── Le nom ecrit au doigt dans le sable */
+.sk-bh .bh-name {
+  position: absolute;
+  left: 5%;
+  right: 27%;
+  top: 88.4%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Caveat Brush", cursive;
+  line-height: 1.25;
+  /* sillon dans le sable : creux sombre, rebord clair */
+  color: #b07e44;
+  text-shadow:
+    0 0.05em 0 #fff2cf,
+    0 -0.04em 0 #7a5226;
+}
+.sk-bh .bh-meta {
+  position: absolute;
+  left: 12%;
+  right: 30%;
+  top: 95.6%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  color: #5a3a16;
+  text-shadow: 0 0.06em 0 #fff2cf;
+}
+.sk-bh .bh-rank {
+  position: absolute;
+  left: 81%;
+  width: 13.6%;
+  top: 79.2%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 0.8em;
+  color: #fff;
+  white-space: nowrap;
+  animation: bh-flag 1.6s ease-in-out infinite alternate;
+}
+.sk-bh .bh-flag {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: bh-flag 1.6s ease-in-out infinite alternate;
+}
+@keyframes bh-flag {
+  to {
+    transform: skewY(-4deg) scaleX(0.96);
+  }
+}
+
+/* ── La vague monte jusqu'au nom, puis se retire en laissant le sable mouille (8 s) */
+.sk-bh .bh-wave {
+  transform: translateY(52px);
+  animation: bh-wave 8s ease-in-out infinite;
+}
+@keyframes bh-wave {
+  0%,
+  100% {
+    transform: translateY(52px);
+  }
+  45% {
+    transform: translateY(40px);
+  }
+  55% {
+    transform: translateY(41px);
+  }
+}
+.sk-bh .bh-wet {
+  animation: bh-wet 8s ease-in-out infinite;
+}
+@keyframes bh-wet {
+  0%,
+  40% {
+    opacity: 0.4;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+.tcg.is-active .sk-bh .bh-wave {
+  animation: none;
+  transform: translateY(30px);
+  transition: transform 0.9s cubic-bezier(0.3, 0.8, 0.4, 1);
+}
+.sk-bh .bh-glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bh-glint 2.4s ease-in-out var(--d) infinite;
+}
+@keyframes bh-glint {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* ── Une mouette traverse le ciel (11 s) */
+.sk-bh .bh-gull {
+  transform: translate(-30px, 60px);
+  animation: bh-gull 11s linear 2s infinite;
+}
+@keyframes bh-gull {
+  0% {
+    transform: translate(240px, 70px) scale(0.9);
+  }
+  30%,
+  100% {
+    transform: translate(-30px, 34px) scale(1.1);
+  }
+}
+.sk-bh .bh-wings {
+  animation: bh-flap 0.5s ease-in-out infinite alternate;
+}
+@keyframes bh-flap {
+  to {
+    transform: scaleY(-0.6);
+  }
+}
+
+.tcg[data-lite] .sk-bh :is(.bh-sun, .bh-sway, .bh-rank, .bh-flag, .bh-wave, .bh-wet, .bh-glint, .bh-gull, .bh-wings) {
+  animation: none;
+}
+.tcg[data-lite] .sk-bh .bh-gull {
+  display: none;
+}
