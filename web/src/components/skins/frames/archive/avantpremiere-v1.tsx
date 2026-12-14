@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt, rng } from "./kit";
-import { f2 } from "./trace";
-import "./avantpremiere.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt, rng } from "../kit";
+import { f2 } from "../trace";
+import "./avantpremiere-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Avant-premiere » (id wanted), version du 2026-12-13 au soir.

@@ -19,7 +19,7 @@ import { FeuDefs } from "./frames/feu";
 import { CelesteDefs } from "./frames/celeste";
 import { TrainDefs } from "./frames/train";
 import { VinyleDefs } from "./frames/vinyle";
-import { AvantPremiereDefs } from "./frames/avantpremiere";
+import { WantedDefs } from "./frames/wanted";
 import { ContactDefs } from "./frames/contact";
 import { InvocationDefs } from "./frames/invocation";
 import { AfficheDefs } from "./frames/affiche";
@@ -88,7 +88,7 @@ export function SkinFilters() {
         <CelesteDefs />
         <TrainDefs />
         <VinyleDefs />
-        <AvantPremiereDefs />
+        <WantedDefs />
         <ContactDefs />
         <InvocationDefs />
         <AfficheDefs />

@@ -45,7 +45,7 @@ export const EVENTS: GameEvent[] = [
   { id: "comics-2027", name: "Affiche de cirque", start: "2027-05-03", blurb: "Tête d'affiche du Grand Cirque Rakama. Tous les soirs." },
   { id: "hublot-2027", name: "Invocation", start: "2027-05-10", blurb: "Le perso vient d'être invoqué, debout dans le cercle magique." },
   { id: "bureau-2027", name: "Planche contact", start: "2027-05-17", blurb: "La photo choisie, entourée au crayon gras. Passe la loupe dessus." },
-  { id: "wanted-2027", name: "Avant-première", start: "2027-05-24", blurb: "Le perso est la vedette de l'affiche de son film, le soir de l'avant-première." },
+  { id: "wanted-2027", name: "Avis de recherche", start: "2027-05-24", blurb: "Sa tête est mise à prix : l'affiche WANTED est clouée au mur du saloon, la prime grimpe avec son rang." },
   { id: "vinyle-2027", name: "Vinyle", start: "2027-05-31", blurb: "Son 33 tours japonais, avec l'obi. Le disque sort de la pochette." },
   { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "Une carte du ciel gravée à l'or, l'anneau des signes tourne autour de lui." },
   { id: "cahier-2027", name: "Train du soir", start: "2027-06-14", blurb: "Dans le train au soleil couchant, son nom sur le panneau de la gare." },

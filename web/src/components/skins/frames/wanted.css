@@ -1,0 +1,218 @@
+/* ═══════════════ Avis de recherche (semaine « wanted ») : voir wanted.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-wp {
+  background: #4a2a12;
+  color: #2a1a0c;
+}
+.sk-wp :is(.wp-wall, .wp-paper, .wp-air) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+/* lumiere de fin d'apres-midi sur le mur */
+.sk-wp .wp-wall {
+  filter: saturate(1.05);
+}
+.sk-wp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 120% 80% at 85% 0%, rgba(255, 190, 110, 0.28), transparent 60%);
+  mix-blend-mode: soft-light;
+}
+
+/* ── L'affiche : plaquee a l'entree, puis le vent fait battre son bas */
+.sk-wp .wp-poster {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 4%;
+  animation:
+    wp-slap 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both,
+    wp-wind 5.5s ease-in-out 1.2s infinite;
+}
+@keyframes wp-slap {
+  from {
+    opacity: 0;
+    transform: scale(1.12) rotate(-4deg);
+  }
+  60% {
+    opacity: 1;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes wp-wind {
+  0%,
+  100% {
+    transform: perspective(60em) rotateX(0deg);
+  }
+  30% {
+    transform: perspective(60em) rotateX(5deg) skewX(0.6deg);
+  }
+  45% {
+    transform: perspective(60em) rotateX(2deg) skewX(-0.4deg);
+  }
+  60% {
+    transform: perspective(60em) rotateX(6deg) skewX(0.4deg);
+  }
+}
+.sk-wp .wp-nail {
+  animation: wp-nail 0.9s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+.sk-wp .wp-nail:nth-of-type(2) {
+  animation-delay: 0.1s;
+}
+@keyframes wp-nail {
+  0%,
+  60% {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.sk-wp .wp-nail {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.sk-wp .wp-photo img {
+  /* photo d'avis de recherche : a peine vieillie, le perso reste net */
+  filter: sepia(0.28) contrast(1.06) saturate(0.92);
+}
+
+/* ── Lettrage western */
+.sk-wp :is(.wp-title, .wp-doa, .wp-name, .wp-bounty, .wp-foot) {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  translate: 0 -50%;
+  text-align: center;
+  line-height: 1.1;
+  color: #2a1a0c;
+}
+.sk-wp .wp-title {
+  top: 9.6%;
+  font-family: "Abril Fatface", serif;
+  font-size: 3.5em;
+  letter-spacing: 0.05em;
+  text-shadow: 0.02em 0.02em 0 rgba(42, 26, 12, 0.25);
+}
+.sk-wp .wp-doa {
+  top: 76.5%;
+  font-family: "IM Fell English SC", serif;
+  font-size: 1.05em;
+  letter-spacing: 0.12em;
+}
+.sk-wp .wp-name {
+  top: 83%;
+  font-family: "Abril Fatface", serif;
+  letter-spacing: 0.02em;
+}
+.sk-wp .wp-bounty {
+  top: 89.2%;
+  font-family: "Abril Fatface", serif;
+  font-size: 1.55em;
+  letter-spacing: 0.03em;
+  color: #5a1a10;
+}
+.sk-wp .wp-bounty small {
+  font-family: "IM Fell English SC", serif;
+  font-size: 0.55em;
+  letter-spacing: 0.1em;
+  vertical-align: 0.25em;
+}
+.sk-wp .wp-foot {
+  top: 95.1%;
+  left: 14%;
+  right: 14%;
+  font-family: "Special Elite", monospace;
+  font-size: 0.8em;
+  opacity: 0.85;
+}
+
+/* ── Poussiere et virevoltant au pied du mur */
+.sk-wp .wp-dust {
+  opacity: 0;
+  animation: wp-dust var(--t) linear var(--d) infinite;
+}
+@keyframes wp-dust {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  15%,
+  80% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(240px, -24px);
+  }
+}
+.sk-wp .wp-weed {
+  transform: translate(-30px, 296px);
+  animation: wp-weed 13s linear 2s infinite;
+}
+@keyframes wp-weed {
+  0% {
+    transform: translate(-30px, 296px);
+  }
+  6% {
+    transform: translate(30px, 290px);
+  }
+  10% {
+    transform: translate(70px, 296px);
+  }
+  15% {
+    transform: translate(120px, 291px);
+  }
+  20% {
+    transform: translate(165px, 296px);
+  }
+  26%,
+  100% {
+    transform: translate(250px, 293px);
+  }
+}
+.sk-wp .wp-roll {
+  animation: wp-roll 1.2s linear infinite;
+}
+@keyframes wp-roll {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Survol : un coup de feu dans le bois, l'affiche tressaute */
+.sk-wp .wp-shot {
+  opacity: 0;
+}
+.tcg.is-active .sk-wp .wp-shot {
+  opacity: 1;
+  transition: opacity 0s 0.05s;
+}
+.tcg.is-active .sk-wp .wp-poster {
+  animation: wp-jolt 0.35s ease-out;
+}
+@keyframes wp-jolt {
+  20% {
+    transform: translate(0.6%, -0.4%) rotate(0.8deg);
+  }
+  50% {
+    transform: translate(-0.3%, 0.2%) rotate(-0.4deg);
+  }
+}
+
+.tcg[data-lite] .sk-wp :is(.wp-poster, .wp-nail, .wp-dust, .wp-weed, .wp-roll) {
+  animation: none;
+}
+.tcg[data-lite] .sk-wp .wp-air {
+  display: none;
+}
