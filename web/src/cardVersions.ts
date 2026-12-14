@@ -5,12 +5,14 @@
 // - aNoter : Claude attend les notes de cette version ; la carte va dans l'onglet « A noter »
 //   et le bouton « Copier pour Claude » ne copie qu'elles. publie.cjs l'allume a chaque refonte
 //   et l'eteint sur les cartes deja notees quand il publie la serie suivante.
+// - accepte : Urrikki a declare la carte finie meme sans 4 chez les deux ; elle va dans
+//   l'onglet « Acceptees ».
 // A mettre a jour a chaque refonte (publie.cjs du skill cartes-evenement le fait).
 
-export const CARD_VERSIONS: Record<string, { name: string; since: string; aNoter?: boolean }> = {
+export const CARD_VERSIONS: Record<string, { name: string; since: string; aNoter?: boolean; accepte?: boolean }> = {
   "thanksgiving-2026": { name: "Forêt d'automne", since: "2026-12-09" },
   "pixel-2026": { name: "Vaporwave", since: "2026-12-13T12:18:00" },
-  "nouvel-an-2027": { name: "Nouvel An 2027", since: "2026-12-14T10:40:00", aNoter: true },
+  "nouvel-an-2027": { name: "Nouvel An 2027", since: "2026-12-14T10:40:00", accepte: true },
   "epiphanie-2027": { name: "Galette des rois", since: "2026-12-13T12:31:00" },
   "ticket-2027": { name: "Tome de manga", since: "2026-12-13T21:28:00" },
   "chandeleur-2027": { name: "Clair-obscur", since: "2026-12-13T12:41:00" },
@@ -49,12 +51,12 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string; aNoter
   "fiche-2027": { name: "Clair de lune", since: "2026-12-13T17:01:00" },
   "vitrail-2027": { name: "Gothique", since: "2026-12-13T17:04:00" },
   "azulejo-2027": { name: "Ticket à gratter", since: "2026-12-13T17:08:00" },
-  "origami-2027": { name: "Mignon", since: "2026-12-14T10:40:00", aNoter: true },
+  "origami-2027": { name: "Mignon", since: "2026-12-14T10:40:00" },
   "halloween-2027": { name: "Halloween", since: "2026-12-12" },
   "billet-2027": { name: "Billet de banque", since: "2026-12-13T17:17:00" },
   "broderie-2027": { name: "Cellulo", since: "2026-12-13T17:24:00" },
   "annees-folles-2027": { name: "Rideau de perles", since: "2026-12-13T17:27:00" },
-  "noel-2026": { name: "Noël", since: "2026-12-14T10:40:00", aNoter: true },
+  "noel-2026": { name: "Noël", since: "2026-12-14T10:40:00" },
   "estampe-2027": { name: "Laque japonaise", since: "2026-12-13T12:33:00" },
   "neon-2027": { name: "Flash info", since: "2026-12-13T12:37:00" },
   "saint-valentin-2027": { name: "Saint-Valentin", since: "2026-12-13T11:34:00" },

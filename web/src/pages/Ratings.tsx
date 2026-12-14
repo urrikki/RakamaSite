@@ -18,7 +18,7 @@ import "./ratings.css";
 // Trois onglets :
 // - A noter : les cartes que Claude vient de refaire (aNoter dans cardVersions) ;
 // - A refaire : les autres, tant qu'un joueur leur donne moins de 4 ;
-// - Acceptees : 4 ou 5 chez les deux joueurs, on n'y touche plus.
+// - Acceptees : 4 ou 5 chez les deux joueurs, ou declaree finie par Urrikki ; on n'y touche plus.
 // Le bouton « Copier pour Claude » ne copie que les cartes a noter.
 
 interface Rating {
@@ -89,6 +89,7 @@ export default function Ratings() {
   const players = new Set([me.id, ...(ratings ?? []).map((r) => r.userId)]);
   const tabOf = (id: string): Tab => {
     if (CARD_VERSIONS[id]?.aNoter) return "noter";
+    if (CARD_VERSIONS[id]?.accepte) return "ok";
     const rs = byItem.get(id) ?? [];
     const accepted = [...players].every((p) => (rs.find((r) => r.userId === p)?.stars ?? 0) >= 4);
     return accepted ? "ok" : "refaire";
