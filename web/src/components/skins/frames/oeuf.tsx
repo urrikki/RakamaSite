@@ -11,6 +11,10 @@ import "./oeuf.css";
 // casse ? ») : de temps en temps l'oeuf tremble, se fele par les bords et perd
 // des eclats de coquille. Au repos, la carte est exactement celle du 7.
 // Les feles partent du bord et restent hors du visage.
+// 2026-12-14, notes 3/3 : Sigeir voit mal le perso et veut l'oeuf qui casse
+// vraiment. Le cycle va donc au bout : l'oeuf tremble, se fele, eclate, et le
+// perso remplit tout l'interieur de la frise quelques secondes avant que l'oeuf
+// se referme. Au survol, l'oeuf eclate et reste ouvert.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
@@ -21,12 +25,14 @@ const BOX = { x: 26.4, y: 18.4, w: 167.2, h: 205.7 };
 const toCard = ([x, y]: Pt): Pt => [BOX.x + (x / 100) * BOX.w, BOX.y + (y / 100) * BOX.h];
 const EGG_CARD = EGG.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, x, y) => toCard([+x, +y]).map((v) => v.toFixed(1)).join(" "));
 
-/** Masque CSS de l'oeuf, etire a la boite de l'image */
+/** L'image occupe tout l'interieur de la frise ; le masque de l'oeuf grossit pour l'ouvrir */
+// jusqu'a la bande du nom : les textes du bas restent sur le fond rouge
+const IN = { x: 12, y: 12, w: 196, h: 221 };
 const EGG_MASK: CSSProperties = (() => {
   const m = `url("data:image/svg+xml;utf8,${encodeURIComponent(
-    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='${EGG}'/></svg>`,
+    `<svg xmlns='http://www.w3.org/2000/svg' viewBox='${IN.x} ${IN.y} ${IN.w} ${IN.h}' preserveAspectRatio='none'><path d='${EGG_CARD}'/></svg>`,
   )}")`;
-  return { WebkitMaskImage: m, maskImage: m, WebkitMaskSize: "100% 100%", maskSize: "100% 100%", WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat" };
+  return { WebkitMaskImage: m, maskImage: m, WebkitMaskRepeat: "no-repeat", maskRepeat: "no-repeat" };
 })();
 
 /** Etoile a n branches (points alternes) */
@@ -87,6 +93,24 @@ const ARCS: [Pt, Pt, Pt, Pt][] = [
   [[0, 64], [0, 40], [24, 0], [50, 0]],
 ];
 const CENTER = toCard([50, 60]);
+/** Point fixe du grossissement du masque, en % de la boite de l'image */
+const ORIGIN = `${(((CENTER[0] - IN.x) / IN.w) * 100).toFixed(1)}% ${(((CENTER[1] - IN.y) / IN.h) * 100).toFixed(1)}%`;
+
+/** Morceaux de coquille qui volent quand l'oeuf eclate : un arc du contour, pousse vers l'exterieur */
+const SHARDS = Array.from({ length: 12 }, (_, i) => {
+  const arc = Math.floor(i / 3);
+  const t0 = (i % 3) / 3 + 0.04;
+  const a = toCard(bez(...ARCS[arc], t0));
+  const m = toCard(bez(...ARCS[arc], t0 + 0.14));
+  const b = toCard(bez(...ARCS[arc], t0 + 0.28));
+  const ox = m[0] - CENTER[0];
+  const oy = m[1] - CENTER[1];
+  const n = Math.hypot(ox, oy);
+  // epaisseur de la coquille : 7 u vers l'exterieur
+  const out = (p: Pt): Pt => [p[0] + (ox / n) * 7, p[1] + (oy / n) * 7];
+  const d = [a, m, b, out(b), out(m), out(a)].map((p) => `${(p[0] - m[0]).toFixed(1)},${(p[1] - m[1]).toFixed(1)}`).join(" ");
+  return { x: m[0], y: m[1], d, dx: (ox / n) * 34, dy: (oy / n) * 34 + 40, r: (i % 2 ? 1 : -1) * (90 + i * 23) };
+});
 
 /** Fele de longueur len, en zigzag, depuis le point t de l'arc n */
 function crack(arc: number, t: number, len: number, seed: number): { d: string; at: Pt } {
@@ -163,12 +187,14 @@ export function Oeuf({ card, day }: P) {
       </Layer>
       {/* L'oeuf tremble d'un bloc : image, contour et feles */}
       <div className="po-egg">
-        <Win x={BOX.x} y={BOX.y} w={BOX.w} h={BOX.h} style={EGG_MASK}>
+        <Win x={IN.x} y={IN.y} w={IN.w} h={IN.h} className="po-img" style={{ ...EGG_MASK, "--po-o": ORIGIN } as CSSProperties}>
           <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
         </Win>
         <Layer className="po-rim">
-          <path d={EGG_CARD} fill="none" stroke="#1a1110" strokeWidth="5" />
-          <path d={EGG_CARD} fill="none" stroke="#f2a516" strokeWidth="1.2" />
+          <g className="po-shell">
+            <path d={EGG_CARD} fill="none" stroke="#1a1110" strokeWidth="5" />
+            <path d={EGG_CARD} fill="none" stroke="#f2a516" strokeWidth="1.2" />
+          </g>
           <g className="po-cracks" fill="none" strokeLinecap="round" strokeLinejoin="round">
             {CRACKS.map((c, i) => (
               <g key={i}>
@@ -189,6 +215,21 @@ export function Oeuf({ card, day }: P) {
               fill={c.k ? "#c62828" : "#f2a516"}
               stroke="#1a1110"
               strokeWidth="0.6"
+            />
+          </g>
+        ))}
+      </Layer>
+      <Layer className="po-shards">
+        {SHARDS.map((s, i) => (
+          <g key={i} transform={`translate(${s.x.toFixed(1)} ${s.y.toFixed(1)})`}>
+            <polygon
+              className="po-shard"
+              style={{ "--dx": `${s.dx.toFixed(1)}px`, "--dy": `${s.dy.toFixed(1)}px`, "--r": `${s.r}deg` } as CSSProperties}
+              points={s.d}
+              fill={i % 3 ? "#1a1110" : "#c62828"}
+              stroke="#f2a516"
+              strokeWidth="0.8"
+              strokeLinejoin="round"
             />
           </g>
         ))}

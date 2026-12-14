@@ -85,56 +85,91 @@
   }
 }
 
-/* L'oeuf va eclore : il tremble sur sa pointe, se fele par les bords, perd des eclats.
-   Un cycle de 7 s ; au survol il s'agite deux fois plus vite. */
+/* L'oeuf eclot, en un cycle de 10 s : il tremble sur sa pointe, se fele par les bords,
+   eclate (la coquille vole en morceaux, le perso remplit l'interieur de la frise),
+   puis l'oeuf se referme. Au survol, il eclate et reste ouvert. */
 .sk-po .po-egg {
   position: absolute;
   inset: 0;
   transform-origin: 50% 73%;
-  animation: po-shake 7s ease-in-out 2s infinite;
+  animation: po-shake 10s ease-in-out 1.5s infinite;
 }
 @keyframes po-shake {
   0%,
-  62%,
-  86%,
+  20%,
+  38%,
   100% {
     transform: rotate(0);
   }
-  65% {
+  23% {
     transform: rotate(-1.6deg);
   }
-  68% {
+  26% {
     transform: rotate(1.6deg);
   }
-  71% {
+  29% {
     transform: rotate(-1.2deg);
   }
-  74% {
+  32% {
     transform: rotate(1deg);
   }
-  77% {
-    transform: rotate(-0.6deg);
+  35% {
+    transform: rotate(-0.5deg);
   }
+}
+.sk-po .po-img {
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-position: var(--po-o);
+  mask-position: var(--po-o);
+  animation: po-open 10s cubic-bezier(0.3, 0, 0.2, 1) 1.5s infinite;
+}
+@keyframes po-open {
+  0%,
+  41%,
+  92%,
+  100% {
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+  48%,
   80% {
-    transform: rotate(0.3deg);
+    -webkit-mask-size: 340% 340%;
+    mask-size: 340% 340%;
+  }
+}
+.sk-po .po-shell {
+  animation: po-shell 10s linear 1.5s infinite;
+}
+@keyframes po-shell {
+  0%,
+  41%,
+  90%,
+  100% {
+    opacity: 1;
+  }
+  42%,
+  84% {
+    opacity: 0;
   }
 }
 .sk-po .po-cracks path {
   stroke-dasharray: 1 1;
   stroke-dashoffset: 1;
-  animation: po-crack 7s ease-out 2s infinite;
+  animation: po-crack 10s ease-out 1.5s infinite;
 }
 @keyframes po-crack {
   0%,
-  66% {
+  25% {
     stroke-dashoffset: 1;
     opacity: 1;
   }
-  78%,
-  92% {
+  37%,
+  41% {
     stroke-dashoffset: 0;
     opacity: 1;
   }
+  42%,
   100% {
     stroke-dashoffset: 0;
     opacity: 0;
@@ -142,30 +177,79 @@
 }
 .sk-po .po-chip {
   opacity: 0;
-  animation: po-chip 7s ease-in 2s infinite;
+  animation: po-chip 10s ease-in 1.5s infinite;
 }
 @keyframes po-chip {
   0%,
-  74% {
+  32% {
     opacity: 0;
     transform: translate(0, 0) rotate(0);
   }
-  76% {
+  33%,
+  40% {
     opacity: 1;
   }
-  96% {
-    opacity: 1;
-  }
+  44%,
   100% {
     opacity: 0;
     transform: translate(var(--dx), 46px) rotate(var(--r));
   }
 }
-.tcg.is-active .sk-po :is(.po-egg, .po-cracks path, .po-chip) {
-  animation-duration: 3.5s;
-  animation-delay: 0s;
+.sk-po .po-shard {
+  opacity: 0;
+  animation: po-shard 10s cubic-bezier(0.2, 0.6, 0.4, 1) 1.5s infinite;
 }
-.tcg[data-lite] .sk-po :is(.po-art, .po-flow path, .po-star, .po-egg, .po-cracks path, .po-chip) {
+@keyframes po-shard {
+  0%,
+  41% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0);
+  }
+  41.5% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+  54% {
+    opacity: 1;
+  }
+  60%,
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--r));
+  }
+}
+/* Survol : l'oeuf eclate une fois et reste ouvert */
+.tcg.is-active .sk-po :is(.po-egg, .po-img, .po-shell, .po-cracks path, .po-chip) {
+  animation: none;
+}
+.tcg.is-active .sk-po .po-img {
+  -webkit-mask-size: 340% 340%;
+  mask-size: 340% 340%;
+  transition:
+    mask-size 0.7s cubic-bezier(0.3, 0, 0.2, 1),
+    -webkit-mask-size 0.7s cubic-bezier(0.3, 0, 0.2, 1);
+}
+.tcg.is-active .sk-po .po-shell {
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.tcg.is-active .sk-po .po-shard {
+  animation: po-burst 1.2s cubic-bezier(0.2, 0.6, 0.4, 1) both;
+}
+@keyframes po-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--r));
+  }
+}
+.tcg[data-lite] .sk-po :is(.po-art, .po-flow path, .po-star, .po-egg, .po-img, .po-shell, .po-cracks path, .po-chip, .po-shard) {
   animation: none;
 }
 @container (max-width: 279px) {
