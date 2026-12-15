@@ -58,7 +58,7 @@ export const EVENTS: GameEvent[] = [
   { id: "graffiti-2027", name: "Éclipse", start: "2027-08-02", blurb: "Le 2 août 2027, l'éclipse totale : la nuit tombe en plein jour." },
   { id: "photomaton-2027", name: "Cinq étoiles", start: "2027-08-09", blurb: "Le perso est le cinq étoiles qu'on vient de tirer." },
   { id: "riso-2027", name: "Visual novel", start: "2027-08-16", blurb: "L'écran d'un visual novel : enquête, rivalité, aventure… le perso a toujours une réplique." },
-  { id: "rpg-2027", name: "Boss final", start: "2027-08-23", blurb: "Alerte : un boss approche. Bandeau WARNING, gyrophares, cible identifiée et niveau de menace." },
+  { id: "rpg-2027", name: "Boss final", start: "2027-08-23", blurb: "Alerte : un boss approche. Le bandeau WARNING barre l'écran, les gyrophares tournent, la cible est identifiée." },
   { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Photocopié sur papier cyan, découpé, collé : son nom en lettres de magazine." },
   { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "La rentrée : il est dessiné à la craie, son nom écrit dessous." },
   { id: "metro-2027", name: "Miroir d'eau", start: "2027-09-13", blurb: "Sous le saule, au matin, il se reflète dans l'eau. Une goutte tombe." },
