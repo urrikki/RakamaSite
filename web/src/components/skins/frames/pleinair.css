@@ -1,0 +1,284 @@
+/* ═══════════════ Cinema en plein air (semaine « radio ») : voir pleinair.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-oc {
+  background:
+    radial-gradient(90% 50% at 50% 100%, #2a2448 0%, transparent 70%),
+    linear-gradient(180deg, #05081c 0%, #0c1238 45%, #1a1840 75%, #0a0a18 100%);
+  color: #fff;
+  overflow: hidden;
+}
+.sk-oc .oc-star {
+  animation: oc-twinkle 3s ease-in-out calc(var(--i) * -0.4s) infinite alternate;
+}
+@keyframes oc-twinkle {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* mats de l'ecran */
+.sk-oc .oc-pole {
+  position: absolute;
+  top: 8.5%;
+  bottom: 0;
+  width: 1.4%;
+  background: linear-gradient(90deg, #2a2a34, #5a5a66, #22222a);
+}
+.sk-oc .oc-pole-l {
+  left: 4.2%;
+}
+.sk-oc .oc-pole-r {
+  right: 4.2%;
+}
+/* l'ecran : toile blanche tendue, le film projete */
+.sk-oc .oc-film {
+  box-shadow:
+    0 0 0 0.3em #e8e6f0,
+    0 0 0 0.38em #1a1a24,
+    0 0 2.4em 0.6em rgba(200, 210, 255, 0.28);
+  animation: oc-on 1.4s steps(6) 0.2s both;
+}
+.sk-oc .oc-film img {
+  animation: oc-flicker 0.18s steps(2) infinite;
+}
+@keyframes oc-flicker {
+  50% {
+    filter: brightness(1.05) contrast(1.02);
+  }
+}
+@keyframes oc-on {
+  0% {
+    filter: brightness(3) saturate(0);
+  }
+  40% {
+    filter: brightness(2) saturate(0.3);
+  }
+  60% {
+    filter: brightness(0.6);
+  }
+  100% {
+    filter: none;
+  }
+}
+/* grain, rayures et chute de lumiere, limites a l'ecran */
+.sk-oc :is(.oc-grain, .oc-scratch, .oc-falloff) {
+  position: absolute;
+  left: 5.45%;
+  top: 9.77%;
+  width: 89.1%;
+  height: 64.5%;
+  pointer-events: none;
+}
+.sk-oc .oc-grain {
+  background:
+    repeating-radial-gradient(circle at 30% 40%, rgba(255, 255, 255, 0.06) 0 0.05em, transparent 0.05em 0.17em),
+    repeating-radial-gradient(circle at 70% 60%, rgba(0, 0, 0, 0.08) 0 0.05em, transparent 0.05em 0.21em);
+  mix-blend-mode: overlay;
+  animation: oc-grain 0.4s steps(3) infinite;
+}
+@keyframes oc-grain {
+  33% {
+    background-position: 0.3em 0.2em, -0.2em 0.1em;
+  }
+  66% {
+    background-position: -0.2em 0.3em, 0.3em -0.2em;
+  }
+}
+.sk-oc .oc-scratch {
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, transparent 0 calc(100% - 0.06em), rgba(255, 255, 255, 0.55) 0) 0 0 / 0.06em 100% no-repeat,
+    linear-gradient(90deg, transparent 0 calc(100% - 0.05em), rgba(20, 10, 0, 0.45) 0) 0 0 / 0.05em 100% no-repeat;
+  animation: oc-scratch 5s steps(1) infinite;
+}
+@keyframes oc-scratch {
+  0% {
+    background-position: 18% 0, 140% 0;
+  }
+  12% {
+    background-position: 21% 0, 72% 0;
+  }
+  24% {
+    background-position: 140% 0, 74% 0;
+  }
+  50% {
+    background-position: 140% 0, 140% 0;
+  }
+  70% {
+    background-position: 83% 0, 140% 0;
+  }
+  80% {
+    background-position: 81% 0, 30% 0;
+  }
+  92%,
+  100% {
+    background-position: 140% 0, 140% 0;
+  }
+}
+.sk-oc .oc-falloff {
+  background: radial-gradient(110% 100% at 50% 70%, transparent 55%, rgba(5, 6, 20, 0.45) 100%);
+}
+/* le nom en sous-titre, en bas de l'ecran */
+.sk-oc .oc-sub {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  top: 69.6%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff;
+  text-shadow:
+    0.05em 0.05em 0 #000,
+    -0.05em 0.05em 0 #000,
+    0.05em -0.05em 0 #000,
+    -0.05em -0.05em 0 #000,
+    0 0.1em 0.3em rgba(0, 0, 0, 0.7);
+  animation: oc-sub 0.4s ease-out 1.6s both;
+}
+@keyframes oc-sub {
+  from {
+    opacity: 0;
+  }
+}
+/* guirlande : les ampoules scintillent */
+.sk-oc .oc-glow {
+  animation: oc-bulb 2.4s ease-in-out calc(var(--i) * -0.37s) infinite alternate;
+}
+@keyframes oc-bulb {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+/* faisceau du projecteur et poussiere */
+.sk-oc .oc-beam {
+  mix-blend-mode: screen;
+  opacity: 0.75;
+  animation: oc-beam-in 1s ease-out 0.2s both;
+}
+@keyframes oc-beam-in {
+  from {
+    opacity: 0;
+  }
+}
+.tcg.is-active .sk-oc .oc-beam {
+  opacity: 1;
+}
+.sk-oc .oc-dust {
+  animation: oc-dust 6s ease-in-out calc(var(--i) * -0.5s) infinite alternate;
+}
+@keyframes oc-dust {
+  from {
+    transform: translate(0, 0);
+    opacity: 0.2;
+  }
+  to {
+    transform: translate(4px, -10px);
+    opacity: 0.9;
+  }
+}
+/* le public : une tete se penche de temps en temps */
+.sk-oc .oc-lean {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: oc-lean 9s ease-in-out 3s infinite;
+}
+.sk-oc .oc-lean-2 {
+  animation-delay: 7s;
+}
+@keyframes oc-lean {
+  0%,
+  70%,
+  100% {
+    rotate: 0deg;
+  }
+  76%,
+  90% {
+    rotate: -4deg;
+  }
+}
+/* en bas : ce soir, et le ticket */
+.sk-oc .oc-foot {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 3%;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.6em;
+}
+.sk-oc .oc-tonight {
+  flex: 1;
+  min-width: 0;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.95em;
+  color: #fff;
+  text-shadow: 0 0.06em 0.2em #000;
+}
+.sk-oc .oc-tonight small {
+  display: block;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: #ffd36a;
+}
+.sk-oc .oc-ticket {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.2em 0.6em;
+  line-height: 1.1;
+  color: #5a1a10;
+  background:
+    radial-gradient(circle at 0 50%, transparent 0.3em, #ffe9b8 0.32em) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 0.3em, #ffe9b8 0.32em) right / 51% 100% no-repeat;
+  rotate: -6deg;
+  filter: drop-shadow(0 0.1em 0.2em rgba(0, 0, 0, 0.6));
+}
+.sk-oc .oc-ticket small {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 0.55em;
+  letter-spacing: 0.2em;
+  color: #b0281a;
+}
+.sk-oc .oc-ticket b {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 0.95em;
+}
+/* le projecteur s'allume : voile blanc qui s'eteint */
+.sk-oc .oc-on {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(60% 40% at 50% 38%, rgba(255, 255, 255, 0.8), transparent);
+  opacity: 0;
+  animation: oc-flash 0.9s ease-out 0.2s both;
+}
+@keyframes oc-flash {
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.tcg[data-lite] .sk-oc :is(.oc-star, .oc-film, .oc-film img, .oc-grain, .oc-scratch, .oc-sub, .oc-glow, .oc-beam, .oc-dust, .oc-lean, .oc-on) {
+  animation: none;
+}
+.tcg[data-lite] .sk-oc .oc-on {
+  display: none;
+}

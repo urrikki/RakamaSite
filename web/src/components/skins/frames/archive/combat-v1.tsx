@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import "./combat.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import "./combat-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Boss final » (id rpg), version 3 du 2026-12-15.

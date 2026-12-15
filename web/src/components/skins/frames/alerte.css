@@ -1,0 +1,309 @@
+/* ═══════════════ Boss final, l'alerte WARNING (semaine « rpg ») : voir alerte.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-al {
+  background: #120004;
+  color: #fff;
+  overflow: hidden;
+}
+.sk-al .al-jolt {
+  position: absolute;
+  inset: 0;
+  animation: al-jolt 6s steps(1) 2s infinite;
+}
+@keyframes al-jolt {
+  0%,
+  90%,
+  94%,
+  100% {
+    translate: 0 0;
+  }
+  91% {
+    translate: -1.5% 0.5%;
+  }
+  92% {
+    translate: 1.5% -0.5%;
+  }
+  93% {
+    translate: -0.5% 0;
+  }
+}
+/* le rouge de l'alarme : il baigne les bords et pulse */
+.sk-al .al-red {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(115% 85% at 50% 45%, transparent 48%, rgba(255, 0, 30, 0.45) 80%, rgba(120, 0, 10, 0.85) 100%);
+  animation: al-pulse 1.2s ease-in-out infinite alternate;
+}
+@keyframes al-pulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.sk-al .al-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.1) 0 0.1em, transparent 0.1em 0.3em);
+  mix-blend-mode: multiply;
+}
+/* gyrophares : un faisceau rouge qui tourne dans chaque coin du haut */
+.sk-al .al-beacon {
+  position: absolute;
+  top: -18%;
+  width: 70%;
+  aspect-ratio: 1;
+  pointer-events: none;
+  background: conic-gradient(from 0deg, rgba(255, 40, 40, 0.65) 0deg, rgba(255, 40, 40, 0) 50deg, transparent 180deg, rgba(255, 40, 40, 0.4) 200deg, rgba(255, 40, 40, 0) 240deg, transparent 360deg);
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  mask: radial-gradient(closest-side, #000 20%, transparent);
+  animation: al-spin 1.8s linear infinite;
+}
+.sk-al .al-beacon-l {
+  left: -35%;
+}
+.sk-al .al-beacon-r {
+  right: -35%;
+  animation-direction: reverse;
+}
+@keyframes al-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+/* bandes jaunes et noires qui defilent */
+.sk-al .al-hazard {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3.4%;
+  background: repeating-linear-gradient(-45deg, #ffcc00 0 0.7em, #141010 0.7em 1.4em);
+  background-size: 1.98em 100%;
+  box-shadow: 0 0 0.6em rgba(255, 30, 30, 0.6);
+  animation: al-hazard 1s linear infinite;
+}
+.sk-al .al-hazard-t {
+  top: 0;
+}
+.sk-al .al-hazard-b {
+  bottom: 0;
+  animation-direction: reverse;
+}
+@keyframes al-hazard {
+  to {
+    background-position: 1.98em 0;
+  }
+}
+.sk-al .al-head {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 4.6%;
+  display: flex;
+  justify-content: space-between;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  font-size: 0.8em;
+  letter-spacing: 0.14em;
+  text-shadow: 0 0 0.4em #ff1a2a, 0 0.05em 0.1em #000;
+}
+.sk-al .al-head span {
+  color: #ff4a50;
+  animation: al-blink 0.6s steps(1) infinite;
+}
+.sk-al .al-head b {
+  color: #ffe0a0;
+}
+@keyframes al-blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+/* ── Le bandeau WARNING, sur les yeux */
+.sk-al .al-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 33%;
+  height: 17%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: rgba(10, 0, 2, 0.72);
+  border-top: 0.16em solid #ff2a36;
+  border-bottom: 0.16em solid #ff2a36;
+  box-shadow:
+    0 0 1.2em rgba(255, 20, 40, 0.6),
+    inset 0 0 1.4em rgba(255, 20, 40, 0.35);
+  animation: al-slam 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) 0.5s both;
+}
+@keyframes al-slam {
+  from {
+    scale: 1 0;
+    opacity: 0;
+  }
+}
+.sk-al .al-ticker {
+  display: flex;
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 800;
+  font-size: 0.62em;
+  letter-spacing: 0.16em;
+  color: #ffcc00;
+  line-height: 1.6;
+}
+.sk-al .al-ticker span {
+  flex: none;
+  padding-right: 0.5em;
+  animation: al-ticker 9s linear infinite;
+}
+.sk-al .al-ticker-b span {
+  animation-direction: reverse;
+}
+@keyframes al-ticker {
+  to {
+    translate: -100% 0;
+  }
+}
+.sk-al .al-warn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35em;
+}
+.sk-al .al-warn b {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  font-size: 2.35em;
+  letter-spacing: 0.12em;
+  line-height: 1;
+  color: #ff2a36;
+  text-shadow:
+    0 0 0.15em #ff2a36,
+    0 0 0.5em rgba(255, 30, 40, 0.9),
+    0 0 0.04em #fff;
+  animation: al-blink 0.9s steps(1) infinite;
+}
+.sk-al .al-sign {
+  width: 1.9em;
+  height: 1.75em;
+  filter: drop-shadow(0 0 0.3em rgba(255, 200, 0, 0.7));
+  animation: al-blink 0.9s steps(1) 0.45s infinite;
+}
+
+/* ── La fiche de la cible */
+.sk-al .al-target {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3.4%;
+  padding: 2.4em 0.9em 0.7em;
+  background: linear-gradient(0deg, rgba(10, 0, 2, 0.92) 0%, rgba(10, 0, 2, 0.75) 60%, transparent 100%);
+  animation: al-in 0.5s ease-out 1s both;
+}
+@keyframes al-in {
+  from {
+    opacity: 0;
+    translate: 0 20%;
+  }
+}
+.sk-al .al-target small {
+  display: block;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 800;
+  font-size: 0.62em;
+  letter-spacing: 0.2em;
+  color: #ff4a50;
+}
+.sk-al .al-name {
+  font-family: "RocknRoll One", sans-serif;
+  line-height: 1.25;
+  color: #fff;
+  text-shadow:
+    0 0 0.35em rgba(255, 30, 40, 0.85),
+    0 0.06em 0.1em #000;
+}
+.sk-al .al-anime {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  color: #ffd0d0;
+}
+.sk-al .al-threat {
+  display: flex;
+  align-items: center;
+  gap: 0.45em;
+  margin-top: 0.35em;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 800;
+  font-size: 0.8em;
+  letter-spacing: 0.1em;
+  color: #ffcc00;
+}
+.sk-al .al-threat b {
+  margin-left: auto;
+  color: #fff;
+}
+.sk-al .al-meter {
+  display: flex;
+  gap: 0.2em;
+}
+.sk-al .al-meter i {
+  width: 1.1em;
+  height: 0.6em;
+  skew: -20deg;
+  background: rgba(255, 255, 255, 0.15);
+}
+.sk-al .al-meter i.on {
+  background: linear-gradient(180deg, #ff6a50, #e0101e);
+  box-shadow: 0 0 0.35em rgba(255, 30, 30, 0.8);
+  animation: al-blink 1.2s steps(1) calc(var(--i) * 0.12s) infinite;
+}
+
+/* entree : flash rouge quand le bandeau claque */
+.sk-al .al-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #ff1020;
+  opacity: 0;
+  animation: al-flash 0.7s ease-out 0.5s both;
+}
+@keyframes al-flash {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* survol : l'alarme s'emballe */
+.tcg.is-active .sk-al :is(.al-red, .al-warn b, .al-sign) {
+  animation-duration: 0.3s;
+}
+.tcg.is-active .sk-al .al-beacon {
+  animation-duration: 0.6s;
+}
+
+.tcg[data-lite] .sk-al :is(.al-jolt, .al-red, .al-beacon, .al-hazard, .al-head span, .al-band, .al-ticker span, .al-warn b, .al-sign, .al-target, .al-meter i.on) {
+  animation: none;
+}
+.tcg[data-lite] .sk-al .al-flash {
+  display: none;
+}
+@container (max-width: 279px) {
+  .sk-al .al-ticker {
+    visibility: hidden;
+  }
+}

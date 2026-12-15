@@ -8,7 +8,6 @@ import { EncreDefs } from "./frames/encre";
 import { MiroirDeauDefs } from "./frames/miroirdeau";
 import { TableauNoirDefs } from "./frames/tableaunoir";
 import { FanzineDefs } from "./frames/fanzine";
-import { CombatDefs } from "./frames/combat";
 import { VoeuDefs } from "./frames/voeu";
 import { EclipseDefs } from "./frames/eclipse";
 import { PostaleDefs } from "./frames/postale";
@@ -36,6 +35,7 @@ import { TomeDefs } from "./frames/tome";
 import { VaporwaveDefs } from "./frames/vaporwave";
 import { RarityDefs } from "../rarity/skins";
 import { AutomneDefs } from "./frames/automne";
+import { PleinAirDefs } from "./frames/pleinair";
 import { FullComboDefs } from "./frames/fullcombo";
 import { ArtificeDefs } from "./frames/artifice";
 import { GlaceDefs } from "./frames/glace";
@@ -60,6 +60,7 @@ export function SkinFilters() {
         <VaporwaveDefs />
         <RarityDefs />
         <AutomneDefs />
+        <PleinAirDefs />
         <NouvelAnDefs />
         <KoiDefs />
         <FullComboDefs />
@@ -74,7 +75,6 @@ export function SkinFilters() {
         <MiroirDeauDefs />
         <TableauNoirDefs />
         <FanzineDefs />
-        <CombatDefs />
         <VoeuDefs />
         <EclipseDefs />
         <PostaleDefs />

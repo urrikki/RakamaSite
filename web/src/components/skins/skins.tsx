@@ -11,11 +11,11 @@ import { Encre } from "./frames/encre";
 import { MiroirDeau } from "./frames/miroirdeau";
 import { TableauNoir } from "./frames/tableaunoir";
 import { Fanzine } from "./frames/fanzine";
-import { Combat } from "./frames/combat";
+import { Alerte } from "./frames/alerte";
 import { VisualNovel } from "./frames/visualnovel";
 import { Voeu } from "./frames/voeu";
 import { Eclipse } from "./frames/eclipse";
-import { Figurine } from "./frames/figurine";
+import { PleinAir } from "./frames/pleinair";
 import { Postale } from "./frames/postale";
 import { Passeport } from "./frames/passeport";
 import { Feu } from "./frames/feu";
@@ -83,11 +83,11 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 24. Tempete : voir frames/feu.tsx
 // ── 25. Station : voir frames/passeport.tsx
 // ── 26. Casino : voir frames/postale.tsx
-// ── 27. Horlogerie : voir frames/figurine.tsx
+// ── 27. Horlogerie : voir frames/pleinair.tsx
 // ── 28. Forge : voir frames/eclipse.tsx
 // ── 29. Miroir : voir frames/voeu.tsx
 // ── 30. Byzance : voir frames/visualnovel.tsx
-// ── 31. Echiquier : voir frames/combat.tsx
+// ── 31. Echiquier : voir frames/alerte.tsx
 // ── 32. Viking : voir frames/fanzine.tsx
 // ── 33. Ruche : voir frames/tableaunoir.tsx
 // ── 34. Arabesque : voir frames/miroirdeau.tsx
@@ -126,11 +126,11 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   synthwave: Feu,
   passeport: Passeport,
   "carte-a-jouer": Postale,
-  radio: Figurine,
+  radio: PleinAir,
   graffiti: Eclipse,
   photomaton: Voeu,
   riso: VisualNovel,
-  rpg: Combat,
+  rpg: Alerte,
   cassette: Fanzine,
   tableau: TableauNoir,
   metro: MiroirDeau,

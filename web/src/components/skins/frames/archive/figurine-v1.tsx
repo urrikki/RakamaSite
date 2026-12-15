@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit } from "./kit";
-import "./figurine.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit } from "../kit";
+import "./figurine-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Figurine » (id radio), version 1 du 2026-12-15. Remplace Neons

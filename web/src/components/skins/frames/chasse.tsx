@@ -24,10 +24,14 @@ import "./chasse.css";
 //     les oreilles du lapin sortent, tournent et redescendent ;
 //   - survol : coup de vent dans l'herbe, l'oeuf dore brille.
 // Version 8 (Urrikki : « un peu vide en haut, et mets le prenom en chocolat ») :
-//   - le haut : rais du soleil du matin depuis le coin gauche, pollen qui
-//     flotte dans la lumiere, et deux branches de forsythia hors du point
-//     (le buisson du jardin) dans les coins du haut ;
+//   - le haut : rais du soleil du matin depuis le coin gauche ;
 //   - le nom en lettres de chocolat au lait moule, liseré creme.
+// Version 9 (Urrikki : « pourquoi des fleurs en haut ? aucun rapport avec
+// Paques ») : fleurs, pollen et paquerettes retires. Le haut prend les
+// cloches de Paques, celles qui reviennent de Rome et laissent tomber les
+// oeufs dans les jardins : une grande cloche doree, enrubannee, vole en haut
+// a droite en se balancant ; une petite traverse le haut a gauche toutes les
+// 12 s et lache un oeuf, qui tombe dans l'herbe.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
@@ -41,22 +45,6 @@ const SHAFTS = [[-10, 9], [2, 6], [12, 11], [26, 7], [38, 5]].map(([off, w]) => 
   const e: [number, number] = [SUN[0] + Math.cos(a) * L, SUN[1] + Math.sin(a) * L];
   return `M${SUN[0]} ${SUN[1]} L${(e[0] + n[0] * w * 2.4).toFixed(1)} ${(e[1] + n[1] * w * 2.4).toFixed(1)} L${(e[0] - n[0] * w).toFixed(1)} ${(e[1] - n[1] * w).toFixed(1)} Z`;
 });
-/** Pollen dans la lumiere : x, y, rayon */
-const POLLEN: [number, number, number][] = [
-  [40, 40, 1.1], [62, 26, 0.8], [86, 54, 1], [118, 30, 0.7], [150, 48, 0.9], [176, 22, 0.8], [52, 78, 0.7], [104, 70, 0.9], [196, 64, 0.7], [30, 104, 0.8],
-];
-/** Branches de forsythia floues dans les coins du haut : tige (points), fleurs le long */
-const SPRIGS: { d: string; f: [number, number, number][] }[] = [
-  {
-    d: "M-6 -4 Q24 10 44 4 Q60 0 74 -6",
-    f: [[4, 0, 1.3], [14, 6, 1.1], [24, 7, 1.4], [34, 6, 1], [44, 4, 1.3], [54, 2, 1.1], [64, -1, 1.2], [10, -4, 1], [30, 1, 1.1], [48, -3, 0.9]],
-  },
-  {
-    d: "M228 30 Q206 22 190 6 Q182 -2 170 -6",
-    f: [[224, 26, 1.3], [214, 22, 1.1], [204, 16, 1.4], [196, 9, 1], [188, 4, 1.2], [180, -1, 1.1], [218, 32, 0.9], [200, 22, 1]],
-  },
-];
-
 const f2 = (n: number) => n.toFixed(2);
 
 /** Contour d'oeuf (plus etroit en haut), centre en 0, demi-hauteur 13, demi-largeur 10 */
@@ -144,6 +132,12 @@ const EGG_PAINT: { base: [string, string]; deco: ReactElement }[] = [
   },
 ];
 
+/** Cloche de Paques, centre en 0 : corps evase, bord, battant */
+const BELL = "M-12 8 C-12.5 -3 -9 -15 0 -15 C9 -15 12.5 -3 12 8 C12.5 10.5 16 11.5 16.5 14 L-16.5 14 C-16 11.5 -12.5 10.5 -12 8 Z";
+/** Ruban : deux boucles et le noeud, puis deux pans qui flottent vers l'arriere (gauche) */
+const BOW = "M0 -16 C-6 -24 -12 -21 -9 -16.5 C-7 -14 -3 -15 0 -16 Z M0 -16 C6 -24 12 -21 9 -16.5 C7 -14 3 -15 0 -16 Z";
+const TAILS = "M-1 -15 C-8 -10 -14 -14 -22 -8 L-20 -5 C-14 -10 -8 -6 -1 -13 Z M1 -14 C-6 -6 -12 -6 -18 2 L-15 3 C-10 -3 -5 -3 1 -12 Z";
+
 /** Brins d'herbe : plus hauts sur les cotes, bas au centre (sous le visage) */
 type Blade = { d: string; c: number; t: number; dl: number };
 function meadow(seed: number, n: number, base: number, hSide: number, hMid: number, w0: number): Blade[] {
@@ -166,11 +160,6 @@ function meadow(seed: number, n: number, base: number, hSide: number, hMid: numb
 const BACK = meadow(11, 110, 300, 190, 32, 3.2);
 const MID = meadow(23, 80, 308, 130, 26, 4);
 const FRONT = meadow(37, 30, 318, 96, 18, 7);
-
-/** Paquerettes dans l'herbe du fond : x, y, taille */
-const DAISIES: [number, number, number][] = [
-  [12, 170, 1], [30, 236, 0.8], [206, 150, 1.1], [192, 230, 0.85], [6, 262, 0.9], [216, 200, 0.8], [20, 120, 0.8],
-];
 
 /** Oeufs caches : x, y, taille, rotation, motif (index peint) ou alu, retard d'apparition */
 type Hid = { x: number; y: number; s: number; a: number; m: number | "gold" | "blue" | "pink"; d: number };
@@ -210,8 +199,11 @@ export function ChasseDefs(): ReactElement {
       <linearGradient id="eh-grass-front" x1="0" y1="1" x2="0" y2="0">
         <Stops s={[[0, "#143e0c"], [1, "#3e8a22"]]} />
       </linearGradient>
-      <linearGradient id="eh-forsy" x1="0" y1="1" x2="0" y2="0">
-        <Stops s={[[0, "#e8a400"], [0.5, "#ffd23a"], [1, "#fff2a0"]]} />
+      <linearGradient id="eh-bronze" x1="0" y1="0" x2="1" y2="0">
+        <Stops s={[[0, "#6a3e04"], [0.18, "#c88a14"], [0.36, "#ffe27a"], [0.46, "#fff8d0"], [0.58, "#f2c33a"], [0.8, "#a8700c"], [1, "#5a3204"]]} />
+      </linearGradient>
+      <linearGradient id="eh-ribbon" x1="0" y1="0" x2="0" y2="1">
+        <Stops s={[[0, "#ffb6d2"], [0.5, "#f0609a"], [1, "#b82a66"]]} />
       </linearGradient>
       <linearGradient id="eh-shaft" gradientUnits="userSpaceOnUse" x1="14" y1="10" x2="180" y2="200">
         <Stops s={[[0, "rgba(255,246,200,0.95)"], [0.35, "rgba(255,236,170,0.5)"], [1, "rgba(255,230,160,0)"]]} />
@@ -233,6 +225,23 @@ export function ChasseDefs(): ReactElement {
       <radialGradient id="eh-egg-shade" cx="0.36" cy="0.3" r="0.85">
         <Stops s={[[0, "rgba(255,255,255,0.55)"], [0.3, "rgba(255,255,255,0)"], [0.75, "rgba(30,50,20,0)"], [1, "rgba(30,50,20,0.35)"]]} />
       </radialGradient>
+    </>
+  );
+}
+
+/** Une cloche de Paques doree, enrubannee */
+function Bell() {
+  return (
+    <>
+      <path d={TAILS} fill="url(#eh-ribbon)" className="eh-tails" />
+      <path d={BELL} fill="url(#eh-bronze)" stroke="#5a3204" strokeWidth="0.5" />
+      <path d="M-5 -11 C-8 -4 -8.5 3 -8 8" fill="none" stroke="#fffbe0" strokeWidth="1.6" strokeLinecap="round" opacity="0.7" />
+      <ellipse cx="0" cy="14" rx="16.5" ry="3" fill="#8a5a06" stroke="#5a3204" strokeWidth="0.5" />
+      <ellipse cx="0" cy="13.4" rx="13" ry="1.6" fill="#3a2002" />
+      <circle cx="0" cy="17" r="3" fill="url(#eh-bronze)" stroke="#5a3204" strokeWidth="0.4" />
+      <path d="M-12.6 5 C-4 7 4 7 12.6 5" fill="none" stroke="#7a4a06" strokeWidth="0.8" opacity="0.7" />
+      <path d={BOW} fill="url(#eh-ribbon)" stroke="#8a1a48" strokeWidth="0.4" />
+      <circle cx="0" cy="-16" r="2" fill="#f0609a" stroke="#8a1a48" strokeWidth="0.4" />
     </>
   );
 }
@@ -286,40 +295,32 @@ export function Chasse({ card, day }: P) {
           ))}
         </g>
         <circle cx={SUN[0]} cy={SUN[1]} r="96" fill="url(#eh-sun)" />
-        {POLLEN.map(([x, y, r], i) => (
-          <circle key={i} className="eh-pollen" cx={x} cy={y} r={r} fill="#fff6cc" style={{ "--i": i } as CSSProperties} />
-        ))}
       </Layer>
-      {/* Le buisson de forsythia du jardin, hors du point, dans les coins du haut */}
-      <Layer className="eh-bush">
-        {SPRIGS.map((s, k) => (
-          <g key={k} transform={k ? "translate(220 4) scale(1.9) translate(-220 0)" : "translate(0 4) scale(1.9)"}>
-          <g className="eh-sprig" style={{ transformOrigin: k ? "228px 30px" : "-6px -4px" }}>
-            <path d={s.d} fill="none" stroke="#6a4a26" strokeWidth="2" strokeLinecap="round" />
-            {s.f.map(([x, y, sc], i) => (
-              <g key={i} transform={`translate(${x} ${y}) rotate(${(i * 47) % 360}) scale(${sc})`}>
-                {[0, 90, 180, 270].map((a) => (
-                  <path key={a} d="M0 0 C-2.8 -2 -2.6 -6.8 0 -7.6 C2.6 -6.8 2.8 -2 0 0 Z" fill="url(#eh-forsy)" transform={`rotate(${a + 20})`} />
-                ))}
-                <circle r="0.9" fill="#c88600" />
-              </g>
-            ))}
+      {/* Les cloches de Paques : la grande vole en haut a droite, la petite traverse et lache un oeuf */}
+      <Layer className="eh-bells">
+        <g transform="translate(176 46) scale(1.35)">
+          <g className="eh-bell eh-bell-big">
+            <Bell />
           </g>
+        </g>
+        <g className="eh-fly">
+          <g transform="scale(0.85)">
+            <g className="eh-bell">
+              <Bell />
+            </g>
           </g>
-        ))}
+        </g>
+        <g className="eh-drop">
+          <g className="eh-spin">
+            <g transform="scale(0.7)">
+              <Egg m={2} />
+            </g>
+          </g>
+        </g>
       </Layer>
       <i className="eh-shade" />
       <Layer className="eh-field">
         <g className="eh-rise">{blades(BACK, (b) => `url(#eh-grass-${b.c})`)}</g>
-        {DAISIES.map(([x, y, s], i) => (
-          <g key={i} transform={`translate(${x} ${y}) scale(${s})`} className="eh-daisy">
-            <path d="M0 0 V22" stroke="#3e8a22" strokeWidth="0.9" />
-            {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((a) => (
-              <ellipse key={a} cx="0" cy="-2.6" rx="0.9" ry="2.4" fill="#fff" stroke="#e6dccc" strokeWidth="0.2" transform={`rotate(${a})`} />
-            ))}
-            <circle r="1.4" fill="#ffcc1e" />
-          </g>
-        ))}
         {/* le lapin : ses oreilles sortent des hautes herbes */}
         <g transform="translate(22 214)">
           <g className="eh-ears">
