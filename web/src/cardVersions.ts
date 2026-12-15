@@ -42,7 +42,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string; aNoter
   "radio-2027": { name: "Néons de Tokyo", since: "2026-12-14T10:23:00" },
   "graffiti-2027": { name: "Éclipse", since: "2026-12-13T14:00:00" },
   "photomaton-2027": { name: "Cinq étoiles", since: "2026-12-13T20:48:00" },
-  "riso-2027": { name: "Visual novel", since: "2026-12-15T11:05:00" },
+  "riso-2027": { name: "Visual novel", since: "2026-12-15T11:05:00", aNoter: true },
   "rpg-2027": { name: "Boss final", since: "2026-12-14T10:23:00" },
   "cassette-2027": { name: "Fanzine punk", since: "2026-12-14T11:45:00" },
   "tableau-2027": { name: "Tableau noir", since: "2026-12-13T16:48:00" },
