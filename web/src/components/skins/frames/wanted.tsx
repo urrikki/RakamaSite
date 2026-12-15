@@ -21,7 +21,7 @@ import "./wanted.css";
 //   - Typo : Abril Fatface (affiche western), IM Fell English SC, Special Elite.
 // Animations :
 //   - entree : l'affiche est plaquee sur le mur, puis les clous s'enfoncent ;
-//   - boucle : le vent fait battre le bas de l'affiche, de la poussiere passe,
+//   - boucle : le vent souleve le coin corne, de la poussiere passe,
 //     un virevoltant roule au pied du mur ;
 //   - survol : un coup de feu, un impact de plus dans le bois, l'affiche tressaute.
 // ─────────────────────────────────────────────────────────────
@@ -162,9 +162,11 @@ export function Wanted({ card, day }: P) {
           {/* filets de part et d'autre de DEAD OR ALIVE */}
           <path d="M24 235 H56 M164 235 H196" stroke="#2a1a0c" strokeWidth="0.8" />
           <path d="M40 283 H180" stroke="#2a1a0c" strokeWidth="0.6" opacity="0.7" />
-          {/* coin corne */}
-          <path d="M196 6 L212 22 L200 20 Z" fill="#c9a46a" />
-          <path d="M196 6 L212 22 L200 20 Z" fill="none" stroke="#7a4a1a" strokeWidth="0.5" />
+          {/* coin corne, que le vent souleve un peu */}
+          <g className="wp-ear">
+            <path d="M196 6 L212 22 L200 20 Z" fill="#c9a46a" />
+            <path d="M196 6 L212 22 L200 20 Z" fill="none" stroke="#7a4a1a" strokeWidth="0.5" />
+          </g>
           {/* tampon rouge, en coin de photo, hors du visage */}
           <g className="wp-stamp" transform="translate(182 208) rotate(-16)">
             <circle r="15" fill="none" stroke="#b3261e" strokeWidth="1.6" opacity="0.8" />

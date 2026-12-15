@@ -25,14 +25,13 @@
   mix-blend-mode: soft-light;
 }
 
-/* ── L'affiche : plaquee a l'entree, puis le vent fait battre son bas */
+/* ── L'affiche : plaquee a l'entree, puis immobile (le vent qui la faisait
+   basculer n'etait pas naturel, retire le 2026-12-15) ; seul le coin corne bouge */
 .sk-wp .wp-poster {
   position: absolute;
   inset: 0;
   transform-origin: 50% 4%;
-  animation:
-    wp-slap 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both,
-    wp-wind 5.5s ease-in-out 1.2s infinite;
+  animation: wp-slap 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
 }
 @keyframes wp-slap {
   from {
@@ -47,19 +46,21 @@
     transform: none;
   }
 }
-@keyframes wp-wind {
+.sk-wp .wp-ear {
+  transform-box: fill-box;
+  transform-origin: 0% 0%;
+  animation: wp-ear 4s ease-in-out 1.2s infinite;
+}
+@keyframes wp-ear {
   0%,
   100% {
-    transform: perspective(60em) rotateX(0deg);
+    transform: none;
   }
-  30% {
-    transform: perspective(60em) rotateX(5deg) skewX(0.6deg);
+  40% {
+    transform: scale(1.25, 1.3);
   }
-  45% {
-    transform: perspective(60em) rotateX(2deg) skewX(-0.4deg);
-  }
-  60% {
-    transform: perspective(60em) rotateX(6deg) skewX(0.4deg);
+  55% {
+    transform: scale(1.1, 1.12);
   }
 }
 .sk-wp .wp-nail {
@@ -210,7 +211,7 @@
   }
 }
 
-.tcg[data-lite] .sk-wp :is(.wp-poster, .wp-nail, .wp-dust, .wp-weed, .wp-roll) {
+.tcg[data-lite] .sk-wp :is(.wp-poster, .wp-ear, .wp-nail, .wp-dust, .wp-weed, .wp-roll) {
   animation: none;
 }
 .tcg[data-lite] .sk-wp .wp-air {
