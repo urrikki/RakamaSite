@@ -30,11 +30,15 @@ import "./alerte.css";
 // le bandeau reprend celui de la v3 (penche, rouge, bandes jaunes et noires
 // dessus et dessous), mais il reste en place ; ses deux bandes defilent en
 // sens inverse. Les textes qui defilaient sont retires.
+// Version 6 (Urrikki : « la, ca fait danger de la route, pas boss final ;
+// l'ancien etait rouge, pas jaune et noir ») : le bandeau reprend la bande de
+// la v1 (hachures rouges et orange dessus et dessous, fond rouge, WARNING en
+// capitales gravees), penche, au centre ; plus de panneaux triangulaires ni de
+// bandes jaunes et noires.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
 
-const SIGN = "M6 0.6 L11.6 10.4 H0.4 Z";
 
 function threat(rank: number | null): number {
   if (!rank) return 1;
@@ -43,16 +47,6 @@ function threat(rank: number | null): number {
   if (rank <= 1500) return 3;
   if (rank <= 5000) return 2;
   return 1;
-}
-
-function Sign({ cls }: { cls: string }) {
-  return (
-    <svg className={`al-sign ${cls}`} viewBox="0 0 12 11" aria-hidden>
-      <path d={SIGN} fill="#ffcc00" stroke="#1a0000" strokeWidth="0.7" strokeLinejoin="round" />
-      <path d="M6 3.6 V7" stroke="#1a0000" strokeWidth="1.3" strokeLinecap="round" />
-      <circle cx="6" cy="8.7" r="0.75" fill="#1a0000" />
-    </svg>
-  );
 }
 
 export function Alerte({ card, day }: P) {
@@ -70,8 +64,6 @@ export function Alerte({ card, day }: P) {
         <i className="al-beacon al-beacon-r" />
 
         {/* bandes jaunes et noires, en haut et en bas */}
-        <i className="al-hazard al-hazard-t" />
-        <i className="al-hazard al-hazard-b" />
         <div className="al-head">
           <span>ALERTE</span>
           <b>PHASE {day}</b>
@@ -81,9 +73,7 @@ export function Alerte({ card, day }: P) {
         <div className="al-band">
           <i className="al-stripe al-stripe-t" />
           <div className="al-warn">
-            <Sign cls="l" />
             <b>WARNING</b>
-            <Sign cls="r" />
           </div>
           <i className="al-stripe al-stripe-b" />
         </div>

@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import "./sucre.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import "./sucre-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Paques ». Version 10 du 2026-12-15 : l'oeuf panoramique en sucre.
