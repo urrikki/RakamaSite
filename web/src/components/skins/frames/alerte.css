@@ -164,7 +164,7 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 3.4%;
+  bottom: 0;
   padding: 2.4em 0.9em 0.7em;
   background: linear-gradient(0deg, rgba(10, 0, 2, 0.92) 0%, rgba(10, 0, 2, 0.75) 60%, transparent 100%);
   animation: al-in 0.5s ease-out 1s both;
