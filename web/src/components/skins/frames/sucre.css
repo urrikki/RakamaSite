@@ -1,0 +1,185 @@
+/* ═══════════════ Paques, l'oeuf panoramique en sucre : voir sucre.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-su {
+  background: #fbeef2;
+  color: #fff;
+  overflow: hidden;
+}
+/* le perso flou, eclairci en pastel */
+.sk-su .su-blur img {
+  filter: blur(0.5em) saturate(1.2) brightness(1.18);
+  scale: 1.15;
+}
+.sk-su .su-blur::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(80% 60% at 50% 30%, rgba(255, 248, 236, 0.25), rgba(255, 228, 238, 0.55)),
+    linear-gradient(180deg, rgba(255, 246, 214, 0.2), rgba(238, 222, 255, 0.35));
+}
+.sk-su .su-bk {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: su-bk 5s ease-in-out calc(var(--i) * -0.9s) infinite alternate;
+}
+@keyframes su-bk {
+  from {
+    opacity: 0.45;
+    scale: 0.9;
+  }
+  to {
+    opacity: 1;
+    scale: 1.08;
+  }
+}
+/* l'oeuf se pose dans le nid, puis se balance un peu */
+.sk-su .su-rock {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 92%;
+  animation:
+    su-land 0.9s cubic-bezier(0.3, 1.5, 0.5, 1) 0.1s both,
+    su-rock 6s ease-in-out 1s infinite;
+}
+@keyframes su-land {
+  from {
+    translate: 0 -12%;
+    opacity: 0;
+  }
+}
+@keyframes su-rock {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: 1.2deg;
+  }
+  75% {
+    rotate: -1.2deg;
+  }
+}
+.sk-su .su-win {
+  box-shadow: inset 0 0 1em rgba(60, 20, 50, 0.4);
+}
+.sk-su .su-glow {
+  filter: blur(6px);
+  opacity: 0.18;
+  mix-blend-mode: screen;
+  animation: su-glow 4s ease-in-out infinite alternate;
+}
+@keyframes su-glow {
+  to {
+    opacity: 0.34;
+  }
+}
+/* paillettes de sucre */
+.sk-su .su-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: su-spark 3.6s ease-in-out var(--d) infinite;
+}
+@keyframes su-spark {
+  0%,
+  60%,
+  100% {
+    opacity: 0;
+  }
+  75% {
+    opacity: 1;
+  }
+}
+.tcg.is-active .sk-su .su-spark {
+  animation-duration: 1.4s;
+}
+/* reflet qui passe sur la coquille, puis suit la souris */
+.sk-su .su-gloss {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.55) 48%, transparent 58%);
+  background-size: 250% 100%;
+  mask: radial-gradient(44% 44% at 50% 48%, transparent 0 74%, #000 76% 98%, transparent 100%);
+  mix-blend-mode: soft-light;
+  animation: su-gloss 7s ease-in-out 1.5s infinite;
+}
+@keyframes su-gloss {
+  0% {
+    background-position: 110% 0;
+  }
+  40%,
+  100% {
+    background-position: -10% 0;
+  }
+}
+.tcg.is-active .sk-su .su-gloss {
+  animation: none;
+  background-position: calc(100% - var(--mx, 50%)) 0;
+}
+/* le rang sur une pastille de glacage, en haut a gauche de l'oeuf */
+.sk-su .su-rank {
+  position: absolute;
+  left: 6%;
+  top: 12%;
+  min-width: 2.6em;
+  padding: 0.35em 0.45em;
+  border-radius: 50%;
+  text-align: center;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  color: #fff;
+  background: radial-gradient(circle at 35% 30%, #ffc4dc, #f0609a 70%, #b82a66);
+  box-shadow:
+    0 0 0 0.15em #fff,
+    0 0.12em 0.25em rgba(120, 20, 60, 0.45);
+  text-shadow: 0 0.06em 0.08em rgba(110, 14, 54, 0.6);
+  rotate: -12deg;
+}
+/* le nom poche en chocolat, sous la fenetre */
+.sk-su .su-name {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 81.5%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Shrikhand", serif;
+  line-height: 1.3;
+  padding: 0 0.12em;
+  background: linear-gradient(180deg, #a86a3a 0%, #7a4018 40%, #5a2a0c 75%, #7a4018 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0.05em 0 #fff) drop-shadow(0 0.06em 0.06em rgba(80, 30, 50, 0.35));
+}
+.sk-su .su-anime {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 2.4%;
+  text-align: center;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  color: #fff;
+  text-shadow:
+    0 0.06em 0.12em rgba(80, 40, 6, 0.95),
+    0 0 0.4em rgba(80, 40, 6, 0.6);
+}
+/* la paille du nid se gonfle a l'entree */
+.sk-su .su-nest {
+  transform-origin: 50% 100%;
+  animation: su-nest 0.7s ease-out both;
+}
+@keyframes su-nest {
+  from {
+    scale: 1 0.6;
+    opacity: 0;
+  }
+}
+
+.tcg[data-lite] .sk-su :is(.su-bk, .su-rock, .su-glow, .su-spark, .su-gloss, .su-nest) {
+  animation: none;
+}

@@ -1,0 +1,255 @@
+/* ═══════════════ Hologramme (semaine « radio ») : voir holo.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-hx {
+  background: radial-gradient(90% 60% at 50% 100%, #10304a 0%, #08142a 55%, #040812 100%);
+  color: #fff;
+  overflow: hidden;
+}
+/* le perso : bleute, fondu vers le bas dans le cone */
+.sk-hx .hx-body {
+  position: absolute;
+  inset: 0;
+  mask: linear-gradient(180deg, #000 0%, #000 62%, rgba(0, 0, 0, 0.35) 84%, transparent 95%);
+  animation: hx-rise 1.1s cubic-bezier(0.2, 0.8, 0.3, 1) 0.3s both;
+}
+@keyframes hx-rise {
+  from {
+    clip-path: inset(100% 0 0 0);
+    filter: brightness(2.5);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.sk-hx .hx-img img {
+  filter: saturate(0.75) contrast(1.08) brightness(1.08);
+  animation: hx-flick 3.2s steps(1) infinite;
+}
+@keyframes hx-flick {
+  0%,
+  100% {
+    opacity: 0.92;
+  }
+  47% {
+    opacity: 0.78;
+  }
+  48% {
+    opacity: 0.95;
+  }
+  83% {
+    opacity: 0.84;
+  }
+}
+/* teinte cyan, qui s'en va au survol */
+.sk-hx .hx-body::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(70, 210, 255, 0.5), rgba(40, 170, 255, 0.62));
+  mix-blend-mode: color;
+  transition: opacity 0.4s;
+}
+.tcg.is-active .sk-hx .hx-body::after {
+  opacity: 0.15;
+}
+/* tranche qui se decale quand le signal saute */
+.sk-hx .hx-slice {
+  opacity: 0;
+  clip-path: inset(var(--s) 0 calc(100% - var(--s) - 5%) 0);
+  animation: hx-glitch 5s steps(1) 2s infinite;
+}
+.sk-hx .hx-slice img {
+  filter: saturate(0) brightness(1.6) drop-shadow(0.2em 0 0 #ff3ad8);
+}
+@keyframes hx-glitch {
+  0%,
+  88%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  89% {
+    opacity: 0.85;
+    translate: 4% 0;
+  }
+  91% {
+    opacity: 0.85;
+    translate: -3% 0;
+    clip-path: inset(62% 0 33% 0);
+  }
+  93% {
+    opacity: 0.6;
+    translate: 2% 0;
+    clip-path: inset(20% 0 77% 0);
+  }
+}
+.tcg.is-active .sk-hx .hx-slice {
+  animation: none;
+  opacity: 0;
+}
+/* lignes de balayage qui montent */
+.sk-hx .hx-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(150, 245, 255, 0.16) 0 0.08em, transparent 0.08em 0.26em);
+  background-size: 100% 0.52em;
+  mix-blend-mode: screen;
+  animation: hx-scan 1.2s linear infinite;
+}
+@keyframes hx-scan {
+  to {
+    background-position: 0 -0.52em;
+  }
+}
+.sk-hx .hx-sweep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 0 46%, rgba(170, 250, 255, 0.28) 49%, rgba(255, 255, 255, 0.45) 50%, transparent 54%);
+  background-size: 100% 220%;
+  mix-blend-mode: screen;
+  animation: hx-sweep 4.5s ease-in 1.5s infinite;
+}
+@keyframes hx-sweep {
+  0% {
+    background-position: 0 -20%;
+  }
+  55%,
+  100% {
+    background-position: 0 120%;
+  }
+}
+/* cone de lumiere et projecteur */
+.sk-hx .hx-cone {
+  mix-blend-mode: screen;
+  animation: hx-cone 0.6s ease-out both;
+}
+@keyframes hx-cone {
+  from {
+    opacity: 0;
+  }
+}
+.sk-hx .hx-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hx-ring 1.6s ease-in-out infinite alternate;
+}
+@keyframes hx-ring {
+  from {
+    opacity: 0.6;
+    scale: 0.92;
+  }
+  to {
+    opacity: 1;
+    scale: 1.06;
+  }
+}
+/* interface : un voile sombre en haut pour lire le bandeau */
+.sk-hx::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 16%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(4, 10, 28, 0.85), transparent);
+}
+.sk-hx .hx-ui {
+  filter: drop-shadow(0 0 0.15em #3ad8ff);
+}
+.sk-hx .hx-head {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 4.4%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 800;
+  font-size: 0.62em;
+  letter-spacing: 0.14em;
+  color: #bff9ff;
+  text-shadow: 0 0 0.4em #1ab8ff, 0 0.06em 0.1em #000;
+}
+.sk-hx .hx-head span {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.sk-hx .hx-dot {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: #ff4a6a;
+  box-shadow: 0 0 0.4em #ff4a6a;
+  animation: hx-blink 1s steps(1) infinite;
+}
+@keyframes hx-blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+.sk-hx .hx-sig b {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.12em;
+}
+.sk-hx .hx-sig b i {
+  width: 0.25em;
+  background: rgba(191, 249, 255, 0.25);
+}
+.sk-hx .hx-sig b i.on {
+  background: #bff9ff;
+  box-shadow: 0 0 0.3em #3ad8ff;
+}
+.sk-hx .hx-foot {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 9.5%;
+  text-align: center;
+  animation: hx-in 0.5s ease-out 1.2s both;
+}
+@keyframes hx-in {
+  from {
+    opacity: 0;
+    filter: blur(0.2em);
+  }
+}
+.sk-hx .hx-name {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  color: #eafdff;
+  text-shadow:
+    0 0 0.12em #7af0ff,
+    0 0 0.45em #1ab8ff,
+    -0.05em 0 0 rgba(255, 58, 216, 0.55),
+    0.05em 0 0 rgba(58, 230, 255, 0.7);
+}
+.sk-hx .hx-meta {
+  display: flex;
+  justify-content: center;
+  gap: 0.7em;
+  margin-top: 0.15em;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  color: #bff9ff;
+  text-shadow: 0 0.06em 0.15em #000, 0 0 0.4em #04102a;
+}
+.sk-hx .hx-meta span {
+  min-width: 0;
+}
+.sk-hx .hx-meta b {
+  flex: none;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 800;
+}
+
+.tcg[data-lite] .sk-hx :is(.hx-body, .hx-img img, .hx-slice, .hx-scan, .hx-sweep, .hx-cone, .hx-ring, .hx-dot, .hx-foot) {
+  animation: none;
+}

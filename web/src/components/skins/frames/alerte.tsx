@@ -25,11 +25,15 @@ import "./alerte.css";
 //   - boucle : le rouge pulse, les gyrophares tournent, les textes et les
 //     bandes defilent, WARNING clignote, l'ecran saute toutes les 6 s ;
 //   - survol : l'alarme s'emballe.
+// Version 5 (Urrikki : « j'aimais l'ancien WARNING, de travers, avec les
+// traits qui partaient en sens inverse ; construis autour de celui-la ») :
+// le bandeau reprend celui de la v3 (penche, rouge, bandes jaunes et noires
+// dessus et dessous), mais il reste en place ; ses deux bandes defilent en
+// sens inverse. Les textes qui defilaient sont retires.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
 
-const MARQUEE = "UN BOSS APPROCHE · RESTEZ SUR VOS GARDES · ";
 const SIGN = "M6 0.6 L11.6 10.4 H0.4 Z";
 
 function threat(rank: number | null): number {
@@ -53,7 +57,6 @@ function Sign({ cls }: { cls: string }) {
 
 export function Alerte({ card, day }: P) {
   const lvl = threat(card.rank);
-  const line = MARQUEE.repeat(4);
   return (
     <div className="sk sk-al">
       <div className="al-jolt">
@@ -76,19 +79,13 @@ export function Alerte({ card, day }: P) {
 
         {/* le bandeau WARNING, sur les yeux */}
         <div className="al-band">
-          <div className="al-ticker al-ticker-t">
-            <span>{line}</span>
-            <span>{line}</span>
-          </div>
+          <i className="al-stripe al-stripe-t" />
           <div className="al-warn">
             <Sign cls="l" />
             <b>WARNING</b>
             <Sign cls="r" />
           </div>
-          <div className="al-ticker al-ticker-b">
-            <span>{line}</span>
-            <span>{line}</span>
-          </div>
+          <i className="al-stripe al-stripe-b" />
         </div>
 
         {/* la fiche de la cible */}
