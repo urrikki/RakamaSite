@@ -23,9 +23,39 @@ import "./chasse.css";
 //   - boucle : l'herbe ondule, un oeuf remue toutes les quelques secondes,
 //     les oreilles du lapin sortent, tournent et redescendent ;
 //   - survol : coup de vent dans l'herbe, l'oeuf dore brille.
+// Version 8 (Urrikki : « un peu vide en haut, et mets le prenom en chocolat ») :
+//   - le haut : rais du soleil du matin depuis le coin gauche, pollen qui
+//     flotte dans la lumiere, et deux branches de forsythia hors du point
+//     (le buisson du jardin) dans les coins du haut ;
+//   - le nom en lettres de chocolat au lait moule, liseré creme.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
+
+/** Rais du soleil, du coin haut gauche vers le bas a droite */
+const SUN: [number, number] = [14, 10];
+const SHAFTS = [[-10, 9], [2, 6], [12, 11], [26, 7], [38, 5]].map(([off, w]) => {
+  const a = ((40 + off * 0.7) * Math.PI) / 180;
+  const L = 300;
+  const n: [number, number] = [Math.cos(a + Math.PI / 2), Math.sin(a + Math.PI / 2)];
+  const e: [number, number] = [SUN[0] + Math.cos(a) * L, SUN[1] + Math.sin(a) * L];
+  return `M${SUN[0]} ${SUN[1]} L${(e[0] + n[0] * w * 2.4).toFixed(1)} ${(e[1] + n[1] * w * 2.4).toFixed(1)} L${(e[0] - n[0] * w).toFixed(1)} ${(e[1] - n[1] * w).toFixed(1)} Z`;
+});
+/** Pollen dans la lumiere : x, y, rayon */
+const POLLEN: [number, number, number][] = [
+  [40, 40, 1.1], [62, 26, 0.8], [86, 54, 1], [118, 30, 0.7], [150, 48, 0.9], [176, 22, 0.8], [52, 78, 0.7], [104, 70, 0.9], [196, 64, 0.7], [30, 104, 0.8],
+];
+/** Branches de forsythia floues dans les coins du haut : tige (points), fleurs le long */
+const SPRIGS: { d: string; f: [number, number, number][] }[] = [
+  {
+    d: "M-6 -4 Q24 10 44 4 Q60 0 74 -6",
+    f: [[4, 0, 1.3], [14, 6, 1.1], [24, 7, 1.4], [34, 6, 1], [44, 4, 1.3], [54, 2, 1.1], [64, -1, 1.2], [10, -4, 1], [30, 1, 1.1], [48, -3, 0.9]],
+  },
+  {
+    d: "M228 30 Q206 22 190 6 Q182 -2 170 -6",
+    f: [[224, 26, 1.3], [214, 22, 1.1], [204, 16, 1.4], [196, 9, 1], [188, 4, 1.2], [180, -1, 1.1], [218, 32, 0.9], [200, 22, 1]],
+  },
+];
 
 const f2 = (n: number) => n.toFixed(2);
 
@@ -180,6 +210,12 @@ export function ChasseDefs(): ReactElement {
       <linearGradient id="eh-grass-front" x1="0" y1="1" x2="0" y2="0">
         <Stops s={[[0, "#143e0c"], [1, "#3e8a22"]]} />
       </linearGradient>
+      <linearGradient id="eh-forsy" x1="0" y1="1" x2="0" y2="0">
+        <Stops s={[[0, "#e8a400"], [0.5, "#ffd23a"], [1, "#fff2a0"]]} />
+      </linearGradient>
+      <linearGradient id="eh-shaft" gradientUnits="userSpaceOnUse" x1="14" y1="10" x2="180" y2="200">
+        <Stops s={[[0, "rgba(255,246,200,0.95)"], [0.35, "rgba(255,236,170,0.5)"], [1, "rgba(255,230,160,0)"]]} />
+      </linearGradient>
       <radialGradient id="eh-sun" cx="0.5" cy="0.5" r="0.5">
         <Stops s={[[0, "rgba(255,248,214,0.95)"], [0.3, "rgba(255,236,170,0.5)"], [0.7, "rgba(255,220,140,0.12)"], [1, "rgba(255,220,140,0)"]]} />
       </radialGradient>
@@ -244,7 +280,33 @@ export function Chasse({ card, day }: P) {
       </Win>
       <i className="eh-morning" />
       <Layer className="eh-light">
-        <circle cx="20" cy="16" r="96" fill="url(#eh-sun)" />
+        <g className="eh-shafts">
+          {SHAFTS.map((d, i) => (
+            <path key={i} d={d} fill="url(#eh-shaft)" />
+          ))}
+        </g>
+        <circle cx={SUN[0]} cy={SUN[1]} r="96" fill="url(#eh-sun)" />
+        {POLLEN.map(([x, y, r], i) => (
+          <circle key={i} className="eh-pollen" cx={x} cy={y} r={r} fill="#fff6cc" style={{ "--i": i } as CSSProperties} />
+        ))}
+      </Layer>
+      {/* Le buisson de forsythia du jardin, hors du point, dans les coins du haut */}
+      <Layer className="eh-bush">
+        {SPRIGS.map((s, k) => (
+          <g key={k} transform={k ? "translate(220 4) scale(1.9) translate(-220 0)" : "translate(0 4) scale(1.9)"}>
+          <g className="eh-sprig" style={{ transformOrigin: k ? "228px 30px" : "-6px -4px" }}>
+            <path d={s.d} fill="none" stroke="#6a4a26" strokeWidth="2" strokeLinecap="round" />
+            {s.f.map(([x, y, sc], i) => (
+              <g key={i} transform={`translate(${x} ${y}) rotate(${(i * 47) % 360}) scale(${sc})`}>
+                {[0, 90, 180, 270].map((a) => (
+                  <path key={a} d="M0 0 C-2.8 -2 -2.6 -6.8 0 -7.6 C2.6 -6.8 2.8 -2 0 0 Z" fill="url(#eh-forsy)" transform={`rotate(${a + 20})`} />
+                ))}
+                <circle r="0.9" fill="#c88600" />
+              </g>
+            ))}
+          </g>
+          </g>
+        ))}
       </Layer>
       <i className="eh-shade" />
       <Layer className="eh-field">
