@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { FULL, Layer, Win, fit, rankTxt, rng } from "./kit";
-import "./bonbon.css";
+import type { Card as CardT } from "../../../../types";
+import { FULL, Layer, Win, fit, rankTxt, rng } from "../kit";
+import "./bonbon-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Paques ». Version 4 (2026-12-14), faite avec la demarche d'Urrikki :

@@ -1,0 +1,189 @@
+/* ═══════════════ Paques, arbre de Paques (semaine « paques ») : voir osterbaum.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-ap {
+  background: #f6e8ee;
+  color: #fff;
+}
+.sk-ap :is(.ap-morning, .ap-shade) {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+/* fraicheur rosee du matin en haut, sans voiler le visage */
+.sk-ap .ap-morning {
+  background:
+    radial-gradient(ellipse 70% 40% at 10% 0%, rgba(255, 236, 210, 0.75), transparent 100%),
+    linear-gradient(180deg, rgba(255, 210, 228, 0.45), transparent 32%);
+  mix-blend-mode: soft-light;
+}
+/* ombre douce sous le nom, prune et non noire */
+.sk-ap .ap-shade {
+  background: linear-gradient(to top, rgba(70, 26, 56, 0.82) 0%, rgba(70, 26, 56, 0.5) 12%, rgba(70, 26, 56, 0.15) 24%, transparent 32%);
+}
+.sk-ap .ap-light {
+  mix-blend-mode: screen;
+  animation: ap-breathe 7s ease-in-out infinite alternate;
+}
+@keyframes ap-breathe {
+  to {
+    opacity: 0.7;
+  }
+}
+
+/* ── Les fleurs s'ouvrent une a une a l'entree */
+.sk-ap .ap-bloom {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ap-open 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d) both;
+}
+@keyframes ap-open {
+  from {
+    transform: scale(0) rotate(-60deg);
+  }
+}
+/* les grappes bruissent */
+.sk-ap .ap-rustle {
+  transform-origin: 110px 0;
+  animation: ap-rustle 6s ease-in-out 2s infinite alternate;
+}
+@keyframes ap-rustle {
+  from {
+    transform: rotate(-0.4deg);
+  }
+  to {
+    transform: rotate(0.5deg) translateY(0.6px);
+  }
+}
+
+/* ── Les oeufs descendent au bout de leur ruban, rebondissent, puis se balancent */
+.sk-ap .ap-drop {
+  animation: ap-drop 1s cubic-bezier(0.3, 0, 0.4, 1) var(--d) both;
+}
+@keyframes ap-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--len) - 40px));
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(5px);
+  }
+  75% {
+    transform: translateY(-2px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+.sk-ap .ap-swing {
+  transform-origin: 0 0;
+  animation: ap-swing var(--t) ease-in-out calc(var(--d) + 1s) infinite alternate;
+}
+@keyframes ap-swing {
+  from {
+    transform: rotate(-6deg);
+  }
+  to {
+    transform: rotate(6deg);
+  }
+}
+.tcg.is-active .sk-ap .ap-swing {
+  animation: ap-gust calc(var(--t) * 0.45) ease-in-out infinite alternate;
+}
+@keyframes ap-gust {
+  from {
+    transform: rotate(-16deg);
+  }
+  to {
+    transform: rotate(12deg);
+  }
+}
+
+/* ── Petales qui tombent en tournoyant */
+.sk-ap .ap-fall {
+  opacity: 0;
+  animation: ap-fall var(--t) linear var(--d) infinite;
+}
+@keyframes ap-fall {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  8% {
+    opacity: 1;
+  }
+  35% {
+    transform: translate(var(--sx), 90px);
+  }
+  65% {
+    transform: translate(calc(var(--sx) * -0.6), 180px);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--sx), 290px);
+  }
+}
+.sk-ap .ap-tumble {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ap-tumble 2.6s ease-in-out infinite;
+}
+@keyframes ap-tumble {
+  50% {
+    transform: rotate(180deg) scaleX(-0.4);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.tcg.is-active .sk-ap .ap-fall {
+  animation-duration: calc(var(--t) * 0.45);
+}
+
+/* ── Premier plan flou, en parallaxe */
+.sk-ap .ap-front {
+  filter: blur(0.12em);
+  opacity: 0.9;
+  transform: translate(calc((var(--mx, 50%) - 50%) * -0.03), calc((var(--my, 50%) - 50%) * -0.02));
+}
+
+/* ── Le nom, en bas a gauche */
+.sk-ap .ap-txt {
+  position: absolute;
+  left: 6%;
+  right: 24%;
+  bottom: 3.6%;
+}
+.sk-ap .ap-name {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #fff;
+  text-shadow:
+    0 0 0.35em rgba(240, 122, 164, 0.75),
+    0 0.06em 0.12em rgba(70, 26, 56, 0.6);
+}
+.sk-ap .ap-anime {
+  margin-top: 0.15em;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  color: #ffe6f0;
+  text-shadow: 0 0.06em 0.12em rgba(70, 26, 56, 0.7);
+}
+
+.tcg[data-lite] .sk-ap :is(.ap-light, .ap-bloom, .ap-rustle, .ap-drop, .ap-swing, .ap-fall, .ap-tumble) {
+  animation: none;
+}
+.tcg[data-lite] .sk-ap .ap-air {
+  display: none;
+}
+.tcg[data-lite] .sk-ap .ap-front {
+  filter: none;
+  transform: none;
+}
