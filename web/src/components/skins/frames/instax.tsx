@@ -27,17 +27,21 @@ import "./instax.css";
 //   - L'effet de la pellicule instantanee : des fuites de lumiere orange et
 //     rose qui coulent sur les bords de la photo, et le bord chimique sombre.
 //   - Les scotchs sont retires.
+// Version 3 (Urrikki : « fais juste une seule carte comme si c'etait un
+// polaroid, avec une animation continue ; les cartes derriere rendent mal ») :
+//   - la carte EST l'instantane : cadre blanc plein, marge large en bas ;
+//     plus de fond flou ni d'eventail derriere.
 // Animations :
-//   - entree : les anciens instantanes glissent en eventail, un flash, puis la
-//     photo se revele lentement, du brun au net ;
-//   - boucle : les fuites de lumiere derivent et respirent, un reflet passe ;
-//   - survol : nouveau flash, la photo se revele encore, le reflet suit la souris.
+//   - boucle de 14 s : un flash, la photo repart du brun voile et se revele
+//     de nouveau (on reprend la photo) ;
+//   - en continu : les fuites de lumiere derivent, un reflet passe sur le brillant ;
+//   - survol : flash, la photo se revele vite, le reflet suit la souris.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
 
-/** Photo de l'instantane, dans le repere de la carte avant inclinaison */
-const PH = { x: 25, y: 20, w: 170, h: 206 };
+/** Photo de l'instantane, dans le repere de la carte */
+const PH = { x: 13, y: 13, w: 194, h: 222 };
 
 export function Instax({ card, day }: P) {
   // date imprimee : le jour de la semaine (debut le 30 novembre 2026)
@@ -45,18 +49,6 @@ export function Instax({ card, day }: P) {
   const two = (n: number) => String(n).padStart(2, "0");
   return (
     <div className="sk sk-pz">
-      <Win x={0} y={0} w={220} h={307} className="pz-bg">
-        <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
-      </Win>
-      {/* La seance : deux instantanes deja pris, en eventail derriere */}
-      {[0, 1].map((k) => (
-        <div key={k} className={`pz-old pz-old-${k}`}>
-          <i className="pz-frame" />
-          <Win x={PH.x} y={PH.y} w={PH.w} h={PH.h} className="pz-photo">
-            <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
-          </Win>
-        </div>
-      ))}
       <div className="pz-snap">
         <i className="pz-frame" />
         <Win x={PH.x} y={PH.y} w={PH.w} h={PH.h} className="pz-photo">

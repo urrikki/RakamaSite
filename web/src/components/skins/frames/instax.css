@@ -1,41 +1,24 @@
 /* ═══════════════ Instantane (semaine « polaroid ») : voir instax.tsx ═══════════════
    Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
 .sk.sk-pz {
-  background: #1a1a1a;
+  background: #f4f2ec;
   color: #1a1a1a;
 }
-/* fond : la meme image, floue et agrandie */
-.sk-pz .pz-bg img {
-  filter: blur(0.7em) saturate(1.15) brightness(0.92);
-  transform: scale(1.25);
-}
 
-/* ── L'instantane, un peu penche */
+/* ── La carte est l'instantane : papier blanc plein, marge large en bas */
 .sk-pz .pz-snap {
   position: absolute;
   inset: 0;
-  rotate: -2.2deg;
-  scale: 0.985;
-  animation: pz-drop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
-}
-@keyframes pz-drop {
-  from {
-    opacity: 0;
-    translate: 0 -6%;
-    rotate: -7deg;
-  }
 }
 .sk-pz .pz-frame {
   position: absolute;
-  left: 6.4%;
-  right: 6.4%;
-  top: 2.9%;
-  bottom: 3.6%;
-  background: linear-gradient(170deg, #ffffff, #f6f4ef 60%, #ece9e2);
-  border-radius: 0.25em;
+  inset: 0;
+  background:
+    radial-gradient(120% 80% at 20% 10%, rgba(255, 255, 255, 0.9), transparent 60%),
+    linear-gradient(170deg, #ffffff, #f6f4ef 55%, #e9e5dc);
   box-shadow:
-    0 0.5em 1.4em rgba(0, 0, 0, 0.45),
-    0 0.1em 0.2em rgba(0, 0, 0, 0.3);
+    inset 0 0 0 0.06em rgba(0, 0, 0, 0.08),
+    inset 0 -0.6em 1.2em rgba(120, 100, 70, 0.12);
 }
 .sk-pz .pz-photo {
   box-shadow: inset 0 0 0 0.08em rgba(0, 0, 0, 0.25);
@@ -51,57 +34,13 @@
     inset 0.15em 0 0.5em rgba(60, 20, 10, 0.25);
 }
 
-/* ── Les instantanes deja pris, en eventail derriere */
-.sk-pz .pz-old {
-  position: absolute;
-  inset: 0;
-  scale: 0.9;
-}
-.sk-pz .pz-old-0 {
-  rotate: -17deg;
-  translate: -24% -2%;
-  animation: pz-fan-0 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) 0.1s both;
-}
-.sk-pz .pz-old-1 {
-  rotate: 15deg;
-  translate: 24% 1%;
-  animation: pz-fan-1 0.8s cubic-bezier(0.2, 0.9, 0.3, 1) 0.2s both;
-}
-@keyframes pz-fan-0 {
-  from {
-    rotate: -2deg;
-    translate: 0 0;
-  }
-}
-@keyframes pz-fan-1 {
-  from {
-    rotate: -2deg;
-    translate: 0 0;
-  }
-}
-.sk-pz .pz-old .pz-frame {
-  box-shadow: 0 0.3em 0.9em rgba(0, 0, 0, 0.45);
-  background: linear-gradient(170deg, #f8f6f0, #ebe7de);
-}
-/* autres cadrages, couleurs deja un peu passees */
-.sk-pz .pz-old-0 .pz-photo img {
-  object-position: 15% 25%;
-  transform: scale(1.5);
-  filter: saturate(0.8) sepia(0.15) brightness(0.92);
-}
-.sk-pz .pz-old-1 .pz-photo img {
-  object-position: 85% 20%;
-  transform: scale(1.35);
-  filter: saturate(0.8) sepia(0.15) brightness(0.92);
-}
-
 /* ── Fuites de lumiere : coulees orange et rose sur les bords de la photo */
 .sk-pz .pz-leaks {
   position: absolute;
-  left: 11.4%;
-  top: 6.5%;
-  width: 77.3%;
-  height: 67.1%;
+  left: 5.9%;
+  top: 4.2%;
+  width: 88.2%;
+  height: 72.3%;
   overflow: hidden;
   pointer-events: none;
   mix-blend-mode: screen;
@@ -138,9 +77,27 @@
     transform: translate(8%, 6%) scale(1.15);
   }
 }
-/* la photo se revele : du brun voile au net (4 s), puis reste nette */
+/* boucle de 14 s : flash, la photo repart du brun voile et se revele de nouveau */
 .sk-pz .pz-photo img {
-  animation: pz-develop 4s ease-out 0.5s both;
+  animation: pz-redo 14s ease-out 0.3s infinite both;
+}
+@keyframes pz-redo {
+  0% {
+    filter: none;
+  }
+  2.5% {
+    filter: brightness(0.3) sepia(0.9) contrast(0.55) blur(0.15em);
+  }
+  14% {
+    filter: brightness(0.6) sepia(0.6) contrast(0.7) blur(0.08em);
+  }
+  32% {
+    filter: brightness(0.9) sepia(0.2) contrast(0.92);
+  }
+  42%,
+  100% {
+    filter: none;
+  }
 }
 @keyframes pz-develop {
   0% {
@@ -160,16 +117,16 @@
 /* brillant du papier photo : un reflet passe, il suit la souris au survol */
 .sk-pz .pz-gloss {
   position: absolute;
-  left: 11.4%;
-  top: 6.5%;
-  width: 77.3%;
-  height: 67.1%;
+  left: 5.9%;
+  top: 4.2%;
+  width: 88.2%;
+  height: 72.3%;
   pointer-events: none;
   background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.32) 45%, rgba(255, 255, 255, 0.06) 52%, transparent 60%) no-repeat;
   background-size: 300% 100%;
   background-position: 120% 0;
   mix-blend-mode: screen;
-  animation: pz-gloss 7s ease-in-out 4.5s infinite;
+  animation: pz-gloss 7s ease-in-out 6.5s infinite;
 }
 @keyframes pz-gloss {
   0%,
@@ -188,8 +145,8 @@
 /* date orange de l'appareil, dans le coin bas droit de la photo */
 .sk-pz .pz-date {
   position: absolute;
-  right: 13.6%;
-  top: 70.6%;
+  right: 8.6%;
+  top: 73.2%;
   translate: 0 -50%;
   font-family: "VT323", monospace;
   font-size: 1.3em;
@@ -206,7 +163,7 @@
   position: absolute;
   left: 10%;
   right: 10%;
-  top: 80.6%;
+  top: 83.2%;
   translate: 0 -50%;
   text-align: center;
   font-family: "Permanent Marker", cursive;
@@ -218,7 +175,7 @@
   position: absolute;
   left: 12%;
   right: 12%;
-  top: 89.4%;
+  top: 92.2%;
   translate: 0 -50%;
   text-align: center;
   font-family: "Caveat", cursive;
@@ -236,9 +193,21 @@
   pointer-events: none;
   background: radial-gradient(circle at 50% 40%, #fff, rgba(255, 255, 255, 0.85) 40%, rgba(255, 255, 255, 0.4));
   opacity: 0;
-  animation: pz-flash 0.7s ease-out 0.35s both;
+  animation: pz-flash 14s ease-out 0.3s infinite both;
 }
 @keyframes pz-flash {
+  0% {
+    opacity: 0;
+  }
+  1% {
+    opacity: 1;
+  }
+  5%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes pz-flash1 {
   0% {
     opacity: 0;
   }
@@ -250,10 +219,10 @@
   }
 }
 .tcg.is-active .sk-pz .pz-flash {
-  animation: pz-flash 0.6s ease-out both;
+  animation: pz-flash1 0.6s ease-out both;
 }
 
-.tcg[data-lite] .sk-pz :is(.pz-snap, .pz-old, .pz-photo img, .pz-gloss, .pz-flash, .pz-leak) {
+.tcg[data-lite] .sk-pz :is(.pz-photo img, .pz-gloss, .pz-flash, .pz-leak) {
   animation: none;
 }
 .tcg[data-lite] .sk-pz .pz-flash {

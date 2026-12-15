@@ -28,16 +28,22 @@ import "./visualnovel.css";
 //     monte, la replique s'ecrit ;
 //   - boucle : trois repliques s'ecrivent l'une apres l'autre (18 s), le
 //     triangle clignote ;
-//   - survol : « Affinite +1 », une pastille de plus s'allume.
+//   - survol : « Confiance +1 », une pastille de plus s'allume.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
 
 /** Repliques de la scene, une serie par graine */
+// Repliques de plusieurs genres (Urrikki, 15/12 : « uniquement des textes de
+// romance, on n'est pas a la Saint-Valentin ») : enquete, rivalite, aventure,
+// comedie, mystere, amitie. Le tirage suit la graine de la carte.
 const LINES = [
-  ["…Tu es venu jusqu'ici rien que pour moi ?", "Ne reste pas planté là. Viens t'asseoir.", "Cet été, je ne te laisserai pas filer."],
-  ["Je t'attendais depuis le début de l'été.", "Tu as mis le temps, tu sais.", "Promets-moi qu'on se reverra demain."],
-  ["Encore toi ? …Bon, ça ne me dérange pas.", "Regarde, le ciel est tout bleu aujourd'hui.", "Reste encore un peu. Juste un peu."],
+  ["Quelqu'un ment dans cette maison.", "La porte était fermée de l'intérieur…", "Alors le coupable est encore ici."],
+  ["Tu crois vraiment pouvoir me battre ?", "Montre-moi tout ce que tu as.", "…Pas mal. On remet ça demain."],
+  ["Le portail ne restera ouvert qu'une nuit.", "Prends ce dont tu as besoin. Vite.", "Une fois de l'autre côté, pas de retour."],
+  ["Attends… c'était MON dernier gâteau ?!", "Tu as dix secondes pour t'expliquer.", "…Bon. Tu m'en dois deux."],
+  ["Tu entends ? Ça vient d'en dessous.", "Personne n'est descendu ici depuis dix ans.", "Reste derrière moi. Et n'éclaire rien."],
+  ["Tu es resté, alors que tous sont partis.", "Je n'oublierai pas, tu sais.", "On finit ce qu'on a commencé. Ensemble."],
 ];
 const MOMENTS = ["Matin", "Midi", "Après-midi", "Soir"];
 
@@ -60,7 +66,7 @@ export function VisualNovel({ card, day, seed }: P) {
       </div>
       {/* Jauge d'affection */}
       <div className="vn-love">
-        <span className="vn-label">Affinité</span>
+        <span className="vn-label">Confiance</span>
         <div className="vn-gauge">
           {[1, 2, 3, 4, 5].map((i) => (
             <i key={i} className={i <= lvl ? "on" : ""} />
@@ -68,7 +74,7 @@ export function VisualNovel({ card, day, seed }: P) {
           <i className="vn-plus" />
         </div>
         <span className="vn-rank">{rankTxt(card.rank)}</span>
-        <span className="vn-up">Affinité +1</span>
+        <span className="vn-up">Confiance +1</span>
       </div>
       {/* Carton de chapitre, a l'entree */}
       <div className="vn-chapter">

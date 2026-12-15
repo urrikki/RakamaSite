@@ -4,7 +4,11 @@ import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
 import "./osterbaum.css";
 
 // ─────────────────────────────────────────────────────────────
-// Semaine « Paques ». Version 5 (2026-12-15), refaite de zero en directeur
+// Semaine « Paques ». Version 6 (2026-12-15) : la v5 faisait « un truc de
+// cerisier plutot que Paques » (fleurs roses et blanches, petales qui tombent).
+// Les fleurs deviennent forsythia jaune, chatons de saule et jeunes feuilles ;
+// une prairie avec des oeufs caches (peints et en papier d'alu) occupe le bas ;
+// plus de petales. Version 5 (2026-12-15), refaite de zero en directeur
 // artistique : les versions 1 a 4 suivaient des idees des joueurs a la lettre
 // (frise de pysanka, oeuf qui se casse, demi-oeuf qui porte le nom) et n'etaient
 // qu'une bordure et quelques animations.
@@ -40,7 +44,6 @@ type P = { card: CardT; day: number; seed: number };
 type Pt = [number, number];
 
 const f2 = (n: number) => n.toFixed(2);
-const rad = (d: number) => (d * Math.PI) / 180;
 
 function cubic(p: Pt[], t: number): Pt {
   const m = 1 - t;
@@ -78,7 +81,7 @@ const TWIGS: [Pt[], number][] = [
   [[[214, 70], [196, 82], [192, 98], [186, 108]], 1.4],
 ];
 
-type Bloom = { x: number; y: number; a: number; s: number; k: "apple" | "rose" | "forsy" | "leaf"; d: number };
+type Bloom = { x: number; y: number; a: number; s: number; k: "forsy" | "catkin" | "leaf"; d: number };
 
 /** Toute la canopee, tiree une fois */
 const CANOPY = (() => {
@@ -98,7 +101,7 @@ const CANOPY = (() => {
         y: y + (r() - 0.4) * spread,
         a: r() * 360,
         s: 0.95 + r() * 0.6,
-        k: kind < 0.46 ? "apple" : kind < 0.7 ? "rose" : kind < 0.84 ? "forsy" : "leaf",
+        k: kind < 0.55 ? "forsy" : kind < 0.75 ? "catkin" : "leaf",
         d: 0.15 + t * 0.9 + r() * 0.25,
       };
       (r() < 0.35 ? back : front).push(b);
@@ -119,6 +122,9 @@ const EGGS: Egg[] = [
   { ax: 148, ay: 14, len: 12, s: 0.9, m: 2, t: 3.1, d: 1.3 },
   { ax: 199, ay: 128, len: 24, s: 1.6, m: 3, t: 3.9, d: 1.05 },
   { ax: 8, ay: 32, len: 104, s: 1.05, m: 4, t: 3.6, d: 1.45 },
+  { ax: 106, ay: 10, len: 8, s: 0.8, m: 0, t: 2.6, d: 1.2 },
+  { ax: 176, ay: 18, len: 22, s: 0.85, m: 1, t: 3.3, d: 1.35 },
+  { ax: 48, ay: 18, len: 30, s: 0.8, m: 2, t: 3, d: 1.0 },
 ];
 
 /** Contour d'oeuf (plus etroit en haut), centre en 0, demi-hauteur 13, demi-largeur 10 */
@@ -206,18 +212,35 @@ const EGG_PAINT: { base: [string, string]; deco: ReactElement }[] = [
   },
 ];
 
-/** Petales qui tombent */
-const FALL = (() => {
-  const r = rng(77);
-  return Array.from({ length: 9 }, (_, i) => ({
-    x: i < 5 ? 10 + r() * 70 : 150 + r() * 60,
-    y: 10 + r() * 40,
-    sx: (r() - 0.5) * 40,
-    t: 8 + r() * 6,
-    d: -r() * 12,
-    c: r() < 0.6 ? "apple" : "rose",
-  }));
+/** Prairie du bas : brins d'herbe (base, pointe, largeur, teinte), en deux plans */
+type Blade = { d: string; c: number; t: number; dl: number };
+const GRASS = (() => {
+  const r = rng(91);
+  const make = (n: number, top: number, h: number): Blade[] =>
+    Array.from({ length: n }, () => {
+      const x = -6 + r() * 232;
+      // plus haute sur les cotes, basse au centre sous le visage
+      const side = Math.abs(x - 110) / 110;
+      const hh = h * (0.45 + 0.75 * side) * (0.7 + r() * 0.5);
+      const lean = (r() - 0.5) * 18;
+      const w = 2.2 + r() * 2.2;
+      const by = top + r() * 10;
+      return {
+        d: `M${f2(x - w / 2)} ${f2(by)} Q${f2(x + lean * 0.3)} ${f2(by - hh * 0.6)} ${f2(x + lean)} ${f2(by - hh)} Q${f2(x + lean * 0.3 + w * 0.3)} ${f2(by - hh * 0.55)} ${f2(x + w / 2)} ${f2(by)} Z`,
+        c: Math.floor(r() * 3),
+        t: 3.5 + r() * 2.5,
+        dl: -r() * 5,
+      };
+    });
+  return { back: make(70, 300, 50), front: make(52, 312, 40) };
 })();
+/** Oeufs caches dans l'herbe, en bas a droite (loin du nom) : x, y, taille, rotation, motif ou papier d'alu */
+const NEST: { x: number; y: number; s: number; a: number; m: number | "gold" | "blue" }[] = [
+  { x: 186, y: 284, s: 1.25, a: -14, m: 1 },
+  { x: 208, y: 276, s: 1.05, a: 18, m: "gold" },
+  { x: 200, y: 300, s: 1.1, a: 70, m: 2 },
+  { x: 172, y: 302, s: 0.95, a: -60, m: "blue" },
+];
 
 const bloomUse = (b: Bloom, key: string | number) => (
   <use key={key} href={`#ap-${b.k}`} x="-8" y="-8" width="16" height="16" transform={`translate(${f2(b.x)} ${f2(b.y)}) rotate(${f2(b.a)}) scale(${f2(b.s)})`} />
@@ -226,16 +249,28 @@ const bloomUse = (b: Bloom, key: string | number) => (
 export function OsterbaumDefs(): ReactElement {
   return (
     <>
-      <radialGradient id="ap-petal-w" cx="0.5" cy="0.9" r="0.95">
-        <Stops s={[[0, "#ffd6e4"], [0.35, "#fff2f6"], [1, "#ffffff"]]} />
+      <radialGradient id="ap-g-catkin" cx="0.4" cy="0.35" r="0.7">
+        <Stops s={[[0, "#ffffff"], [0.45, "#e9e6e2"], [0.85, "#b9b2aa"], [1, "#8e857c"]]} />
       </radialGradient>
-      <radialGradient id="ap-petal-p" cx="0.5" cy="0.9" r="0.95">
-        <Stops s={[[0, "#e8508a"], [0.45, "#f78db3"], [1, "#ffd3e2"]]} />
-      </radialGradient>
-      <linearGradient id="ap-forsy" x1="0" y1="1" x2="0" y2="0">
+      <linearGradient id="ap-foil-gold" x1="0" y1="0" x2="1" y2="1">
+        <Stops s={[[0, "#fff6c0"], [0.2, "#f2c33a"], [0.38, "#fff0a0"], [0.55, "#c88a10"], [0.72, "#f6d264"], [1, "#8a5a06"]]} />
+      </linearGradient>
+      <linearGradient id="ap-foil-blue" x1="0" y1="0" x2="1" y2="1">
+        <Stops s={[[0, "#e6f4ff"], [0.2, "#4aa0ee"], [0.38, "#bfe2ff"], [0.55, "#1e62b8"], [0.72, "#7ec0f6"], [1, "#0e3a78"]]} />
+      </linearGradient>
+      {[
+        ["#2f7a1c", "#7cc444"],
+        ["#3e8f22", "#9ad858"],
+        ["#25661a", "#66b23a"],
+      ].map(([a, b], i) => (
+        <linearGradient key={i} id={`ap-grass-${i}`} gradientUnits="userSpaceOnUse" x1="0" y1="312" x2="0" y2="250">
+          <Stops s={[[0, a], [1, b]]} />
+        </linearGradient>
+      ))}
+      <linearGradient id="ap-g-forsy" x1="0" y1="1" x2="0" y2="0">
         <Stops s={[[0, "#e8a400"], [0.5, "#ffd23a"], [1, "#fff2a0"]]} />
       </linearGradient>
-      <linearGradient id="ap-leaf" x1="0" y1="1" x2="0" y2="0">
+      <linearGradient id="ap-g-leaf" x1="0" y1="1" x2="0" y2="0">
         <Stops s={[[0, "#4c9a2a"], [0.6, "#8fd04a"], [1, "#c8f08a"]]} />
       </linearGradient>
       <linearGradient id="ap-bark" x1="0" y1="0" x2="0.1" y2="1">
@@ -244,30 +279,20 @@ export function OsterbaumDefs(): ReactElement {
       <radialGradient id="ap-halo" cx="0.5" cy="0.5" r="0.5">
         <Stops s={[[0, "rgba(255,250,225,0.95)"], [0.25, "rgba(255,236,200,0.55)"], [0.6, "rgba(255,214,230,0.18)"], [1, "rgba(255,214,230,0)"]]} />
       </radialGradient>
-      {/* Fleur de pommier blanche, coeur jaune et etamines */}
-      <symbol id="ap-apple" viewBox="-8 -8 16 16" overflow="visible">
-        {[0, 72, 144, 216, 288].map((a) => (
-          <path key={a} d="M0 0 C-3.6 -1.6 -3.8 -6.4 -0.9 -7.2 Q0 -6.2 0.9 -7.2 C3.8 -6.4 3.6 -1.6 0 0 Z" fill="url(#ap-petal-w)" stroke="#f2b9cc" strokeWidth="0.25" transform={`rotate(${a})`} />
-        ))}
-        <circle r="1.5" fill="#c8d84a" />
-        {[0, 40, 80, 120, 160, 200, 240, 280, 320].map((a) => (
-          <circle key={a} cx={f2(Math.cos(rad(a)) * 2.1)} cy={f2(Math.sin(rad(a)) * 2.1)} r="0.42" fill="#f2b820" />
-        ))}
-      </symbol>
-      <symbol id="ap-rose" viewBox="-8 -8 16 16" overflow="visible">
-        {[0, 72, 144, 216, 288].map((a) => (
-          <path key={a} d="M0 0 C-3.4 -1.6 -3.6 -6 -0.9 -6.8 Q0 -5.8 0.9 -6.8 C3.6 -6 3.4 -1.6 0 0 Z" fill="url(#ap-petal-p)" stroke="#d6487e" strokeWidth="0.25" transform={`rotate(${a + 36})`} />
-        ))}
-        <circle r="1.4" fill="#fff0a0" />
+      {/* Chaton de saule : bourgeon gris argente, duveteux */}
+      <symbol id="ap-catkin" viewBox="-8 -8 16 16" overflow="visible">
+        <path d="M0 6 L0 3" stroke="#6a4a2a" strokeWidth="0.8" />
+        <ellipse cx="0" cy="-1" rx="2.6" ry="4.4" fill="url(#ap-g-catkin)" />
+        <ellipse cx="-0.8" cy="-2.4" rx="0.8" ry="1.6" fill="#fff" opacity="0.7" />
       </symbol>
       <symbol id="ap-forsy" viewBox="-8 -8 16 16" overflow="visible">
         {[0, 90, 180, 270].map((a) => (
-          <path key={a} d="M0 0 C-1.6 -2 -1.4 -6.2 0 -6.8 C1.4 -6.2 1.6 -2 0 0 Z" fill="url(#ap-forsy)" stroke="#c88600" strokeWidth="0.25" transform={`rotate(${a + 20})`} />
+          <path key={a} d="M0 0 C-2.6 -2 -2.4 -6.4 0 -7.2 C2.4 -6.4 2.6 -2 0 0 Z" fill="url(#ap-g-forsy)" stroke="#c88600" strokeWidth="0.25" transform={`rotate(${a + 20})`} />
         ))}
         <circle r="0.8" fill="#c88600" />
       </symbol>
       <symbol id="ap-leaf" viewBox="-8 -8 16 16" overflow="visible">
-        <path d="M0 6 C-3.4 2 -3 -4 0 -7 C3 -4 3.4 2 0 6 Z" fill="url(#ap-leaf)" stroke="#3a7a1e" strokeWidth="0.3" />
+        <path d="M0 6 C-3.4 2 -3 -4 0 -7 C3 -4 3.4 2 0 6 Z" fill="url(#ap-g-leaf)" stroke="#3a7a1e" strokeWidth="0.3" />
         <path d="M0 5.5 V-6" stroke="#e8ffc0" strokeWidth="0.3" opacity="0.6" />
       </symbol>
       <clipPath id="ap-egg-clip">
@@ -347,21 +372,41 @@ export function Osterbaum({ card, day }: P) {
           <PaintedEgg key={i} e={e} i={e.m} rank={i === 3 ? rank : undefined} />
         ))}
       </Layer>
-      {/* Petales qui tombent */}
-      <Layer className="ap-air">
-        {FALL.map((f, i) => (
-          <g key={i} transform={`translate(${f2(f.x)} ${f2(f.y)})`}>
-            <g className="ap-fall" style={{ "--t": `${f.t.toFixed(1)}s`, "--d": `${f.d.toFixed(1)}s`, "--sx": `${f2(f.sx)}px` } as CSSProperties}>
-              <path className="ap-tumble" d="M0 0 C-2.4 -1 -2.6 -4.4 -0.6 -5 Q0 -4.4 0.6 -5 C2.6 -4.4 2.4 -1 0 0 Z" fill={`url(#ap-petal-${f.c === "apple" ? "w" : "p"})`} />
+      {/* Prairie : herbe du fond, oeufs caches, herbe de devant */}
+      <Layer className="ap-meadow">
+        {GRASS.back.map((b, i) => (
+          <path key={i} className="ap-blade" d={b.d} fill={`url(#ap-grass-${b.c})`} style={{ "--t": `${b.t.toFixed(1)}s`, "--d": `${b.dl.toFixed(1)}s` } as CSSProperties} />
+        ))}
+        {NEST.map((e, i) => (
+          <g key={i} className="ap-hid" style={{ "--d": `${(1.6 + i * 0.15).toFixed(2)}s` } as CSSProperties}>
+            <g transform={`translate(${e.x} ${e.y}) rotate(${e.a}) scale(${e.s})`}>
+              <path d={EGG_D} fill="#1e3a10" opacity="0.3" transform="translate(1.5 2)" />
+              {typeof e.m === "number" ? (
+                <>
+                  <path d={EGG_D} fill={`url(#ap-egg-${e.m})`} />
+                  <g clipPath="url(#ap-egg-clip)">{EGG_PAINT[e.m].deco}</g>
+                </>
+              ) : (
+                <>
+                  <path d={EGG_D} fill={`url(#ap-foil-${e.m})`} />
+                  {/* plis du papier d'alu */}
+                  <path d="M-8 -6 L-3 -2 L-6 3 M2 -10 L4 -4 L0 1 L5 6 M-4 8 L1 5 L6 10" fill="none" stroke="#fff" strokeWidth="0.5" opacity="0.55" />
+                  <path d="M-7 -5 L-2 -1 M3 -9 L5 -3 M0 2 L5 7" fill="none" stroke="#000" strokeWidth="0.4" opacity="0.2" />
+                </>
+              )}
+              <path d={EGG_D} fill="url(#ap-egg-shade)" />
+              <ellipse cx="-3.6" cy="-6" rx="1.6" ry="3.4" fill="#fff" opacity="0.6" transform="rotate(18 -3.6 -6)" />
             </g>
           </g>
+        ))}
+        {GRASS.front.map((b, i) => (
+          <path key={i} className="ap-blade" d={b.d} fill={`url(#ap-grass-${b.c})`} style={{ "--t": `${b.t.toFixed(1)}s`, "--d": `${b.dl.toFixed(1)}s` } as CSSProperties} />
         ))}
       </Layer>
       {/* Premier plan flou : grappes de fleurs hors du point */}
       <Layer className="ap-front">
-        {bloomUse({ x: 206, y: 300, a: 20, s: 3.4, k: "apple", d: 0 }, "a")}
-        {bloomUse({ x: 186, y: 312, a: 70, s: 2.6, k: "rose", d: 0 }, "b")}
-        {bloomUse({ x: 222, y: 270, a: 10, s: 2.2, k: "leaf", d: 0 }, "c")}
+        {bloomUse({ x: 4, y: 128, a: 20, s: 3, k: "forsy", d: 0 }, "a")}
+        {bloomUse({ x: 222, y: 200, a: 70, s: 2.6, k: "catkin", d: 0 }, "b")}
       </Layer>
       <div className="ap-txt">
         <div className="ap-name fr-line" style={{ fontSize: fit(card.name, 1.9, 12, 1) }}>
