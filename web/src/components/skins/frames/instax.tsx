@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Card as CardT } from "../../../types";
 import { Win, fit, rankTxt } from "./kit";
 import "./instax.css";
@@ -31,6 +32,12 @@ import "./instax.css";
 // polaroid, avec une animation continue ; les cartes derriere rendent mal ») :
 //   - la carte EST l'instantane : cadre blanc plein, marge large en bas ;
 //     plus de fond flou ni d'eventail derriere.
+// Version 4 (Urrikki : « une seule grosse carte, on dirait une bordure ;
+// fais-la un peu plus petite et mets derriere des flashs comme s'il y avait
+// des photographes ») :
+//   - l'instantane, plus petit et un peu penche, au centre ;
+//   - derriere : la meme image floue et assombrie (la salle), ou les flashs
+//     des photographes eclatent au hasard, avec leur etoile de lumiere.
 // Animations :
 //   - boucle de 14 s : un flash, la photo repart du brun voile et se revele
 //     de nouveau (on reprend la photo) ;
@@ -39,6 +46,19 @@ import "./instax.css";
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
+
+/** Flashs des photographes derriere l'instantane : x %, y %, taille (em), periode (s), retard (s) */
+const FLASHES: [number, number, number, number, number][] = [
+  [8, 10, 3.2, 3.1, 0.4],
+  [92, 6, 2.6, 4.3, 1.7],
+  [4, 52, 2.8, 3.7, 2.6],
+  [96, 40, 3.4, 2.9, 0.9],
+  [10, 92, 3, 4.1, 3.3],
+  [90, 88, 2.6, 3.4, 2.1],
+  [50, 2, 2.4, 5.2, 3.9],
+  [97, 70, 2.2, 4.7, 0.2],
+  [3, 30, 2, 5.5, 1.3],
+];
 
 /** Photo de l'instantane, dans le repere de la carte */
 const PH = { x: 13, y: 13, w: 194, h: 222 };
@@ -49,6 +69,15 @@ export function Instax({ card, day }: P) {
   const two = (n: number) => String(n).padStart(2, "0");
   return (
     <div className="sk sk-pz">
+      {/* La salle : la meme image, floue et sombre, et les flashs des photographes */}
+      <Win x={0} y={0} w={220} h={307} className="pz-bg">
+        <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
+      </Win>
+      <div className="pz-press">
+        {FLASHES.map(([x, y, s, p, d], i) => (
+          <i key={i} className="pz-pop" style={{ left: `${x}%`, top: `${y}%`, fontSize: `${(s * 1.5).toFixed(1)}em`, "--p": `${p}s`, "--d": `${d}s` } as CSSProperties} />
+        ))}
+      </div>
       <div className="pz-snap">
         <i className="pz-frame" />
         <Win x={PH.x} y={PH.y} w={PH.w} h={PH.h} className="pz-photo">

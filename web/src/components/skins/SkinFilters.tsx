@@ -45,7 +45,7 @@ import { GaletteDefs } from "./frames/galette";
 import { NoelDefs } from "./frames/noel";
 import { TorcheDefs } from "./frames/torche";
 import { DirectDefs } from "./frames/direct";
-import { OsterbaumDefs } from "./frames/osterbaum";
+import { ChasseDefs } from "./frames/chasse";
 import { CathedraleDefs } from "./frames/cathedrale";
 import { NouvelAnDefs } from "./frames/nouvelan";
 import { KoiDefs } from "./frames/koi";
@@ -108,7 +108,7 @@ export function SkinFilters() {
         <TorcheDefs />
         <CathedraleDefs />
         <DirectDefs />
-        <OsterbaumDefs />
+        <ChasseDefs />
 
         {/* Kintsugi : or a 4 arrets des fissures */}
         <linearGradient id="sk-kin-gold" x1="0" y1="0" x2="1" y2="1">

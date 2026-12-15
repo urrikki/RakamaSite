@@ -9,7 +9,7 @@ import { FullCombo } from "./frames/fullcombo";
 import { Artifice } from "./frames/artifice";
 import { NouvelAn } from "./frames/nouvelan";
 import { Koi } from "./frames/koi";
-import { Osterbaum } from "./frames/osterbaum";
+import { Chasse } from "./frames/chasse";
 
 // ─────────────────────────────────────────────────────────────
 // Cartes des fetes populaires : une composition propre a chacune (voir
@@ -26,7 +26,7 @@ export const HOLIDAY_SKINS: Record<string, (p: P) => ReactElement> = {
   epiphanie: Galette,
   chandeleur: Bougie,
   "saint-valentin": Koi,
-  paques: Osterbaum,
+  paques: Chasse,
   "fete-de-la-musique": FullCombo,
   "14-juillet": Artifice,
   halloween: Torche,

@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import "./osterbaum.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import "./osterbaum-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Paques ». Version 6 (2026-12-15) : la v5 faisait « un truc de

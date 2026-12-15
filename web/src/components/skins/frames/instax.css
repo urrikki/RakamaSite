@@ -1,14 +1,75 @@
 /* ═══════════════ Instantane (semaine « polaroid ») : voir instax.tsx ═══════════════
    Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
 .sk.sk-pz {
-  background: #f4f2ec;
+  background: #0e0c12;
   color: #1a1a1a;
 }
+/* la salle : l'image floue et sombre derriere */
+.sk-pz .pz-bg img {
+  filter: blur(0.8em) saturate(1.1) brightness(0.42);
+  transform: scale(1.3);
+}
+/* flashs des photographes : un eclair blanc et son etoile, au hasard */
+.sk-pz .pz-press {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.sk-pz .pz-pop {
+  position: absolute;
+  width: 1em;
+  height: 1em;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #fff 0 8%, rgba(255, 255, 255, 0.85) 14%, rgba(220, 235, 255, 0.35) 34%, transparent 62%),
+    linear-gradient(90deg, transparent 0 46%, rgba(255, 255, 255, 0.9) 49% 51%, transparent 54%) center / 100% 6% no-repeat,
+    linear-gradient(transparent 0 46%, rgba(255, 255, 255, 0.9) 49% 51%, transparent 54%) center / 6% 100% no-repeat;
+  opacity: 0;
+  scale: 0.4;
+  animation: pz-pop var(--p) ease-out var(--d) infinite;
+}
+@keyframes pz-pop {
+  0%,
+  70% {
+    opacity: 0;
+    scale: 0.4;
+  }
+  72% {
+    opacity: 1;
+    scale: 1.15;
+  }
+  80% {
+    opacity: 0.4;
+    scale: 0.9;
+  }
+  88%,
+  100% {
+    opacity: 0;
+    scale: 0.7;
+  }
+}
+.tcg.is-active .sk-pz .pz-pop {
+  animation-duration: calc(var(--p) * 0.4);
+}
 
-/* ── La carte est l'instantane : papier blanc plein, marge large en bas */
+/* ── L'instantane, plus petit, un peu penche, au centre */
 .sk-pz .pz-snap {
   position: absolute;
   inset: 0;
+  scale: 0.8;
+  rotate: -3deg;
+  translate: 0 -1%;
+  animation: pz-drop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+@keyframes pz-drop {
+  from {
+    opacity: 0;
+    translate: 0 -8%;
+    rotate: -9deg;
+  }
 }
 .sk-pz .pz-frame {
   position: absolute;
@@ -16,8 +77,10 @@
   background:
     radial-gradient(120% 80% at 20% 10%, rgba(255, 255, 255, 0.9), transparent 60%),
     linear-gradient(170deg, #ffffff, #f6f4ef 55%, #e9e5dc);
+  border-radius: 0.2em;
   box-shadow:
-    inset 0 0 0 0.06em rgba(0, 0, 0, 0.08),
+    0 0.6em 1.6em rgba(0, 0, 0, 0.6),
+    0 0.1em 0.25em rgba(0, 0, 0, 0.4),
     inset 0 -0.6em 1.2em rgba(120, 100, 70, 0.12);
 }
 .sk-pz .pz-photo {
@@ -222,7 +285,7 @@
   animation: pz-flash1 0.6s ease-out both;
 }
 
-.tcg[data-lite] .sk-pz :is(.pz-photo img, .pz-gloss, .pz-flash, .pz-leak) {
+.tcg[data-lite] .sk-pz :is(.pz-snap, .pz-photo img, .pz-gloss, .pz-flash, .pz-leak, .pz-pop) {
   animation: none;
 }
 .tcg[data-lite] .sk-pz .pz-flash {
