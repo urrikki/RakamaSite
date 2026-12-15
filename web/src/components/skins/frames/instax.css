@@ -1,0 +1,186 @@
+/* ═══════════════ Instantane (semaine « polaroid ») : voir instax.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-pz {
+  background: #1a1a1a;
+  color: #1a1a1a;
+}
+/* fond : la meme image, floue et agrandie */
+.sk-pz .pz-bg img {
+  filter: blur(0.7em) saturate(1.15) brightness(0.92);
+  transform: scale(1.25);
+}
+
+/* ── L'instantane, un peu penche */
+.sk-pz .pz-snap {
+  position: absolute;
+  inset: 0;
+  rotate: -2.2deg;
+  scale: 0.985;
+  animation: pz-drop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+@keyframes pz-drop {
+  from {
+    opacity: 0;
+    translate: 0 -6%;
+    rotate: -7deg;
+  }
+}
+.sk-pz .pz-frame {
+  position: absolute;
+  left: 6.4%;
+  right: 6.4%;
+  top: 2.9%;
+  bottom: 3.6%;
+  background: linear-gradient(170deg, #ffffff, #f6f4ef 60%, #ece9e2);
+  border-radius: 0.25em;
+  box-shadow:
+    0 0.5em 1.4em rgba(0, 0, 0, 0.45),
+    0 0.1em 0.2em rgba(0, 0, 0, 0.3);
+}
+.sk-pz .pz-photo {
+  box-shadow: inset 0 0 0 0.08em rgba(0, 0, 0, 0.25);
+}
+/* la photo se revele : du brun voile au net (4 s), puis reste nette */
+.sk-pz .pz-photo img {
+  animation: pz-develop 4s ease-out 0.5s both;
+}
+@keyframes pz-develop {
+  0% {
+    filter: brightness(0.32) sepia(0.9) contrast(0.55) blur(0.15em);
+  }
+  45% {
+    filter: brightness(0.75) sepia(0.45) contrast(0.8) blur(0.05em);
+  }
+  100% {
+    filter: none;
+  }
+}
+.tcg.is-active .sk-pz .pz-photo img {
+  animation: pz-develop 1.4s ease-out 0.12s both;
+}
+
+/* brillant du papier photo : un reflet passe, il suit la souris au survol */
+.sk-pz .pz-gloss {
+  position: absolute;
+  left: 11.4%;
+  top: 6.5%;
+  width: 77.3%;
+  height: 67.1%;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.32) 45%, rgba(255, 255, 255, 0.06) 52%, transparent 60%) no-repeat;
+  background-size: 300% 100%;
+  background-position: 120% 0;
+  mix-blend-mode: screen;
+  animation: pz-gloss 7s ease-in-out 4.5s infinite;
+}
+@keyframes pz-gloss {
+  0%,
+  65% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -20% 0;
+  }
+}
+.tcg.is-active .sk-pz .pz-gloss {
+  animation: none;
+  background-position: calc(120% - var(--mx, 50%) * 1.4) 0;
+}
+
+/* date orange de l'appareil, dans le coin bas droit de la photo */
+.sk-pz .pz-date {
+  position: absolute;
+  right: 13.6%;
+  top: 70.6%;
+  translate: 0 -50%;
+  font-family: "VT323", monospace;
+  font-size: 1.3em;
+  letter-spacing: 0.06em;
+  color: #ff9a2e;
+  text-shadow:
+    0 0 0.2em rgba(255, 120, 20, 0.9),
+    0 0 0.5em rgba(255, 90, 0, 0.5);
+  opacity: 0.92;
+}
+
+/* le nom au marqueur, l'anime et le rang au stylo */
+.sk-pz .pz-name {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 80.6%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Permanent Marker", cursive;
+  line-height: 1.25;
+  color: #1c1c22;
+  rotate: -1.2deg;
+}
+.sk-pz .pz-note {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 89.4%;
+  translate: 0 -50%;
+  text-align: center;
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  font-size: 1.15em;
+  line-height: 1.2;
+  color: #2a4a9a;
+}
+
+/* masking tape : aplats translucides aux coins du haut */
+.sk-pz .pz-tape {
+  position: absolute;
+  top: 0.4%;
+  width: 22%;
+  height: 4.4%;
+  background: rgba(255, 214, 102, 0.72);
+  clip-path: polygon(0 8%, 4% 0, 9% 10%, 14% 0, 100% 0, 96% 50%, 100% 100%, 8% 100%, 3% 90%, 0 100%, 4% 50%);
+}
+.sk-pz .pz-tape-l {
+  left: 2%;
+  rotate: -32deg;
+}
+.sk-pz .pz-tape-r {
+  right: 2%;
+  rotate: 28deg;
+  background: rgba(255, 140, 170, 0.7);
+}
+
+/* flash a l'entree et au survol */
+.sk-pz .pz-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 40%, #fff, rgba(255, 255, 255, 0.85) 40%, rgba(255, 255, 255, 0.4));
+  opacity: 0;
+  animation: pz-flash 0.7s ease-out 0.35s both;
+}
+@keyframes pz-flash {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.tcg.is-active .sk-pz .pz-flash {
+  animation: pz-flash 0.6s ease-out both;
+}
+
+.tcg[data-lite] .sk-pz :is(.pz-snap, .pz-photo img, .pz-gloss, .pz-flash) {
+  animation: none;
+}
+.tcg[data-lite] .sk-pz .pz-flash {
+  display: none;
+}
+@container (max-width: 279px) {
+  .sk-pz .pz-date {
+    font-size: 1.1em;
+  }
+}

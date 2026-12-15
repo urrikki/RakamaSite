@@ -34,7 +34,6 @@ import { BougieDefs } from "./frames/bougie";
 import { RisoDefs } from "./frames/riso";
 import { FilmNoirDefs } from "./frames/filmnoir";
 import { TomeDefs } from "./frames/tome";
-import { PlancheDefs } from "./frames/planche";
 import { VaporwaveDefs } from "./frames/vaporwave";
 import { RarityDefs } from "../rarity/skins";
 import { AutomneDefs } from "./frames/automne";
@@ -102,7 +101,6 @@ export function SkinFilters() {
         <RisoDefs />
         <FilmNoirDefs />
         <TomeDefs />
-        <PlancheDefs />
         <GlaceDefs />
         <LaqueDefs />
         <GaletteDefs />

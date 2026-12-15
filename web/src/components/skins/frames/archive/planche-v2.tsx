@@ -1,8 +1,8 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Stops, Win, fit, rankTxt, rng } from "./kit";
-import { f2 } from "./trace";
-import "./planche.css";
+import type { Card as CardT } from "../../../../types";
+import { Stops, Win, fit, rankTxt, rng } from "../kit";
+import { f2 } from "../trace";
+import "./planche-v2.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Grimoire » (id polaroid), version du 2026-12-13.

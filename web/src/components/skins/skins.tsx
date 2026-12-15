@@ -36,7 +36,7 @@ import { ArtNouveau } from "./frames/artnouveau";
 import { Riso } from "./frames/riso";
 import { FilmNoir } from "./frames/filmnoir";
 import { Tome } from "./frames/tome";
-import { Planche } from "./frames/planche";
+import { Instax } from "./frames/instax";
 import { Glace } from "./frames/glace";
 import { Laque } from "./frames/laque";
 import { Celeste } from "./frames/celeste";
@@ -56,7 +56,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 
 
 
-// ── 1. Grimoire : voir frames/planche.tsx
+// ── 1. Grimoire : voir frames/instax.tsx
 // ── 2. Palais de glace : voir frames/glace.tsx
 // ── 3. Vaporwave : voir frames/vaporwave.tsx
 
@@ -100,7 +100,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 41. Azteque : voir frames/cellulo.tsx
 // ── 42. Orient : voir frames/perles.tsx
 export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
-  polaroid: Planche,
+  polaroid: Instax,
   givre: Glace,
   pixel: Vaporwave,
   estampe: Laque,
