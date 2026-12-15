@@ -9,7 +9,6 @@ import { MiroirDeauDefs } from "./frames/miroirdeau";
 import { TableauNoirDefs } from "./frames/tableaunoir";
 import { FanzineDefs } from "./frames/fanzine";
 import { BossDefs } from "./frames/boss";
-import { PlageDefs } from "./frames/plage";
 import { VoeuDefs } from "./frames/voeu";
 import { EclipseDefs } from "./frames/eclipse";
 import { TokyoDefs } from "./frames/tokyo";
@@ -78,7 +77,6 @@ export function SkinFilters() {
         <TableauNoirDefs />
         <FanzineDefs />
         <BossDefs />
-        <PlageDefs />
         <VoeuDefs />
         <EclipseDefs />
         <TokyoDefs />

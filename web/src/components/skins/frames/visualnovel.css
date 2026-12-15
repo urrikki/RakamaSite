@@ -1,0 +1,357 @@
+/* ═══════════════ Visual novel (semaine « riso ») : voir visualnovel.tsx ═══════════════
+   Interface d'un visual novel en aplats sur la CG plein cadre. Entree : 1.6 s, puis
+   trois repliques sur un cycle de 18 s (6 s chacune). */
+.sk.sk-vn {
+  background: #0c1220;
+  color: #2a3550;
+  --vn-pink: #ff6b8a;
+  --vn-ink: #2a3550;
+}
+/* ciel d'ete : un peu de lumiere bleue en haut, l'image reste claire */
+.sk-vn .vn-sky {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(120, 200, 255, 0.28), transparent 26%);
+  mix-blend-mode: screen;
+}
+/* fondu depuis le noir */
+.sk-vn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #000;
+  opacity: 0;
+  animation: vn-fade 1.1s ease-out both;
+}
+@keyframes vn-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* ── Date du jeu, en haut a gauche */
+.sk-vn .vn-date {
+  position: absolute;
+  left: 3.6%;
+  top: 2.8%;
+  display: flex;
+  flex-direction: column;
+  padding: 0.3em 0.9em 0.35em 0.7em;
+  border-left: 0.3em solid var(--vn-pink);
+  background: linear-gradient(90deg, rgba(20, 30, 55, 0.78), rgba(20, 30, 55, 0));
+  color: #fff;
+  font-family: "Sora", sans-serif;
+  line-height: 1.2;
+}
+.sk-vn .vn-date b {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 1.15em;
+}
+.sk-vn .vn-date span {
+  font-size: 0.8em;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+/* ── Jauge d'affection, en haut a droite */
+.sk-vn .vn-love {
+  position: absolute;
+  right: 3.6%;
+  top: 2.8%;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 0.4em;
+  row-gap: 0.15em;
+  padding: 0.35em 0.55em;
+  border-radius: 0.7em;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 0.15em 0.5em rgba(0, 0, 0, 0.25);
+}
+.sk-vn .vn-label {
+  grid-row: span 2;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  color: var(--vn-pink);
+  letter-spacing: 0.04em;
+}
+.sk-vn .vn-gauge {
+  display: flex;
+  gap: 0.18em;
+}
+.sk-vn .vn-gauge i {
+  width: 0.55em;
+  height: 0.55em;
+  border-radius: 50%;
+  background: #d9dfec;
+}
+.sk-vn .vn-gauge i.on {
+  background: var(--vn-pink);
+}
+.sk-vn .vn-gauge .vn-plus {
+  display: none;
+}
+.sk-vn .vn-rank {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 0.8em;
+  color: var(--vn-ink);
+}
+.sk-vn .vn-up {
+  position: absolute;
+  right: 0.2em;
+  top: 100%;
+  margin-top: 0.4em;
+  padding: 0.15em 0.6em;
+  border-radius: 1em;
+  background: var(--vn-pink);
+  color: #fff;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 0.9em;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(-0.4em);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
+}
+.tcg.is-active .sk-vn .vn-up {
+  opacity: 1;
+  transform: none;
+}
+.tcg.is-active .sk-vn .vn-gauge .vn-plus {
+  display: block;
+  background: var(--vn-pink);
+  animation: vn-pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+}
+@keyframes vn-pop {
+  from {
+    transform: scale(0);
+  }
+}
+
+/* ── Carton de chapitre, pendant l'entree */
+.sk-vn .vn-chapter {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 40%;
+  padding: 0.6em 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9) 22%, rgba(255, 255, 255, 0.9) 78%, transparent);
+  color: var(--vn-ink);
+  opacity: 0;
+  pointer-events: none;
+  animation: vn-chapter 1.9s ease-in-out 0.3s both;
+}
+.sk-vn .vn-chapter small {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  font-size: 0.9em;
+  letter-spacing: 0.3em;
+  color: var(--vn-pink);
+}
+.sk-vn .vn-chapter b {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 1.1em;
+  max-width: 85%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@keyframes vn-chapter {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+  18%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ── Boite de dialogue */
+.sk-vn .vn-box {
+  position: absolute;
+  left: 3.6%;
+  right: 3.6%;
+  bottom: 2.4%;
+  height: 22.5%;
+  padding: 1.55em 1em 0.5em;
+  border-radius: 0.9em;
+  border: 0.15em solid rgba(255, 255, 255, 0.95);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.86), rgba(232, 244, 255, 0.9));
+  box-shadow:
+    0 0.2em 0.8em rgba(0, 0, 0, 0.3),
+    inset 0 0 0 0.12em rgba(255, 107, 138, 0.25);
+  animation: vn-box 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) 1.2s both;
+}
+@keyframes vn-box {
+  from {
+    opacity: 0;
+    transform: translateY(30%);
+  }
+}
+.sk-vn .vn-tag {
+  position: absolute;
+  left: 0.7em;
+  top: 0;
+  translate: 0 -55%;
+  max-width: calc(100% - 1.4em);
+  padding: 0.12em 0.75em 0.18em;
+  border-radius: 0.45em;
+  background: var(--vn-pink);
+  color: #fff;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  box-shadow: 0 0.1em 0 #c23a5a;
+}
+.sk-vn .vn-text {
+  position: relative;
+  height: 2.8em;
+  font-family: "Sora", sans-serif;
+  font-weight: 600;
+  font-size: 1em;
+  line-height: 1.4;
+  color: var(--vn-ink);
+}
+.sk-vn .vn-line {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  animation: vn-line 18s steps(1, end) infinite;
+}
+.sk-vn .vn-line-0 {
+  animation-delay: 1.6s;
+}
+.sk-vn .vn-line-1 {
+  animation-delay: 7.6s;
+}
+.sk-vn .vn-line-2 {
+  animation-delay: 13.6s;
+}
+@keyframes vn-line {
+  0% {
+    opacity: 1;
+  }
+  33.3%,
+  100% {
+    opacity: 0;
+  }
+}
+/* chaque lettre apparait a son tour, 45 ms d'ecart */
+.sk-vn .vn-line span {
+  opacity: 0;
+  animation: vn-line 18s steps(1, end) infinite;
+}
+.sk-vn .vn-line-0 span {
+  animation-delay: calc(1.6s + var(--i) * 45ms);
+}
+.sk-vn .vn-line-1 span {
+  animation-delay: calc(7.6s + var(--i) * 45ms);
+}
+.sk-vn .vn-line-2 span {
+  animation-delay: calc(13.6s + var(--i) * 45ms);
+}
+/* equerres roses aux coins de la boite, comme les VN modernes */
+.sk-vn .vn-corner {
+  position: absolute;
+  width: 1.1em;
+  height: 1.1em;
+  border: 0.18em solid var(--vn-pink);
+  pointer-events: none;
+}
+.sk-vn .vn-c1 {
+  right: 0.35em;
+  top: 0.35em;
+  border-left: 0;
+  border-bottom: 0;
+  border-top-right-radius: 0.5em;
+}
+.sk-vn .vn-c2 {
+  left: 0.35em;
+  bottom: 0.35em;
+  border-right: 0;
+  border-top: 0;
+  border-bottom-left-radius: 0.5em;
+}
+.sk-vn .vn-next {
+  position: absolute;
+  right: 0;
+  bottom: -0.2em;
+  width: 0;
+  height: 0;
+  border-left: 0.35em solid transparent;
+  border-right: 0.35em solid transparent;
+  border-top: 0.45em solid var(--vn-pink);
+  animation: vn-next 0.9s ease-in-out infinite alternate;
+}
+@keyframes vn-next {
+  to {
+    transform: translateY(0.25em);
+    opacity: 0.4;
+  }
+}
+.sk-vn .vn-menu {
+  position: absolute;
+  left: 1em;
+  right: 1em;
+  bottom: 0.35em;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.9em;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.6em;
+  letter-spacing: 0.08em;
+  color: #8a9ab8;
+}
+@container (max-width: 279px) {
+  .sk-vn .vn-menu {
+    display: none;
+  }
+}
+
+/* ── Grilles : la premiere replique, entiere, immobile */
+.tcg[data-lite] .sk-vn::after,
+.tcg[data-lite] .sk-vn .vn-chapter {
+  display: none;
+}
+.tcg[data-lite] .sk-vn :is(.vn-box, .vn-next) {
+  animation: none;
+}
+.tcg[data-lite] .sk-vn .vn-line-0,
+.tcg[data-lite] .sk-vn .vn-line-0 span {
+  animation: none;
+  opacity: 1;
+}
+.tcg[data-lite] .sk-vn :is(.vn-line-1, .vn-line-2) {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-vn .vn-line-0,
+  .sk-vn .vn-line-0 span {
+    opacity: 1;
+  }
+  .sk-vn .vn-chapter,
+  .sk-vn::after {
+    display: none;
+  }
+}

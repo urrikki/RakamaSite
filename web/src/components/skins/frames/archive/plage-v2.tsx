@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt, rng } from "./kit";
-import "./plage.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt, rng } from "../kit";
+import "./plage-v2.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Plage » (id riso, mi-aout), 2026-12-14, demarche d'Urrikki.

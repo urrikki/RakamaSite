@@ -12,7 +12,7 @@ import { MiroirDeau } from "./frames/miroirdeau";
 import { TableauNoir } from "./frames/tableaunoir";
 import { Fanzine } from "./frames/fanzine";
 import { Boss } from "./frames/boss";
-import { Plage } from "./frames/plage";
+import { VisualNovel } from "./frames/visualnovel";
 import { Voeu } from "./frames/voeu";
 import { Eclipse } from "./frames/eclipse";
 import { Tokyo } from "./frames/tokyo";
@@ -86,7 +86,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 27. Horlogerie : voir frames/tokyo.tsx
 // ── 28. Forge : voir frames/eclipse.tsx
 // ── 29. Miroir : voir frames/voeu.tsx
-// ── 30. Byzance : voir frames/plage.tsx
+// ── 30. Byzance : voir frames/visualnovel.tsx
 // ── 31. Echiquier : voir frames/boss.tsx
 // ── 32. Viking : voir frames/fanzine.tsx
 // ── 33. Ruche : voir frames/tableaunoir.tsx
@@ -129,7 +129,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   radio: Tokyo,
   graffiti: Eclipse,
   photomaton: Voeu,
-  riso: Plage,
+  riso: VisualNovel,
   rpg: Boss,
   cassette: Fanzine,
   tableau: TableauNoir,
