@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt, rng } from "./kit";
-import { f2 } from "./trace";
-import "./boss.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt, rng } from "../kit";
+import { f2 } from "../trace";
+import "./boss-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Boss final » (id rpg), version 2 du 2026-12-14. La version 1

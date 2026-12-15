@@ -1,0 +1,273 @@
+/* ═══════════════ Figurine, boite de figurine (semaine « radio ») : voir figurine.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-fg {
+  background: radial-gradient(120% 80% at 50% 0%, #3a3550, #0e0c16 70%);
+  color: #fff;
+}
+.sk-fg .fg-box {
+  position: absolute;
+  inset: 0;
+  animation: fg-in 0.7s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes fg-in {
+  from {
+    opacity: 0;
+    translate: 0 8%;
+  }
+}
+/* face laterale, a droite : plus sombre, texte vertical */
+.sk-fg .fg-side {
+  position: absolute;
+  left: 93.6%;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, #4a1840, #24081e);
+  box-shadow: inset 0.12em 0 0.2em rgba(255, 255, 255, 0.18);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.sk-fg .fg-side span {
+  writing-mode: vertical-rl;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 800;
+  font-size: 0.62em;
+  letter-spacing: 0.2em;
+  color: rgba(255, 220, 240, 0.7);
+  white-space: nowrap;
+}
+/* face avant : carton imprime, nuit profonde et bande magenta en biais */
+.sk-fg .fg-front {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 93.6%;
+  overflow: hidden;
+  background: linear-gradient(165deg, #23203a 0%, #120f20 55%, #1a0a22 100%);
+}
+.sk-fg .fg-band {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(115deg, transparent 0 58%, #ff2e8a 58% 64%, #b01aff 64% 68%, transparent 68%),
+    linear-gradient(115deg, transparent 0 10%, rgba(255, 46, 138, 0.35) 10% 13%, transparent 13%);
+  opacity: 0.9;
+}
+.sk-fg .fg-brand {
+  position: absolute;
+  left: 4.5%;
+  top: 2.4%;
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.sk-fg .fg-brand b {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  font-size: 1.25em;
+  letter-spacing: 0.08em;
+  background: linear-gradient(180deg, #fff6d0, #f2c33a 50%, #a8740e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.sk-fg .fg-brand span {
+  margin-top: 0.15em;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.6em;
+  letter-spacing: 0.22em;
+  color: #e6dcff;
+}
+.sk-fg .fg-scale {
+  position: absolute;
+  right: 4.5%;
+  top: 2%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.15em 0.45em;
+  border: 0.1em solid #f2c33a;
+  border-radius: 0.2em;
+  line-height: 1;
+}
+.sk-fg .fg-scale b {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  font-size: 1.05em;
+  color: #fff;
+}
+.sk-fg .fg-scale span {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.5em;
+  letter-spacing: 0.2em;
+  color: #f2c33a;
+}
+/* la fenetre : biseau du carton tout autour, le perso dedans */
+.sk-fg .fg-win {
+  border-radius: 0.3em;
+  box-shadow:
+    0 0 0 0.18em #0a0812,
+    0 0 0 0.3em #f2c33a,
+    inset 0 0 1.4em rgba(0, 0, 0, 0.55);
+}
+.sk-fg .fg-win img {
+  filter: saturate(1.08) contrast(1.04);
+}
+/* le plastique : leger voile, arete claire sur le bord */
+.sk-fg .fg-plastic,
+.sk-fg .fg-glare {
+  position: absolute;
+  left: 3.6%;
+  top: 11.1%;
+  width: 86.4%;
+  height: 67.8%;
+  border-radius: 0.3em;
+  pointer-events: none;
+}
+.sk-fg .fg-plastic {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), transparent 12%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.12), transparent 5%, transparent 95%, rgba(255, 255, 255, 0.1));
+  box-shadow: inset 0 0 0 0.08em rgba(255, 255, 255, 0.35);
+}
+/* reflet qui passe sur le plastique ; il suit la souris au survol */
+.sk-fg .fg-glare {
+  background:
+    linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.4) 38%, rgba(255, 255, 255, 0.08) 44%, transparent 47%, transparent 52%, rgba(255, 255, 255, 0.22) 55%, transparent 58%) no-repeat;
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  mix-blend-mode: screen;
+  animation: fg-glare 6s ease-in-out 1.2s infinite;
+}
+@keyframes fg-glare {
+  0%,
+  55% {
+    background-position: 130% 0;
+  }
+  100% {
+    background-position: -30% 0;
+  }
+}
+.tcg.is-active .sk-fg .fg-glare {
+  animation: none;
+  background-position: calc(130% - var(--mx, 50%) * 1.6) 0;
+}
+/* autocollant dore, colle sur le plastique en bas a droite */
+.sk-fg .fg-sticker {
+  position: absolute;
+  left: 74%;
+  top: 68%;
+  width: 3.6em;
+  height: 3.6em;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  rotate: 12deg;
+  background:
+    conic-gradient(from 20deg, #fff6c0, #d8a020, #fff0a0, #b07a10, #ffe27a, #c88a10, #fff6c0);
+  box-shadow:
+    0 0 0 0.12em #fff4c8 inset,
+    0 0.15em 0.3em rgba(0, 0, 0, 0.5);
+  color: #5a2e00;
+  line-height: 1.05;
+  overflow: hidden;
+}
+.sk-fg .fg-sticker small {
+  font-family: "RocknRoll One", sans-serif;
+  font-size: 0.7em;
+}
+.sk-fg .fg-sticker b {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  font-size: 0.55em;
+  letter-spacing: 0.05em;
+}
+.sk-fg .fg-sticker::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.85) 50%, transparent 65%) no-repeat;
+  background-size: 250% 100%;
+  background-position: 150% 0;
+  animation: fg-shine 4s ease-in-out 2s infinite;
+}
+@keyframes fg-shine {
+  0%,
+  70% {
+    background-position: 150% 0;
+  }
+  100% {
+    background-position: -50% 0;
+  }
+}
+/* le nom en logo, la serie, le numero */
+.sk-fg .fg-name {
+  position: absolute;
+  left: 4.5%;
+  right: 6.8%;
+  top: 84.2%;
+  translate: 0 -50%;
+  font-family: "RocknRoll One", sans-serif;
+  line-height: 1.25;
+  color: #fff;
+  -webkit-text-stroke: 0.1em #ff2e8a;
+  paint-order: stroke fill;
+  text-shadow: 0 0.08em 0 #6a0a3a, 0 0.12em 0.3em rgba(0, 0, 0, 0.6);
+}
+.sk-fg .fg-series {
+  position: absolute;
+  left: 4.5%;
+  right: 6.8%;
+  top: 90.6%;
+  translate: 0 -50%;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.82em;
+  color: #e6dcff;
+}
+.sk-fg .fg-foot {
+  position: absolute;
+  left: 6.8%;
+  right: 6.8%;
+  bottom: 1.6%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  font-family: "Sora", sans-serif;
+  font-size: 0.8em;
+  color: #c9bfe6;
+}
+.sk-fg .fg-foot b {
+  color: #f2c33a;
+}
+.sk-fg .fg-code {
+  display: flex;
+  height: 1.4em;
+  padding: 0.12em 0.2em;
+  gap: 0.08em;
+  background: #f4f2ea;
+  border-radius: 0.1em;
+}
+.sk-fg .fg-code i {
+  width: calc(var(--w) * 0.07em);
+  background: #111;
+}
+
+.tcg[data-lite] .sk-fg :is(.fg-box, .fg-glare),
+.tcg[data-lite] .sk-fg .fg-sticker::after {
+  animation: none;
+}
+@container (max-width: 279px) {
+  .sk-fg :is(.fg-side span, .fg-brand span, .fg-scale span) {
+    visibility: hidden;
+  }
+  .sk-fg .fg-code {
+    display: none;
+  }
+}

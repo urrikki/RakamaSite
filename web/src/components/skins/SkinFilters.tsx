@@ -8,10 +8,9 @@ import { EncreDefs } from "./frames/encre";
 import { MiroirDeauDefs } from "./frames/miroirdeau";
 import { TableauNoirDefs } from "./frames/tableaunoir";
 import { FanzineDefs } from "./frames/fanzine";
-import { BossDefs } from "./frames/boss";
+import { CombatDefs } from "./frames/combat";
 import { VoeuDefs } from "./frames/voeu";
 import { EclipseDefs } from "./frames/eclipse";
-import { TokyoDefs } from "./frames/tokyo";
 import { PostaleDefs } from "./frames/postale";
 import { PasseportDefs } from "./frames/passeport";
 import { FeuDefs } from "./frames/feu";
@@ -75,10 +74,9 @@ export function SkinFilters() {
         <MiroirDeauDefs />
         <TableauNoirDefs />
         <FanzineDefs />
-        <BossDefs />
+        <CombatDefs />
         <VoeuDefs />
         <EclipseDefs />
-        <TokyoDefs />
         <PostaleDefs />
         <PasseportDefs />
         <FeuDefs />

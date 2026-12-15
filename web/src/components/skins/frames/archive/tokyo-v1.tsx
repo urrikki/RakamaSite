@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt, rng } from "./kit";
-import { f2 } from "./trace";
-import "./tokyo.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt, rng } from "../kit";
+import { f2 } from "../trace";
+import "./tokyo-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Néons de Tokyo » (id radio), version du 2026-12-14. Remplace En

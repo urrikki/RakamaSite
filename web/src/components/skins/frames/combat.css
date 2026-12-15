@@ -1,0 +1,442 @@
+/* ═══════════════ Boss final, ecran de combat (semaine « rpg ») : voir combat.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-cb {
+  background: #0a0408;
+  color: #fff;
+  overflow: hidden;
+}
+.sk-cb .cb-shake {
+  position: absolute;
+  inset: 0;
+  animation: cb-shake 8s linear 3s infinite;
+}
+@keyframes cb-shake {
+  0%,
+  79%,
+  86%,
+  100% {
+    translate: 0 0;
+  }
+  80% {
+    translate: -2% 1%;
+  }
+  81% {
+    translate: 2% -1%;
+  }
+  82% {
+    translate: -1.5% -0.5%;
+  }
+  83% {
+    translate: 1% 1%;
+  }
+  84% {
+    translate: -0.5% 0;
+  }
+}
+/* l'aura : rouge sombre sur les bords, le visage reste net */
+.sk-cb .cb-aura {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 42%, transparent 45%, rgba(120, 0, 20, 0.55) 80%, rgba(40, 0, 8, 0.85) 100%);
+  animation: cb-aura 2.6s ease-in-out infinite alternate;
+}
+@keyframes cb-aura {
+  to {
+    opacity: 0.7;
+  }
+}
+.sk-cb .cb-ember {
+  transform-box: fill-box;
+  opacity: 0;
+  animation: cb-ember var(--t) linear var(--d) infinite;
+}
+@keyframes cb-ember {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(6px, -210px);
+  }
+}
+
+/* ── Bande du haut : titre du boss et barre de vie */
+.sk-cb .cb-top {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 17%;
+  padding: 0.55em 0.8em 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.75) 55%, transparent 100%);
+  animation: cb-in-top 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) 1.5s both;
+}
+@keyframes cb-in-top {
+  from {
+    translate: 0 -100%;
+  }
+}
+.sk-cb .cb-title {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+}
+.sk-cb .cb-tag {
+  flex: none;
+  padding: 0.1em 0.35em;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  font-size: 0.8em;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: linear-gradient(180deg, #ff3a3a, #a80818);
+  border-radius: 0.15em;
+  box-shadow: 0 0 0.5em rgba(255, 40, 40, 0.7);
+}
+.sk-cb .cb-name {
+  flex: 1;
+  min-width: 0;
+  font-family: "RocknRoll One", sans-serif;
+  line-height: 1.2;
+  color: #fff;
+  text-shadow:
+    0 0 0.3em rgba(255, 50, 50, 0.8),
+    0 0.06em 0.1em #000;
+}
+.sk-cb .cb-rank {
+  flex: none;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 800;
+  font-size: 0.8em;
+  color: #ffd2a0;
+}
+.sk-cb .cb-bar {
+  position: relative;
+  height: 0.75em;
+  margin-top: 0.35em;
+  border: 0.12em solid #f2e6d0;
+  border-radius: 0.2em;
+  background: #2a0a10;
+  box-shadow:
+    0 0 0 0.08em #000,
+    0 0 0.6em rgba(255, 40, 40, 0.45);
+  overflow: hidden;
+}
+.sk-cb .cb-bar > i {
+  position: absolute;
+  inset: 0;
+}
+/* jauge du dessous : la suivante des trois */
+.sk-cb .cb-under {
+  background: linear-gradient(180deg, #ffb070, #f06a1a 40%, #7a2c06);
+}
+.sk-cb .cb-fill {
+  background: linear-gradient(180deg, #ff8a7a, #ff2a3a 35%, #c0101e 65%, #6e0610);
+  transform-origin: 0 50%;
+  animation:
+    cb-fill-in 0.8s ease-out 1.8s both,
+    cb-hp 8s ease-out 3s infinite;
+}
+@keyframes cb-fill-in {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes cb-hp {
+  0%,
+  80% {
+    transform: scaleX(1);
+  }
+  82%,
+  88% {
+    transform: scaleX(0.74);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+.sk-cb .cb-ticks {
+  background: repeating-linear-gradient(90deg, transparent 0 9.6%, rgba(0, 0, 0, 0.45) 9.6% 10%);
+}
+.sk-cb .cb-stack {
+  position: absolute;
+  right: 0.25em;
+  top: 50%;
+  translate: 0 -50%;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  font-size: 0.62em;
+  color: #fff;
+  text-shadow: 0 0 0.2em #000;
+}
+
+/* ── Bande du bas : fenetres de commandes et de message */
+.sk-cb .cb-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 25%;
+  display: flex;
+  gap: 0.5em;
+  align-items: flex-end;
+  padding: 0 0.7em 0.7em;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 60%, transparent 100%);
+  animation: cb-in-bottom 0.5s cubic-bezier(0.2, 0.9, 0.3, 1) 1.6s both;
+}
+@keyframes cb-in-bottom {
+  from {
+    translate: 0 100%;
+  }
+}
+.sk-cb :is(.cb-menu, .cb-msg) {
+  position: relative;
+  height: 6.6em;
+  border: 0.14em solid #e8ecff;
+  border-radius: 0.4em;
+  background: linear-gradient(180deg, rgba(28, 34, 78, 0.94), rgba(8, 10, 30, 0.96));
+  box-shadow:
+    0 0 0 0.1em #0a0c24,
+    inset 0 0 0 0.08em rgba(255, 255, 255, 0.15);
+}
+.sk-cb .cb-menu {
+  flex: 0 0 44%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.5em 0.4em 0.5em 1.7em;
+}
+.sk-cb .cb-cmd {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 1em;
+  line-height: 1.2;
+  color: #e8ecff;
+}
+.sk-cb .cb-cmd-0 {
+  color: #ffe27a;
+}
+/* la main-curseur passe d'une commande a l'autre */
+.sk-cb .cb-hand {
+  position: absolute;
+  left: 0.35em;
+  top: 0.62em;
+  width: 1.15em;
+  height: 1em;
+  animation:
+    cb-hand 8s steps(1) 3s infinite,
+    cb-point 0.5s ease-in-out infinite alternate;
+}
+@keyframes cb-hand {
+  0% {
+    top: 0.62em;
+  }
+  20% {
+    top: 2.06em;
+  }
+  40% {
+    top: 3.5em;
+  }
+  60% {
+    top: 2.06em;
+  }
+  75%,
+  100% {
+    top: 0.62em;
+  }
+}
+@keyframes cb-point {
+  to {
+    translate: 0.18em 0;
+  }
+}
+.sk-cb .cb-msg {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15em;
+  padding: 0.4em 0.6em;
+  font-family: "Sora", sans-serif;
+}
+.sk-cb .cb-msg > span {
+  font-size: 0.8em;
+  font-weight: 600;
+  color: #b8c2ff;
+}
+.sk-cb .cb-msg > b {
+  font-size: 1.05em;
+  color: #fff;
+}
+.sk-cb .cb-msg > em {
+  font-style: normal;
+  font-size: 0.85em;
+  color: #ffe27a;
+  animation: cb-blink 1.1s steps(1) infinite;
+}
+@keyframes cb-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ── L'attaque de la boucle : flash blanc et chiffre de degats */
+.sk-cb .cb-hit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 45%, #fff, rgba(255, 255, 255, 0.6) 45%, rgba(255, 255, 255, 0.2));
+  opacity: 0;
+  animation: cb-hit 8s linear 3s infinite;
+}
+@keyframes cb-hit {
+  0%,
+  79.5%,
+  83%,
+  100% {
+    opacity: 0;
+  }
+  80% {
+    opacity: 0.85;
+  }
+}
+.sk-cb .cb-dmg {
+  position: absolute;
+  right: 10%;
+  top: 38%;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  font-size: 1.9em;
+  color: #fff;
+  -webkit-text-stroke: 0.06em #b00818;
+  paint-order: stroke fill;
+  text-shadow: 0 0.08em 0.1em rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  animation: cb-dmg 8s ease-out 3s infinite;
+}
+@keyframes cb-dmg {
+  0%,
+  80% {
+    opacity: 0;
+    translate: 0 0.6em;
+    scale: 0.6;
+  }
+  82% {
+    opacity: 1;
+    translate: 0 -0.3em;
+    scale: 1.15;
+  }
+  84% {
+    translate: 0 0;
+    scale: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    opacity: 0;
+    translate: 0 -0.6em;
+  }
+}
+/* survol : coup critique */
+.sk-cb .cb-crit {
+  position: absolute;
+  left: 8%;
+  top: 40%;
+  display: flex;
+  flex-direction: column;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  line-height: 1;
+  rotate: -8deg;
+  opacity: 0;
+  pointer-events: none;
+}
+.sk-cb .cb-crit small {
+  font-size: 0.95em;
+  color: #ffe27a;
+  text-shadow: 0 0 0.3em #ff5a00;
+}
+.sk-cb .cb-crit b {
+  font-size: 2.6em;
+  color: #fff;
+  -webkit-text-stroke: 0.07em #ff6a00;
+  paint-order: stroke fill;
+  text-shadow: 0 0 0.3em rgba(255, 120, 0, 0.9);
+}
+.tcg.is-active .sk-cb .cb-crit {
+  animation: cb-crit 0.5s cubic-bezier(0.3, 1.8, 0.5, 1) both;
+}
+@keyframes cb-crit {
+  from {
+    opacity: 0;
+    scale: 2;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* ── Arrivee du boss : bande WARNING qui traverse, flash rouge */
+.sk-cb .cb-warn {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  top: 40%;
+  height: 4.4em;
+  display: grid;
+  place-items: center;
+  rotate: -9deg;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(-45deg, #ffcc00 0 0.8em, #111 0.8em 1.6em) top / 100% 0.6em no-repeat,
+    repeating-linear-gradient(-45deg, #ffcc00 0 0.8em, #111 0.8em 1.6em) bottom / 100% 0.6em no-repeat,
+    rgba(150, 0, 16, 0.88);
+  box-shadow: 0 0 2em 1em rgba(255, 0, 30, 0.45);
+  animation: cb-warn 1.6s ease-in-out both;
+}
+.sk-cb .cb-warn span {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  font-size: 2.1em;
+  letter-spacing: 0.18em;
+  color: #fff;
+  text-shadow: 0 0 0.4em #ff2030;
+  animation: cb-blink 0.3s steps(1) infinite;
+}
+@keyframes cb-warn {
+  0% {
+    opacity: 0;
+    translate: 60% 0;
+  }
+  15%,
+  70% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+    translate: -60% 0;
+    visibility: hidden;
+  }
+}
+
+.tcg[data-lite] .sk-cb :is(.cb-shake, .cb-aura, .cb-ember, .cb-top, .cb-bottom, .cb-fill, .cb-hand, .cb-msg > em, .cb-hit, .cb-dmg) {
+  animation: none;
+}
+.tcg[data-lite] .sk-cb .cb-warn {
+  display: none;
+}
+@container (max-width: 279px) {
+  .sk-cb .cb-cmd {
+    font-size: 0.9em;
+  }
+}
