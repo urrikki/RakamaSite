@@ -48,11 +48,11 @@ const PAPER = (() => {
       pts.push([a[0] + (b[0] - a[0]) * t + (nx / l) * k, a[1] + (b[1] - a[1]) * t + (ny / l) * k]);
     }
   };
-  edge([9, 7], [196, 6], 28, 2.4);
-  edge([212, 22], [211, 300], 40, 2.4);
+  edge([9, 7], [184, 6], 26, 2.4);
+  edge([212, 34], [211, 300], 38, 2.4);
   edge([211, 300], [9, 301], 30, 3.2);
   edge([9, 301], [9, 7], 40, 2.4);
-  return `M${pts.map(f1).join(" L")} L196 6 L212 22 Z`;
+  return `M${pts.map(f1).join(" L")} L184 6 L212 34 Z`;
 })();
 const HOLE = `M${PH.x} ${PH.y} H${PH.x + PH.w} V${PH.y + PH.h} H${PH.x} Z`;
 
@@ -164,8 +164,8 @@ export function Wanted({ card, day }: P) {
           <path d="M40 283 H180" stroke="#2a1a0c" strokeWidth="0.6" opacity="0.7" />
           {/* coin corne, que le vent souleve un peu */}
           <g className="wp-ear">
-            <path d="M196 6 L212 22 L200 20 Z" fill="#c9a46a" />
-            <path d="M196 6 L212 22 L200 20 Z" fill="none" stroke="#7a4a1a" strokeWidth="0.5" />
+            <path d="M184 6 L212 34 L193 29 Z" fill="#c9a46a" />
+            <path d="M184 6 L212 34 L193 29 Z" fill="none" stroke="#7a4a1a" strokeWidth="0.5" />
           </g>
           {/* tampon rouge, en coin de photo, hors du visage */}
           <g className="wp-stamp" transform="translate(182 208) rotate(-16)">
