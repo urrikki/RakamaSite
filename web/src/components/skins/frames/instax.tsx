@@ -18,11 +18,19 @@ import "./instax.css";
 //     verticale (170 x 206), marge blanche du bas avec le nom au marqueur en
 //     grand, et l'anime et le rang au stylo dessous.
 //   - La date orange de l'appareil dans le coin de la photo (le jour).
-//   - Deux bouts de masking tape en aplat, translucides, aux coins du haut.
 //   - Typo : Permanent Marker (le nom), Caveat (le stylo), VT323 (la date).
+// Version 2 (Urrikki : « l'idee est bonne mais ca s'arrete la ; les scotchs ne
+// servent a rien ; il manque un effet, ca fait vide ») : la composition se
+// construit autour de l'instantane.
+//   - Derriere, deux instantanes deja pris du meme perso (autres cadrages,
+//     couleurs deja passees), etales en eventail : la seance photo.
+//   - L'effet de la pellicule instantanee : des fuites de lumiere orange et
+//     rose qui coulent sur les bords de la photo, et le bord chimique sombre.
+//   - Les scotchs sont retires.
 // Animations :
-//   - entree : un flash, puis la photo se revele lentement, du brun au net ;
-//   - boucle : un reflet passe sur le brillant de la photo ;
+//   - entree : les anciens instantanes glissent en eventail, un flash, puis la
+//     photo se revele lentement, du brun au net ;
+//   - boucle : les fuites de lumiere derivent et respirent, un reflet passe ;
 //   - survol : nouveau flash, la photo se revele encore, le reflet suit la souris.
 // ─────────────────────────────────────────────────────────────
 
@@ -40,11 +48,25 @@ export function Instax({ card, day }: P) {
       <Win x={0} y={0} w={220} h={307} className="pz-bg">
         <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
       </Win>
+      {/* La seance : deux instantanes deja pris, en eventail derriere */}
+      {[0, 1].map((k) => (
+        <div key={k} className={`pz-old pz-old-${k}`}>
+          <i className="pz-frame" />
+          <Win x={PH.x} y={PH.y} w={PH.w} h={PH.h} className="pz-photo">
+            <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
+          </Win>
+        </div>
+      ))}
       <div className="pz-snap">
         <i className="pz-frame" />
         <Win x={PH.x} y={PH.y} w={PH.w} h={PH.h} className="pz-photo">
           <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
         </Win>
+        {/* fuites de lumiere de la pellicule, sur les bords de la photo */}
+        <div className="pz-leaks">
+          <i className="pz-leak pz-leak-a" />
+          <i className="pz-leak pz-leak-b" />
+        </div>
         <i className="pz-gloss" />
         <div className="pz-date">
           '{two(d.getUTCFullYear() % 100)} {two(d.getUTCMonth() + 1)} {two(d.getUTCDate())}
@@ -55,8 +77,6 @@ export function Instax({ card, day }: P) {
         <div className="pz-note fr-line">
           {card.anime || "—"} · {rankTxt(card.rank)}
         </div>
-        <i className="pz-tape pz-tape-l" />
-        <i className="pz-tape pz-tape-r" />
       </div>
       <i className="pz-flash" />
     </div>
