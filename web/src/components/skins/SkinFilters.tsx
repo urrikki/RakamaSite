@@ -18,7 +18,6 @@ import { TomeDefs } from "./frames/tome";
 import { VaporwaveDefs } from "./frames/vaporwave";
 import { RarityDefs } from "../rarity/skins";
 import { AutomneDefs } from "./frames/automne";
-import { ArtificeDefs } from "./frames/artifice";
 import { GlaceDefs } from "./frames/glace";
 import { LaqueDefs } from "./frames/laque";
 import { GaletteDefs } from "./frames/galette";
@@ -42,7 +41,6 @@ export function SkinFilters() {
         <AutomneDefs />
         <NouvelAnDefs />
         <KoiDefs />
-        <ArtificeDefs />
         <ChatNuageDefs />
         <TableauNoirDefs />
         <FanzineDefs />

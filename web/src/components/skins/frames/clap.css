@@ -1,0 +1,198 @@
+/* ═══════════════ Clap (semaine « 14-juillet ») : voir clap.tsx ═══════════════ */
+.sk.sk-cl {
+  background: #111;
+  color: #f4f4f0;
+  overflow: hidden;
+}
+/* cadre de visee */
+.sk-cl .cl-view {
+  position: absolute;
+  inset: 4% 5%;
+  pointer-events: none;
+  background:
+    linear-gradient(#fff, #fff) 0 0 / 1.4em 0.14em,
+    linear-gradient(#fff, #fff) 0 0 / 0.14em 1.4em,
+    linear-gradient(#fff, #fff) 100% 0 / 1.4em 0.14em,
+    linear-gradient(#fff, #fff) 100% 0 / 0.14em 1.4em,
+    linear-gradient(#fff, #fff) 0 100% / 1.4em 0.14em,
+    linear-gradient(#fff, #fff) 0 100% / 0.14em 1.4em,
+    linear-gradient(#fff, #fff) 100% 100% / 1.4em 0.14em,
+    linear-gradient(#fff, #fff) 100% 100% / 0.14em 1.4em;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 0.1em rgba(0, 0, 0, 0.8));
+  opacity: 0.85;
+}
+.sk-cl .cl-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #fff;
+  opacity: 0;
+  animation: cl-flash 6s linear infinite;
+}
+@keyframes cl-flash {
+  0%,
+  59% {
+    opacity: 0;
+  }
+  60% {
+    opacity: 0.45;
+  }
+  66%,
+  100% {
+    opacity: 0;
+  }
+}
+/* la claquette */
+.sk-cl .cl-board {
+  position: absolute;
+  left: 20%;
+  right: 4%;
+  bottom: 2.5%;
+  height: 31%;
+  rotate: -4deg;
+  filter: drop-shadow(0 0.25em 0.4em rgba(0, 0, 0, 0.6));
+  animation: cl-hold 6s ease-in-out infinite;
+}
+@keyframes cl-hold {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  30% {
+    translate: 0.1em -0.15em;
+  }
+  58% {
+    translate: -0.05em 0.05em;
+  }
+  61% {
+    translate: 0 0.2em;
+  }
+  64% {
+    translate: 0 0;
+  }
+}
+.sk-cl .cl-arm,
+.sk-cl .cl-base {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 15%;
+  background:
+    repeating-linear-gradient(-60deg, #f4f4f0 0 1em, #151515 1em 2em),
+    #151515;
+  box-shadow: inset 0 0 0 0.1em #151515;
+}
+.sk-cl .cl-base {
+  top: 15%;
+  background:
+    repeating-linear-gradient(60deg, #f4f4f0 0 1em, #151515 1em 2em),
+    #151515;
+}
+.sk-cl .cl-arm {
+  top: 0;
+  transform-origin: 0.4em 100%;
+  animation: cl-clap 6s cubic-bezier(0.6, 0, 0.9, 0.4) infinite;
+}
+@keyframes cl-clap {
+  0%,
+  42% {
+    rotate: 0deg;
+  }
+  48%,
+  56% {
+    rotate: -11deg;
+  }
+  60% {
+    rotate: 0deg;
+  }
+  62% {
+    rotate: -2deg;
+  }
+  64%,
+  100% {
+    rotate: 0deg;
+  }
+}
+.tcg.is-active .sk-cl .cl-arm {
+  animation: cl-clap-fast 0.9s cubic-bezier(0.6, 0, 0.9, 0.4) infinite;
+}
+@keyframes cl-clap-fast {
+  0% {
+    rotate: -11deg;
+  }
+  45%,
+  100% {
+    rotate: 0deg;
+  }
+}
+.sk-cl .cl-slate {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 30%;
+  bottom: 0;
+  padding: 0.35em 0.6em 0.4em;
+  background: linear-gradient(160deg, #262626, #121212);
+  border-radius: 0 0 0.3em 0.3em;
+  box-shadow: inset 0 0 0 0.08em rgba(255, 255, 255, 0.18);
+  font-family: "Kalam", cursive;
+}
+.sk-cl .cl-row {
+  font-size: 0.58em;
+  letter-spacing: 0.06em;
+  border-bottom: 0.1em solid rgba(244, 244, 240, 0.7);
+}
+.sk-cl .cl-row span,
+.sk-cl .cl-grid span {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 0.8em;
+  color: #c8c8c0;
+  margin-right: 0.3em;
+}
+.sk-cl .cl-title {
+  font-family: "Permanent Marker", cursive;
+  line-height: 1.25;
+  color: #fff;
+  border-bottom: 0.06em solid rgba(244, 244, 240, 0.7);
+}
+.sk-cl .cl-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-size: 0.62em;
+}
+.sk-cl .cl-grid > div {
+  display: flex;
+  align-items: baseline;
+  gap: 0.2em;
+  min-width: 0;
+  padding: 0.1em 0;
+}
+.sk-cl .cl-grid > div:nth-child(1) {
+  border-right: 0.1em solid rgba(244, 244, 240, 0.7);
+}
+.sk-cl .cl-grid > div:nth-child(2) {
+  padding-left: 0.5em;
+}
+.sk-cl .cl-grid b {
+  font-weight: 700;
+  font-size: 1.3em;
+}
+.sk-cl .cl-wide {
+  grid-column: 1 / -1;
+  border-top: 0.1em solid rgba(244, 244, 240, 0.7);
+}
+.sk-cl .cl-wide em {
+  font-style: normal;
+  min-width: 0;
+}
+@container (max-width: 279px) {
+  .sk-cl .cl-prod {
+    display: none;
+  }
+}
+
+.tcg[data-lite] .sk-cl :is(.cl-flash, .cl-board, .cl-arm) {
+  animation: none;
+}

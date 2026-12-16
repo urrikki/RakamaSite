@@ -52,7 +52,7 @@ export const EVENTS: GameEvent[] = [
   { id: "fete-de-la-musique-2027", name: "Ligne d'arrivée", start: "2027-06-21", blurb: "L'écran d'arrivée d'un jeu de course : drapeau à damier, 1er doré, chrono et nouveau record." },
   { id: "synthwave-2027", name: "Caméscope", start: "2027-06-28", blurb: "Le perso filmé au caméscope sur une vieille VHS : couleurs qui bavent, lignes de balayage, REC qui clignote, bande de tracking qui passe." },
   { id: "passeport-2027", name: "Bonus de connexion", start: "2027-07-05", blurb: "Le calendrier des 7 jours de connexion : chaque jour un cadeau, cette semaine c'est le perso. Le tampon REÇU tombe sur le jour." },
-  { id: "14-juillet-2027", name: "14 Juillet", start: "2027-07-12", blurb: "Le soir du 14 juillet, sous le feu d'artifice. Son nom écrit au cierge magique." },
+  { id: "14-juillet-2027", name: "Clap", start: "2027-07-12", blurb: "Le tournage du film du perso : la claquette s'ouvre et claque devant la caméra, titre et prise écrits à la craie." },
   { id: "carte-a-jouer-2027", name: "Pick up", start: "2027-07-19", blurb: "La bannière d'invocation limitée du perso : PICK UP !, taux augmenté, bouton Invoquer ×10." },
   { id: "radio-2027", name: "Écran titre", start: "2027-07-26", blurb: "Le perso est l'illustration de l'écran titre de son propre jeu : logo doré, emblème, PRESS START." },
   { id: "graffiti-2027", name: "Continue ?", start: "2027-08-02", blurb: "Game over : le perso passe au gris, le compte à rebours descend. Une pièce au survol, et il revient en couleurs." },

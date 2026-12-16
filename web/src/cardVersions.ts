@@ -37,7 +37,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string; aNoter
   "fete-de-la-musique-2027": { name: "Ligne d'arrivée", since: "2026-12-16T12:05:00", aNoter: true },
   "synthwave-2027": { name: "Caméscope", since: "2026-12-16T12:34:00", aNoter: true },
   "passeport-2027": { name: "Bonus de connexion", since: "2026-12-16T12:00:00", aNoter: true },
-  "14-juillet-2027": { name: "14 Juillet", since: "2026-12-13T13:50:00" },
+  "14-juillet-2027": { name: "Clap", since: "2026-12-16T12:39:00", aNoter: true },
   "carte-a-jouer-2027": { name: "Pick up", since: "2026-12-16T11:55:00", aNoter: true },
   "radio-2027": { name: "Écran titre", since: "2026-12-16T10:22:00", aNoter: true },
   "graffiti-2027": { name: "Continue ?", since: "2026-12-16T11:48:00", aNoter: true },
