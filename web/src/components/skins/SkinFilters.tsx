@@ -3,7 +3,6 @@ import { CelluloDefs } from "./frames/cellulo";
 import { CoupureDefs } from "./frames/coupure";
 import { GrattageDefs } from "./frames/grattage";
 import { ChatNuageDefs } from "./frames/chatnuage";
-import { TsukimiDefs } from "./frames/tsukimi";
 import { EncreDefs } from "./frames/encre";
 import { MiroirDeauDefs } from "./frames/miroirdeau";
 import { TableauNoirDefs } from "./frames/tableaunoir";
@@ -68,7 +67,6 @@ export function SkinFilters() {
         <CoupureDefs />
         <GrattageDefs />
         <ChatNuageDefs />
-        <TsukimiDefs />
         <EncreDefs />
         <MiroirDeauDefs />
         <TableauNoirDefs />

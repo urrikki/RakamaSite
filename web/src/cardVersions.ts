@@ -48,7 +48,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string; aNoter
   "tableau-2027": { name: "Tableau noir", since: "2026-12-13T16:48:00" },
   "metro-2027": { name: "Miroir d'eau", since: "2026-12-13T16:53:00" },
   "encre-2027": { name: "Encre et aquarelle", since: "2026-12-13T16:57:00" },
-  "fiche-2027": { name: "Clair de lune", since: "2026-12-13T17:01:00" },
+  "fiche-2027": { name: "Victoire", since: "2026-12-16T11:07:00", aNoter: true },
   "vitrail-2027": { name: "Gothique", since: "2026-12-13T17:04:00" },
   "azulejo-2027": { name: "Ticket à gratter", since: "2026-12-13T17:08:00" },
   "origami-2027": { name: "Mignon", since: "2026-12-14T10:55:00" },
