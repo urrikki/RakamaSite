@@ -7,7 +7,6 @@ import { MiroirDeauDefs } from "./frames/miroirdeau";
 import { TableauNoirDefs } from "./frames/tableaunoir";
 import { FanzineDefs } from "./frames/fanzine";
 import { VoeuDefs } from "./frames/voeu";
-import { PasseportDefs } from "./frames/passeport";
 import { FeuDefs } from "./frames/feu";
 import { CelesteDefs } from "./frames/celeste";
 import { TrainDefs } from "./frames/train";
@@ -64,7 +63,6 @@ export function SkinFilters() {
         <TableauNoirDefs />
         <FanzineDefs />
         <VoeuDefs />
-        <PasseportDefs />
         <FeuDefs />
         <CelesteDefs />
         <TrainDefs />

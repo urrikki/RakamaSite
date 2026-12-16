@@ -51,7 +51,7 @@ export const EVENTS: GameEvent[] = [
   { id: "cahier-2027", name: "Train du soir", start: "2027-06-14", blurb: "Dans le train au soleil couchant, son nom sur le panneau de la gare." },
   { id: "fete-de-la-musique-2027", name: "Full Combo", start: "2027-06-21", blurb: "Le perso vient de finir le morceau sans une seule erreur : écran de résultat de jeu de rythme." },
   { id: "synthwave-2027", name: "Feu de la Saint-Jean", start: "2027-06-28", blurb: "La nuit de la Saint-Jean, éclairé par le grand feu. Les braises écrivent son nom." },
-  { id: "passeport-2027", name: "Passeport", start: "2027-07-05", blurb: "Sa page d'identité, sous le film holographique." },
+  { id: "passeport-2027", name: "Bonus de connexion", start: "2027-07-05", blurb: "Le calendrier des 7 jours de connexion : chaque jour un cadeau, cette semaine c'est le perso. Le tampon REÇU tombe sur le jour." },
   { id: "14-juillet-2027", name: "14 Juillet", start: "2027-07-12", blurb: "Le soir du 14 juillet, sous le feu d'artifice. Son nom écrit au cierge magique." },
   { id: "carte-a-jouer-2027", name: "Pick up", start: "2027-07-19", blurb: "La bannière d'invocation limitée du perso : PICK UP !, taux augmenté, bouton Invoquer ×10." },
   { id: "radio-2027", name: "Écran titre", start: "2027-07-26", blurb: "Le perso est l'illustration de l'écran titre de son propre jeu : logo doré, emblème, PRESS START." },

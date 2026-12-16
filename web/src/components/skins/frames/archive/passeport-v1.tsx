@@ -1,8 +1,8 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt } from "./kit";
-import { f2 } from "./trace";
-import "./passeport.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt } from "../kit";
+import { f2 } from "../trace";
+import "./passeport-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Passeport » (id passeport), version du 2026-12-13. Remplace le

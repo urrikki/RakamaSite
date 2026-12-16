@@ -1,0 +1,161 @@
+/* ═══════════════ Bonus de connexion (semaine « passeport ») : voir connexion.tsx ═══════════════ */
+.sk.sk-bc {
+  background: #12081e;
+  color: #fff;
+  overflow: hidden;
+}
+.sk-bc .bc-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(20, 8, 30, 0.5) 0%, transparent 16%),
+    linear-gradient(0deg, rgba(20, 8, 30, 0.7) 0%, transparent 38%);
+}
+/* ruban dore */
+.sk-bc .bc-ribbon {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 3.5%;
+  padding: 0.3em 0;
+  text-align: center;
+  background: linear-gradient(180deg, #fff2a8 0%, #f2c33a 45%, #c88a14 100%);
+  clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+  filter: drop-shadow(0 0.1em 0.2em rgba(0, 0, 0, 0.5));
+  animation: bc-unroll 0.5s ease-out 0.2s backwards;
+}
+.sk-bc .bc-ribbon span {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 0.74em;
+  letter-spacing: 0.06em;
+  color: #5a2a00;
+}
+@keyframes bc-unroll {
+  from {
+    clip-path: polygon(50% 0, 50% 0, 50% 50%, 50% 100%, 50% 100%, 50% 50%);
+  }
+}
+/* le panneau */
+.sk-bc .bc-panel {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 3%;
+  padding: 0.45em 0.45em 0.5em;
+  border-radius: 0.6em;
+  background: linear-gradient(180deg, rgba(255, 250, 240, 0.95), rgba(255, 236, 210, 0.95));
+  box-shadow:
+    0 0.15em 0.5em rgba(0, 0, 0, 0.5),
+    inset 0 0 0 0.1em #f2c33a;
+  color: #3a1a0a;
+}
+.sk-bc .bc-head {
+  padding: 0 0.2em 0.3em;
+}
+.sk-bc .bc-name {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  line-height: 1.15;
+}
+.sk-bc .bc-anime {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  color: #8a4a1a;
+}
+.sk-bc .bc-days {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr) 1.5fr;
+  gap: 0.2em;
+}
+.sk-bc .bc-day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.15em 0 0.2em;
+  border-radius: 0.3em;
+  background: #fff;
+  border: 0.08em solid #e8c89a;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+}
+.sk-bc .bc-day small {
+  font-size: 0.5em;
+  color: #8a4a1a;
+}
+.sk-bc .bc-day svg {
+  width: 1.2em;
+  height: 1.2em;
+}
+.sk-bc .bc-big {
+  background: linear-gradient(180deg, #fff6d0, #ffe08a);
+  border-color: #e8a82a;
+}
+.sk-bc .bc-big svg {
+  width: 1.5em;
+  height: 1.5em;
+}
+.sk-bc .bc-big em {
+  font-style: normal;
+  font-size: 0.5em;
+  color: #8a2a0a;
+}
+.sk-bc .bc-past svg,
+.sk-bc .bc-past small {
+  opacity: 0.45;
+}
+.sk-bc .bc-today {
+  border-color: #ff4a6a;
+  box-shadow: 0 0 0.5em rgba(255, 74, 106, 0.8);
+  animation: bc-pulse 1.2s ease-in-out 1.2s infinite alternate;
+}
+@keyframes bc-pulse {
+  to {
+    box-shadow: 0 0 0.9em rgba(255, 74, 106, 1);
+    scale: 1.05;
+  }
+}
+.sk-bc .bc-stamp {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  translate: -50% -50%;
+  rotate: -18deg;
+  padding: 0.05em 0.15em;
+  font-size: 0.42em;
+  color: #d81a2a;
+  border: 0.12em solid #d81a2a;
+  border-radius: 0.2em;
+  background: rgba(255, 255, 255, 0.6);
+}
+.sk-bc .bc-today .bc-stamp {
+  animation: bc-stamp 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) 0.9s backwards;
+}
+@keyframes bc-stamp {
+  from {
+    opacity: 0;
+    scale: 3;
+  }
+}
+.tcg.is-active .sk-bc .bc-today svg {
+  animation: bc-pop 0.5s ease-in-out infinite alternate;
+}
+@keyframes bc-pop {
+  to {
+    translate: 0 -0.5em;
+    scale: 1.4;
+  }
+}
+@container (max-width: 279px) {
+  .sk-bc .bc-day small,
+  .sk-bc .bc-big em {
+    display: none;
+  }
+}
+
+.tcg[data-lite] .sk-bc :is(.bc-ribbon, .bc-today, .bc-stamp) {
+  animation: none;
+}
