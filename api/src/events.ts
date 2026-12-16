@@ -64,7 +64,7 @@ export const EVENTS: GameEvent[] = [
   { id: "metro-2027", name: "Miroir d'eau", start: "2027-09-13", blurb: "Sous le saule, au matin, il se reflète dans l'eau. Une goutte tombe." },
   { id: "encre-2027", name: "Carte gradée", start: "2027-09-20", blurb: "La carte du perso notée 10 et scellée dans son boîtier de collection, posée dans une vitrine éclairée." },
   { id: "fiche-2027", name: "Victoire", start: "2027-09-27", blurb: "L'écran de fin de combat : VICTOIRE !, l'expérience qui monte, LEVEL UP et le butin du perso." },
-  { id: "vitrail-2027", name: "Gothique", start: "2027-10-04", blurb: "Le cadre gothique des grandes cartes, en fer noirci et verre bleu de cathédrale." },
+  { id: "vitrail-2027", name: "À suivre", start: "2027-10-04", blurb: "La fin d'un épisode : l'image se fige, vire au sépia, et la grosse flèche À SUIVRE glisse en bas." },
   { id: "azulejo-2027", name: "Sélection", start: "2027-10-11", blurb: "L'écran de choix du combattant : le curseur 1P s'arrête sur le perso, son nom glisse, PRÊT ! au survol." },
   { id: "origami-2027", name: "Mignon", start: "2027-10-18", blurb: "Un chat-nuage tout doux porte son nom. Cette semaine, que des persos féminins.", only: "female" },
   { id: "halloween-2027", name: "Halloween", start: "2027-10-25", blurb: "Tout est dans le noir : ta souris est la lampe torche. Dans l’ombre, des yeux te regardent, et la pile va lâcher." },

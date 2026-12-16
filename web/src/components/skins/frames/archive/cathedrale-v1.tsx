@@ -1,8 +1,8 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { GothicFace } from "../../Card";
-import { rng } from "./kit";
-import "./cathedrale.css";
+import type { Card as CardT } from "../../../../types";
+import { GothicFace } from "../../../Card";
+import { rng } from "../kit";
+import "./cathedrale-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Gothique » (id vitrail), version du 2026-12-13.

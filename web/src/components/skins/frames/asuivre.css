@@ -1,0 +1,178 @@
+/* ═══════════════ A suivre (semaine « vitrail ») : voir asuivre.tsx ═══════════════ */
+.sk.sk-sq {
+  background: #1a120a;
+  color: #fff;
+  overflow: hidden;
+}
+/* l'image avance puis s'arrete net, et vire au sepia */
+.sk-sq .sq-img img {
+  filter: sepia(0.85) contrast(1.15) brightness(0.95);
+  scale: 1.06;
+  animation: sq-img 9s linear infinite;
+}
+@keyframes sq-img {
+  0% {
+    filter: sepia(0) contrast(1) brightness(1);
+    scale: 1;
+  }
+  32% {
+    filter: sepia(0) contrast(1) brightness(1);
+    scale: 1.06;
+  }
+  33%,
+  94% {
+    filter: sepia(0.85) contrast(1.15) brightness(0.95);
+    scale: 1.06;
+  }
+  100% {
+    filter: sepia(0) contrast(1) brightness(1);
+    scale: 1;
+  }
+}
+.sk-sq .sq-sepia {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 85% at 50% 42%, transparent 45%, rgba(40, 20, 4, 0.7)),
+    linear-gradient(0deg, rgba(30, 16, 4, 0.8) 0%, transparent 34%);
+  animation: sq-on 9s linear infinite;
+}
+.sk-sq .sq-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 3.1em, rgba(255, 240, 210, 0.12) 3.1em 3.16em, transparent 3.16em 7.4em),
+    radial-gradient(circle, rgba(60, 40, 10, 0.35) 0 0.04em, transparent 0.06em) 0 0 / 0.4em 0.37em;
+  mix-blend-mode: multiply;
+  animation:
+    sq-on 9s linear infinite,
+    sq-jitter 0.3s steps(3) infinite;
+}
+@keyframes sq-on {
+  0%,
+  32% {
+    opacity: 0;
+  }
+  33%,
+  94% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes sq-jitter {
+  50% {
+    background-position:
+      1.3em 0,
+      0.2em 0.1em;
+  }
+}
+.sk-sq .sq-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #fff8e8;
+  opacity: 0;
+  animation: sq-flash 9s linear infinite;
+}
+@keyframes sq-flash {
+  0%,
+  32.5% {
+    opacity: 0;
+  }
+  33% {
+    opacity: 0.8;
+  }
+  37%,
+  100% {
+    opacity: 0;
+  }
+}
+/* episode */
+.sk-sq .sq-ep {
+  position: absolute;
+  left: 5%;
+  top: 3.5%;
+  font-family: "Special Elite", monospace;
+  font-size: 0.72em;
+  letter-spacing: 0.08em;
+  color: #fff3d8;
+  text-shadow: 0 0.06em 0.2em rgba(0, 0, 0, 0.8);
+}
+.sk-sq .sq-ep span {
+  color: #e8cc90;
+}
+/* titre */
+.sk-sq .sq-title {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 19.5%;
+  text-align: right;
+}
+.sk-sq .sq-name {
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.15;
+  color: #fff6e0;
+  text-shadow: 0 0.06em 0.25em rgba(0, 0, 0, 0.85);
+}
+.sk-sq .sq-anime {
+  font-family: "Special Elite", monospace;
+  font-size: 0.66em;
+  color: #e8d4a8;
+  text-shadow: 0 0.05em 0.2em #000;
+}
+/* la fleche */
+.sk-sq .sq-arrow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: sq-arrow 9s cubic-bezier(0.2, 0.9, 0.3, 1) infinite;
+}
+@keyframes sq-arrow {
+  0%,
+  35% {
+    translate: 110% 0;
+  }
+  42%,
+  94% {
+    translate: 0 0;
+  }
+  100% {
+    translate: 110% 0;
+  }
+}
+.sk-sq .sq-arr {
+  filter: drop-shadow(0 0.15em 0.2em rgba(0, 0, 0, 0.6));
+}
+.sk-sq .sq-arrow b {
+  position: absolute;
+  left: 19%;
+  right: 2%;
+  top: 86.3%;
+  height: 7.2%;
+  display: grid;
+  place-items: center;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 1.3em;
+  letter-spacing: 0.1em;
+  color: #3a2a14;
+}
+.tcg.is-active .sk-sq .sq-arrow {
+  animation: sq-shiver 0.25s steps(2) infinite;
+}
+@keyframes sq-shiver {
+  50% {
+    translate: 0.08em 0;
+  }
+}
+
+.tcg[data-lite] .sk-sq :is(.sq-img img, .sq-sepia, .sq-grain, .sq-flash, .sq-arrow) {
+  animation: none;
+}

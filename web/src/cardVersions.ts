@@ -49,7 +49,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string; aNoter
   "metro-2027": { name: "Miroir d'eau", since: "2026-12-13T16:53:00" },
   "encre-2027": { name: "Carte gradée", since: "2026-12-16T12:22:00", aNoter: true },
   "fiche-2027": { name: "Victoire", since: "2026-12-16T11:07:00", aNoter: true },
-  "vitrail-2027": { name: "Gothique", since: "2026-12-13T17:04:00" },
+  "vitrail-2027": { name: "À suivre", since: "2026-12-16T12:32:00", aNoter: true },
   "azulejo-2027": { name: "Sélection", since: "2026-12-16T11:52:00", aNoter: true },
   "origami-2027": { name: "Mignon", since: "2026-12-14T10:55:00" },
   "halloween-2027": { name: "Halloween", since: "2026-12-12" },

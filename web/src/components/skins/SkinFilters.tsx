@@ -27,7 +27,6 @@ import { NoelDefs } from "./frames/noel";
 import { TorcheDefs } from "./frames/torche";
 import { DirectDefs } from "./frames/direct";
 import { PanierDefs } from "./frames/panier";
-import { CathedraleDefs } from "./frames/cathedrale";
 import { NouvelAnDefs } from "./frames/nouvelan";
 import { KoiDefs } from "./frames/koi";
 // Filtres SVG partages par les skins de cartes (rendus une seule fois dans la page).
@@ -68,7 +67,6 @@ export function SkinFilters() {
         <GaletteDefs />
         <NoelDefs />
         <TorcheDefs />
-        <CathedraleDefs />
         <DirectDefs />
         <PanierDefs />
 
