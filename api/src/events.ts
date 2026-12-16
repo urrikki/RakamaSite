@@ -65,7 +65,7 @@ export const EVENTS: GameEvent[] = [
   { id: "encre-2027", name: "Encre et aquarelle", start: "2027-09-20", blurb: "Peint à l'aquarelle sous un prunier en fleurs, son nom calligraphié à l'encre." },
   { id: "fiche-2027", name: "Victoire", start: "2027-09-27", blurb: "L'écran de fin de combat : VICTOIRE !, l'expérience qui monte, LEVEL UP et le butin du perso." },
   { id: "vitrail-2027", name: "Gothique", start: "2027-10-04", blurb: "Le cadre gothique des grandes cartes, en fer noirci et verre bleu de cathédrale." },
-  { id: "azulejo-2027", name: "Ticket à gratter", start: "2027-10-11", blurb: "Un ticket de grattage à son nom : on gratte l'argent, il apparaît dessous." },
+  { id: "azulejo-2027", name: "Sélection", start: "2027-10-11", blurb: "L'écran de choix du combattant : le curseur 1P s'arrête sur le perso, son nom glisse, PRÊT ! au survol." },
   { id: "origami-2027", name: "Mignon", start: "2027-10-18", blurb: "Un chat-nuage tout doux porte son nom. Cette semaine, que des persos féminins.", only: "female" },
   { id: "halloween-2027", name: "Halloween", start: "2027-10-25", blurb: "Tout est dans le noir : ta souris est la lampe torche. Dans l’ombre, des yeux te regardent, et la pile va lâcher." },
   { id: "billet-2027", name: "Billet de banque", start: "2027-11-01", blurb: "Son portrait en couleur sur un billet de la Banque de Rakama, avec guilloches et lampe UV." },

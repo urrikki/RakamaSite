@@ -1,7 +1,6 @@
 import { PerlesDefs } from "./frames/perles";
 import { CelluloDefs } from "./frames/cellulo";
 import { CoupureDefs } from "./frames/coupure";
-import { GrattageDefs } from "./frames/grattage";
 import { ChatNuageDefs } from "./frames/chatnuage";
 import { EncreDefs } from "./frames/encre";
 import { MiroirDeauDefs } from "./frames/miroirdeau";
@@ -62,7 +61,6 @@ export function SkinFilters() {
         <PerlesDefs />
         <CelluloDefs />
         <CoupureDefs />
-        <GrattageDefs />
         <ChatNuageDefs />
         <EncreDefs />
         <MiroirDeauDefs />

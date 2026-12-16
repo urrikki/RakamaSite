@@ -5,7 +5,7 @@ import { Vaporwave } from "./frames/vaporwave";
 import { Perles } from "./frames/perles";
 import { Cellulo } from "./frames/cellulo";
 import { Coupure } from "./frames/coupure";
-import { Grattage } from "./frames/grattage";
+import { Selection } from "./frames/selection";
 import { Victoire } from "./frames/victoire";
 import { Encre } from "./frames/encre";
 import { MiroirDeau } from "./frames/miroirdeau";
@@ -94,7 +94,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 35. Chine : voir frames/encre.tsx
 // ── 36. Alchimie : voir frames/victoire.tsx
 // ── 37. Gothique : voir frames/cathedrale.tsx
-// ── 38. Aurore : voir frames/grattage.tsx
+// ── 38. Aurore : voir frames/selection.tsx
 // ── 39. Mignon : voir frames/chatnuage.tsx
 // ── 40. Venise : voir frames/coupure.tsx
 // ── 41. Azteque : voir frames/cellulo.tsx
@@ -137,7 +137,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   encre: Encre,
   fiche: Victoire,
   vitrail: Cathedrale,
-  azulejo: Grattage,
+  azulejo: Selection,
   origami: ChatNuage,
   billet: Coupure,
   broderie: Cellulo,
