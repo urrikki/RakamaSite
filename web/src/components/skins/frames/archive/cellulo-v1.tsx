@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Stops, Win, fit, rankTxt, rng } from "./kit";
-import { f2 } from "./trace";
-import "./cellulo.css";
+import type { Card as CardT } from "../../../../types";
+import { Stops, Win, fit, rankTxt, rng } from "../kit";
+import { f2 } from "../trace";
+import "./cellulo-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Cellulo » (id broderie), version du 2026-12-13.

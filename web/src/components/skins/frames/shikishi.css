@@ -1,0 +1,130 @@
+/* ═══════════════ Dedicace (semaine « broderie ») : voir shikishi.tsx ═══════════════ */
+.sk.sk-sh {
+  background: #1a1408;
+  color: #fff;
+  overflow: hidden;
+}
+/* le liseré d'or paillete */
+.sk-sh .sh-board {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 0.04em, transparent 0.06em) 0 0 / 0.5em 0.5em,
+    radial-gradient(circle, rgba(255, 240, 180, 0.8) 0 0.05em, transparent 0.07em) 0.25em 0.2em / 0.7em 0.6em,
+    linear-gradient(135deg, #fff0a8, #d8a838 22%, #fff4c0 40%, #b88a1a 58%, #ffe68a 76%, #c89a2a);
+  animation: sh-glit 2.4s steps(3) infinite;
+}
+@keyframes sh-glit {
+  50% {
+    background-position:
+      0.2em 0.1em,
+      0.05em 0.35em,
+      0 0;
+  }
+}
+.sk-sh .sh-img {
+  box-shadow: 0 0 0 0.06em rgba(90, 60, 10, 0.8);
+}
+.sk-sh .sh-shade {
+  position: absolute;
+  inset: 3.6% 3.6% 2.6%;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.62) 0%, rgba(0, 0, 0, 0.2) 26%, transparent 42%);
+}
+/* signature et dedicace */
+.sk-sh .sh-sign {
+  position: absolute;
+  left: 9%;
+  right: 8%;
+  bottom: 6%;
+  text-align: right;
+  rotate: -6deg;
+  transform-origin: 100% 100%;
+}
+.sk-sh .sh-for {
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  font-size: 0.95em;
+  color: #fff;
+  text-shadow: 0 0.04em 0.12em rgba(0, 0, 0, 0.7);
+  animation: sh-write 0.6s steps(10) 0.2s backwards;
+}
+.sk-sh .sh-name {
+  font-family: "Kaushan Script", cursive;
+  line-height: 1.15;
+  padding-right: 0.1em;
+  background: linear-gradient(180deg, #fff6c8 0%, #ffd85a 45%, #d89a1a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0.04em 0 #5a3a00) drop-shadow(0 0.06em 0.12em rgba(0, 0, 0, 0.7));
+  animation: sh-write 1.1s steps(16) 0.7s backwards;
+}
+.sk-sh .sh-date {
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  font-size: 0.85em;
+  color: #fff;
+  text-shadow: 0 0.04em 0.12em rgba(0, 0, 0, 0.7);
+  animation: sh-write 0.5s steps(8) 1.7s backwards;
+}
+@keyframes sh-write {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+/* sceau rouge de l'auteur */
+.sk-sh .sh-seal {
+  position: absolute;
+  left: 9%;
+  bottom: 7%;
+  min-width: 2.2em;
+  padding: 0.35em 0.3em;
+  text-align: center;
+  font-family: "Shippori Mincho", serif;
+  font-weight: 800;
+  font-size: 0.66em;
+  color: #fff3e0;
+  background: #c8241c;
+  border-radius: 0.2em;
+  box-shadow:
+    inset 0 0 0 0.12em #f6e0c0,
+    inset 0 0 0 0.2em #c8241c;
+  rotate: 4deg;
+  animation: sh-stamp 0.35s cubic-bezier(0.2, 1.6, 0.4, 1) 2.2s backwards;
+}
+@keyframes sh-stamp {
+  from {
+    opacity: 0;
+    scale: 2.2;
+  }
+}
+/* film protecteur */
+.sk-sh .sh-film {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.3) 48%, rgba(255, 255, 255, 0.06) 53%, transparent 58%) no-repeat;
+  background-size: 260% 100%;
+  animation: sh-film 6s ease-in-out 2.6s infinite;
+}
+@keyframes sh-film {
+  0% {
+    background-position: 130% 0;
+  }
+  45%,
+  100% {
+    background-position: -30% 0;
+  }
+}
+.tcg.is-active .sk-sh .sh-film {
+  animation: none;
+  background-position: calc(130% - var(--mx, 50%) * 1.6) 0;
+}
+
+.tcg[data-lite] .sk-sh :is(.sh-board, .sh-for, .sh-name, .sh-date, .sh-seal, .sh-film) {
+  animation: none;
+}
