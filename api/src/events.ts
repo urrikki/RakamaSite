@@ -53,7 +53,7 @@ export const EVENTS: GameEvent[] = [
   { id: "synthwave-2027", name: "Feu de la Saint-Jean", start: "2027-06-28", blurb: "La nuit de la Saint-Jean, éclairé par le grand feu. Les braises écrivent son nom." },
   { id: "passeport-2027", name: "Passeport", start: "2027-07-05", blurb: "Sa page d'identité, sous le film holographique." },
   { id: "14-juillet-2027", name: "14 Juillet", start: "2027-07-12", blurb: "Le soir du 14 juillet, sous le feu d'artifice. Son nom écrit au cierge magique." },
-  { id: "carte-a-jouer-2027", name: "Carte postale", start: "2027-07-19", blurb: "Une carte postale de vacances, signée de sa main." },
+  { id: "carte-a-jouer-2027", name: "Pick up", start: "2027-07-19", blurb: "La bannière d'invocation limitée du perso : PICK UP !, taux augmenté, bouton Invoquer ×10." },
   { id: "radio-2027", name: "Écran titre", start: "2027-07-26", blurb: "Le perso est l'illustration de l'écran titre de son propre jeu : logo doré, emblème, PRESS START." },
   { id: "graffiti-2027", name: "Continue ?", start: "2027-08-02", blurb: "Game over : le perso passe au gris, le compte à rebours descend. Une pièce au survol, et il revient en couleurs." },
   { id: "photomaton-2027", name: "Cinq étoiles", start: "2027-08-09", blurb: "Le perso est le cinq étoiles qu'on vient de tirer." },

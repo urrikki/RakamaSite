@@ -16,7 +16,7 @@ import { VisualNovel } from "./frames/visualnovel";
 import { Voeu } from "./frames/voeu";
 import { Continuer } from "./frames/continuer";
 import { Titre } from "./frames/titre";
-import { Postale } from "./frames/postale";
+import { Pickup } from "./frames/pickup";
 import { Passeport } from "./frames/passeport";
 import { Feu } from "./frames/feu";
 import { Train } from "./frames/train";
@@ -82,7 +82,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 23. Egypte : voir frames/train.tsx
 // ── 24. Tempete : voir frames/feu.tsx
 // ── 25. Station : voir frames/passeport.tsx
-// ── 26. Casino : voir frames/postale.tsx
+// ── 26. Casino : voir frames/pickup.tsx
 // ── 27. Horlogerie : voir frames/titre.tsx
 // ── 28. Forge : voir frames/continuer.tsx
 // ── 29. Miroir : voir frames/voeu.tsx
@@ -125,7 +125,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   cahier: Train,
   synthwave: Feu,
   passeport: Passeport,
-  "carte-a-jouer": Postale,
+  "carte-a-jouer": Pickup,
   radio: Titre,
   graffiti: Continuer,
   photomaton: Voeu,

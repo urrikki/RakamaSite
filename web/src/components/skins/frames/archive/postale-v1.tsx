@@ -1,8 +1,8 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt, rng } from "./kit";
-import { f2 } from "./trace";
-import "./postale.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt, rng } from "../kit";
+import { f2 } from "../trace";
+import "./postale-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Carte postale » (id carte-a-jouer), version du 2026-12-13.
