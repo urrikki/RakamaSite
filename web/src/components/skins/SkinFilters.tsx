@@ -1,6 +1,5 @@
 import { PerlesDefs } from "./frames/perles";
 import { ChatNuageDefs } from "./frames/chatnuage";
-import { EncreDefs } from "./frames/encre";
 import { MiroirDeauDefs } from "./frames/miroirdeau";
 import { TableauNoirDefs } from "./frames/tableaunoir";
 import { FanzineDefs } from "./frames/fanzine";
@@ -51,7 +50,6 @@ export function SkinFilters() {
         <ArtificeDefs />
         <PerlesDefs />
         <ChatNuageDefs />
-        <EncreDefs />
         <MiroirDeauDefs />
         <TableauNoirDefs />
         <FanzineDefs />

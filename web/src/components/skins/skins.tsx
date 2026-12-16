@@ -7,7 +7,7 @@ import { Shikishi } from "./frames/shikishi";
 import { Succes } from "./frames/succes";
 import { Selection } from "./frames/selection";
 import { Victoire } from "./frames/victoire";
-import { Encre } from "./frames/encre";
+import { Gradee } from "./frames/gradee";
 import { MiroirDeau } from "./frames/miroirdeau";
 import { TableauNoir } from "./frames/tableaunoir";
 import { Fanzine } from "./frames/fanzine";
@@ -91,7 +91,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 32. Viking : voir frames/fanzine.tsx
 // ── 33. Ruche : voir frames/tableaunoir.tsx
 // ── 34. Arabesque : voir frames/miroirdeau.tsx
-// ── 35. Chine : voir frames/encre.tsx
+// ── 35. Chine : voir frames/gradee.tsx
 // ── 36. Alchimie : voir frames/victoire.tsx
 // ── 37. Gothique : voir frames/cathedrale.tsx
 // ── 38. Aurore : voir frames/selection.tsx
@@ -134,7 +134,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   cassette: Fanzine,
   tableau: TableauNoir,
   metro: MiroirDeau,
-  encre: Encre,
+  encre: Gradee,
   fiche: Victoire,
   vitrail: Cathedrale,
   azulejo: Selection,

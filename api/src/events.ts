@@ -62,7 +62,7 @@ export const EVENTS: GameEvent[] = [
   { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Photocopié sur papier cyan, découpé, collé : son nom en lettres de magazine." },
   { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "La rentrée : il est dessiné à la craie, son nom écrit dessous." },
   { id: "metro-2027", name: "Miroir d'eau", start: "2027-09-13", blurb: "Sous le saule, au matin, il se reflète dans l'eau. Une goutte tombe." },
-  { id: "encre-2027", name: "Encre et aquarelle", start: "2027-09-20", blurb: "Peint à l'aquarelle sous un prunier en fleurs, son nom calligraphié à l'encre." },
+  { id: "encre-2027", name: "Carte gradée", start: "2027-09-20", blurb: "La carte du perso notée 10 et scellée dans son boîtier de collection, posée dans une vitrine éclairée." },
   { id: "fiche-2027", name: "Victoire", start: "2027-09-27", blurb: "L'écran de fin de combat : VICTOIRE !, l'expérience qui monte, LEVEL UP et le butin du perso." },
   { id: "vitrail-2027", name: "Gothique", start: "2027-10-04", blurb: "Le cadre gothique des grandes cartes, en fer noirci et verre bleu de cathédrale." },
   { id: "azulejo-2027", name: "Sélection", start: "2027-10-11", blurb: "L'écran de choix du combattant : le curseur 1P s'arrête sur le perso, son nom glisse, PRÊT ! au survol." },
