@@ -1,0 +1,290 @@
+/* ═══════════════ K.O. (semaine « annees-folles ») : voir ko.tsx ═══════════════ */
+.sk.sk-xk {
+  background: #0a0406;
+  color: #fff;
+  overflow: hidden;
+  --xk-y: #ffd21a;
+  --xk-r: #e8141e;
+}
+.sk-xk .xk-shake {
+  position: absolute;
+  inset: -2%;
+  animation: xk-shake 7s linear infinite;
+}
+@keyframes xk-shake {
+  0%,
+  23% {
+    translate: 0 0;
+  }
+  24% {
+    translate: 0.35em -0.25em;
+  }
+  25% {
+    translate: -0.3em 0.3em;
+  }
+  26% {
+    translate: 0.25em 0.2em;
+  }
+  27% {
+    translate: -0.15em -0.15em;
+  }
+  28%,
+  100% {
+    translate: 0 0;
+  }
+}
+.sk-xk .xk-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, transparent 16%),
+    linear-gradient(0deg, rgba(10, 2, 4, 0.85) 0%, rgba(10, 2, 4, 0.3) 22%, transparent 36%);
+}
+.sk-xk .xk-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(70% 50% at 50% 58%, #fff, rgba(255, 220, 180, 0.6) 60%, transparent);
+  opacity: 0;
+  animation: xk-flash 7s linear infinite;
+}
+@keyframes xk-flash {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  23% {
+    opacity: 1;
+  }
+  32%,
+  100% {
+    opacity: 0;
+  }
+}
+/* barres de vie */
+.sk-xk .xk-hud {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 3%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35em;
+}
+.sk-xk .xk-bar {
+  flex: 1;
+  min-width: 0;
+}
+.sk-xk .xk-bar > i {
+  position: relative;
+  display: block;
+  height: 0.8em;
+  background: #2a0a0a;
+  box-shadow:
+    0 0 0 0.1em #fff,
+    0 0 0 0.2em #1a1a1a;
+  skew: -18deg 0;
+  overflow: hidden;
+}
+.sk-xk .xk-bar > i > i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #fff6a0, var(--xk-y) 45%, #e89a0a);
+}
+.sk-xk .xk-me > i > i {
+  transform-origin: 100% 50%;
+}
+.sk-xk .xk-foe > i > i {
+  transform-origin: 0 50%;
+  animation: xk-drain 7s cubic-bezier(0.5, 0, 0.8, 0.4) infinite;
+}
+.sk-xk .xk-foe > i > .xk-trail {
+  background: var(--xk-r);
+  animation: xk-trail 7s ease-in infinite;
+}
+@keyframes xk-drain {
+  0% {
+    transform: scaleX(0.35);
+  }
+  20%,
+  95% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(0.35);
+  }
+}
+@keyframes xk-trail {
+  0%,
+  8% {
+    transform: scaleX(0.35);
+  }
+  24%,
+  95% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(0.35);
+  }
+}
+.sk-xk .xk-bar span {
+  display: block;
+  margin-top: 0.3em;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 0.55em;
+  letter-spacing: 0.06em;
+  text-shadow: 0.08em 0.08em 0 #000;
+}
+.sk-xk .xk-foe span {
+  text-align: right;
+  color: #ffb0b0;
+}
+.sk-xk .xk-time {
+  flex: none;
+  margin-top: -0.2em;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 1.15em;
+  color: var(--xk-y);
+  text-shadow:
+    0.06em 0.06em 0 #000,
+    0 0 0.3em rgba(0, 0, 0, 0.8);
+}
+/* K.O. */
+.sk-xk .xk-ko {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 58%;
+  display: grid;
+  place-items: center;
+}
+.sk-xk .xk-ko b {
+  grid-area: 1 / 1;
+  font-family: "Bangers", sans-serif;
+  font-size: 5em;
+  line-height: 0.9;
+  letter-spacing: 0.02em;
+  color: var(--xk-r);
+  -webkit-text-stroke: 0.05em var(--xk-y);
+  paint-order: stroke fill;
+  text-shadow:
+    0.05em 0.06em 0 #3a0000,
+    0 0 0.25em rgba(255, 60, 20, 0.7);
+  rotate: -6deg;
+  opacity: 0;
+  animation: xk-slam 7s cubic-bezier(0.2, 1.6, 0.4, 1) infinite;
+}
+@keyframes xk-slam {
+  0%,
+  22% {
+    opacity: 0;
+    scale: 3;
+  }
+  27%,
+  94% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+.tcg.is-active .sk-xk .xk-ko b {
+  animation: xk-reslam 1.2s cubic-bezier(0.2, 1.6, 0.4, 1) infinite;
+}
+@keyframes xk-reslam {
+  0% {
+    opacity: 1;
+    scale: 1.6;
+  }
+  30%,
+  100% {
+    opacity: 1;
+    scale: 1;
+  }
+}
+.sk-xk .xk-burst {
+  grid-area: 1 / 1;
+  width: 15em;
+  height: 9em;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 210, 26, 0.85) 0 3deg, transparent 3deg 16deg);
+  mask: radial-gradient(closest-side, transparent 30%, #000 45%, transparent 100%);
+  opacity: 0;
+  animation: xk-burst 7s ease-out infinite;
+}
+@keyframes xk-burst {
+  0%,
+  22% {
+    opacity: 0;
+    scale: 0.4;
+  }
+  26% {
+    opacity: 1;
+  }
+  45%,
+  100% {
+    opacity: 0;
+    scale: 1.3;
+  }
+}
+/* bas */
+.sk-xk .xk-txt {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 3.5%;
+  text-align: center;
+}
+.sk-xk .xk-perfect {
+  font-family: "Bangers", sans-serif;
+  font-size: 1.1em;
+  letter-spacing: 0.12em;
+  color: var(--xk-y);
+  text-shadow: 0.06em 0.06em 0 #000;
+  opacity: 0;
+  animation: xk-perfect 7s ease-out infinite;
+}
+@keyframes xk-perfect {
+  0%,
+  38% {
+    opacity: 0;
+    translate: 0 0.5em;
+  }
+  44%,
+  94% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.sk-xk .xk-name {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.15;
+  text-transform: uppercase;
+  text-shadow: 0.05em 0.05em 0 var(--xk-r);
+}
+.sk-xk .xk-anime {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.68em;
+  color: #f0d0d0;
+}
+
+.tcg[data-lite] .sk-xk :is(.xk-shake, .xk-flash, .xk-foe > i > i, .xk-ko b, .xk-burst, .xk-perfect) {
+  animation: none;
+}
+.tcg[data-lite] .sk-xk :is(.xk-ko b, .xk-perfect) {
+  opacity: 1;
+}
+.tcg[data-lite] .sk-xk .xk-foe > i > i {
+  transform: scaleX(0);
+}

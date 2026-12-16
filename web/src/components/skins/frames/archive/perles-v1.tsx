@@ -1,8 +1,8 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Stops, Win, fit, rankTxt } from "./kit";
-import { f2 } from "./trace";
-import "./perles.css";
+import type { Card as CardT } from "../../../../types";
+import { Stops, Win, fit, rankTxt } from "../kit";
+import { f2 } from "../trace";
+import "./perles-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Rideau de perles » (id annees-folles), version du 2026-12-13.

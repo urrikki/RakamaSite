@@ -1,4 +1,3 @@
-import { PerlesDefs } from "./frames/perles";
 import { ChatNuageDefs } from "./frames/chatnuage";
 import { MiroirDeauDefs } from "./frames/miroirdeau";
 import { TableauNoirDefs } from "./frames/tableaunoir";
@@ -46,7 +45,6 @@ export function SkinFilters() {
         <NouvelAnDefs />
         <KoiDefs />
         <ArtificeDefs />
-        <PerlesDefs />
         <ChatNuageDefs />
         <MiroirDeauDefs />
         <TableauNoirDefs />
