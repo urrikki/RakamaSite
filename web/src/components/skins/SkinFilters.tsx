@@ -17,7 +17,7 @@ import { TrainDefs } from "./frames/train";
 import { VinyleDefs } from "./frames/vinyle";
 import { WantedDefs } from "./frames/wanted";
 import { BrasierDefs } from "./frames/brasier";
-import { KintsugiDefs } from "./frames/kintsugi";
+import { OfudaDefs } from "./frames/ofuda";
 import { MagazineDefs } from "./frames/magazine";
 import { HanamiDefs } from "./frames/hanami";
 import { TopoDefs } from "./frames/topo";
@@ -79,7 +79,7 @@ export function SkinFilters() {
         <VinyleDefs />
         <WantedDefs />
         <BrasierDefs />
-        <KintsugiDefs />
+        <OfudaDefs />
         <MagazineDefs />
         <HanamiDefs />
         <TopoDefs />
