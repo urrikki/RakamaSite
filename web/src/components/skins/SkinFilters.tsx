@@ -20,7 +20,6 @@ import { RarityDefs } from "../rarity/skins";
 import { AutomneDefs } from "./frames/automne";
 import { GlaceDefs } from "./frames/glace";
 import { LaqueDefs } from "./frames/laque";
-import { GaletteDefs } from "./frames/galette";
 import { NoelDefs } from "./frames/noel";
 import { TorcheDefs } from "./frames/torche";
 import { DirectDefs } from "./frames/direct";
@@ -60,7 +59,6 @@ export function SkinFilters() {
         <TomeDefs />
         <GlaceDefs />
         <LaqueDefs />
-        <GaletteDefs />
         <NoelDefs />
         <TorcheDefs />
         <DirectDefs />

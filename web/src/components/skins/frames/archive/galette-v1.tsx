@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, rankTxt } from "./kit";
-import { f2 } from "./trace";
-import "./galette.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, rankTxt } from "../kit";
+import { f2 } from "../trace";
+import "./galette-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Fete de l'Epiphanie, version du 2026-12-13 : la galette des rois.

@@ -1,0 +1,146 @@
+/* ═══════════════ Quinte royale (semaine « epiphanie ») : voir quinte.tsx ═══════════════ */
+.sk.sk-qf {
+  background: #0a2a18;
+  color: #fff;
+  overflow: hidden;
+}
+.sk-qf .qf-lamp {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(70% 45% at 50% 0%, rgba(255, 230, 160, 0.25), transparent 70%),
+    linear-gradient(180deg, rgba(6, 24, 14, 0.8) 0%, transparent 12%),
+    linear-gradient(0deg, #0b3a20 0%, rgba(11, 58, 32, 0.92) 18%, rgba(11, 58, 32, 0.4) 34%, transparent 46%);
+}
+/* annonce */
+.sk-qf .qf-call {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 3%;
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 0.95em;
+  letter-spacing: 0.04em;
+  background: linear-gradient(180deg, #fff6c8 10%, #f0c040 50%, #b07818 90%) 0 0 / 100% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0.06em 0 #2a1800) drop-shadow(0 0 0.3em rgba(0, 0, 0, 0.7));
+  animation: qf-glint 6s ease-in-out infinite;
+}
+@keyframes qf-glint {
+  0%,
+  80%,
+  100% {
+    filter: drop-shadow(0 0.06em 0 #2a1800) drop-shadow(0 0 0.3em rgba(0, 0, 0, 0.7));
+  }
+  88% {
+    filter: drop-shadow(0 0.06em 0 #2a1800) drop-shadow(0 0 0.5em rgba(255, 220, 120, 0.9));
+  }
+}
+/* cartes en eventail */
+.sk-qf .qf-card {
+  transform-box: view-box;
+  transform-origin: 110px 430px;
+  transform: rotate(var(--a));
+  filter: drop-shadow(-1px 2px 2px rgba(0, 0, 0, 0.5));
+  animation: qf-deal 0.5s cubic-bezier(0.2, 1.2, 0.4, 1) backwards;
+  transition: transform 0.35s;
+}
+@keyframes qf-deal {
+  from {
+    transform: rotate(0deg) translateY(40px);
+    opacity: 0;
+  }
+}
+.tcg.is-active .sk-qf .qf-card {
+  transform: rotate(calc(var(--a) * 1.3));
+}
+.sk-qf .qf-idx {
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  font-size: 9.5px;
+  fill: #d0202a;
+}
+.sk-qf .qf-big {
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  font-size: 24px;
+  fill: #d0202a;
+}
+.sk-qf .qf-lift {
+  animation: qf-lift 6s ease-in-out infinite;
+}
+@keyframes qf-lift {
+  0%,
+  12%,
+  100% {
+    transform: none;
+  }
+  6% {
+    transform: translateY(-7px);
+  }
+}
+.sk-qf .qf-pot {
+  position: absolute;
+  right: 2.5%;
+  top: 79.5%;
+  padding: 0.15em 0.45em;
+  border-radius: 0.3em;
+  background: rgba(10, 30, 18, 0.82);
+  box-shadow: inset 0 0 0 0.08em #d8a82a;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.52em;
+  color: #e8d8a8;
+}
+.sk-qf .qf-pot b {
+  color: #ffd86a;
+}
+/* reflet sur les cartes */
+.sk-qf .qf-gloss {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.4) 48%, transparent 56%) no-repeat;
+  background-size: 300% 100%;
+  mask: linear-gradient(0deg, #000 21%, transparent 24%);
+  animation: qf-gloss 6s ease-in-out 1s infinite;
+}
+@keyframes qf-gloss {
+  0% {
+    background-position: 120% 0;
+  }
+  40%,
+  100% {
+    background-position: -20% 0;
+  }
+}
+/* nom */
+.sk-qf .qf-txt {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 24%;
+  text-align: center;
+}
+.sk-qf .qf-name {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1.15;
+  color: #fff;
+  text-shadow: 0 0.06em 0.25em rgba(0, 0, 0, 0.85);
+}
+.sk-qf .qf-anime {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.66em;
+  color: #c8e8d0;
+}
+
+.tcg[data-lite] .sk-qf :is(.qf-call, .qf-card, .qf-lift, .qf-gloss) {
+  animation: none;
+}
