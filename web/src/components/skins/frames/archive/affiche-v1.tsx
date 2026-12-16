@@ -1,8 +1,8 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt, starPts } from "./kit";
-import { f2 } from "./trace";
-import "./affiche.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt, starPts } from "../kit";
+import { f2 } from "../trace";
+import "./affiche-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Affiche de cirque » (id comics), version du 2026-12-13. Remplace

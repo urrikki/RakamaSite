@@ -18,7 +18,6 @@ import { VinyleDefs } from "./frames/vinyle";
 import { WantedDefs } from "./frames/wanted";
 import { ContactDefs } from "./frames/contact";
 import { BrasierDefs } from "./frames/brasier";
-import { AfficheDefs } from "./frames/affiche";
 import { KintsugiDefs } from "./frames/kintsugi";
 import { MagazineDefs } from "./frames/magazine";
 import { HanamiDefs } from "./frames/hanami";
@@ -82,7 +81,6 @@ export function SkinFilters() {
         <WantedDefs />
         <ContactDefs />
         <BrasierDefs />
-        <AfficheDefs />
         <KintsugiDefs />
         <MagazineDefs />
         <HanamiDefs />

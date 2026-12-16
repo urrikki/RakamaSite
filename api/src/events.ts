@@ -42,7 +42,7 @@ export const EVENTS: GameEvent[] = [
   { id: "thermique-2027", name: "Hanami", start: "2027-04-12", blurb: "Sous les cerisiers en fleur, dans la pluie de pétales." },
   { id: "journal-2027", name: "Une de magazine", start: "2027-04-19", blurb: "Le perso fait la couverture d’un magazine d’anime : titre, dossier spécial, gros titre, pastille collector et code-barres." },
   { id: "kintsugi-2027", name: "Kintsugi", start: "2027-04-26", blurb: "Brisé, puis réparé à l'or : plus précieux qu'avant." },
-  { id: "comics-2027", name: "Affiche de cirque", start: "2027-05-03", blurb: "Tête d'affiche du Grand Cirque Rakama. Tous les soirs." },
+  { id: "comics-2027", name: "Comics", start: "2027-05-03", blurb: "Le perso en couverture de comics : titre en lettres jaunes extrudées, trame de points, étoile collector, POW !" },
   { id: "hublot-2027", name: "Brasier", start: "2027-05-10", blurb: "Le feu monte des bords et embrase le perso : flammes, braises, sceau de fer rougi." },
   { id: "bureau-2027", name: "Planche contact", start: "2027-05-17", blurb: "La photo choisie, entourée au crayon gras. Passe la loupe dessus." },
   { id: "wanted-2027", name: "Avis de recherche", start: "2027-05-24", blurb: "Sa tête est mise à prix : l'affiche WANTED est clouée au mur du saloon, la prime grimpe avec son rang." },
