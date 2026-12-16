@@ -26,7 +26,6 @@ import { TomeDefs } from "./frames/tome";
 import { VaporwaveDefs } from "./frames/vaporwave";
 import { RarityDefs } from "../rarity/skins";
 import { AutomneDefs } from "./frames/automne";
-import { FullComboDefs } from "./frames/fullcombo";
 import { ArtificeDefs } from "./frames/artifice";
 import { GlaceDefs } from "./frames/glace";
 import { LaqueDefs } from "./frames/laque";
@@ -52,7 +51,6 @@ export function SkinFilters() {
         <AutomneDefs />
         <NouvelAnDefs />
         <KoiDefs />
-        <FullComboDefs />
         <ArtificeDefs />
         <PerlesDefs />
         <CelluloDefs />

@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import "./fullcombo.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import "./fullcombo-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Full Combo » (id fete-de-la-musique), version du 2026-12-14.

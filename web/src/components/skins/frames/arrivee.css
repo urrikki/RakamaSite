@@ -1,0 +1,163 @@
+/* ═══════════════ Ligne d'arrivee (semaine « fete-de-la-musique ») : voir arrivee.tsx ═══════════════ */
+.sk.sk-ra {
+  background: #0a0a0e;
+  color: #fff;
+  overflow: hidden;
+  --ra-y: #ffd21a;
+}
+.sk-ra .ra-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(6, 6, 10, 0.9) 0%, rgba(6, 6, 10, 0.5) 24%, transparent 42%);
+}
+/* damier qui ondule */
+.sk-ra .ra-flag {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  top: 0;
+  height: 9%;
+  overflow: hidden;
+  filter: drop-shadow(0 0.15em 0.2em rgba(0, 0, 0, 0.5));
+}
+.sk-ra .ra-flag i {
+  position: absolute;
+  inset: 0 -10%;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.2), transparent 40%, rgba(0, 0, 0, 0.25)),
+    repeating-conic-gradient(#111 0 25%, #f4f4f4 0 50%) 0 0 / 1.3em 1.3em;
+  clip-path: polygon(0 0, 100% 0, 100% 80%, 90% 100%, 80% 80%, 70% 100%, 60% 80%, 50% 100%, 40% 80%, 30% 100%, 20% 80%, 10% 100%, 0 80%);
+  animation: ra-wave 1.6s ease-in-out infinite alternate;
+}
+@keyframes ra-wave {
+  from {
+    translate: -0.6em 0;
+    skew: -4deg 0;
+  }
+  to {
+    translate: 0.6em 0;
+    skew: 4deg 0;
+  }
+}
+/* nouveau record */
+.sk-ra .ra-record {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 11%;
+  text-align: center;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 0.9em;
+  color: var(--ra-y);
+  text-shadow:
+    0.06em 0.06em 0 #000,
+    0 0 0.4em rgba(255, 210, 26, 0.7);
+  animation: ra-blink 1.4s ease-in-out 1.6s infinite alternate backwards;
+}
+@keyframes ra-blink {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.35;
+  }
+}
+/* pied : 1er et infos */
+.sk-ra .ra-foot {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 3.5%;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5em;
+}
+.sk-ra .ra-pos {
+  flex: none;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 5.2em;
+  line-height: 0.85;
+  background: linear-gradient(180deg, #fffbe0 0%, #ffe25a 40%, #e8a01a 70%, #fff0a0 85%, #b8780a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0.04em 0.04em 0 #3a2000) drop-shadow(0 0 0.15em rgba(0, 0, 0, 0.6));
+  animation: ra-slam 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) 0.3s backwards;
+  transition: filter 0.3s;
+}
+.sk-ra .ra-pos sup {
+  font-size: 0.35em;
+  vertical-align: 1.4em;
+}
+@keyframes ra-slam {
+  from {
+    opacity: 0;
+    scale: 2.4;
+  }
+}
+.tcg.is-active .sk-ra .ra-pos {
+  filter: drop-shadow(0.04em 0.04em 0 #3a2000) drop-shadow(0 0 0.35em rgba(255, 220, 80, 1));
+}
+.sk-ra .ra-info {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 0.1em;
+  border-left: 0.2em solid var(--ra-y);
+  padding-left: 0.45em;
+  animation: ra-in 0.4s ease-out 0.6s backwards;
+}
+@keyframes ra-in {
+  from {
+    opacity: 0;
+    translate: 1em 0;
+  }
+}
+.sk-ra .ra-name {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+.sk-ra .ra-anime {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.72em;
+  color: #cfcfd8;
+}
+.sk-ra .ra-time {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35em;
+  margin-top: 0.15em;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 800;
+}
+.sk-ra .ra-time span {
+  font-size: 0.5em;
+  color: var(--ra-y);
+}
+.sk-ra .ra-time b {
+  font-size: 0.85em;
+}
+.sk-ra .ra-lap {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 800;
+  font-size: 0.5em;
+  color: #cfcfd8;
+}
+@container (max-width: 279px) {
+  .sk-ra .ra-lap,
+  .sk-ra .ra-time span {
+    display: none;
+  }
+}
+
+.tcg[data-lite] .sk-ra :is(.ra-flag i, .ra-record, .ra-pos, .ra-info) {
+  animation: none;
+}
