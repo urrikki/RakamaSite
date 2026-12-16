@@ -1,0 +1,205 @@
+/* ═══════════════ Camescope (semaine « synthwave ») : voir camescope.tsx ═══════════════ */
+.sk.sk-vh {
+  background: #0a0a10;
+  color: #fff;
+  overflow: hidden;
+}
+/* l'image passee sur bande */
+.sk-vh .vh-img img {
+  filter: url(#vh-tape) contrast(1.08) brightness(1.05) sepia(0.12);
+}
+.tcg.is-active .sk-vh .vh-img {
+  animation: vh-pause 0.18s steps(2) infinite;
+}
+@keyframes vh-pause {
+  50% {
+    translate: 0 0.12em;
+  }
+}
+/* lignes de balayage, grain, vignettage */
+.sk-vh .vh-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 0.1em, transparent 0.1em 0.3em),
+    radial-gradient(circle, rgba(255, 255, 255, 0.12) 0 0.03em, transparent 0.05em) 0 0 / 0.33em 0.29em,
+    radial-gradient(130% 90% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.55)),
+    linear-gradient(0deg, rgba(0, 0, 10, 0.65) 0%, transparent 30%);
+  animation: vh-grain 0.25s steps(3) infinite;
+}
+@keyframes vh-grain {
+  50% {
+    background-position:
+      0 0,
+      0.11em 0.07em,
+      0 0,
+      0 0;
+  }
+}
+/* frange de bruit en bas (commutation des tetes) */
+.sk-vh .vh-head {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: 0;
+  height: 2.4%;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0 0.1em, rgba(40, 40, 60, 0.6) 0.1em 0.35em, rgba(255, 255, 255, 0.4) 0.35em 0.42em, transparent 0.42em 0.9em),
+    linear-gradient(0deg, #1a1a26, #3a3a4a);
+  clip-path: polygon(0 40%, 8% 10%, 17% 55%, 26% 0, 38% 35%, 47% 15%, 59% 60%, 68% 5%, 79% 45%, 88% 20%, 100% 50%, 100% 100%, 0 100%);
+  animation: vh-head 0.2s steps(3) infinite;
+}
+@keyframes vh-head {
+  50% {
+    background-position:
+      0.5em 0,
+      0 0;
+    translate: 0.4em 0;
+  }
+}
+/* bande de tracking qui descend */
+.sk-vh .vh-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -12%;
+  height: 7%;
+  pointer-events: none;
+  backdrop-filter: blur(0.08em) brightness(1.3) saturate(0.4);
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.25) 0 0.05em, transparent 0.05em 0.25em),
+    linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.15) 50%, transparent);
+  animation: vh-track 6s linear infinite;
+}
+@keyframes vh-track {
+  0%,
+  60% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  61% {
+    opacity: 1;
+  }
+  95% {
+    translate: 0 1700%;
+    opacity: 1;
+  }
+  96%,
+  100% {
+    translate: 0 1700%;
+    opacity: 0;
+  }
+}
+/* incrustations */
+.sk-vh .vh-top {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  top: 3.5%;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: "VT323", monospace;
+  font-size: 1.5em;
+  line-height: 1;
+  text-shadow:
+    0.06em 0.06em 0 rgba(0, 0, 0, 0.8),
+    0 0 0.2em rgba(0, 0, 0, 0.6);
+}
+.sk-vh .vh-rec {
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+}
+.sk-vh .vh-rec i {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: #ff2a2a;
+  box-shadow: 0 0 0.3em #ff2a2a;
+  animation: vh-blink 1s steps(2) infinite;
+}
+@keyframes vh-blink {
+  50% {
+    opacity: 0;
+  }
+}
+.sk-vh .vh-pause {
+  display: none;
+}
+.tcg.is-active .sk-vh .vh-rec {
+  display: none;
+}
+.tcg.is-active .sk-vh .vh-pause {
+  display: block;
+}
+.sk-vh .vh-bat {
+  margin-left: auto;
+  position: relative;
+  width: 1.4em;
+  height: 0.65em;
+  border: 0.08em solid #fff;
+  box-shadow: 0.06em 0.06em 0 rgba(0, 0, 0, 0.8);
+}
+.sk-vh .vh-bat::after {
+  content: "";
+  position: absolute;
+  right: -0.2em;
+  top: 0.15em;
+  width: 0.12em;
+  height: 0.25em;
+  background: #fff;
+}
+.sk-vh .vh-bat i {
+  position: absolute;
+  inset: 0.08em 0.4em 0.08em 0.08em;
+  background: #fff;
+}
+.sk-vh .vh-tc {
+  position: absolute;
+  left: 5%;
+  top: 10.5%;
+  font-family: "VT323", monospace;
+  font-size: 1em;
+  text-shadow: 0.06em 0.06em 0 rgba(0, 0, 0, 0.8);
+}
+.sk-vh .vh-bot {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 3.6%;
+  font-family: "VT323", monospace;
+  text-shadow:
+    0.06em 0.06em 0 rgba(0, 0, 0, 0.85),
+    0 0 0.25em rgba(0, 0, 0, 0.6);
+}
+.sk-vh .vh-name {
+  line-height: 0.95;
+  color: #fff;
+  text-transform: uppercase;
+}
+.sk-vh .vh-anime {
+  font-size: 1em;
+  color: #e8e8ff;
+}
+.sk-vh .vh-date {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.1em;
+  font-size: 1.05em;
+  color: #ffe08a;
+}
+@container (max-width: 279px) {
+  .sk-vh .vh-tc {
+    display: none;
+  }
+}
+
+.tcg[data-lite] .sk-vh :is(.vh-scan, .vh-track, .vh-rec i, .vh-head) {
+  animation: none;
+}
+.tcg[data-lite] .sk-vh .vh-track {
+  display: none;
+}

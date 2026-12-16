@@ -50,7 +50,7 @@ export const EVENTS: GameEvent[] = [
   { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "Une carte du ciel gravée à l'or, l'anneau des signes tourne autour de lui." },
   { id: "cahier-2027", name: "Évolution", start: "2027-06-14", blurb: "L'écran d'évolution des jeux de monstres : le perso palpite en lumière bleue, éclair blanc, et il apparaît sous sa vraie forme." },
   { id: "fete-de-la-musique-2027", name: "Ligne d'arrivée", start: "2027-06-21", blurb: "L'écran d'arrivée d'un jeu de course : drapeau à damier, 1er doré, chrono et nouveau record." },
-  { id: "synthwave-2027", name: "Feu de la Saint-Jean", start: "2027-06-28", blurb: "La nuit de la Saint-Jean, éclairé par le grand feu. Les braises écrivent son nom." },
+  { id: "synthwave-2027", name: "Caméscope", start: "2027-06-28", blurb: "Le perso filmé au caméscope sur une vieille VHS : couleurs qui bavent, lignes de balayage, REC qui clignote, bande de tracking qui passe." },
   { id: "passeport-2027", name: "Bonus de connexion", start: "2027-07-05", blurb: "Le calendrier des 7 jours de connexion : chaque jour un cadeau, cette semaine c'est le perso. Le tampon REÇU tombe sur le jour." },
   { id: "14-juillet-2027", name: "14 Juillet", start: "2027-07-12", blurb: "Le soir du 14 juillet, sous le feu d'artifice. Son nom écrit au cierge magique." },
   { id: "carte-a-jouer-2027", name: "Pick up", start: "2027-07-19", blurb: "La bannière d'invocation limitée du perso : PICK UP !, taux augmenté, bouton Invoquer ×10." },
