@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt, rng } from "./kit";
-import { f2 } from "./trace";
-import "./miroirdeau.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt, rng } from "../kit";
+import { f2 } from "../trace";
+import "./miroirdeau-v2.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Miroir d'eau » (id metro), version du 2026-12-13.

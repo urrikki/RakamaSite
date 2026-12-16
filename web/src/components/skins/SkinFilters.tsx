@@ -1,5 +1,4 @@
 import { ChatNuageDefs } from "./frames/chatnuage";
-import { MiroirDeauDefs } from "./frames/miroirdeau";
 import { TableauNoirDefs } from "./frames/tableaunoir";
 import { FanzineDefs } from "./frames/fanzine";
 import { VoeuDefs } from "./frames/voeu";
@@ -45,7 +44,6 @@ export function SkinFilters() {
         <KoiDefs />
         <ArtificeDefs />
         <ChatNuageDefs />
-        <MiroirDeauDefs />
         <TableauNoirDefs />
         <FanzineDefs />
         <VoeuDefs />

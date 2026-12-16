@@ -46,7 +46,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string; aNoter
   "rpg-2027": { name: "Boss final", since: "2026-12-15T23:36:00" },
   "cassette-2027": { name: "Fanzine punk", since: "2026-12-14T11:45:00" },
   "tableau-2027": { name: "Tableau noir", since: "2026-12-13T16:48:00" },
-  "metro-2027": { name: "Miroir d'eau", since: "2026-12-13T16:53:00" },
+  "metro-2027": { name: "Carte de joueur", since: "2026-12-16T12:37:00", aNoter: true },
   "encre-2027": { name: "Carte gradée", since: "2026-12-16T12:22:00", aNoter: true },
   "fiche-2027": { name: "Victoire", since: "2026-12-16T11:07:00", aNoter: true },
   "vitrail-2027": { name: "À suivre", since: "2026-12-16T12:32:00", aNoter: true },

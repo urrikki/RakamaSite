@@ -61,7 +61,7 @@ export const EVENTS: GameEvent[] = [
   { id: "rpg-2027", name: "Boss final", start: "2027-08-23", blurb: "Alerte : un boss approche. Le bandeau rouge WARNING barre l'écran, les gyrophares tournent, la cible est identifiée." },
   { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Photocopié sur papier cyan, découpé, collé : son nom en lettres de magazine." },
   { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "La rentrée : il est dessiné à la craie, son nom écrit dessous." },
-  { id: "metro-2027", name: "Miroir d'eau", start: "2027-09-13", blurb: "Sous le saule, au matin, il se reflète dans l'eau. Une goutte tombe." },
+  { id: "metro-2027", name: "Carte de joueur", start: "2027-09-13", blurb: "La carte de joueur des jeux de foot : note générale, poste, écusson, et les six statistiques sur un panneau d'or." },
   { id: "encre-2027", name: "Carte gradée", start: "2027-09-20", blurb: "La carte du perso notée 10 et scellée dans son boîtier de collection, posée dans une vitrine éclairée." },
   { id: "fiche-2027", name: "Victoire", start: "2027-09-27", blurb: "L'écran de fin de combat : VICTOIRE !, l'expérience qui monte, LEVEL UP et le butin du perso." },
   { id: "vitrail-2027", name: "À suivre", start: "2027-10-04", blurb: "La fin d'un épisode : l'image se fige, vire au sépia, et la grosse flèche À SUIVRE glisse en bas." },
