@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt, rng } from "./kit";
-import { f2 } from "./trace";
-import "./invocation.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt, rng } from "../kit";
+import { f2 } from "../trace";
+import "./invocation-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Invocation » (id hublot), version du 2026-12-14. Remplace Concert

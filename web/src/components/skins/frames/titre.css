@@ -10,8 +10,8 @@
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(90% 40% at 50% 0%, rgba(255, 246, 220, 0.28), transparent 70%),
-    linear-gradient(180deg, transparent 48%, rgba(6, 8, 20, 0.55) 68%, rgba(6, 8, 20, 0.92) 100%);
+    radial-gradient(90% 40% at 50% 0%, rgba(255, 246, 220, 0.22), transparent 70%),
+    linear-gradient(180deg, rgba(6, 8, 20, 0.45) 0%, transparent 12%, transparent 62%, rgba(6, 8, 20, 0.5) 78%, rgba(6, 8, 20, 0.88) 100%);
 }
 /* particules de lumiere qui montent */
 .sk-tt .tt-motes i {
@@ -53,7 +53,7 @@
 }
 .sk-tt .tt-spin {
   transform-box: view-box;
-  transform-origin: 50% 63.84%;
+  transform-origin: 50% 72.31%;
   animation: tt-spin 60s linear infinite;
 }
 .sk-tt .tt-rev {
@@ -73,7 +73,7 @@
   position: absolute;
   left: 5%;
   right: 5%;
-  top: 60%;
+  top: 66%;
   text-align: center;
   animation: tt-logo 1.1s cubic-bezier(0.2, 0.9, 0.3, 1) 0.7s backwards;
 }
@@ -175,7 +175,16 @@
   }
 }
 .sk-tt .tt-new {
+  display: flex;
+  gap: 1.2em;
   opacity: 0;
+  color: rgba(255, 255, 255, 0.7);
+  letter-spacing: 0.12em;
+}
+.sk-tt .tt-new em {
+  font-style: normal;
+}
+.sk-tt .tt-new em:first-child {
   color: #ffe08a;
 }
 .tcg.is-active .sk-tt .tt-press {
@@ -213,6 +222,78 @@
     display: none;
   }
 }
+/* en haut : logo du studio et version */
+.sk-tt .tt-studio {
+  position: absolute;
+  left: 5%;
+  top: 3.4%;
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 0.7em;
+  letter-spacing: 0.16em;
+  color: #fff;
+  text-shadow: 0 0.06em 0.15em #000;
+}
+.sk-tt .tt-studio b {
+  width: 0.7em;
+  height: 0.7em;
+  rotate: 45deg;
+  border: 0.12em solid #ffe08a;
+  box-shadow: inset 0 0 0 0.12em rgba(255, 224, 138, 0.4);
+}
+.sk-tt .tt-studio small {
+  font-size: 0.7em;
+  margin-left: 0.2em;
+  color: #ffe08a;
+}
+.sk-tt .tt-ver {
+  position: absolute;
+  right: 5%;
+  top: 3.6%;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.62em;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 0.06em 0.15em #000;
+}
+@container (max-width: 279px) {
+  .sk-tt .tt-ver {
+    display: none;
+  }
+}
+/* eclat d'objectif qui traverse en diagonale */
+.sk-tt .tt-flare {
+  position: absolute;
+  inset: -20%;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(255, 246, 210, 0.9) 0 1%, rgba(255, 220, 140, 0.35) 3%, transparent 9%),
+    linear-gradient(115deg, transparent 47%, rgba(255, 240, 200, 0.22) 50%, transparent 53%);
+  mix-blend-mode: screen;
+  translate: -45% -40%;
+  animation: tt-flare 8s ease-in-out 2.5s infinite;
+}
+@keyframes tt-flare {
+  0% {
+    translate: -45% -40%;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  40% {
+    translate: 40% 30%;
+    opacity: 0;
+  }
+  100% {
+    translate: 40% 30%;
+    opacity: 0;
+  }
+}
 /* entree : fondu depuis le blanc */
 .sk-tt .tt-white {
   position: absolute;
@@ -231,6 +312,6 @@
 .tcg[data-lite] .sk-tt :is(.tt-emblem, .tt-spin, .tt-logo, .tt-name span, .tt-sub, .tt-start, .tt-press, .tt-white) {
   animation: none;
 }
-.tcg[data-lite] .sk-tt .tt-motes {
+.tcg[data-lite] .sk-tt :is(.tt-motes, .tt-flare) {
   display: none;
 }

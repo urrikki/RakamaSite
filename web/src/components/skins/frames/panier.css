@@ -1,0 +1,134 @@
+/* ═══════════════ Paques, le panier d'oeufs : voir panier.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-oe {
+  background: #2a1404;
+  color: #fff;
+  overflow: hidden;
+}
+/* lumiere du matin : rechauffe l'image, assombrit un peu le bas pour le nom */
+.sk-oe .oe-warm {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(255, 226, 160, 0.16), transparent 40%),
+    linear-gradient(0deg, rgba(40, 18, 4, 0.7) 0%, rgba(40, 18, 4, 0.25) 26%, transparent 44%);
+}
+.sk-oe .oe-light {
+  mix-blend-mode: screen;
+  animation: oe-breathe 5s ease-in-out infinite alternate;
+}
+@keyframes oe-breathe {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.sk-oe .oe-nest {
+  filter: drop-shadow(0 0.08em 0.12em rgba(30, 12, 2, 0.5));
+}
+/* entree : les oeufs tombent dans le nid l'un apres l'autre */
+.sk-oe .oe-egg {
+  transform-box: fill-box;
+  transform-origin: 50% 90%;
+  animation: oe-drop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d) backwards;
+}
+@keyframes oe-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.6);
+  }
+}
+.sk-oe .oe-wobble {
+  animation:
+    oe-drop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) var(--d) backwards,
+    oe-wobble 5s ease-in-out calc(var(--d) + 2s) infinite;
+}
+@keyframes oe-wobble {
+  0%,
+  78%,
+  100% {
+    rotate: 0deg;
+  }
+  82% {
+    rotate: -12deg;
+  }
+  86% {
+    rotate: 10deg;
+  }
+  90% {
+    rotate: -6deg;
+  }
+  94% {
+    rotate: 3deg;
+  }
+}
+.tcg.is-active .sk-oe .oe-egg {
+  animation: oe-wobble 0.9s ease-in-out infinite;
+}
+.sk-oe .oe-bow {
+  transform-box: fill-box;
+  transform-origin: 50% 30%;
+  animation: oe-bow 4s ease-in-out infinite alternate;
+}
+@keyframes oe-bow {
+  to {
+    rotate: 4deg;
+  }
+}
+.sk-oe .oe-glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: oe-glint 2.8s ease-in-out infinite;
+}
+@keyframes oe-glint {
+  0%,
+  60%,
+  100% {
+    opacity: 0;
+    scale: 0.4;
+  }
+  75% {
+    opacity: 1;
+    scale: 1.2;
+  }
+}
+/* le nom en chocolat moule, en bas au milieu */
+.sk-oe .oe-txt {
+  position: absolute;
+  left: 8%;
+  right: 22%;
+  bottom: 5%;
+  animation: oe-fade 0.6s ease-out 1.6s backwards;
+}
+@keyframes oe-fade {
+  from {
+    opacity: 0;
+  }
+}
+.sk-oe .oe-name {
+  font-family: "Shrikhand", serif;
+  line-height: 1.3;
+  padding: 0 0.12em;
+  background: linear-gradient(180deg, #c98a52 0%, #a0602c 30%, #7a3e16 55%, #5a2a0c 80%, #7a4018 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 0.05em #fff1d0) drop-shadow(0 0 0.05em #fff1d0) drop-shadow(0 0 0.03em #fff1d0) drop-shadow(0 0.08em 0.08em rgba(20, 8, 2, 0.75));
+}
+.sk-oe .oe-anime {
+  margin-top: 0.15em;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  color: #fff4c4;
+  text-shadow:
+    0 0.06em 0.12em rgba(30, 12, 2, 0.95),
+    0 0 0.35em rgba(30, 12, 2, 0.7);
+}
+
+.tcg[data-lite] .sk-oe :is(.oe-light, .oe-bow, .oe-egg, .oe-wobble, .oe-glint, .oe-txt) {
+  animation: none;
+}

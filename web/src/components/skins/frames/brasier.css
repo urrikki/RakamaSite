@@ -1,0 +1,152 @@
+/* ═══════════════ Brasier (semaine « hublot ») : voir brasier.tsx ═══════════════ */
+.sk.sk-bz {
+  background: #1a0402;
+  color: #fff;
+  overflow: hidden;
+}
+/* la lumiere du feu : orange par le bas, sombre en bas pour le nom */
+.sk-bz .bz-heat {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, rgba(36, 4, 2, 0.82) 0%, rgba(60, 8, 2, 0.4) 24%, transparent 46%),
+    radial-gradient(130% 60% at 50% 0%, rgba(20, 2, 2, 0.35), transparent 60%);
+  animation: bz-flick 0.9s steps(3) infinite alternate;
+}
+@keyframes bz-flick {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.sk-bz .bz-heat::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(255, 110, 30, 0.45), rgba(255, 120, 40, 0.12) 50%, transparent 75%);
+  mix-blend-mode: screen;
+}
+.sk-bz .bz-fire {
+  filter: drop-shadow(0 0 0.5em rgba(255, 90, 20, 0.7));
+}
+/* entree : le feu prend du bas */
+.sk-bz .bz-rise {
+  transform-box: view-box;
+  transform-origin: 50% 100%;
+  animation: bz-rise 1.2s cubic-bezier(0.3, 0, 0.2, 1) backwards;
+}
+@keyframes bz-rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+/* les flammes dansent */
+.sk-bz .bz-t {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bz-dance var(--t) ease-in-out var(--d) infinite alternate;
+}
+@keyframes bz-dance {
+  0% {
+    transform: scaleY(0.82) skewX(-3deg);
+  }
+  50% {
+    transform: scaleY(1.05) skewX(2deg);
+  }
+  100% {
+    transform: scaleY(0.92) skewX(-1deg);
+  }
+}
+.tcg.is-active .sk-bz .bz-t {
+  animation-duration: 0.35s;
+}
+.tcg.is-active .sk-bz .bz-rise {
+  transform: scaleY(1.25);
+  transition: transform 0.4s;
+}
+/* braises qui montent */
+.sk-bz .bz-embers i {
+  position: absolute;
+  bottom: 2%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe0 0 25%, #ffb52a 45%, rgba(255, 90, 20, 0) 72%);
+  animation-name: bz-ember;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes bz-ember {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx), -24em);
+    opacity: 0;
+  }
+}
+.sk-bz .bz-ui {
+  filter: drop-shadow(0 0 0.35em rgba(255, 110, 30, 0.8));
+  animation: bz-glow 1.6s ease-in-out infinite alternate;
+}
+@keyframes bz-glow {
+  to {
+    filter: drop-shadow(0 0 0.6em rgba(255, 150, 40, 1));
+  }
+}
+.sk-bz .bz-rank {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 7.6px;
+}
+/* le nom en metal en fusion */
+.sk-bz .bz-txt {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 6%;
+  text-align: center;
+  animation: bz-in 0.6s ease-out 1s backwards;
+}
+@keyframes bz-in {
+  from {
+    opacity: 0;
+    filter: blur(0.2em);
+  }
+}
+.sk-bz .bz-name {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 0.03em;
+  background: linear-gradient(180deg, #fffbe0 0%, #ffe36a 35%, #ff9a2a 65%, #d8400a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 0.04em #3a0802) drop-shadow(0 0 0.04em #3a0802) drop-shadow(0 0 0.3em rgba(255, 120, 30, 0.9));
+}
+.sk-bz .bz-anime {
+  margin-top: 0.1em;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  color: #fff0d0;
+  text-shadow:
+    0 0.06em 0.12em #2a0602,
+    0 0 0.4em #2a0602;
+}
+
+.tcg[data-lite] .sk-bz :is(.bz-heat, .bz-rise, .bz-t, .bz-ui, .bz-txt) {
+  animation: none;
+}
+.tcg[data-lite] .sk-bz .bz-embers {
+  display: none;
+}
+.tcg[data-lite] .sk-bz .bz-fire g {
+  filter: none;
+}

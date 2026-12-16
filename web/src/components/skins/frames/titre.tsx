@@ -23,6 +23,11 @@ import "./titre.css";
 //   - boucle : reflet sur le logo toutes les 6 s, PRESS START clignote, les
 //     particules montent ;
 //   - survol : on « appuie » : flash, PRESS START devient NOUVELLE PARTIE.
+// Version 2 (Urrikki 2/5 : « on voit pas la carte et il n'y a pas grand-chose
+// a se mettre sous la dent ») : l'image n'est plus assombrie, seulement le
+// pied ; l'embleme descend derriere le logo, plus petit, hors du visage ; en
+// haut, le logo du studio et la version ; un eclat d'objectif qui traverse ;
+// le menu (Nouvelle partie, Continuer, Options) remplace PRESS START au survol.
 // ─────────────────────────────────────────────────────────────
 
 type P = { card: CardT; day: number; seed: number };
@@ -33,7 +38,7 @@ const MOTES = (() => {
 })();
 
 /** L'embleme du logo : anneaux dores gradues, etoile a huit branches, rayons */
-const C = { x: 110, y: 196 };
+const C = { x: 110, y: 222 };
 const ring = (r: number, n: number, len: number) =>
   Array.from({ length: n }, (_, i) => {
     const a = (i / n) * Math.PI * 2;
@@ -42,13 +47,13 @@ const ring = (r: number, n: number, len: number) =>
   }).join(" ");
 const STAR = Array.from({ length: 16 }, (_, i) => {
   const a = (i / 16) * Math.PI * 2 - Math.PI / 2;
-  const r = i % 2 ? 20 : 58;
+  const r = i % 2 ? 15 : 44;
   return `${(C.x + r * Math.cos(a)).toFixed(2)},${(C.y + r * Math.sin(a)).toFixed(2)}`;
 }).join(" ");
 const RAYS = Array.from({ length: 24 }, (_, i) => {
   const a = (i / 24) * Math.PI * 2;
-  const r0 = 60;
-  const r1 = i % 2 ? 78 : 92;
+  const r0 = 46;
+  const r1 = i % 2 ? 58 : 68;
   return `M${(C.x + r0 * Math.cos(a)).toFixed(2)} ${(C.y + r0 * Math.sin(a)).toFixed(2)} L${(C.x + r1 * Math.cos(a)).toFixed(2)} ${(C.y + r1 * Math.sin(a)).toFixed(2)}`;
 }).join(" ");
 
@@ -71,14 +76,14 @@ export function Titre({ card, day }: P) {
       <Layer className="tt-emblem">
         <g className="tt-spin">
           <path d={RAYS} stroke="#ffe08a" strokeWidth="0.6" opacity="0.55" />
-          <circle cx={C.x} cy={C.y} r="52" fill="none" stroke="#ffe08a" strokeWidth="0.9" />
-          <path d={ring(52, 48, 2.2)} stroke="#ffe08a" strokeWidth="0.6" />
+          <circle cx={C.x} cy={C.y} r="40" fill="none" stroke="#ffe08a" strokeWidth="0.9" />
+          <path d={ring(40, 48, 2)} stroke="#ffe08a" strokeWidth="0.6" />
         </g>
         <g className="tt-spin tt-rev">
-          <circle cx={C.x} cy={C.y} r="40" fill="none" stroke="#fff0b0" strokeWidth="0.5" strokeDasharray="1.5 2.5" />
+          <circle cx={C.x} cy={C.y} r="31" fill="none" stroke="#fff0b0" strokeWidth="0.5" strokeDasharray="1.5 2.5" />
           <polygon points={STAR} fill="rgba(255,224,138,0.08)" stroke="#ffe08a" strokeWidth="0.7" />
         </g>
-        <circle cx={C.x} cy={C.y} r="57" fill="none" stroke="#fff6d0" strokeWidth="0.35" />
+        <circle cx={C.x} cy={C.y} r="44" fill="none" stroke="#fff6d0" strokeWidth="0.35" />
       </Layer>
       <div className="tt-logo">
         <div className="tt-name fr-line" style={{ fontSize: fit(card.name, 2.3, 11, 1.1) }}>
@@ -95,9 +100,18 @@ export function Titre({ card, day }: P) {
       </div>
       <div className="tt-start">
         <span className="tt-press">PRESS START</span>
-        <span className="tt-new">▶ NOUVELLE PARTIE</span>
+        <span className="tt-new">
+          <em>▶ NOUVELLE PARTIE</em>
+          <em>CONTINUER</em>
+        </span>
       </div>
       <div className="tt-copy">© 2027 RAKAMA · JOUR {day}</div>
+      <div className="tt-studio">
+        <b />
+        RAKAMA<small>GAMES</small>
+      </div>
+      <div className="tt-ver">VER. 1.0{day}</div>
+      <i className="tt-flare" />
       <i className="tt-white" />
     </div>
   );
