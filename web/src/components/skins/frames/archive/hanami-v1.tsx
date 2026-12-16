@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt, rng } from "./kit";
-import { bez, dir, f2, taper, type Pt } from "./trace";
-import "./hanami.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt, rng } from "../kit";
+import { bez, dir, f2, taper, type Pt } from "../trace";
+import "./hanami-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Hanami » (id thermique), version du 2026-12-13. Remplace le Dragon

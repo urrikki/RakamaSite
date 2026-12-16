@@ -1,0 +1,192 @@
+/* ═══════════════ Thermique (semaine « thermique ») : voir thermique.tsx ═══════════════ */
+.sk.sk-tq {
+  background: #05020e;
+  color: #fff;
+  overflow: hidden;
+  font-family: "Space Grotesk", sans-serif;
+}
+/* l'image vue en chaleur ; vraie couleur au survol */
+.sk-tq .tq-img img {
+  filter: url(#tq-heat) contrast(1.15);
+  animation: tq-wake 1.2s ease-out backwards;
+  transition: filter 0.4s;
+}
+@keyframes tq-wake {
+  from {
+    filter: url(#tq-heat) brightness(0);
+  }
+}
+.tcg.is-active .sk-tq .tq-img img {
+  filter: none;
+}
+/* bruit du capteur et ligne de balayage */
+.sk-tq .tq-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 0.08em, transparent 0.08em 0.24em),
+    radial-gradient(90% 80% at 50% 45%, transparent 55%, rgba(0, 0, 0, 0.65) 100%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.7) 0%, transparent 24%);
+  animation: tq-flick 0.18s steps(2) infinite;
+}
+@keyframes tq-flick {
+  50% {
+    opacity: 0.88;
+  }
+}
+.sk-tq .tq-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0.1em;
+  top: 0;
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 0.6em rgba(255, 255, 255, 0.5);
+  animation: tq-scan 4s linear infinite;
+}
+@keyframes tq-scan {
+  to {
+    top: 100%;
+  }
+}
+/* bande du haut */
+.sk-tq .tq-top {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 3%;
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 0.66em;
+  letter-spacing: 0.08em;
+  text-shadow: 0 0 0.2em #000;
+}
+.sk-tq .tq-rec {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+.sk-tq .tq-rec i {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: #ff2a2a;
+  animation: tq-blink 1s steps(2) infinite;
+}
+@keyframes tq-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@container (max-width: 279px) {
+  .sk-tq .tq-top > span:nth-child(2),
+  .sk-tq .tq-scale span {
+    display: none;
+  }
+}
+/* reticule et mesure */
+.sk-tq .tq-aim {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: 0;
+  height: 0;
+  animation: tq-drift 7s ease-in-out infinite alternate;
+}
+.sk-tq .tq-aim i {
+  position: absolute;
+  left: -1.3em;
+  top: -1.3em;
+  width: 2.6em;
+  height: 2.6em;
+  background:
+    linear-gradient(#fff, #fff) 50% 0 / 0.1em 0.7em no-repeat,
+    linear-gradient(#fff, #fff) 50% 100% / 0.1em 0.7em no-repeat,
+    linear-gradient(#fff, #fff) 0 50% / 0.7em 0.1em no-repeat,
+    linear-gradient(#fff, #fff) 100% 50% / 0.7em 0.1em no-repeat;
+  border: 0.1em solid rgba(255, 255, 255, 0.85);
+  border-radius: 50%;
+  filter: drop-shadow(0 0 0.15em #000);
+}
+.sk-tq .tq-aim span {
+  position: absolute;
+  left: 1.6em;
+  top: -1.6em;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 0.8em;
+  padding: 0.05em 0.3em;
+  background: rgba(0, 0, 0, 0.55);
+}
+@keyframes tq-drift {
+  to {
+    translate: 1.2em -0.8em;
+  }
+}
+/* echelle */
+.sk-tq .tq-scale {
+  position: absolute;
+  right: 4%;
+  top: 14%;
+  bottom: 26%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2em;
+  font-weight: 700;
+  font-size: 0.55em;
+  text-shadow: 0 0 0.2em #000;
+}
+.sk-tq .tq-scale i {
+  flex: 1;
+  width: 0.9em;
+  border: 0.1em solid rgba(255, 255, 255, 0.7);
+  background: linear-gradient(180deg, #fff 0%, #ffe63a 15%, #ff8a1a 32%, #e8201a 50%, #7a0e9a 70%, #1a0a6a 86%, #05020e 100%);
+}
+/* nom */
+.sk-tq .tq-foot {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 4%;
+}
+.sk-tq .tq-name {
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-shadow: 0 0 0.3em #000;
+}
+.sk-tq .tq-sub {
+  font-weight: 700;
+  font-size: 0.72em;
+  letter-spacing: 0.06em;
+  color: #ffc27a;
+}
+/* survol : vue normale */
+.sk-tq .tq-mode {
+  position: absolute;
+  left: 50%;
+  top: 9%;
+  translate: -50% 0;
+  padding: 0.15em 0.5em;
+  font-weight: 700;
+  font-size: 0.62em;
+  letter-spacing: 0.12em;
+  color: #05020e;
+  background: #7aff9a;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tcg.is-active .sk-tq .tq-mode {
+  opacity: 1;
+}
+
+.tcg[data-lite] .sk-tq :is(.tq-img img, .tq-noise, .tq-rec i, .tq-aim) {
+  animation: none;
+}
+.tcg[data-lite] .sk-tq .tq-scan {
+  display: none;
+}

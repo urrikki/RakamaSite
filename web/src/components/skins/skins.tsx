@@ -27,7 +27,7 @@ import { Brasier } from "./frames/brasier";
 import { Comics } from "./frames/comics";
 import { Ofuda } from "./frames/ofuda";
 import { Magazine } from "./frames/magazine";
-import { Hanami } from "./frames/hanami";
+import { Thermique } from "./frames/thermique";
 import { Topo } from "./frames/topo";
 import { Arene } from "./frames/arene";
 import { Serre } from "./frames/serre";
@@ -70,7 +70,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 11. Serre : voir frames/serre.tsx
 // ── 12. Arene : voir frames/arene.tsx
 // ── 13. TresorMap : voir frames/topo.tsx
-// ── 14. Volcan : voir frames/hanami.tsx
+// ── 14. Volcan : voir frames/thermique.tsx
 // ── 15. Enluminure : voir frames/magazine.tsx
 // ── 16. Joaillerie : voir frames/ofuda.tsx
 // ── 17. Jukebox : voir frames/comics.tsx
@@ -113,7 +113,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   aquarelle: Serre,
   versus: Arene,
   timbre: Topo,
-  thermique: Hanami,
+  thermique: Thermique,
   journal: Magazine,
   kintsugi: Ofuda,
   comics: Comics,
