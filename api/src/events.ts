@@ -46,7 +46,7 @@ export const EVENTS: GameEvent[] = [
   { id: "hublot-2027", name: "Brasier", start: "2027-05-10", blurb: "Le feu monte des bords et embrase le perso : flammes, braises, sceau de fer rougi." },
   { id: "bureau-2027", name: "Fenêtre de statut", start: "2027-05-17", blurb: "La fenêtre de statut d'isekai s'ouvre devant le perso : classe, niveau, PV, PM, messages du système." },
   { id: "wanted-2027", name: "Avis de recherche", start: "2027-05-24", blurb: "Sa tête est mise à prix : l'affiche WANTED est clouée au mur du saloon, la prime grimpe avec son rang." },
-  { id: "vinyle-2027", name: "Vinyle", start: "2027-05-31", blurb: "Son 33 tours japonais, avec l'obi. Le disque sort de la pochette." },
+  { id: "vinyle-2027", name: "Jaquette", start: "2027-05-31", blurb: "Le perso en héros de la jaquette de son jeu vidéo : bande de la console, logo en métal, autocollant collector." },
   { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "Une carte du ciel gravée à l'or, l'anneau des signes tourne autour de lui." },
   { id: "cahier-2027", name: "Train du soir", start: "2027-06-14", blurb: "Dans le train au soleil couchant, son nom sur le panneau de la gare." },
   { id: "fete-de-la-musique-2027", name: "Full Combo", start: "2027-06-21", blurb: "Le perso vient de finir le morceau sans une seule erreur : écran de résultat de jeu de rythme." },

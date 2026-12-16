@@ -11,7 +11,6 @@ import { PasseportDefs } from "./frames/passeport";
 import { FeuDefs } from "./frames/feu";
 import { CelesteDefs } from "./frames/celeste";
 import { TrainDefs } from "./frames/train";
-import { VinyleDefs } from "./frames/vinyle";
 import { WantedDefs } from "./frames/wanted";
 import { BrasierDefs } from "./frames/brasier";
 import { OfudaDefs } from "./frames/ofuda";
@@ -69,7 +68,6 @@ export function SkinFilters() {
         <FeuDefs />
         <CelesteDefs />
         <TrainDefs />
-        <VinyleDefs />
         <WantedDefs />
         <BrasierDefs />
         <OfudaDefs />

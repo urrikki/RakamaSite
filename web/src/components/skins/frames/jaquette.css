@@ -1,0 +1,204 @@
+/* ═══════════════ Jaquette (semaine « vinyle ») : voir jaquette.tsx ═══════════════ */
+.sk.sk-jv {
+  background: #0a0c18;
+  color: #fff;
+  overflow: hidden;
+  --jv-blue: #1a3ad8;
+}
+.sk-jv .jv-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(4, 6, 18, 0.85) 0%, rgba(4, 6, 18, 0.35) 30%, transparent 48%);
+}
+/* bande de la console */
+.sk-jv .jv-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 9%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4% 0 9%;
+  background: linear-gradient(180deg, #2a4af0, var(--jv-blue) 60%, #0e2290);
+  border-bottom: 0.12em solid #fff;
+  box-shadow: 0 0.1em 0.3em rgba(0, 0, 0, 0.5);
+}
+.sk-jv .jv-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  font-size: 0.72em;
+  letter-spacing: 0.06em;
+}
+.sk-jv .jv-logo i {
+  width: 0.9em;
+  height: 0.9em;
+  border-radius: 50%;
+  background: conic-gradient(#ff3a5a 0 25%, #ffd23a 0 50%, #3ae07a 0 75%, #3ab0ff 0);
+  box-shadow: 0 0 0 0.1em #fff;
+}
+.sk-jv .jv-logo b {
+  font-weight: 800;
+  margin-left: 0.25em;
+  opacity: 0.85;
+}
+.sk-jv .jv-ver {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 0.5em;
+  letter-spacing: 0.1em;
+  opacity: 0.85;
+}
+@container (max-width: 279px) {
+  .sk-jv .jv-ver {
+    display: none;
+  }
+}
+/* tranche du boitier */
+.sk-jv .jv-spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5%;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(255, 255, 255, 0.18) 45%, rgba(0, 0, 0, 0.35) 60%, rgba(0, 0, 0, 0.05));
+  border-right: 0.06em solid rgba(255, 255, 255, 0.25);
+}
+/* reflet du plastique */
+.sk-jv .jv-gloss {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.28) 46%, rgba(255, 255, 255, 0.06) 52%, transparent 58%) no-repeat;
+  background-size: 260% 100%;
+  animation: jv-gloss 7s ease-in-out 1.5s infinite;
+}
+@keyframes jv-gloss {
+  0% {
+    background-position: 130% 0;
+  }
+  45%,
+  100% {
+    background-position: -30% 0;
+  }
+}
+.tcg.is-active .sk-jv .jv-gloss {
+  animation: none;
+  background-position: calc(130% - var(--mx, 50%) * 1.6) 0;
+}
+/* logo du jeu */
+.sk-jv .jv-title {
+  position: absolute;
+  left: 7%;
+  right: 4%;
+  bottom: 15%;
+  text-align: center;
+  animation: jv-land 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 0.3s backwards;
+}
+@keyframes jv-land {
+  from {
+    opacity: 0;
+    scale: 1.6;
+    filter: blur(0.2em);
+  }
+}
+.sk-jv .jv-name {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1.1;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #ffffff 0%, #dfe6ff 40%, #8a9ac8 52%, #f4f6ff 70%, #b8c4e8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0.04em 0 #10183a) drop-shadow(0 0 0.04em #10183a) drop-shadow(0 0.08em 0.25em rgba(0, 0, 0, 0.8));
+}
+.sk-jv .jv-sub {
+  margin-top: 0.15em;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 0.72em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffd23a;
+  text-shadow: 0 0.06em 0.15em #000;
+}
+/* autocollant collector */
+.sk-jv .jv-sticker {
+  position: absolute;
+  right: 4%;
+  top: 12%;
+  width: 22%;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  rotate: 12deg;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff8a8a, #e81a2a 55%, #a00a18);
+  box-shadow:
+    0 0.1em 0.3em rgba(0, 0, 0, 0.5),
+    inset 0 0 0 0.12em rgba(255, 255, 255, 0.6);
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  line-height: 1.05;
+  text-align: center;
+}
+.sk-jv .jv-sticker small {
+  font-size: 0.42em;
+}
+.sk-jv .jv-sticker b {
+  font-size: 0.5em;
+}
+.sk-jv .jv-sticker span {
+  font-size: 0.55em;
+  color: #ffe27a;
+}
+/* pied : age et editeur */
+.sk-jv .jv-foot {
+  position: absolute;
+  left: 8%;
+  right: 4%;
+  bottom: 3.5%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+.sk-jv .jv-age {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 2.2em;
+  padding: 0.1em 0;
+  border-radius: 0.2em;
+  background: #fff;
+  color: #0a0c18;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  line-height: 1;
+}
+.sk-jv .jv-age b {
+  font-size: 1.05em;
+}
+.sk-jv .jv-age small {
+  font-size: 0.5em;
+}
+.sk-jv .jv-pub {
+  font-family: "Orbitron", sans-serif;
+  font-weight: 800;
+  font-size: 0.55em;
+  letter-spacing: 0.12em;
+  padding: 0.3em 0.5em;
+  border: 0.1em solid #fff;
+}
+
+.tcg[data-lite] .sk-jv :is(.jv-gloss, .jv-title) {
+  animation: none;
+}

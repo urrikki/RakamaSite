@@ -1,8 +1,8 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt } from "./kit";
-import { f2 } from "./trace";
-import "./vinyle.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt } from "../kit";
+import { f2 } from "../trace";
+import "./vinyle-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Vinyle » (id vinyle), version du 2026-12-13. Remplace la Fete

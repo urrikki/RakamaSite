@@ -20,7 +20,7 @@ import { Pickup } from "./frames/pickup";
 import { Passeport } from "./frames/passeport";
 import { Feu } from "./frames/feu";
 import { Train } from "./frames/train";
-import { Vinyle } from "./frames/vinyle";
+import { Jaquette } from "./frames/jaquette";
 import { Wanted } from "./frames/wanted";
 import { Statut } from "./frames/statut";
 import { Brasier } from "./frames/brasier";
@@ -77,7 +77,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 18. Nacre : voir frames/brasier.tsx
 // ── 19. Robot : voir frames/statut.tsx
 // ── 20. Sablier : voir frames/wanted.tsx
-// ── 21. Montgolfiere : voir frames/vinyle.tsx
+// ── 21. Montgolfiere : voir frames/jaquette.tsx
 // ── 22. Celeste : voir Celeste (import plus haut)
 // ── 23. Egypte : voir frames/train.tsx
 // ── 24. Tempete : voir frames/feu.tsx
@@ -120,7 +120,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   hublot: Brasier,
   bureau: Statut,
   wanted: Wanted,
-  vinyle: Vinyle,
+  vinyle: Jaquette,
   atlas: Celeste,
   cahier: Train,
   synthwave: Feu,
