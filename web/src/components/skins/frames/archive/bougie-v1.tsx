@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, rankTxt, rng } from "./kit";
-import { f2, type Pt } from "./trace";
-import "./bougie.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, rankTxt, rng } from "../kit";
+import { f2, type Pt } from "../trace";
+import "./bougie-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Fete de la Chandeleur, version du 2026-12-13 : le clair-obscur.

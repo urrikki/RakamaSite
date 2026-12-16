@@ -15,7 +15,6 @@ import { ThermiqueDefs } from "./frames/thermique";
 import { AreneDefs } from "./frames/arene";
 import { SerreDefs } from "./frames/serre";
 import { PosteDefs } from "./frames/poste";
-import { BougieDefs } from "./frames/bougie";
 import { RisoDefs } from "./frames/riso";
 import { FilmNoirDefs } from "./frames/filmnoir";
 import { TomeDefs } from "./frames/tome";
@@ -65,7 +64,6 @@ export function SkinFilters() {
         <AreneDefs />
         <SerreDefs />
         <PosteDefs />
-        <BougieDefs />
         <RisoDefs />
         <FilmNoirDefs />
         <TomeDefs />

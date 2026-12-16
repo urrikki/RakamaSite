@@ -1,0 +1,228 @@
+/* ═══════════════ Rang de style (semaine « chandeleur ») : voir style.tsx ═══════════════ */
+.sk.sk-rs {
+  background: #0a0606;
+  color: #fff;
+  overflow: hidden;
+  --rs-r: #e8141e;
+}
+.sk-rs .rs-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(0deg, rgba(10, 2, 2, 0.85) 0%, rgba(10, 2, 2, 0.35) 22%, transparent 38%),
+    radial-gradient(50% 32% at 73% 65%, rgba(10, 0, 0, 0.55), transparent 100%);
+  box-shadow: inset 0 0 0 0.18em rgba(232, 20, 30, 0.75);
+}
+.sk-rs .rs-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(60% 40% at 73% 64%, rgba(255, 240, 200, 0.75), transparent 70%);
+  opacity: 0;
+  animation: rs-flash 6s linear infinite;
+}
+@keyframes rs-flash {
+  0%,
+  2% {
+    opacity: 0;
+  }
+  3% {
+    opacity: 1;
+  }
+  12%,
+  100% {
+    opacity: 0;
+  }
+}
+/* embleme */
+.sk-rs .rs-shards {
+  transform-box: view-box;
+  transform-origin: 160px 200px;
+  animation: rs-burst 6s cubic-bezier(0.2, 1.4, 0.4, 1) infinite;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.6));
+}
+@keyframes rs-burst {
+  0%,
+  2% {
+    transform: scale(0.4) rotate(-20deg);
+    opacity: 0;
+  }
+  8%,
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+.tcg.is-active .sk-rs .rs-shards {
+  animation: rs-spin 3s linear infinite;
+}
+@keyframes rs-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sk-rs .rs-hits {
+  opacity: 0;
+  animation: rs-hits 6s ease-out infinite;
+}
+@keyframes rs-hits {
+  0%,
+  2% {
+    opacity: 0;
+  }
+  4% {
+    opacity: 1;
+  }
+  16%,
+  100% {
+    opacity: 0;
+  }
+}
+/* lettre */
+.sk-rs .rs-rank {
+  position: absolute;
+  left: 46%;
+  right: 0;
+  top: 48%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  rotate: -8deg;
+}
+.sk-rs .rs-rank b {
+  font-family: "Grenze Gotisch", serif;
+  font-weight: 800;
+  font-size: 8em;
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  background: linear-gradient(180deg, #fff6d0 0%, #ffd23a 38%, #ff7a12 62%, #c80a14 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0.04em 0.04em 0 #2a0000) drop-shadow(0 0 0.12em rgba(255, 120, 20, 0.9));
+  animation: rs-slam 6s cubic-bezier(0.2, 1.6, 0.4, 1) infinite;
+}
+.sk-rs .rs-2 b {
+  font-size: 6.4em;
+}
+.sk-rs .rs-3 b {
+  font-size: 5em;
+}
+@keyframes rs-slam {
+  0%,
+  2% {
+    scale: 2.2;
+    opacity: 0;
+  }
+  6% {
+    scale: 1;
+    opacity: 1;
+    translate: 0 0;
+  }
+  7% {
+    translate: 0.08em -0.06em;
+  }
+  8% {
+    translate: -0.06em 0.05em;
+  }
+  9%,
+  100% {
+    translate: 0 0;
+  }
+}
+.tcg.is-active .sk-rs .rs-rank b {
+  animation: rs-pulse 0.6s ease-in-out infinite alternate;
+}
+@keyframes rs-pulse {
+  to {
+    scale: 1.08;
+  }
+}
+.sk-rs .rs-rank span {
+  margin-top: 0.1em;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 0.95em;
+  color: #fff;
+  text-shadow:
+    0.06em 0.06em 0 var(--rs-r),
+    0 0 0.3em #000;
+}
+.sk-rs .rs-gauge {
+  width: 70%;
+  height: 0.32em;
+  margin-top: 0.25em;
+  background: rgba(0, 0, 0, 0.6);
+  box-shadow: 0 0 0 0.06em rgba(255, 160, 60, 0.8);
+  skew: -20deg 0;
+}
+.sk-rs .rs-gauge i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #c80a14, #ff7a12, #ffd23a);
+  transform-origin: 0 50%;
+  animation: rs-drain 6s linear infinite;
+}
+@keyframes rs-drain {
+  0%,
+  6% {
+    transform: scaleX(1);
+  }
+  96% {
+    transform: scaleX(0.12);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+/* textes */
+.sk-rs .rs-mission {
+  position: absolute;
+  left: 5%;
+  top: 3.5%;
+  padding: 0.15em 0.5em;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 0.6em;
+  letter-spacing: 0.12em;
+  background: var(--rs-r);
+  skew: -14deg 0;
+}
+.sk-rs .rs-txt {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 3.5%;
+}
+.sk-rs .rs-combo {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 0.62em;
+  color: #ffb84a;
+}
+.sk-rs .rs-combo b {
+  font-size: 1.6em;
+  color: #fff;
+}
+.sk-rs .rs-name {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-shadow: 0.05em 0.05em 0 var(--rs-r);
+}
+.sk-rs .rs-anime {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.68em;
+  color: #e8c8c0;
+}
+
+.tcg[data-lite] .sk-rs :is(.rs-flash, .rs-shards, .rs-hits, .rs-rank b, .rs-gauge i) {
+  animation: none;
+}
