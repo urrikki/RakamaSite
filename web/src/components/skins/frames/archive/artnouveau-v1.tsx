@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { FULL, InnerShadow, Layer, Mat, Stops, Win, fit, frameMask, rankTxt } from "./kit";
-import "./artnouveau.css";
+import type { Card as CardT } from "../../../../types";
+import { FULL, InnerShadow, Layer, Mat, Stops, Win, fit, frameMask, rankTxt } from "../kit";
+import "./artnouveau-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Art nouveau » (id tarot) : une affiche 1900.
