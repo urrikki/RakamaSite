@@ -1,0 +1,254 @@
+/* ═══════════════ Fenetre de statut (semaine « bureau ») : voir statut.tsx ═══════════════ */
+.sk.sk-sw {
+  background: #06142c;
+  color: #e8f6ff;
+  overflow: hidden;
+}
+.sk-sw .sw-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(4, 18, 50, 0.7) 0%, rgba(4, 18, 50, 0.2) 38%, transparent 55%);
+}
+/* notification du systeme */
+.sk-sw .sw-note {
+  position: absolute;
+  left: 4%;
+  top: 3.4%;
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  max-width: 80%;
+  padding: 0.28em 0.6em 0.28em 0.3em;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.68em;
+  background: linear-gradient(90deg, rgba(10, 50, 120, 0.85), rgba(10, 40, 100, 0.6));
+  border: 0.08em solid rgba(130, 220, 255, 0.9);
+  box-shadow:
+    0 0 0.6em rgba(80, 200, 255, 0.55),
+    inset 0 0 0.5em rgba(80, 200, 255, 0.3);
+  animation: sw-note 9s ease-out 1.6s infinite backwards;
+}
+.sk-sw .sw-note b {
+  display: grid;
+  place-items: center;
+  width: 1.3em;
+  height: 1.3em;
+  flex: none;
+  border: 0.1em solid #8ae4ff;
+  color: #8ae4ff;
+  font-size: 0.9em;
+}
+@keyframes sw-note {
+  0% {
+    opacity: 0;
+    translate: -0.6em 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  6%,
+  60% {
+    opacity: 1;
+    translate: 0 0;
+    clip-path: inset(0 0 0 0);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    translate: 0 -0.4em;
+    clip-path: inset(0 0 0 0);
+  }
+}
+@container (max-width: 279px) {
+  .sk-sw .sw-note {
+    display: none;
+  }
+}
+/* la fenetre de statut */
+.sk-sw .sw-win {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 3.5%;
+  padding: 0.5em 0.8em 0.6em;
+  background:
+    linear-gradient(180deg, rgba(30, 110, 200, 0.38), rgba(10, 40, 110, 0.62)),
+    repeating-linear-gradient(0deg, rgba(150, 230, 255, 0.06) 0 0.06em, transparent 0.06em 0.3em);
+  border: 0.08em solid rgba(130, 220, 255, 0.75);
+  box-shadow:
+    0 0 0.9em rgba(60, 180, 255, 0.55),
+    inset 0 0 1.2em rgba(60, 180, 255, 0.35);
+  backdrop-filter: blur(0.12em);
+  overflow: hidden;
+  transform-origin: 50% 50%;
+  animation: sw-open 0.55s cubic-bezier(0.3, 0, 0.2, 1) 0.3s backwards;
+}
+@keyframes sw-open {
+  0% {
+    transform: scale(0.2, 0.02);
+    opacity: 0;
+    filter: brightness(3);
+  }
+  45% {
+    transform: scale(1, 0.02);
+    opacity: 1;
+    filter: brightness(3);
+  }
+  100% {
+    transform: scale(1, 1);
+    filter: brightness(1);
+  }
+}
+.sk-sw .sw-corner {
+  position: absolute;
+  width: 0.8em;
+  height: 0.8em;
+  border: 0.16em solid #bff0ff;
+  filter: drop-shadow(0 0 0.2em #5ad0ff);
+}
+.sk-sw .sw-tl {
+  left: 0.15em;
+  top: 0.15em;
+  border-right: 0;
+  border-bottom: 0;
+}
+.sk-sw .sw-tr {
+  right: 0.15em;
+  top: 0.15em;
+  border-left: 0;
+  border-bottom: 0;
+}
+.sk-sw .sw-bl {
+  left: 0.15em;
+  bottom: 0.15em;
+  border-right: 0;
+  border-top: 0;
+}
+.sk-sw .sw-br {
+  right: 0.15em;
+  bottom: 0.15em;
+  border-left: 0;
+  border-top: 0;
+}
+.sk-sw .sw-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 30%;
+  top: -30%;
+  background: linear-gradient(180deg, transparent, rgba(160, 235, 255, 0.22), transparent);
+  animation: sw-scan 5s linear 1.2s infinite;
+}
+@keyframes sw-scan {
+  0% {
+    top: -30%;
+  }
+  40%,
+  100% {
+    top: 110%;
+  }
+}
+.sk-sw .sw-head {
+  text-align: center;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 0.66em;
+  letter-spacing: 0.4em;
+  color: #8ae4ff;
+  padding-bottom: 0.25em;
+  margin-bottom: 0.2em;
+  border-bottom: 0.08em solid rgba(130, 220, 255, 0.5);
+}
+.sk-sw .sw-name {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 0 0.4em rgba(90, 200, 255, 0.8);
+}
+.sk-sw .sw-row {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  color: #9fd8ff;
+  animation: sw-line 0.3s ease-out 0.9s backwards;
+}
+.sk-sw .sw-row em {
+  font-style: normal;
+  color: #fff;
+}
+.sk-sw .sw-two {
+  display: flex;
+  justify-content: space-between;
+  animation-delay: 1.05s;
+}
+@keyframes sw-line {
+  from {
+    opacity: 0;
+    translate: -0.4em 0;
+  }
+}
+.sk-sw .sw-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  margin-top: 0.22em;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 0.66em;
+}
+.sk-sw .sw-bar > i {
+  flex: 1;
+  height: 0.62em;
+  background: rgba(0, 10, 30, 0.55);
+  border: 0.06em solid rgba(150, 220, 255, 0.6);
+}
+.sk-sw .sw-bar > i > i {
+  display: block;
+  height: 100%;
+  transform-origin: 0 50%;
+  animation: sw-fill 0.9s ease-out 1.2s backwards;
+}
+.sk-sw .sw-hp span {
+  color: #ff9aa8;
+}
+.sk-sw .sw-hp > i > i {
+  width: 100%;
+  background: linear-gradient(180deg, #ffb0bc, #e83a5a);
+}
+.sk-sw .sw-mp span {
+  color: #8ae4ff;
+}
+.sk-sw .sw-mp > i > i {
+  width: 82%;
+  background: linear-gradient(180deg, #b0f0ff, #2a9ae8);
+  animation-delay: 1.35s;
+}
+@keyframes sw-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* survol : niveau superieur */
+.sk-sw .sw-up {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 1.3em;
+  letter-spacing: 0.06em;
+  color: #fff6c0;
+  text-shadow: 0 0 0.5em #ffcf3a;
+  background: rgba(10, 40, 110, 0.7);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.tcg.is-active .sk-sw .sw-up {
+  opacity: 1;
+}
+
+.tcg[data-lite] .sk-sw :is(.sw-note, .sw-win, .sw-scan, .sw-row, .sw-bar > i > i) {
+  animation: none;
+}
