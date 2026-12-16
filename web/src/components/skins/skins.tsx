@@ -28,7 +28,7 @@ import { Comics } from "./frames/comics";
 import { Ofuda } from "./frames/ofuda";
 import { Magazine } from "./frames/magazine";
 import { Thermique } from "./frames/thermique";
-import { Topo } from "./frames/topo";
+import { Puzzle } from "./frames/puzzle";
 import { Arene } from "./frames/arene";
 import { Serre } from "./frames/serre";
 import { Poste } from "./frames/poste";
@@ -69,7 +69,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 10. Steampunk : voir frames/poste.tsx
 // ── 11. Serre : voir frames/serre.tsx
 // ── 12. Arene : voir frames/arene.tsx
-// ── 13. TresorMap : voir frames/topo.tsx
+// ── 13. TresorMap : voir frames/puzzle.tsx
 // ── 14. Volcan : voir frames/thermique.tsx
 // ── 15. Enluminure : voir frames/magazine.tsx
 // ── 16. Joaillerie : voir frames/ofuda.tsx
@@ -112,7 +112,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   blueprint: Poste,
   aquarelle: Serre,
   versus: Arene,
-  timbre: Topo,
+  timbre: Puzzle,
   thermique: Thermique,
   journal: Magazine,
   kintsugi: Ofuda,

@@ -14,7 +14,6 @@ import { BrasierDefs } from "./frames/brasier";
 import { OfudaDefs } from "./frames/ofuda";
 import { MagazineDefs } from "./frames/magazine";
 import { ThermiqueDefs } from "./frames/thermique";
-import { TopoDefs } from "./frames/topo";
 import { AreneDefs } from "./frames/arene";
 import { SerreDefs } from "./frames/serre";
 import { PosteDefs } from "./frames/poste";
@@ -67,7 +66,6 @@ export function SkinFilters() {
         <OfudaDefs />
         <MagazineDefs />
         <ThermiqueDefs />
-        <TopoDefs />
         <AreneDefs />
         <SerreDefs />
         <PosteDefs />

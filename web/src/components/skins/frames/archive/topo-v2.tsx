@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt } from "./kit";
-import "./topo.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt } from "../kit";
+import "./topo-v2.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Releve topographique » (id timbre), version du 2026-12-13.

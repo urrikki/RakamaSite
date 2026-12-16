@@ -23,7 +23,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string; aNoter
   "aquarelle-2027": { name: "Serre botanique", since: "2026-12-14T11:45:00" },
   "paques-2027": { name: "Pâques", since: "2026-12-16T10:21:00", aNoter: true },
   "versus-2027": { name: "Arène", since: "2026-12-11" },
-  "timbre-2027": { name: "Relevé topographique", since: "2026-12-13T13:01:00" },
+  "timbre-2027": { name: "Puzzle", since: "2026-12-16T12:11:00", aNoter: true },
   "thermique-2027": { name: "Thermique", since: "2026-12-16T12:02:00", aNoter: true },
   "journal-2027": { name: "Une de magazine", since: "2026-12-11" },
   "kintsugi-2027": { name: "Sceaux", since: "2026-12-16T11:46:00", aNoter: true },
