@@ -68,7 +68,7 @@ export const EVENTS: GameEvent[] = [
   { id: "azulejo-2027", name: "Sélection", start: "2027-10-11", blurb: "L'écran de choix du combattant : le curseur 1P s'arrête sur le perso, son nom glisse, PRÊT ! au survol." },
   { id: "origami-2027", name: "Mignon", start: "2027-10-18", blurb: "Un chat-nuage tout doux porte son nom. Cette semaine, que des persos féminins.", only: "female" },
   { id: "halloween-2027", name: "Halloween", start: "2027-10-25", blurb: "Tout est dans le noir : ta souris est la lampe torche. Dans l’ombre, des yeux te regardent, et la pile va lâcher." },
-  { id: "billet-2027", name: "Billet de banque", start: "2027-11-01", blurb: "Son portrait en couleur sur un billet de la Banque de Rakama, avec guilloches et lampe UV." },
+  { id: "billet-2027", name: "Succès débloqué", start: "2027-11-01", blurb: "Le perso vient de débloquer un trophée : bulle de notification, rond vert qui jaillit, gerbe de lumière et rareté." },
   { id: "broderie-2027", name: "Dédicace", start: "2027-11-08", blurb: "Le shikishi dédicacé du perso : liseré d'or pailleté, grande signature au feutre or, sceau rouge de l'auteur." },
   { id: "annees-folles-2027", name: "Rideau de perles", start: "2027-11-15", blurb: "Derrière le rideau de perles d'or d'un cabaret des années 20." },
 ];

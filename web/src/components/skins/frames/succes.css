@@ -1,0 +1,248 @@
+/* ═══════════════ Succes debloque (semaine « billet ») : voir succes.tsx ═══════════════ */
+.sk.sk-ac {
+  background: #0b0f14;
+  color: #fff;
+  overflow: hidden;
+  --ac-g: #1fd36a;
+}
+.sk-ac .ac-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(4, 8, 10, 0.75) 0%, rgba(4, 8, 10, 0.2) 20%, transparent 34%);
+}
+/* gerbe de rayons et etincelles */
+.sk-ac .ac-burst {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: -26%;
+  height: 58%;
+  pointer-events: none;
+  background: repeating-conic-gradient(from 0deg at 25% 50%, rgba(31, 211, 106, 0.42) 0 4deg, transparent 4deg 14deg);
+  mask: radial-gradient(closest-side at 25% 50%, #000 20%, transparent 100%);
+  animation:
+    ac-burst-in 0.8s ease-out backwards,
+    ac-spin 30s linear infinite;
+}
+@keyframes ac-burst-in {
+  from {
+    opacity: 0;
+    scale: 0.3;
+  }
+}
+@keyframes ac-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.sk-ac .ac-sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask: linear-gradient(90deg, #000 0 18%, transparent 30% 70%, #000 82%);
+}
+.sk-ac .ac-sparks i {
+  position: absolute;
+  bottom: 12%;
+  width: 0.35em;
+  height: 0.35em;
+  rotate: 45deg;
+  background: #b8ffd4;
+  box-shadow: 0 0 0.4em #1fd36a;
+  opacity: 0;
+  animation: ac-rise 3.5s ease-out infinite;
+}
+@keyframes ac-rise {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 -14em;
+  }
+}
+/* points de succes */
+.sk-ac .ac-pts {
+  position: absolute;
+  right: 4%;
+  top: 3.5%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 0.3em 0.55em;
+  border-radius: 0.5em;
+  background: rgba(10, 14, 18, 0.72);
+  box-shadow: inset 0 0 0 0.08em rgba(255, 255, 255, 0.18);
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.sk-ac .ac-pts b {
+  font-size: 0.85em;
+  color: var(--ac-g);
+}
+.sk-ac .ac-pts span {
+  font-size: 0.5em;
+  color: #c8d2da;
+}
+/* bulle de notification */
+.sk-ac .ac-toast {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 4%;
+  height: 4.6em;
+  display: flex;
+  align-items: center;
+  border-radius: 2.3em;
+  background: linear-gradient(180deg, #2a3138, #141a20);
+  box-shadow:
+    inset 0 0.06em 0 rgba(255, 255, 255, 0.2),
+    0 0.3em 0.8em rgba(0, 0, 0, 0.6);
+  clip-path: inset(0 0 0 0 round 2.3em);
+  animation: ac-open 9s cubic-bezier(0.3, 1.2, 0.4, 1) infinite;
+}
+@keyframes ac-open {
+  0%,
+  4% {
+    clip-path: inset(0 calc(100% - 4.6em) 0 0 round 2.3em);
+  }
+  12%,
+  90% {
+    clip-path: inset(0 0 0 0 round 2.3em);
+  }
+  97%,
+  100% {
+    clip-path: inset(0 calc(100% - 4.6em) 0 0 round 2.3em);
+  }
+}
+.sk-ac .ac-badge {
+  position: relative;
+  flex: none;
+  width: 4.6em;
+  height: 4.6em;
+  display: grid;
+  place-items: center;
+}
+.sk-ac .ac-badge svg {
+  grid-area: 1 / 1;
+  width: 3.7em;
+  height: 3.7em;
+  border-radius: 50%;
+  padding: 0.5em;
+  box-sizing: border-box;
+  background:
+    linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.55) 48%, transparent 60%) no-repeat,
+    radial-gradient(circle at 35% 30%, #6ff0a0, var(--ac-g) 45%, #0c7a3a);
+  background-size:
+    300% 100%,
+    100% 100%;
+  box-shadow:
+    0 0 0 0.12em #0c1a12,
+    0 0 0 0.24em rgba(31, 211, 106, 0.55),
+    0 0 1em rgba(31, 211, 106, 0.6);
+  animation:
+    ac-pop 0.5s cubic-bezier(0.2, 1.7, 0.4, 1) backwards,
+    ac-shine 9s ease-in-out 1s infinite;
+}
+@keyframes ac-pop {
+  from {
+    scale: 0;
+  }
+}
+@keyframes ac-shine {
+  0%,
+  20% {
+    background-position:
+      120% 0,
+      0 0;
+  }
+  32%,
+  100% {
+    background-position:
+      -20% 0,
+      0 0;
+  }
+}
+.sk-ac .ac-ring {
+  grid-area: 1 / 1;
+  width: 3.7em;
+  height: 3.7em;
+  border-radius: 50%;
+  border: 0.15em solid var(--ac-g);
+  opacity: 0;
+  animation: ac-ring 0.9s ease-out 0.25s;
+}
+.tcg.is-active .sk-ac .ac-ring {
+  animation: ac-ring 0.9s ease-out infinite;
+}
+@keyframes ac-ring {
+  from {
+    opacity: 1;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 2;
+  }
+}
+.sk-ac .ac-body {
+  flex: 1;
+  min-width: 0;
+  padding: 0 1.2em 0 0.2em;
+}
+.sk-ac .ac-kind {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 0.62em;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ac-g);
+}
+.sk-ac .ac-name {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.sk-ac .ac-bar {
+  height: 0.3em;
+  margin: 0.2em 0 0.15em;
+  border-radius: 0.2em;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+.sk-ac .ac-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #0c9a4a, var(--ac-g), #b8ffd4);
+  transform-origin: 0 50%;
+  animation: ac-fill 0.9s ease-out 0.8s backwards;
+}
+@keyframes ac-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+.sk-ac .ac-meta {
+  font-family: "Sora", sans-serif;
+  font-weight: 600;
+  font-size: 0.58em;
+  color: #aeb8c2;
+}
+.tcg[data-lite] .sk-ac .ac-sparks {
+  display: none;
+}
+@container (max-width: 279px) {
+  .sk-ac .ac-pts span {
+    display: none;
+  }
+}
+
+.tcg[data-lite] .sk-ac :is(.ac-toast, .ac-badge svg, .ac-ring, .ac-burst, .ac-sparks i, .ac-bar i) {
+  animation: none;
+}
