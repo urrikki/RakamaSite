@@ -55,7 +55,7 @@ export const EVENTS: GameEvent[] = [
   { id: "14-juillet-2027", name: "14 Juillet", start: "2027-07-12", blurb: "Le soir du 14 juillet, sous le feu d'artifice. Son nom écrit au cierge magique." },
   { id: "carte-a-jouer-2027", name: "Carte postale", start: "2027-07-19", blurb: "Une carte postale de vacances, signée de sa main." },
   { id: "radio-2027", name: "Écran titre", start: "2027-07-26", blurb: "Le perso est l'illustration de l'écran titre de son propre jeu : logo doré, emblème, PRESS START." },
-  { id: "graffiti-2027", name: "Éclipse", start: "2027-08-02", blurb: "Le 2 août 2027, l'éclipse totale : la nuit tombe en plein jour." },
+  { id: "graffiti-2027", name: "Continue ?", start: "2027-08-02", blurb: "Game over : le perso passe au gris, le compte à rebours descend. Une pièce au survol, et il revient en couleurs." },
   { id: "photomaton-2027", name: "Cinq étoiles", start: "2027-08-09", blurb: "Le perso est le cinq étoiles qu'on vient de tirer." },
   { id: "riso-2027", name: "Visual novel", start: "2027-08-16", blurb: "L'écran d'un visual novel : enquête, rivalité, aventure… le perso a toujours une réplique." },
   { id: "rpg-2027", name: "Boss final", start: "2027-08-23", blurb: "Alerte : un boss approche. Le bandeau rouge WARNING barre l'écran, les gyrophares tournent, la cible est identifiée." },

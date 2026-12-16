@@ -1,0 +1,204 @@
+/* ═══════════════ Continue ? (semaine « graffiti ») : voir continuer.tsx ═══════════════ */
+.sk.sk-go {
+  background: #0a0204;
+  color: #fff;
+  overflow: hidden;
+  font-family: "Press Start 2P", monospace;
+}
+/* le heros est tombe : l'image perd ses couleurs */
+.sk-go .go-img img {
+  filter: grayscale(0.85) contrast(1.08) brightness(0.92);
+  transition: filter 0.5s;
+  animation: go-gray 1.4s ease-in 0.2s backwards;
+}
+@keyframes go-gray {
+  from {
+    filter: none;
+  }
+}
+.tcg.is-active .sk-go .go-img img {
+  filter: none;
+}
+.sk-go .go-red {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(85% 70% at 50% 40%, transparent 45%, rgba(170, 0, 20, 0.6) 100%),
+    linear-gradient(0deg, rgba(10, 0, 4, 0.88) 0%, rgba(10, 0, 4, 0.45) 26%, transparent 44%),
+    linear-gradient(180deg, rgba(10, 0, 4, 0.6) 0%, transparent 18%);
+  animation: go-throb 1s ease-in-out infinite alternate;
+  transition: opacity 0.5s;
+}
+@keyframes go-throb {
+  from {
+    opacity: 0.85;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.tcg.is-active .sk-go .go-red {
+  animation: none;
+  opacity: 0.55;
+}
+/* lignes de balayage de l'ecran */
+.sk-go .go-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.22) 0 0.1em, transparent 0.1em 0.3em);
+  mix-blend-mode: multiply;
+}
+/* GAME OVER */
+.sk-go .go-over {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 5%;
+  text-align: center;
+  font-size: 1.55em;
+  letter-spacing: 0.04em;
+  color: #ff2a3a;
+  text-shadow:
+    0.08em 0.08em 0 #4a0008,
+    0 0 0.4em rgba(255, 30, 50, 0.8);
+  animation: go-drop 0.7s cubic-bezier(0.3, 1.5, 0.5, 1) 0.6s backwards;
+}
+@keyframes go-drop {
+  from {
+    opacity: 0;
+    translate: 0 -1.5em;
+  }
+}
+.tcg.is-active .sk-go .go-over {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.sk-go .go-p1 {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 30%;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.sk-go .go-tag {
+  flex: none;
+  padding: 0.25em 0.3em;
+  font-size: 0.62em;
+  color: #0a0204;
+  background: #ffd23a;
+}
+.sk-go .go-name {
+  min-width: 0;
+  line-height: 1.4;
+  color: #fff;
+  text-shadow: 0.1em 0.1em 0 #000;
+}
+.sk-go .go-score {
+  position: absolute;
+  left: 5%;
+  bottom: 25%;
+  font-size: 0.62em;
+  color: #ffd23a;
+  text-shadow: 0.1em 0.1em 0 #000;
+}
+.sk-go .go-score b {
+  font-weight: 400;
+  color: #fff;
+}
+/* CONTINUE ? et le compte a rebours */
+.sk-go .go-ask {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.sk-go .go-q,
+.sk-go .go-yes {
+  font-size: 0.95em;
+  color: #fff;
+  text-shadow: 0.1em 0.1em 0 #a0001a;
+}
+.sk-go .go-yes {
+  display: none;
+  color: #6aff8a;
+  text-shadow: 0.1em 0.1em 0 #0a5a1a;
+}
+.tcg.is-active .sk-go .go-q {
+  display: none;
+}
+.tcg.is-active .sk-go .go-yes {
+  display: inline;
+}
+.sk-go .go-count {
+  height: 1.2em;
+  overflow: hidden;
+  font-size: 2.3em;
+  line-height: 1.2;
+  color: #ff2a3a;
+  text-shadow: 0.08em 0.08em 0 #4a0008;
+}
+.sk-go .go-count > span {
+  display: flex;
+  flex-direction: column;
+  animation: go-count 10s steps(10) 1.2s infinite;
+}
+.sk-go .go-count i {
+  font-style: normal;
+  text-align: center;
+}
+@keyframes go-count {
+  to {
+    translate: 0 -100%;
+  }
+}
+.tcg.is-active .sk-go .go-count {
+  visibility: hidden;
+}
+.sk-go .go-foot {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 3.4%;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6em;
+  font-size: 0.5em;
+  line-height: 1.6;
+  color: #ffb0b8;
+}
+.sk-go .go-anime {
+  display: none;
+}
+.sk-go .go-coin {
+  color: #ffd23a;
+  animation: go-blink 1s steps(2) infinite;
+}
+@keyframes go-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@container (max-width: 279px) {
+  .sk-go .go-foot,
+  .sk-go .go-score {
+    font-size: 0.8em;
+  }
+  .sk-go .go-coin,
+  .sk-go .go-foot > span:last-child {
+    display: none;
+  }
+  .sk-go .go-anime {
+    display: block;
+  }
+}
+
+.tcg[data-lite] .sk-go :is(.go-img img, .go-red, .go-over, .go-count > span, .go-coin) {
+  animation: none;
+}

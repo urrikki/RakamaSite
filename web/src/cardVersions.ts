@@ -40,7 +40,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string; aNoter
   "14-juillet-2027": { name: "14 Juillet", since: "2026-12-13T13:50:00" },
   "carte-a-jouer-2027": { name: "Carte postale", since: "2026-12-13T13:53:00" },
   "radio-2027": { name: "Écran titre", since: "2026-12-16T10:22:00", aNoter: true },
-  "graffiti-2027": { name: "Éclipse", since: "2026-12-13T14:00:00" },
+  "graffiti-2027": { name: "Continue ?", since: "2026-12-16T11:48:00", aNoter: true },
   "photomaton-2027": { name: "Cinq étoiles", since: "2026-12-13T20:48:00" },
   "riso-2027": { name: "Visual novel", since: "2026-12-15T11:05:00" },
   "rpg-2027": { name: "Boss final", since: "2026-12-15T23:36:00" },
