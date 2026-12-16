@@ -1,0 +1,114 @@
+/* ═══════════════ Paques, l'oeuf qu'on deballe : voir alu.tsx ═══════════════
+   Positions en % du repere 220 x 307 : x % = x / 2.2, y % = y / 3.07. */
+.sk.sk-uf {
+  background: #3a1804;
+  color: #fff;
+  overflow: hidden;
+}
+/* entree : l'ouverture se dechire depuis le centre */
+.sk-uf :is(.uf-choc, .uf-foil) {
+  animation: uf-open 1.1s cubic-bezier(0.5, 0, 0.2, 1) 0.25s backwards;
+}
+@keyframes uf-open {
+  from {
+    d: var(--d0);
+  }
+}
+.sk-uf :is(.uf-choc-rim, .uf-choc-in, .uf-edge) {
+  animation: uf-fade 0.4s ease-out 1.2s backwards;
+}
+@keyframes uf-fade {
+  from {
+    opacity: 0;
+  }
+}
+.sk-uf .uf-wrap {
+  filter: drop-shadow(0 0.1em 0.2em rgba(40, 16, 2, 0.55));
+}
+/* eclats de lumiere sur le papier */
+.sk-uf .uf-glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: uf-glint 3.4s ease-in-out calc(var(--i) * -0.7s) infinite;
+}
+@keyframes uf-glint {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+    scale: 0.4;
+  }
+  82% {
+    opacity: 1;
+    scale: 1.2;
+  }
+}
+/* le pan de papier qui rebique : il bouge un peu, se souleve au survol */
+.sk-uf .uf-flap {
+  transform-box: view-box;
+  transform-origin: 98% 0;
+  animation: uf-flap 4s ease-in-out infinite alternate;
+  transition: rotate 0.4s;
+}
+@keyframes uf-flap {
+  to {
+    rotate: -3deg;
+  }
+}
+.tcg.is-active .sk-uf .uf-flap {
+  animation: none;
+  rotate: -9deg;
+}
+/* le macaron */
+.sk-uf .uf-seal-txt {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 3.9px;
+  letter-spacing: 0.28px;
+}
+.sk-uf .uf-seal-rank {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 8.6px;
+}
+@container (max-width: 279px) {
+  .sk-uf .uf-seal-txt {
+    display: none;
+  }
+}
+/* le prenom en chocolat moule */
+.sk-uf .uf-txt {
+  position: absolute;
+  left: 7%;
+  right: 24%;
+  bottom: 6.5%;
+  animation: uf-fade 0.5s ease-out 1.3s backwards;
+}
+.sk-uf .uf-name {
+  font-family: "Shrikhand", serif;
+  line-height: 1.3;
+  padding: 0 0.12em;
+  background: linear-gradient(180deg, #c98a52 0%, #a0602c 30%, #7a3e16 55%, #5a2a0c 80%, #7a4018 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 0.05em #fff1d0) drop-shadow(0 0 0.05em #fff1d0) drop-shadow(0 0 0.03em #fff1d0) drop-shadow(0 0.08em 0.08em rgba(20, 8, 2, 0.75));
+}
+.sk-uf .uf-anime {
+  margin-top: 0.15em;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.8em;
+  color: #fff4c4;
+  text-shadow:
+    0 0.06em 0.12em rgba(30, 12, 2, 0.95),
+    0 0 0.35em rgba(30, 12, 2, 0.7);
+}
+
+.tcg[data-lite] .sk-uf :is(.uf-choc, .uf-foil, .uf-choc-rim, .uf-choc-in, .uf-edge, .uf-glint, .uf-flap, .uf-txt) {
+  animation: none;
+}
+.tcg[data-lite] .sk-uf .uf-foil {
+  filter: none;
+  fill: url(#uf-gold);
+}

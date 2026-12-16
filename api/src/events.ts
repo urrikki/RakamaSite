@@ -54,7 +54,7 @@ export const EVENTS: GameEvent[] = [
   { id: "passeport-2027", name: "Passeport", start: "2027-07-05", blurb: "Sa page d'identité, sous le film holographique." },
   { id: "14-juillet-2027", name: "14 Juillet", start: "2027-07-12", blurb: "Le soir du 14 juillet, sous le feu d'artifice. Son nom écrit au cierge magique." },
   { id: "carte-a-jouer-2027", name: "Carte postale", start: "2027-07-19", blurb: "Une carte postale de vacances, signée de sa main." },
-  { id: "radio-2027", name: "Hologramme", start: "2027-07-26", blurb: "Le perso apparaît en transmission holographique au-dessus de son projecteur. Au survol, le signal se stabilise." },
+  { id: "radio-2027", name: "Écran titre", start: "2027-07-26", blurb: "Le perso est l'illustration de l'écran titre de son propre jeu : logo doré, emblème, PRESS START." },
   { id: "graffiti-2027", name: "Éclipse", start: "2027-08-02", blurb: "Le 2 août 2027, l'éclipse totale : la nuit tombe en plein jour." },
   { id: "photomaton-2027", name: "Cinq étoiles", start: "2027-08-09", blurb: "Le perso est le cinq étoiles qu'on vient de tirer." },
   { id: "riso-2027", name: "Visual novel", start: "2027-08-16", blurb: "L'écran d'un visual novel : enquête, rivalité, aventure… le perso a toujours une réplique." },

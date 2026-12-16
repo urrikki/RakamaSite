@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt } from "./kit";
-import "./holo.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt } from "../kit";
+import "./holo-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Hologramme » (id radio), version 1 du 2026-12-15.

@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import "./chasse.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import "./chasse-v2.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Paques ». Version 7 (2026-12-15) : la chasse aux oeufs.

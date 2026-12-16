@@ -35,7 +35,6 @@ import { TomeDefs } from "./frames/tome";
 import { VaporwaveDefs } from "./frames/vaporwave";
 import { RarityDefs } from "../rarity/skins";
 import { AutomneDefs } from "./frames/automne";
-import { HoloDefs } from "./frames/holo";
 import { FullComboDefs } from "./frames/fullcombo";
 import { ArtificeDefs } from "./frames/artifice";
 import { GlaceDefs } from "./frames/glace";
@@ -44,7 +43,7 @@ import { GaletteDefs } from "./frames/galette";
 import { NoelDefs } from "./frames/noel";
 import { TorcheDefs } from "./frames/torche";
 import { DirectDefs } from "./frames/direct";
-import { ChasseDefs } from "./frames/chasse";
+import { AluDefs } from "./frames/alu";
 import { CathedraleDefs } from "./frames/cathedrale";
 import { NouvelAnDefs } from "./frames/nouvelan";
 import { KoiDefs } from "./frames/koi";
@@ -60,7 +59,6 @@ export function SkinFilters() {
         <VaporwaveDefs />
         <RarityDefs />
         <AutomneDefs />
-        <HoloDefs />
         <NouvelAnDefs />
         <KoiDefs />
         <FullComboDefs />
@@ -106,7 +104,7 @@ export function SkinFilters() {
         <TorcheDefs />
         <CathedraleDefs />
         <DirectDefs />
-        <ChasseDefs />
+        <AluDefs />
 
         {/* Kintsugi : or a 4 arrets des fissures */}
         <linearGradient id="sk-kin-gold" x1="0" y1="0" x2="1" y2="1">
