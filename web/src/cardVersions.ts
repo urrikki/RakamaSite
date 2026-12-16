@@ -17,7 +17,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string; aNoter
   "ticket-2027": { name: "Tome de manga", since: "2026-12-13T21:28:00" },
   "chandeleur-2027": { name: "Rang de style", since: "2026-12-16T12:25:00", aNoter: true },
   "manga-2027": { name: "Film noir", since: "2026-12-10" },
-  "pellicule-2027": { name: "Risographie", since: "2026-12-13T12:43:00" },
+  "pellicule-2027": { name: "Risographie", since: "2026-12-16T12:43:00", aNoter: true },
   "tarot-2027": { name: "Profil", since: "2026-12-16T11:57:00", aNoter: true },
   "blueprint-2027": { name: "Timbre-poste", since: "2026-12-13T12:48:00" },
   "aquarelle-2027": { name: "Serre botanique", since: "2026-12-14T11:45:00" },
