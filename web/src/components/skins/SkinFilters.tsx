@@ -6,7 +6,6 @@ import { FanzineDefs } from "./frames/fanzine";
 import { VoeuDefs } from "./frames/voeu";
 import { FeuDefs } from "./frames/feu";
 import { CelesteDefs } from "./frames/celeste";
-import { TrainDefs } from "./frames/train";
 import { WantedDefs } from "./frames/wanted";
 import { BrasierDefs } from "./frames/brasier";
 import { OfudaDefs } from "./frames/ofuda";
@@ -55,7 +54,6 @@ export function SkinFilters() {
         <VoeuDefs />
         <FeuDefs />
         <CelesteDefs />
-        <TrainDefs />
         <WantedDefs />
         <BrasierDefs />
         <OfudaDefs />
