@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt } from "./kit";
-import "./ofuda.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt } from "../kit";
+import "./ofuda-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Sceaux » (id kintsugi), version 1 du 2026-12-16.

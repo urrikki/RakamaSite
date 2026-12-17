@@ -1,0 +1,192 @@
+/* ═══════════════ Piscine (semaine « kintsugi ») : voir piscine.tsx ═══════════════ */
+.sk.sk-wv {
+  background: #04324a;
+  color: #fff;
+  overflow: hidden;
+}
+.sk-wv > i {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.sk-wv .wv-img img {
+  filter: saturate(1.1) contrast(1.04) brightness(1.04);
+}
+/* l'eau : turquoise doux, plus profond en bas */
+.sk-wv .wv-teal {
+  inset: 0;
+  background: linear-gradient(180deg, rgba(40, 210, 230, 0.35), rgba(0, 120, 190, 0.5));
+  mix-blend-mode: soft-light;
+}
+/* caustiques : deux nappes plus grandes que la carte qui glissent */
+.sk-wv .wv-cawrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  mask: radial-gradient(42% 30% at 50% 36%, rgba(0, 0, 0, 0.3), #000 100%);
+}
+.sk-wv .wv-ca {
+  width: 200%;
+  height: 200%;
+  mix-blend-mode: screen;
+  opacity: 0.5;
+  pointer-events: none;
+}
+.sk-wv .wv-ca1 {
+  animation: wv-drift1 16s ease-in-out infinite alternate;
+}
+.sk-wv .wv-ca2 {
+  opacity: 0.3;
+  scale: -1 1;
+  animation: wv-drift2 13s ease-in-out infinite alternate;
+}
+@keyframes wv-drift1 {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -25% -15%;
+  }
+}
+@keyframes wv-drift2 {
+  from {
+    translate: -30% -10%;
+  }
+  to {
+    translate: -5% -28%;
+  }
+}
+/* rayons obliques depuis la surface */
+.sk-wv .wv-rays {
+  inset: -10% -20% 20%;
+  background: repeating-linear-gradient(
+    100deg,
+    transparent 0 1.2em,
+    rgba(200, 250, 255, 0.22) 1.2em 1.9em,
+    transparent 1.9em 2.6em,
+    rgba(200, 250, 255, 0.12) 2.6em 3em,
+    transparent 3em 4.4em
+  );
+  mask: linear-gradient(180deg, #000, transparent 85%);
+  mix-blend-mode: screen;
+  transform-origin: 50% 0;
+  animation: wv-sway 7s ease-in-out infinite alternate;
+}
+@keyframes wv-sway {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 3deg;
+  }
+}
+/* la surface qui scintille, tout en haut */
+.sk-wv .wv-surface {
+  inset: 0 0 auto;
+  height: 9%;
+  background: linear-gradient(180deg, rgba(220, 255, 255, 0.55), transparent);
+  mix-blend-mode: screen;
+  animation: wv-glint 2.4s ease-in-out infinite alternate;
+}
+@keyframes wv-glint {
+  to {
+    opacity: 0.55;
+  }
+}
+/* bulles */
+.sk-wv .wv-bubbles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sk-wv .wv-bubbles i {
+  position: absolute;
+  bottom: -5%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.9) 0 12%, rgba(200, 250, 255, 0.15) 30%, rgba(200, 250, 255, 0.05) 60%, rgba(255, 255, 255, 0.6) 72%, transparent 76%);
+  animation: wv-bubble 7s ease-in infinite;
+}
+@keyframes wv-bubble {
+  0% {
+    translate: 0 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  50% {
+    translate: 0.4em -55cqh;
+  }
+  100% {
+    translate: -0.3em -110cqh;
+    opacity: 0.4;
+  }
+}
+/* le fond profond, pour le texte */
+.sk-wv .wv-deep {
+  inset: 60% 0 0;
+  background: linear-gradient(0deg, rgba(2, 40, 70, 0.85) 0%, rgba(2, 40, 70, 0.45) 45%, transparent);
+}
+.sk-wv .wv-lane {
+  position: absolute;
+  right: 5%;
+  top: 4%;
+  width: 2.4em;
+  padding: 0.25em 0 0.2em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 0.3em;
+  background: rgba(255, 255, 255, 0.9);
+  color: #04324a;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: 0 0.1em 0.4em rgba(0, 40, 70, 0.4);
+}
+.sk-wv .wv-lane small {
+  font-size: 0.45em;
+  letter-spacing: 0.12em;
+}
+.sk-wv .wv-lane b {
+  font-size: 1.4em;
+}
+.sk-wv .wv-txt {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 4%;
+}
+.sk-wv .wv-name {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  line-height: 1.12;
+  color: #fff;
+  text-shadow:
+    0 0 0.5em rgba(80, 230, 255, 0.8),
+    0 0.05em 0.15em rgba(0, 30, 60, 0.8);
+}
+.sk-wv .wv-sub {
+  font-family: "Sora", sans-serif;
+  font-weight: 600;
+  font-size: 0.62em;
+  color: #c8f6ff;
+  text-shadow: 0 0.06em 0.2em #001a30;
+}
+.tcg.is-active .sk-wv .wv-ca1 {
+  animation-duration: 3s;
+}
+.tcg.is-active .sk-wv .wv-ca2 {
+  animation-duration: 2.4s;
+}
+.tcg.is-active .sk-wv .wv-ca {
+  opacity: 0.65;
+}
+
+.tcg[data-lite] .sk-wv :is(.wv-ca1, .wv-ca2, .wv-rays, .wv-surface) {
+  animation: none;
+}
+.tcg[data-lite] .sk-wv .wv-bubbles {
+  display: none;
+}
