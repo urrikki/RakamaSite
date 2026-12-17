@@ -5,7 +5,7 @@ import { Noel } from "./frames/noel";
 import { Torche } from "./frames/torche";
 import { Style } from "./frames/style";
 import { Automne } from "./frames/automne";
-import { Arrivee } from "./frames/arrivee";
+import { Puissance } from "./frames/puissance";
 import { Clap } from "./frames/clap";
 import { NouvelAn } from "./frames/nouvelan";
 import { Koi } from "./frames/koi";
@@ -27,7 +27,7 @@ export const HOLIDAY_SKINS: Record<string, (p: P) => ReactElement> = {
   chandeleur: Style,
   "saint-valentin": Koi,
   paques: Panier,
-  "fete-de-la-musique": Arrivee,
+  "fete-de-la-musique": Puissance,
   "14-juillet": Clap,
   halloween: Torche,
 };

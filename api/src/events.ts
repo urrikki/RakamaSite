@@ -49,7 +49,7 @@ export const EVENTS: GameEvent[] = [
   { id: "vinyle-2027", name: "Jaquette", start: "2027-05-31", blurb: "Le perso en héros de la jaquette de son jeu vidéo : bande de la console, logo en métal, autocollant collector." },
   { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "Une carte du ciel gravée à l'or, l'anneau des signes tourne autour de lui." },
   { id: "cahier-2027", name: "Évolution", start: "2027-06-14", blurb: "L'écran d'évolution des jeux de monstres : le perso palpite en lumière bleue, éclair blanc, puis il rayonne sous sa vraie forme." },
-  { id: "fete-de-la-musique-2027", name: "Ligne d'arrivée", start: "2027-06-21", blurb: "L'écran d'arrivée d'un jeu de course : drapeau à damier, 1er doré, chrono et nouveau record." },
+  { id: "fete-de-la-musique-2027", name: "Puissance max", start: "2027-06-21", blurb: "Le perso libère toute sa puissance : aura dorée qui monte des bords, éclairs, cailloux qui s'envolent, onde de choc." },
   { id: "synthwave-2027", name: "Caméscope", start: "2027-06-28", blurb: "Le perso filmé au caméscope sur une vieille VHS : couleurs qui bavent, lignes de balayage, REC qui clignote, bande de tracking qui passe." },
   { id: "passeport-2027", name: "Bonus de connexion", start: "2027-07-05", blurb: "Le calendrier des 7 jours de connexion : chaque jour un cadeau, cette semaine c'est le perso. Le tampon REÇU tombe sur le jour." },
   { id: "14-juillet-2027", name: "Clap", start: "2027-07-12", blurb: "Le tournage du film du perso : la claquette s'ouvre et claque devant la caméra, titre et prise écrits à la craie." },

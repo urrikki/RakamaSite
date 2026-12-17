@@ -1,0 +1,253 @@
+/* ═══════════════ Puissance max (semaine « fete-de-la-musique ») : voir puissance.tsx ═══════════════ */
+.sk.sk-pw {
+  background: #1a0e02;
+  color: #fff;
+  overflow: hidden;
+  --pw-g: #ffd23a;
+}
+.sk-pw .pw-shake {
+  position: absolute;
+  inset: -2%;
+  animation: pw-shake 8s linear infinite;
+}
+.sk-pw .pw-img img {
+  filter: saturate(1.25) contrast(1.12) brightness(1.08) sepia(0.15);
+}
+@keyframes pw-shake {
+  0%,
+  10% {
+    translate: 0 0;
+  }
+  20%,
+  30%,
+  40%,
+  50%,
+  60%,
+  66% {
+    translate: 0.06em -0.05em;
+  }
+  25%,
+  35%,
+  45%,
+  55%,
+  63%,
+  68% {
+    translate: -0.07em 0.06em;
+  }
+  70% {
+    translate: 0.25em -0.2em;
+  }
+  72% {
+    translate: -0.2em 0.18em;
+  }
+  75%,
+  100% {
+    translate: 0 0;
+  }
+}
+/* lumiere doree qui monte du bas et des bords */
+.sk-pw .pw-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 55% at 50% 112%, rgba(255, 150, 20, 0.7), transparent 65%),
+    radial-gradient(30% 75% at 0% 72%, rgba(255, 140, 10, 0.55), transparent 70%),
+    radial-gradient(30% 75% at 100% 72%, rgba(255, 140, 10, 0.55), transparent 70%);
+  animation: pw-charge 8s ease-in infinite;
+}
+@keyframes pw-charge {
+  0% {
+    opacity: 0.35;
+  }
+  68% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 1;
+    filter: brightness(1.6);
+  }
+  100% {
+    opacity: 0.35;
+  }
+}
+/* bords qui chauffent */
+.sk-pw .pw-edge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 0.3em rgba(255, 240, 180, 0.9),
+    inset 0 0 1.6em rgba(255, 150, 20, 0.85),
+    inset 0 -2em 3em -1em rgba(200, 80, 0, 0.6);
+  animation: pw-charge 8s ease-in infinite;
+}
+/* flammeches */
+.sk-pw .pw-aura {
+  animation: pw-charge 8s ease-in infinite;
+}
+.sk-pw .pw-aura path {
+  fill: #fff2b8;
+  filter: drop-shadow(0 0 1px #ffb020) drop-shadow(0 0 2.5px #ff7a00);
+  animation: pw-wisp 1.2s linear infinite;
+}
+@keyframes pw-wisp {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-26px);
+    opacity: 0;
+  }
+}
+/* eclairs */
+.sk-pw .pw-bolts path {
+  fill: none;
+  stroke: #fffbe0;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 2px #ffd23a) drop-shadow(0 0 4px #ff9a1a);
+  opacity: 0;
+  animation: pw-bolt 2.8s steps(1) infinite;
+}
+@keyframes pw-bolt {
+  0%,
+  6% {
+    opacity: 1;
+  }
+  3% {
+    opacity: 0.2;
+  }
+  9%,
+  100% {
+    opacity: 0;
+  }
+}
+/* cailloux qui s'envolent */
+.sk-pw .pw-rocks polygon {
+  fill: #3a2a1a;
+  stroke: #ffcf6a;
+  stroke-width: 0.15;
+  transform-box: fill-box;
+  animation: pw-rock 4s ease-in infinite;
+}
+@keyframes pw-rock {
+  0% {
+    translate: 0 0;
+    rotate: 0deg;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    translate: 0 -150px;
+    rotate: 200deg;
+    opacity: 0;
+  }
+}
+/* onde de choc */
+.sk-pw .pw-wave {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  width: 4em;
+  height: 4em;
+  margin: -2em;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow:
+    0 0 0 0.2em rgba(255, 245, 200, 0.9),
+    0 0 1em 0.3em rgba(255, 200, 60, 0.7);
+  opacity: 0;
+  animation: pw-wave 8s ease-out infinite;
+}
+@keyframes pw-wave {
+  0%,
+  69% {
+    opacity: 0;
+    scale: 0.2;
+  }
+  70% {
+    opacity: 1;
+    scale: 0.3;
+  }
+  82%,
+  100% {
+    opacity: 0;
+    scale: 9;
+  }
+}
+.tcg.is-active .sk-pw :is(.pw-glow, .pw-aura, .pw-edge) {
+  animation: none;
+  opacity: 1;
+}
+.tcg.is-active .sk-pw .pw-shake {
+  animation: pw-rumble 0.12s steps(2) infinite;
+}
+@keyframes pw-rumble {
+  50% {
+    translate: 0.08em -0.07em;
+  }
+}
+/* textes */
+.sk-pw .pw-lvl {
+  position: absolute;
+  left: 5%;
+  top: 3.5%;
+  display: flex;
+  flex-direction: column;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1;
+  text-shadow:
+    0.06em 0.06em 0 #5a2a00,
+    0 0 0.4em rgba(0, 0, 0, 0.6);
+}
+.sk-pw .pw-lvl small {
+  font-size: 0.55em;
+  letter-spacing: 0.12em;
+  color: #fff3c0;
+}
+.sk-pw .pw-lvl b {
+  font-size: 1.5em;
+  color: var(--pw-g);
+}
+.sk-pw .pw-txt {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  bottom: 3.5%;
+  text-align: center;
+}
+.sk-pw .pw-name {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-style: italic;
+  line-height: 1.15;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #fff 0%, #fff3b0 40%, #ffc23a 75%, #e88a0a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0.05em 0 #5a2a00) drop-shadow(0 0 0.3em rgba(255, 160, 20, 0.9));
+}
+.sk-pw .pw-anime {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.66em;
+  color: #fff0c8;
+  text-shadow: 0 0.06em 0.2em #000;
+}
+
+.tcg[data-lite] .sk-pw :is(.pw-shake, .pw-glow, .pw-edge, .pw-aura, .pw-aura path, .pw-bolts path, .pw-rocks polygon, .pw-wave) {
+  animation: none;
+}
+.tcg[data-lite] .sk-pw :is(.pw-bolts, .pw-rocks, .pw-wave) {
+  display: none;
+}

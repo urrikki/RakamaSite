@@ -1,6 +1,6 @@
-import type { Card as CardT } from "../../../types";
-import { Win, fit } from "./kit";
-import "./arrivee.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit } from "../kit";
+import "./arrivee-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Ligne d'arrivee » (id fete-de-la-musique), v1 du 2026-12-16.
