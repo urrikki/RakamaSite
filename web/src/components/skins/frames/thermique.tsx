@@ -21,6 +21,9 @@ import "./thermique.css";
 //   - entree : l'image se reveille en chaleur depuis le noir ;
 //   - boucle : le capteur rafraichit (leger scintillement), la mesure bouge,
 //     une ligne de balayage descend ;
+//   - la traque (17/12, « aucune sensation ») : des crochets cherchent puis
+//     se referment sur le visage, virent au rouge, « CIBLE VERROUILLEE »
+//     clignote, le pouls s'affole et les bords battent en rouge ;
 //   - survol : bascule en vue normale, l'image reprend ses vraies couleurs.
 // ─────────────────────────────────────────────────────────────
 
@@ -56,6 +59,10 @@ export function Thermique({ card, day, seed }: P) {
         <span>THERM · IR</span>
         <span>J{day} 23:{String(10 + day * 7).padStart(2, "0")}</span>
       </div>
+      <i className="tq-pulse" />
+      <div className="tq-lock">
+        <span>CIBLE VERROUILLÉE</span>
+      </div>
       <div className="tq-aim">
         <i />
         <span>{t} °C</span>
@@ -64,6 +71,10 @@ export function Thermique({ card, day, seed }: P) {
         <span>40°</span>
         <i />
         <span>18°</span>
+      </div>
+      <div className="tq-ecg">
+        <i />
+        <b>BPM {110 + (seed % 40)}</b>
       </div>
       <div className="tq-foot">
         <div className="tq-name fr-line" style={{ fontSize: fit(card.name, 1.5, 13, 0.95) }}>

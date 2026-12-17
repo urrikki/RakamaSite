@@ -39,7 +39,7 @@ export const EVENTS: GameEvent[] = [
   { id: "paques-2027", name: "Pâques", start: "2027-03-22", blurb: "Le panier d'œufs de Pâques : œufs peints et en papier d'alu dans la paille, un nœud de ruban, le nom en chocolat." },
   { id: "versus-2027", name: "Arène", start: "2027-03-29", blurb: "L’écran de sélection d’un jeu de combat : le perso est le combattant choisi, avec sa fiche et sa barre de vie." },
   { id: "timbre-2027", name: "Puzzle", start: "2027-04-05", blurb: "Le perso en puzzle tout juste fini : 300 à 2000 pièces selon son classement, titre en relief comme sur la boîte." },
-  { id: "thermique-2027", name: "Thermique", start: "2027-04-12", blurb: "Le perso vu par une caméra thermique : chaleur, réticule, relevé de température. Au survol, vue normale." },
+  { id: "thermique-2027", name: "Thermique", start: "2027-04-12", blurb: "Le perso traqué à la caméra thermique : les crochets le cherchent puis se verrouillent sur son visage, le pouls s'affole." },
   { id: "journal-2027", name: "Une de magazine", start: "2027-04-19", blurb: "Le perso fait la couverture d’un magazine d’anime : titre, dossier spécial, gros titre, pastille collector et code-barres." },
   { id: "kintsugi-2027", name: "Sceaux", start: "2027-04-26", blurb: "Le perso est scellé : talismans d'exorciste le long des bords, corde sacrée, énergie maudite, sceau rouge du rang." },
   { id: "comics-2027", name: "Comics", start: "2027-05-03", blurb: "Le perso en couverture de comics : titre en lettres jaunes extrudées, trame de points, étoile collector, POW !" },

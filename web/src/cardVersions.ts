@@ -24,7 +24,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string; aNoter
   "paques-2027": { name: "Pâques", since: "2026-12-16T10:21:00" },
   "versus-2027": { name: "Arène", since: "2026-12-11" },
   "timbre-2027": { name: "Puzzle", since: "2026-12-17T10:32:00", aNoter: true },
-  "thermique-2027": { name: "Thermique", since: "2026-12-16T12:02:00" },
+  "thermique-2027": { name: "Thermique", since: "2026-12-17T10:33:00", aNoter: true },
   "journal-2027": { name: "Une de magazine", since: "2026-12-11" },
   "kintsugi-2027": { name: "Sceaux", since: "2026-12-16T11:46:00" },
   "comics-2027": { name: "Comics", since: "2026-12-16T11:09:00" },
