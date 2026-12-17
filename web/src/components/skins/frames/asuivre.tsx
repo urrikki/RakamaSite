@@ -15,7 +15,9 @@ import "./asuivre.css";
 //   - en haut a gauche, l'episode (le jour) et le rang ;
 //   - en bas, le nom en titre d'episode, puis la fleche « A SUIVRE ».
 // Animations (boucle de 9 s) :
-//   - l'image avance doucement, s'arrete net : flash, sepia, grain ;
+//   - l'image avance doucement, s'arrete net : flash, coup de zoom et cadre
+//     qui penche (plan debullé), sepia, grain, brulures de pellicule
+//     orange dans deux coins (17/12, pour la sensation) ;
 //   - la fleche glisse depuis la droite et se pose ;
 //   - survol : la fleche frissonne.
 // En grille et en mouvement reduit : l'image en sepia et la fleche posee.
