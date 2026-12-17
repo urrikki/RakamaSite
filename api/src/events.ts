@@ -48,7 +48,7 @@ export const EVENTS: GameEvent[] = [
   { id: "wanted-2027", name: "Avis de recherche", start: "2027-05-24", blurb: "Sa tête est mise à prix : l'affiche WANTED est clouée au mur du saloon, la prime grimpe avec son rang." },
   { id: "vinyle-2027", name: "Jaquette", start: "2027-05-31", blurb: "Le perso en héros de la jaquette de son jeu vidéo : bande de la console, logo en métal, autocollant collector." },
   { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "Une carte du ciel gravée à l'or, l'anneau des signes tourne autour de lui." },
-  { id: "cahier-2027", name: "Évolution", start: "2027-06-14", blurb: "L'écran d'évolution des jeux de monstres : le perso palpite en lumière bleue, éclair blanc, et il apparaît sous sa vraie forme." },
+  { id: "cahier-2027", name: "Évolution", start: "2027-06-14", blurb: "L'écran d'évolution des jeux de monstres : le perso palpite en lumière bleue, éclair blanc, puis il rayonne sous sa vraie forme." },
   { id: "fete-de-la-musique-2027", name: "Ligne d'arrivée", start: "2027-06-21", blurb: "L'écran d'arrivée d'un jeu de course : drapeau à damier, 1er doré, chrono et nouveau record." },
   { id: "synthwave-2027", name: "Caméscope", start: "2027-06-28", blurb: "Le perso filmé au caméscope sur une vieille VHS : couleurs qui bavent, lignes de balayage, REC qui clignote, bande de tracking qui passe." },
   { id: "passeport-2027", name: "Bonus de connexion", start: "2027-07-05", blurb: "Le calendrier des 7 jours de connexion : chaque jour un cadeau, cette semaine c'est le perso. Le tampon REÇU tombe sur le jour." },

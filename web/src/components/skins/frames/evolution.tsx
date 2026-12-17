@@ -17,6 +17,9 @@ import "./evolution.css";
 //   - en haut a gauche, le niveau (le rang) ;
 //   - en bas, la boite de dialogue : « Hein ? Ton perso evolue ! » puis
 //     « ... est devenu » et le nom en grand.
+// Apres l'evolution, l'image garde la lumiere de sa nouvelle forme : un
+// halo doux (copie floue en ecran), des rayons dores lents venus des bords,
+// les bords qui luisent, des grains de lumiere qui montent sans cesse.
 // Animations (boucle de 10 s) :
 //   - l'image palpite en lumiere, les rayons tournent ;
 //   - eclair blanc, l'image revient en couleurs, etincelles, le texte change ;
@@ -32,6 +35,16 @@ export function Evolution({ card, day }: P) {
       <Win x={0} y={0} w={220} h={307} className="ev-img">
         <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
       </Win>
+      <Win x={0} y={0} w={220} h={307} className="ev-bloom">
+        <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
+      </Win>
+      <i className="ev-aura" />
+      <i className="ev-edge" />
+      <div className="ev-motes">
+        {Array.from({ length: 18 }, (_, i) => (
+          <i key={i} style={{ left: `${3 + ((i * 53) % 94)}%`, animationDelay: `${(i * 0.37) % 5}s`, animationDuration: `${4 + (i % 4)}s` }} />
+        ))}
+      </div>
       <i className="ev-tint" />
       <i className="ev-rays" />
       <i className="ev-flash" />
