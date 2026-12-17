@@ -1,6 +1,6 @@
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import "./camescope.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import "./camescope-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Camescope » (id synthwave), version 1 du 2026-12-16.

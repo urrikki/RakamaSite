@@ -1,0 +1,195 @@
+/* ═══════════════ Heure doree (semaine « synthwave ») : voir heuredoree.tsx ═══════════════ */
+@property --hd-sx {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 86%;
+}
+@property --hd-sy {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 6%;
+}
+@property --hd-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.sk.sk-hd {
+  background: #2a1206;
+  color: #fff;
+  overflow: hidden;
+  --hd-sx: 86%;
+  --hd-sy: 6%;
+  animation: hd-sink 14s ease-in-out infinite alternate;
+}
+@keyframes hd-sink {
+  from {
+    --hd-sx: 88%;
+    --hd-sy: 3%;
+  }
+  to {
+    --hd-sx: 80%;
+    --hd-sy: 14%;
+  }
+}
+.tcg.is-active .sk-hd {
+  animation: none;
+  --hd-sx: var(--mx);
+  --hd-sy: var(--my);
+}
+.sk-hd > i {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.sk-hd .hd-img img {
+  filter: saturate(1.18) contrast(1.06) brightness(1.05) sepia(0.12);
+}
+/* halo : copie floue de l'image, en ecran, plus forte pres du soleil */
+.sk-hd .hd-bloom img {
+  filter: blur(0.8em) saturate(1.5) sepia(0.4) brightness(1.1);
+}
+.sk-hd .hd-bloom {
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  pointer-events: none;
+  mask: radial-gradient(130% 120% at var(--hd-sx) var(--hd-sy), #000 10%, rgba(0, 0, 0, 0.35) 70%);
+}
+/* la chaleur : orange depuis le soleil, rose dans l'ombre */
+.sk-hd .hd-warm {
+  inset: 0;
+  background:
+    radial-gradient(110% 90% at var(--hd-sx) var(--hd-sy), rgba(255, 160, 50, 0.85), rgba(255, 120, 40, 0.3) 60%, transparent 85%),
+    linear-gradient(20deg, rgba(210, 60, 120, 0.45), transparent 55%);
+  mix-blend-mode: soft-light;
+}
+/* rayons */
+.sk-hd .hd-rays {
+  inset: 0;
+  background: repeating-conic-gradient(
+    from var(--hd-a) at var(--hd-sx) var(--hd-sy),
+    rgba(255, 225, 160, 0.5) 0 3deg,
+    transparent 2.5deg 9deg
+  );
+  mask: radial-gradient(120% 110% at var(--hd-sx) var(--hd-sy), #000 5%, transparent 75%);
+  mix-blend-mode: screen;
+  opacity: 0.85;
+  animation: hd-rays 30s linear infinite;
+}
+@keyframes hd-rays {
+  to {
+    --hd-a: 30deg;
+  }
+}
+/* le soleil */
+.sk-hd .hd-sun {
+  inset: 0;
+  background:
+    radial-gradient(circle at var(--hd-sx) var(--hd-sy), #fff 0 1.4em, rgba(255, 244, 200, 0.95) 2em, rgba(255, 190, 80, 0.55) 4em, rgba(255, 130, 40, 0.2) 8em, transparent 13em);
+  mix-blend-mode: screen;
+  animation: hd-breathe 4s ease-in-out infinite alternate;
+}
+@keyframes hd-breathe {
+  to {
+    filter: brightness(1.12);
+  }
+}
+/* trainee horizontale d'objectif */
+.sk-hd .hd-streak {
+  left: -30%;
+  right: -30%;
+  top: var(--hd-sy);
+  height: 0.5em;
+  translate: 0 -50%;
+  background: radial-gradient(50% 50% at var(--hd-sx) 50%, rgba(255, 240, 210, 0.9), rgba(255, 170, 90, 0.35) 40%, transparent 70%);
+  mix-blend-mode: screen;
+}
+/* reflets : sur la ligne soleil-centre */
+.sk-hd .hd-ghost {
+  left: calc(var(--hd-sx) + (50% - var(--hd-sx)) * var(--k) * 2);
+  top: calc(var(--hd-sy) + (50% - var(--hd-sy)) * var(--k) * 2);
+  width: var(--s);
+  height: var(--s);
+  translate: -50% -50%;
+  background: radial-gradient(circle, transparent 40%, var(--c) 70%, transparent 72%), radial-gradient(circle, var(--c), transparent 70%);
+  clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%);
+  mix-blend-mode: screen;
+}
+/* poussiere dans la lumiere */
+.sk-hd .hd-motes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+.sk-hd .hd-motes i {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff4d8;
+  box-shadow: 0 0 0.3em rgba(255, 200, 120, 0.9);
+  opacity: 0.7;
+  animation: hd-mote 8s ease-in-out infinite alternate;
+}
+@keyframes hd-mote {
+  0% {
+    translate: 0 0;
+    opacity: 0.15;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    translate: 1.2em -1.6em;
+    opacity: 0.25;
+  }
+}
+/* lisibilite du bas */
+.sk-hd .hd-foot {
+  inset: 55% 0 0;
+  background: linear-gradient(0deg, rgba(60, 18, 6, 0.75) 0%, rgba(60, 18, 6, 0.4) 45%, transparent);
+}
+.sk-hd .hd-txt {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: 4%;
+}
+.sk-hd .hd-date {
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 0.56em;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #ffd9a0;
+  text-shadow: 0 0 0.4em rgba(0, 0, 0, 0.6);
+}
+.sk-hd .hd-name {
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.12;
+  color: #fff8ea;
+  text-shadow:
+    0 0 0.4em rgba(255, 150, 50, 0.7),
+    0 0.05em 0.2em rgba(60, 18, 6, 0.8);
+}
+.sk-hd .hd-sub {
+  font-family: "Sora", sans-serif;
+  font-weight: 600;
+  font-size: 0.62em;
+  color: #ffe6c4;
+  text-shadow: 0 0.06em 0.2em #000;
+}
+@container (max-width: 279px) {
+  .sk-hd .hd-date {
+    display: none;
+  }
+}
+
+.tcg[data-lite] .sk-hd,
+.tcg[data-lite] .sk-hd :is(.hd-rays, .hd-sun, .hd-motes i) {
+  animation: none;
+}
+.tcg[data-lite] .sk-hd .hd-motes {
+  display: none;
+}

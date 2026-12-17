@@ -35,7 +35,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string; aNoter
   "atlas-2027": { name: "Céleste", since: "2026-12-13T13:28:00" },
   "cahier-2027": { name: "Évolution", since: "2026-12-17T10:30:00", aNoter: true },
   "fete-de-la-musique-2027": { name: "Puissance max", since: "2026-12-17T10:39:00", aNoter: true },
-  "synthwave-2027": { name: "Caméscope", since: "2026-12-16T12:34:00" },
+  "synthwave-2027": { name: "Heure dorée", since: "2026-12-17T10:42:00", aNoter: true },
   "passeport-2027": { name: "Bonus de connexion", since: "2026-12-16T12:00:00" },
   "14-juillet-2027": { name: "Clap", since: "2026-12-16T12:39:00" },
   "carte-a-jouer-2027": { name: "Pick up", since: "2026-12-16T11:55:00" },

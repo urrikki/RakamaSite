@@ -2,7 +2,6 @@ import { ChatNuageDefs } from "./frames/chatnuage";
 import { TableauNoirDefs } from "./frames/tableaunoir";
 import { FanzineDefs } from "./frames/fanzine";
 import { VoeuDefs } from "./frames/voeu";
-import { CamescopeDefs } from "./frames/camescope";
 import { CelesteDefs } from "./frames/celeste";
 import { WantedDefs } from "./frames/wanted";
 import { BrasierDefs } from "./frames/brasier";
@@ -44,7 +43,6 @@ export function SkinFilters() {
         <TableauNoirDefs />
         <FanzineDefs />
         <VoeuDefs />
-        <CamescopeDefs />
         <CelesteDefs />
         <WantedDefs />
         <BrasierDefs />
