@@ -1,6 +1,6 @@
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt } from "./kit";
-import "./style.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt } from "../kit";
+import "./style-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Rang de style » (id chandeleur), version 1 du 2026-12-16.

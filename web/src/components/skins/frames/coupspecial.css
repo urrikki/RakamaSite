@@ -1,0 +1,223 @@
+/* ═══════════════ Coup special (semaine « chandeleur ») : voir coupspecial.tsx ═══════════════ */
+.sk.sk-xc {
+  background: #0a0a0a;
+  color: #fff;
+  overflow: hidden;
+}
+.sk-xc .xc-shake {
+  position: absolute;
+  inset: -2%;
+  animation: xc-shake 7s linear infinite;
+}
+.sk-xc .xc-img img {
+  filter: contrast(1.18) saturate(1.1);
+}
+@keyframes xc-shake {
+  0%,
+  13%,
+  22%,
+  100% {
+    translate: 0 0;
+  }
+  14% {
+    translate: 0.3em -0.2em;
+  }
+  16% {
+    translate: -0.25em 0.2em;
+  }
+  18% {
+    translate: 0.15em 0.1em;
+  }
+  20% {
+    translate: -0.1em -0.05em;
+  }
+}
+/* lignes de concentration */
+.sk-xc .xc-focus {
+  opacity: 1;
+  animation: xc-focus 0.2s steps(2) infinite;
+}
+@keyframes xc-focus {
+  50% {
+    scale: 1.02;
+  }
+}
+/* rouge dans les coins, jamais au centre */
+.sk-xc .xc-red {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(75% 60% at 50% 38%, transparent 55%, rgba(170, 0, 10, 0.6));
+  mix-blend-mode: multiply;
+}
+/* la bande du regard */
+.sk-xc .xc-band {
+  position: absolute;
+  left: -15%;
+  right: -15%;
+  top: 27%;
+  height: 19%;
+  rotate: -9deg;
+  overflow: hidden;
+  background: #000;
+  box-shadow:
+    0 -0.22em 0 #fff,
+    0 0.22em 0 #fff,
+    0 0 0 0.34em #0a0a0a,
+    0 0.6em 1.2em rgba(0, 0, 0, 0.6);
+  animation: xc-slash 7s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+@keyframes xc-slash {
+  0%,
+  8% {
+    clip-path: inset(0 100% 0 0);
+  }
+  13%,
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.sk-xc .xc-eyes {
+  position: absolute;
+  inset: 0;
+  rotate: 9deg;
+  scale: 1.3;
+}
+.sk-xc .xc-eyes img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 120%;
+  height: auto;
+  max-width: none;
+  object-fit: initial;
+  translate: -50% -41%;
+  filter: contrast(1.25) saturate(1.2);
+  animation: xc-zoom 7s ease-out infinite;
+}
+@keyframes xc-zoom {
+  0%,
+  10% {
+    scale: 1.5;
+  }
+  40%,
+  100% {
+    scale: 1;
+  }
+}
+.sk-xc .xc-speed {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 0.5em, rgba(255, 255, 255, 0.22) 0.5em 0.56em, transparent 0.56em 1.3em);
+  mix-blend-mode: screen;
+  animation: xc-speed 0.5s linear infinite;
+  mask: linear-gradient(90deg, #000, transparent 25%, transparent 75%, #000);
+}
+@keyframes xc-speed {
+  to {
+    background-position: 0 1.3em;
+  }
+}
+/* eclair blanc */
+.sk-xc .xc-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #fff;
+  opacity: 0;
+  animation: xc-flash 7s linear infinite;
+}
+@keyframes xc-flash {
+  0%,
+  12% {
+    opacity: 0;
+  }
+  13% {
+    opacity: 0.85;
+  }
+  17%,
+  100% {
+    opacity: 0;
+  }
+}
+/* le bas */
+.sk-xc .xc-foot {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 3.5%;
+  text-align: center;
+}
+.sk-xc .xc-splat {
+  position: absolute;
+  left: -8%;
+  right: -8%;
+  top: -40%;
+  bottom: -20%;
+  width: 116%;
+  height: 160%;
+  opacity: 0.9;
+  filter: drop-shadow(0 0.1em 0.3em rgba(0, 0, 0, 0.6));
+  animation: xc-splat 7s ease-out infinite;
+}
+@keyframes xc-splat {
+  0%,
+  13% {
+    scale: 0.2 0.6;
+    opacity: 0;
+  }
+  17%,
+  100% {
+    scale: 1;
+    opacity: 0.9;
+  }
+}
+.sk-xc .xc-kanji {
+  position: relative;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+  font-size: 1.1em;
+  letter-spacing: 0.3em;
+  color: #ffe2a0;
+  text-shadow: 0 0 0.3em rgba(0, 0, 0, 0.8);
+}
+.sk-xc .xc-name {
+  position: relative;
+  font-family: "Kaushan Script", cursive;
+  line-height: 1.2;
+  color: #fff;
+  -webkit-text-stroke: 0.08em #0a0a0a;
+  paint-order: stroke fill;
+  text-shadow: 0.06em 0.08em 0 #0a0a0a;
+  animation: xc-name 7s cubic-bezier(0.2, 1.6, 0.4, 1) infinite;
+}
+@keyframes xc-name {
+  0%,
+  13% {
+    scale: 1.8;
+    opacity: 0;
+  }
+  18%,
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+.sk-xc .xc-sub {
+  position: relative;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.58em;
+  color: #fff;
+  text-shadow: 0 0.06em 0.2em #000;
+}
+.tcg.is-active .sk-xc :is(.xc-band, .xc-name, .xc-splat, .xc-flash, .xc-shake) {
+  animation: none;
+}
+.tcg.is-active .sk-xc .xc-focus {
+  animation-duration: 0.08s;
+}
+
+.tcg[data-lite] .sk-xc :is(.xc-shake, .xc-focus, .xc-band, .xc-eyes img, .xc-speed, .xc-flash, .xc-splat, .xc-name) {
+  animation: none;
+}
