@@ -42,7 +42,7 @@ export const EVENTS: GameEvent[] = [
   { id: "thermique-2027", name: "Thermique", start: "2027-04-12", blurb: "Le perso traqué à la caméra thermique : les crochets le cherchent puis se verrouillent sur son visage, le pouls s'affole." },
   { id: "journal-2027", name: "Une de magazine", start: "2027-04-19", blurb: "Le perso fait la couverture d’un magazine d’anime : titre, dossier spécial, gros titre, pastille collector et code-barres." },
   { id: "kintsugi-2027", name: "Sceaux", start: "2027-04-26", blurb: "Le perso est scellé : talismans d'exorciste le long des bords, corde sacrée, énergie maudite, sceau rouge du rang." },
-  { id: "comics-2027", name: "Comics", start: "2027-05-03", blurb: "Le perso en couverture de comics : titre en lettres jaunes extrudées, trame de points, étoile collector, POW !" },
+  { id: "comics-2027", name: "Comics", start: "2027-05-03", blurb: "Le perso en couverture de comics : titre géant en relief, lignes d'action, trame de points, accroche « Le grand retour ! »." },
   { id: "hublot-2027", name: "Brasier", start: "2027-05-10", blurb: "Le feu monte des bords et embrase le perso : flammes, braises, sceau de fer rougi." },
   { id: "bureau-2027", name: "Fenêtre de statut", start: "2027-05-17", blurb: "La fenêtre de statut d'isekai s'ouvre devant le perso : classe, niveau, PV, PM, messages du système." },
   { id: "wanted-2027", name: "Avis de recherche", start: "2027-05-24", blurb: "Sa tête est mise à prix : l'affiche WANTED est clouée au mur du saloon, la prime grimpe avec son rang." },

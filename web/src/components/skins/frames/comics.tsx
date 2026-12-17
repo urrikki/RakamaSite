@@ -28,7 +28,7 @@ type P = { card: CardT; day: number; seed: number };
 /** Lignes d'action qui partent du bord, comme dans une case de comics */
 const SPEED = Array.from({ length: 46 }, (_, i) => {
   const a = (i / 46) * Math.PI * 2 + (i % 3) * 0.02;
-  const r0 = 118 + (i % 4) * 9;
+  const r0 = 100 + (i % 4) * 10;
   const w = 0.012 + (i % 5) * 0.004;
   const p = (ang: number, r: number) => `${(110 + r * Math.cos(ang)).toFixed(1)},${(150 + r * 1.35 * Math.sin(ang)).toFixed(1)}`;
   return `M${p(a - w, 260)} L${p(a, r0)} L${p(a + w, 260)} Z`;
@@ -51,7 +51,7 @@ export function Comics({ card, day }: P) {
       </svg>
       <i className="cm-dots" />
       <i className="cm-gloss" />
-      <div className="cm-title fr-line" style={{ fontSize: fit(card.name, 2.6, 9, 1.2) }}>
+      <div className="cm-title" style={{ fontSize: fit(card.name.split(" ").sort((a, b) => b.length - a.length)[0] ?? card.name, 3.4, 6, 1.5) }}>
         {card.name}
       </div>
       <div className="cm-box">
@@ -59,6 +59,11 @@ export function Comics({ card, day }: P) {
         <b>{rankTxt(card.rank)}</b>
         <span>1,50 €</span>
         <i className="cm-bar" />
+      </div>
+      <div className="cm-blurb">
+        LE GRAND
+        <br />
+        RETOUR&nbsp;!
       </div>
       <div className="cm-caption fr-line">
         {card.anime || "—"} · épisode {day}
