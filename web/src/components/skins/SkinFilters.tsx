@@ -6,7 +6,7 @@ import { CelesteDefs } from "./frames/celeste";
 import { WantedDefs } from "./frames/wanted";
 import { BrasierDefs } from "./frames/brasier";
 import { RemasterDefs } from "./frames/remaster";
-import { PiscineDefs } from "./frames/piscine";
+import { ElectionDefs } from "./frames/election";
 import { MagazineDefs } from "./frames/magazine";
 import { ThermiqueDefs } from "./frames/thermique";
 import { AreneDefs } from "./frames/arene";
@@ -48,7 +48,7 @@ export function SkinFilters() {
         <WantedDefs />
         <BrasierDefs />
         <RemasterDefs />
-        <PiscineDefs />
+        <ElectionDefs />
         <MagazineDefs />
         <ThermiqueDefs />
         <AreneDefs />

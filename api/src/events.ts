@@ -41,7 +41,7 @@ export const EVENTS: GameEvent[] = [
   { id: "timbre-2027", name: "Puzzle", start: "2027-04-05", blurb: "Le perso en puzzle tout juste fini : 300 à 2000 pièces selon son classement, titre en relief comme sur la boîte." },
   { id: "thermique-2027", name: "Thermique", start: "2027-04-12", blurb: "Le perso traqué à la caméra thermique : les crochets le cherchent puis se verrouillent sur son visage, le pouls s'affole." },
   { id: "journal-2027", name: "Une de magazine", start: "2027-04-19", blurb: "Le perso fait la couverture d’un magazine d’anime : titre, dossier spécial, gros titre, pastille collector et code-barres." },
-  { id: "kintsugi-2027", name: "Piscine", start: "2027-04-26", blurb: "Une après-midi d'été au fond de l'eau : le réseau de lumière des vagues danse sur le perso, rayons obliques et bulles qui montent." },
+  { id: "kintsugi-2027", name: "Élections", start: "2027-04-26", blurb: "Ton perso se présente : affiche de campagne sérigraphiée en quatre encres, slogan du jour, estimation de 20 h et victoire dès le premier tour." },
   { id: "comics-2027", name: "Comics", start: "2027-05-03", blurb: "Le perso en couverture de comics : titre géant en relief, lignes d'action, trame de points, accroche « Le grand retour ! »." },
   { id: "hublot-2027", name: "Brasier", start: "2027-05-10", blurb: "Le feu monte des bords et embrase le perso : flammes, braises, sceau de fer rougi." },
   { id: "bureau-2027", name: "Fenêtre de statut", start: "2027-05-17", blurb: "La fenêtre de statut d'isekai s'ouvre devant le perso : classe, niveau, PV, PM, messages du système." },

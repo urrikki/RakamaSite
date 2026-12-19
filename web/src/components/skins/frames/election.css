@@ -1,0 +1,173 @@
+/* ═══════════════ Elections (semaine « kintsugi ») : voir election.tsx ═══════════════ */
+.sk.sk-vo {
+  background: #0d2945;
+  color: #fdebc4;
+  overflow: hidden;
+  --vo-red: #d9262b;
+  --vo-navy: #0d2945;
+  --vo-cream: #fdebc4;
+}
+/* ── l'affiche a quatre encres ── */
+.sk-vo .vo-print {
+  position: absolute;
+  inset: 0;
+  animation: vo-print 1.6s cubic-bezier(0.5, 0, 0.3, 1) 0.4s backwards;
+}
+@keyframes vo-print {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+.sk-vo .vo-a img {
+  filter: contrast(1.1) url(#vo-a);
+}
+.sk-vo .vo-b img {
+  filter: contrast(1.1) url(#vo-b);
+}
+/* la deuxieme couche n'apparait que dans des lignes fines : hachures entre deux encres */
+.sk-vo .vo-b {
+  mask: repeating-linear-gradient(0deg, #000 0 0.13em, transparent 0.13em 0.32em);
+}
+/* survol : les vraies couleurs autour de la souris */
+.tcg.is-active .sk-vo .vo-print {
+  animation: none;
+  mask: radial-gradient(circle 6.5em at var(--mx) var(--my), transparent 92%, #000 93%);
+}
+/* la racle qui imprime */
+.sk-vo .vo-racle {
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  height: 1.5em;
+  top: 100%;
+  margin-top: -0.4em;
+  pointer-events: none;
+  background: linear-gradient(180deg, #c8a06a, #8a5e2e 55%, #22354a 55%, #0d2945);
+  box-shadow: 0 0.3em 0.8em rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  animation: vo-racle 1.7s cubic-bezier(0.5, 0, 0.3, 1) 0.4s backwards;
+}
+@keyframes vo-racle {
+  from {
+    top: 0;
+    opacity: 1;
+  }
+  94% {
+    opacity: 1;
+  }
+  to {
+    top: 100%;
+    opacity: 1;
+  }
+}
+/* ── le pied ── */
+.sk-vo .vo-foot text {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  fill: var(--vo-cream);
+}
+.sk-vo .vo-slogan {
+  font-size: 10.4px;
+}
+.sk-vo .vo-first {
+  font-size: 11px;
+}
+.sk-vo .vo-foot .vo-last {
+  letter-spacing: -0.01em;
+}
+.sk-vo .vo-foot .vo-party {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 6.8px;
+  letter-spacing: 0.05em;
+  fill: #8fc0cc;
+}
+/* numero de candidat */
+.sk-vo .vo-num {
+  position: absolute;
+  left: 4%;
+  top: 3%;
+  padding: 0.3em 0.5em 0.35em;
+  background: var(--vo-red);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  line-height: 1;
+}
+.sk-vo .vo-num small {
+  display: block;
+  font-size: 0.5em;
+  letter-spacing: 0.08em;
+}
+.sk-vo .vo-num b {
+  font-size: 1.35em;
+}
+/* estimation : un nombre qui monte derriere un volet */
+.sk-vo .vo-poll {
+  position: absolute;
+  right: 4%;
+  bottom: 13.8%;
+  text-align: right;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--vo-cream);
+}
+.sk-vo .vo-poll small {
+  font-size: 0.5em;
+  letter-spacing: 0.04em;
+  margin-right: 0.5em;
+}
+.sk-vo .vo-poll b {
+  font-size: 0.95em;
+  color: #fff;
+}
+/* tampon */
+.sk-vo .vo-won {
+  position: absolute;
+  right: 4%;
+  top: 3%;
+  padding: 0.25em 0.5em 0.35em;
+  border: 0.2em solid var(--vo-cream);
+  outline: 0.16em solid var(--vo-red);
+  background: var(--vo-red);
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1;
+  rotate: 7deg;
+  animation: vo-won 12s cubic-bezier(0.3, 0, 0.3, 1) 2.2s infinite backwards;
+}
+.sk-vo .vo-won b {
+  display: block;
+  font-size: 1.5em;
+}
+.sk-vo .vo-won small {
+  font-size: 0.62em;
+}
+@keyframes vo-won {
+  0%,
+  8% {
+    opacity: 0;
+    scale: 2.6;
+  }
+  11% {
+    opacity: 1;
+    scale: 0.94;
+  }
+  13%,
+  94% {
+    opacity: 1;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+.tcg[data-lite] .sk-vo :is(.vo-print, .vo-racle, .vo-won) {
+  animation: none;
+}
