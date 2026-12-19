@@ -51,7 +51,7 @@ export const EVENTS: GameEvent[] = [
   { id: "cahier-2027", name: "Évolution", start: "2027-06-14", blurb: "L'écran d'évolution des jeux de monstres : le perso palpite en lumière bleue, éclair blanc, puis il rayonne sous sa vraie forme." },
   { id: "fete-de-la-musique-2027", name: "Puissance max", start: "2027-06-21", blurb: "Le perso libère toute sa puissance : aura dorée qui monte des bords, éclairs, cailloux qui s'envolent, onde de choc." },
   { id: "synthwave-2027", name: "Heure dorée", start: "2027-06-28", blurb: "Le jour le plus long : le soleil bas inonde le perso de lumière dorée, rayons, reflets d'objectif et poussière qui danse. Au survol, le soleil suit la souris." },
-  { id: "passeport-2027", name: "Bonus de connexion", start: "2027-07-05", blurb: "Le calendrier des 7 jours de connexion : chaque jour un cadeau, cette semaine c'est le perso. Le tampon REÇU tombe sur le jour." },
+  { id: "passeport-2027", name: "Cahier de vacances", start: "2027-07-05", blurb: "Exercice du jour : colorie ton perso. Le crayon lui rend ses couleurs hachure après hachure, et la maîtresse met la note. La souris avance le coloriage." },
   { id: "14-juillet-2027", name: "Clap", start: "2027-07-12", blurb: "Le tournage du film du perso : la claquette s'ouvre et claque devant la caméra, titre et prise écrits à la craie." },
   { id: "carte-a-jouer-2027", name: "Pick up", start: "2027-07-19", blurb: "La bannière d'invocation limitée du perso : PICK UP !, taux augmenté, bouton Invoquer ×10." },
   { id: "radio-2027", name: "Remaster", start: "2027-07-26", blurb: "L'écran titre du jeu de ton perso, en pixels de 1996 à gauche et remasterisé en 2027 à droite. Le curseur balaie l'image et suit la souris." },

@@ -1,0 +1,187 @@
+/* ═══════════════ Cahier de vacances (semaine « passeport ») : voir cahiervac.tsx ═══════════════ */
+/* avancement du coloriage, 0 a 100 % */
+@property --yb-p {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 62%;
+}
+.sk.sk-yb {
+  background: #fff;
+  color: #1c3fb0;
+  overflow: hidden;
+  --yb-p: 62%;
+  animation: yb-p 16s cubic-bezier(0.4, 0, 0.5, 1) infinite;
+}
+@keyframes yb-p {
+  0% {
+    --yb-p: 2%;
+  }
+  22%,
+  46% {
+    --yb-p: 60%;
+  }
+  70%,
+  90% {
+    --yb-p: 112%;
+  }
+  98%,
+  100% {
+    --yb-p: 2%;
+  }
+}
+.tcg.is-active .sk-yb {
+  animation: none;
+  --yb-p: var(--mx);
+}
+/* le trait a colorier */
+.sk-yb .yb-trait img {
+  filter: url(#yb-line);
+}
+/* la couleur, vue a travers les hachures, arretee au front du crayon */
+.sk-yb .yb-color {
+  position: absolute;
+  inset: 0;
+  mask:
+    var(--yb-hatch) 0 0 / 100% 100% no-repeat,
+    linear-gradient(125deg, #000 var(--yb-p), transparent calc(var(--yb-p) + 0.6%));
+  mask-composite: intersect;
+}
+.sk-yb .yb-img img {
+  filter: saturate(1.35) contrast(1.04) brightness(1.05);
+}
+/* le crayon : sa mine suit le front, et il va et vient le long des hachures */
+.sk-yb .yb-hand {
+  position: absolute;
+  left: calc(50% + (var(--yb-p) - 50%) * 1.327);
+  top: calc(50% + (var(--yb-p) - 50%) * 0.664);
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  animation: yb-scrib 0.42s ease-in-out infinite alternate;
+}
+@keyframes yb-scrib {
+  from {
+    translate: 1.5em -2.1em;
+  }
+  to {
+    translate: -1.6em 2.3em;
+  }
+}
+.sk-yb .yb-pen {
+  position: absolute;
+  left: 0;
+  top: -0.8em;
+  width: 22.4em;
+  height: 1.6em;
+  overflow: visible;
+  transform-origin: 0 50%;
+  rotate: 24deg;
+  filter: drop-shadow(-0.2em 0.5em 0.35em rgba(20, 20, 40, 0.45));
+}
+.sk-yb .yb-pen text {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+}
+/* consigne */
+.sk-yb .yb-top {
+  position: absolute;
+  left: 3.5%;
+  top: 2.6%;
+  display: flex;
+  align-items: center;
+  padding-right: 0.8em;
+  border-radius: 1em;
+  background: #ffd21f;
+  color: #2a1e00;
+  font-family: "Fredoka", sans-serif;
+  font-weight: 700;
+  box-shadow: 0 0.12em 0 #d99a00;
+}
+.sk-yb .yb-top b {
+  display: grid;
+  place-items: center;
+  width: 1.5em;
+  height: 1.5em;
+  margin-right: 0.35em;
+  border-radius: 50%;
+  background: #f0532d;
+  color: #fff;
+  font-size: 1.15em;
+}
+.sk-yb .yb-top span {
+  font-size: 0.85em;
+}
+.sk-yb .yb-top em {
+  font-style: normal;
+  font-weight: 500;
+}
+/* lignes Seyes et marge rouge */
+.sk-yb .yb-foot {
+  position: absolute;
+  inset: auto 0 0;
+  height: 20.5%;
+  padding: 0.3em 0.6em 0 3.2em;
+  background:
+    linear-gradient(90deg, transparent 2.55em, #e8506a 2.55em 2.65em, transparent 2.65em),
+    repeating-linear-gradient(0deg, transparent 0 0.42em, rgba(90, 130, 220, 0.28) 0.42em 0.47em),
+    repeating-linear-gradient(0deg, transparent 0 1.83em, rgba(120, 90, 200, 0.55) 1.83em 1.88em),
+    repeating-linear-gradient(90deg, transparent 0 1.83em, rgba(120, 90, 200, 0.3) 1.83em 1.88em),
+    #fff;
+  border-top: 0.12em solid #1c1c26;
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  line-height: 1.05;
+}
+.sk-yb .yb-class {
+  font-size: 1.12em;
+  line-height: 1.02;
+  max-width: 66%;
+}
+/* la note au stylo rouge */
+.sk-yb .yb-mark {
+  position: absolute;
+  right: 4%;
+  bottom: 2.6%;
+  width: 5.8em;
+  height: 3.9em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  rotate: -7deg;
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  line-height: 0.85;
+  color: #d8141e;
+}
+.sk-yb .yb-mark :is(b, small) {
+  position: relative;
+}
+.sk-yb .yb-mark b {
+  font-size: 1.6em;
+}
+.sk-yb .yb-mark small {
+  font-size: 0.95em;
+}
+.sk-yb .yb-ring ellipse {
+  fill: rgba(255, 255, 255, 0.82);
+  stroke: #d8141e;
+  stroke-width: 6;
+  stroke-dasharray: 104;
+  animation: yb-ring 16s ease-out infinite;
+}
+@keyframes yb-ring {
+  0%,
+  4% {
+    stroke-dashoffset: 104;
+  }
+  9%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.tcg[data-lite] .sk-yb,
+.tcg[data-lite] .sk-yb :is(.yb-hand, .yb-ring ellipse) {
+  animation: none;
+}

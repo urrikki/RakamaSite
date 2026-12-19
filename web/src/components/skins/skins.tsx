@@ -17,7 +17,7 @@ import { Voeu } from "./frames/voeu";
 import { Continuer } from "./frames/continuer";
 import { Remaster } from "./frames/remaster";
 import { Pickup } from "./frames/pickup";
-import { Connexion } from "./frames/connexion";
+import { CahierVac } from "./frames/cahiervac";
 import { HeureDoree } from "./frames/heuredoree";
 import { Evolution } from "./frames/evolution";
 import { Jaquette } from "./frames/jaquette";
@@ -81,7 +81,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 22. Celeste : voir Celeste (import plus haut)
 // ── 23. Egypte : voir frames/evolution.tsx
 // ── 24. Tempete : voir frames/heuredoree.tsx
-// ── 25. Station : voir frames/connexion.tsx
+// ── 25. Station : voir frames/cahiervac.tsx
 // ── 26. Casino : voir frames/pickup.tsx
 // ── 27. Horlogerie : voir frames/remaster.tsx
 // ── 28. Forge : voir frames/continuer.tsx
@@ -124,7 +124,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   atlas: Celeste,
   cahier: Evolution,
   synthwave: HeureDoree,
-  passeport: Connexion,
+  passeport: CahierVac,
   "carte-a-jouer": Pickup,
   radio: Remaster,
   graffiti: Continuer,
