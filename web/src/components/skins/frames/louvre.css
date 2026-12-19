@@ -1,0 +1,251 @@
+/* ═══════════════ Au Louvre (semaine « bureau ») : voir louvre.tsx ═══════════════ */
+/* Scene en perspective. x = 11em est l'axe du tableau, le sol est a y = 32.4em,
+   le mur a z = 0, la barriere a z = 26em. La camera est animee par mu-cam. */
+.sk.sk-mu {
+  background: #150c05;
+  color: #2a1804;
+  overflow: hidden;
+  perspective: 40em;
+  perspective-origin: 50% 50%;
+  transition: perspective-origin 0.35s ease-out;
+  --mu-wall: #1d3350;
+}
+.tcg.is-active .sk-mu {
+  perspective-origin: calc(50% + (var(--mx) - 50%) * 0.55) calc(50% + (var(--my) - 50%) * 0.16);
+}
+.sk-mu .mu-cam {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: mu-cam 17s infinite;
+}
+.sk-mu .mu-cam > * {
+  position: absolute;
+}
+/* ── la salle ── */
+.sk-mu .mu-wall {
+  left: -15em;
+  top: -12em;
+  width: 52em;
+  height: 44.4em;
+  background:
+    radial-gradient(24em 23em at 50% 24em, rgba(255, 226, 170, 0.5), rgba(255, 214, 150, 0.16) 55%, transparent 78%),
+    linear-gradient(180deg, rgba(4, 8, 18, 0.35), transparent 35% 70%, rgba(4, 8, 18, 0.4)),
+    var(--mu-wall);
+}
+/* corniche : moulures creme et or */
+.sk-mu .mu-cornice {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4.4em;
+  background:
+    repeating-linear-gradient(90deg, rgba(60, 36, 8, 0.55) 0 0.35em, transparent 0.35em 1em) 0 1.5em / 100% 0.8em no-repeat,
+    linear-gradient(180deg, #fff3d2 0 12%, #b98f4c 13% 17%, #efe0bd 18% 34%, #cdb684 35% 52%, #fff1c8 53% 58%, #a67a34 59% 64%, #e7d3a2 65% 84%, #8a6226 86% 92%, #e6bd62 93% 100%);
+  box-shadow: 0 0.4em 1.2em rgba(0, 0, 0, 0.55);
+}
+/* soubassement de marbre sombre */
+.sk-mu .mu-plinth {
+  position: absolute;
+  inset: auto 0 0;
+  height: 3.4em;
+  background: linear-gradient(180deg, #e6bd62 0 4%, #6b4a1c 5% 9%, #2b1c14 10%, #4a3226 20%, #2a1a12 82%, #120a06 100%);
+}
+/* murs lateraux, avec d'autres toiles qu'on devine */
+.sk-mu .mu-side {
+  top: -12em;
+  width: 60em;
+  height: 44.4em;
+  background:
+    linear-gradient(180deg, #efe0bd 0 1.6em, #a67a34 1.6em 2em, #e7d3a2 2em 3.8em, #8a6226 3.8em 4.4em, transparent 4.4em calc(100% - 3.4em), #d6ab54 calc(100% - 3.4em) calc(100% - 3.2em), #2f1f16 calc(100% - 3.2em)),
+    linear-gradient(180deg, rgba(4, 8, 18, 0.2), rgba(4, 8, 18, 0.5)),
+    #192c46;
+}
+.sk-mu .mu-left {
+  left: -15em;
+  transform-origin: 0 50%;
+  transform: rotateY(-90deg);
+}
+.sk-mu .mu-right {
+  right: -15em;
+  transform-origin: 100% 50%;
+  transform: rotateY(90deg);
+}
+.sk-mu .mu-side i {
+  position: absolute;
+  top: 13em;
+  width: 14em;
+  height: 19em;
+  border: 1.4em solid;
+  border-color: #f2d184 #c9983e #8a5d1c #c9983e;
+  background: radial-gradient(70% 40% at 50% 34%, #f0c987, transparent 70%), linear-gradient(180deg, #5f7d8c 0 38%, #b98a55 48%, #4a4a2c 58%, #1f2414);
+  box-shadow: 0 0.6em 1.4em rgba(0, 0, 0, 0.6);
+}
+/* verriere */
+.sk-mu .mu-ceil {
+  left: -15em;
+  top: -12em;
+  width: 52em;
+  height: 60em;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  background:
+    repeating-linear-gradient(180deg, #6f5a34 0 0.5em, transparent 0.5em 6em) 50% 0 / 26em 100% no-repeat,
+    repeating-linear-gradient(90deg, #6f5a34 0 0.45em, transparent 0.45em 5.11em) 50% 0 / 26em 100% no-repeat,
+    linear-gradient(180deg, #dfeaf2, #f7fbff 40%, #cfdfeb) 50% 0 / 26em 100% no-repeat,
+    linear-gradient(90deg, #c4ab76 0 24%, #8a6226 24% 25%, transparent 25% 75%, #8a6226 75% 76%, #c4ab76 76%);
+}
+/* parquet cire : il laisse un peu voir le reflet du tableau, pose dessous */
+.sk-mu .mu-floor {
+  --mu-shine: linear-gradient(180deg, rgba(20, 8, 0, 0.55), transparent 5em, transparent 60%, rgba(12, 5, 0, 0.6)), radial-gradient(17em 26em at 50% 4em, rgba(255, 222, 160, 0.42), transparent 75%),
+    radial-gradient(2.2em 1em at 24.6% 26.4em, rgba(0, 0, 0, 0.6), transparent 75%), radial-gradient(2.2em 1em at 75.4% 26.4em, rgba(0, 0, 0, 0.6), transparent 75%),
+    linear-gradient(180deg, transparent 25.4em, rgba(0, 0, 0, 0.28) 26.2em, transparent 27.2em);
+  left: -15em;
+  top: 32.4em;
+  width: 52em;
+  height: 60em;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  background-size:
+    auto,
+    auto,
+    auto,
+    auto,
+    auto,
+    5.2em 6.24em;
+  opacity: 0.86;
+}
+.sk-mu .mu-mirror {
+  left: 0.9em;
+  top: 39.4em;
+  width: 20.2em;
+  height: 24.6em;
+  border: 1.8em solid #b98a3a;
+  transform: scaleY(-1);
+  filter: blur(0.5em);
+}
+/* ── le tableau ── */
+.sk-mu .mu-work {
+  left: 0.9em;
+  top: 0.7em;
+  width: 20.2em;
+  height: 24.6em;
+  box-shadow:
+    0 0.3em 0.5em rgba(0, 0, 0, 0.55),
+    0.5em 1.2em 2em 0.2em rgba(0, 0, 0, 0.6);
+}
+.sk-mu .mu-work .mu-canvas {
+  inset: 1.7em !important;
+  width: auto !important;
+  height: auto !important;
+}
+.sk-mu .mu-canvas img {
+  filter: url(#mu-oil) saturate(1.08) contrast(1.05);
+}
+/* vernis : un reflet lent, et l'ombre du cadre sur la toile */
+.sk-mu .mu-varnish {
+  position: absolute;
+  inset: 1.7em;
+  box-shadow:
+    inset 0.25em 0.4em 0.6em rgba(10, 5, 0, 0.7),
+    inset -0.1em -0.1em 0.3em rgba(10, 5, 0, 0.4);
+  background: linear-gradient(112deg, transparent 42%, rgba(255, 250, 235, 0.26) 49%, rgba(255, 250, 235, 0.05) 54%, transparent 58%) 120% 0 / 320% 100% no-repeat;
+  animation: mu-varnish 17s ease-in-out infinite;
+}
+@keyframes mu-varnish {
+  0%,
+  38% {
+    background-position: 120% 0;
+  }
+  66%,
+  100% {
+    background-position: -20% 0;
+  }
+}
+.sk-mu .mu-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+/* ── le cartel dore ── */
+.sk-mu .mu-plate {
+  left: 3.4em;
+  top: 26.05em;
+  width: 15.2em;
+  height: 4.15em;
+  padding: 0 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.16;
+  border-radius: 0.12em;
+  color: #2a1804;
+  background:
+    radial-gradient(circle at 0.55em 50%, #fff3c4 0 0.08em, #6b430f 0.1em 0.2em, transparent 0.22em),
+    radial-gradient(circle at calc(100% - 0.55em) 50%, #fff3c4 0 0.08em, #6b430f 0.1em 0.2em, transparent 0.22em),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.07) 0 0.05em, transparent 0.05em 0.17em),
+    linear-gradient(112deg, #d9ab4e, #f7dc94 26%, #e2b65a 45%, #fbe7ad 62%, #cf9d40 84%, #eccb7c);
+  box-shadow:
+    inset 0 0 0 0.07em #fff0bd,
+    inset 0 0 0 0.16em #a87526,
+    0 0.12em 0.15em rgba(0, 0, 0, 0.7),
+    0.15em 0.4em 0.7em rgba(0, 0, 0, 0.5);
+}
+.sk-mu .mu-plate > * {
+  max-width: 100%;
+  text-shadow: 0 0.05em 0 rgba(255, 246, 214, 0.75);
+}
+.sk-mu .mu-plate b {
+  font-family: "Cinzel", serif;
+  font-weight: 800;
+}
+.sk-mu .mu-plate span {
+  font-family: "IM Fell English", serif;
+  font-style: italic;
+  font-size: 1.02em;
+}
+.sk-mu .mu-plate small {
+  font-family: "Cinzel", serif;
+  font-weight: 700;
+  font-size: 0.8em;
+}
+/* ── la barriere, entre la camera et le tableau ── */
+.sk-mu .mu-rope {
+  left: -29em;
+  top: 21.4em;
+  width: 80em;
+  height: 12em;
+  overflow: visible;
+  transform: translateZ(26em);
+}
+/* penombre sur les bords, seulement au loin */
+.sk-mu .mu-dusk {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(78% 66% at 50% 47%, transparent 55%, rgba(8, 4, 0, 0.6));
+  animation: mu-dusk 17s ease-in-out infinite;
+}
+@keyframes mu-dusk {
+  0%,
+  9%,
+  98%,
+  100% {
+    opacity: 1;
+  }
+  30%,
+  80% {
+    opacity: 0;
+  }
+}
+
+/* grilles : seulement le tableau, son mur et son cartel */
+.tcg[data-lite] .sk-mu :is(.mu-cam, .mu-varnish, .mu-dusk) {
+  animation: none;
+}
+.tcg[data-lite] .sk-mu :is(.mu-side, .mu-ceil, .mu-floor, .mu-mirror, .mu-rope, .mu-dusk) {
+  display: none;
+}
