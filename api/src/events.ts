@@ -62,7 +62,7 @@ export const EVENTS: GameEvent[] = [
   { id: "cassette-2027", name: "Fanzine punk", start: "2027-08-30", blurb: "Photocopié sur papier cyan, découpé, collé : son nom en lettres de magazine." },
   { id: "tableau-2027", name: "Tableau noir", start: "2027-09-06", blurb: "La rentrée : il est dessiné à la craie, son nom écrit dessous." },
   { id: "metro-2027", name: "Carte de joueur", start: "2027-09-13", blurb: "La carte de joueur des jeux de foot : note générale, poste, écusson, et les six statistiques sur un panneau d'or." },
-  { id: "encre-2027", name: "Carte gradée", start: "2027-09-20", blurb: "La carte du perso notée 10 et scellée dans son boîtier de collection, posée dans une vitrine éclairée." },
+  { id: "encre-2027", name: "Carte gradée", start: "2027-09-20", blurb: "La carte rare de ton perso sort de l'expertise : boîtier d'acrylique qui pivote, étiquette noir et or, quatre sous-notes, puis le 10 parfait qui tombe." },
   { id: "fiche-2027", name: "Victoire", start: "2027-09-27", blurb: "L'écran de fin de combat : VICTOIRE !, l'expérience qui monte, LEVEL UP et le butin du perso." },
   { id: "vitrail-2027", name: "À suivre", start: "2027-10-04", blurb: "La fin d'un épisode : l'image se fige d'un coup de zoom penché, vire au sépia, et la flèche À SUIVRE glisse en bas." },
   { id: "azulejo-2027", name: "Sélection", start: "2027-10-11", blurb: "L'écran de choix du combattant : le curseur 1P s'arrête sur le perso, son nom glisse, PRÊT ! au survol." },

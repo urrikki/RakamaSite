@@ -1,226 +1,305 @@
 /* ═══════════════ Carte gradee (semaine « encre ») : voir gradee.tsx ═══════════════ */
+/* -1 a 1 : le boitier pivote, tout le reste (reflet, holo) en depend */
+@property --gd-t {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.35;
+}
+@property --gd-mx {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 64%;
+}
 .sk.sk-gd {
-  background: radial-gradient(120% 80% at 50% 30%, #3a3f48, #14161b 70%);
-  color: #111;
+  background: #160d04;
+  color: #fff;
   overflow: hidden;
+  --gd-t: 0.35;
+  --gd-mx: 64%;
+  animation: gd-turn 9s ease-in-out infinite alternate;
 }
-/* fond : la vitrine */
+@keyframes gd-turn {
+  from {
+    --gd-t: -1;
+    --gd-mx: 10%;
+  }
+  to {
+    --gd-t: 1;
+    --gd-mx: 90%;
+  }
+}
+.tcg.is-active .sk-gd {
+  animation: none;
+  --gd-t: 0;
+  --gd-mx: var(--mx);
+}
+/* derriere : l'image floue, chaude, et les rayons d'or */
 .sk-gd .gd-bg img {
-  filter: blur(0.6em) brightness(0.45) saturate(1.2);
-  transform: scale(1.15);
+  filter: blur(1.2em) brightness(0.28) saturate(1.7);
+  scale: 1.2;
 }
-.sk-gd .gd-spot {
+.sk-gd .gd-beams {
+  opacity: 0.85;
+  mix-blend-mode: screen;
+  mask: radial-gradient(75% 60% at 50% 48%, #000 20%, rgba(0, 0, 0, 0.35) 100%);
+}
+.sk-gd .gd-beams path {
+  transform-box: view-box;
+  transform-origin: 50% 48.9%;
+  animation: gd-spin 50s linear infinite;
+}
+@keyframes gd-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.tcg.is-active .sk-gd .gd-beams path {
+  animation-duration: 12s;
+}
+/* paillettes */
+.sk-gd .gd-glitter i {
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 45% at 50% 0%, rgba(255, 245, 220, 0.35), transparent 70%),
-    radial-gradient(120% 70% at 50% 55%, transparent 40%, rgba(0, 0, 0, 0.65));
+  top: -4%;
+  animation: gd-fall 7s linear infinite;
 }
-.sk-gd .gd-sparks i {
-  position: absolute;
-  width: 0.3em;
-  height: 0.3em;
-  rotate: 45deg;
-  background: #fff;
-  box-shadow: 0 0 0.4em #fff;
-  opacity: 0;
-  animation: gd-twinkle 5s ease-in-out infinite;
-}
-@keyframes gd-twinkle {
-  0%,
-  70%,
+@keyframes gd-fall {
+  0% {
+    transform: translateY(0) rotate3d(1, 0.4, 0.2, 0deg);
+  }
   100% {
-    opacity: 0;
-    scale: 0.3;
-  }
-  80% {
-    opacity: 1;
-    scale: 1;
+    transform: translateY(33em) rotate3d(1, 0.4, 0.2, 1080deg);
   }
 }
-/* le boitier, plus petit et penche */
+/* ── le boitier ── */
 .sk-gd .gd-slab {
   position: absolute;
-  inset: 0;
-  scale: 0.86;
-  rotate: -3deg;
-  transition:
-    rotate 0.4s,
-    scale 0.4s;
-  filter: drop-shadow(0 0.6em 0.8em rgba(0, 0, 0, 0.7));
+  inset: 2.6% 4.6%;
+  transform: perspective(60em) rotateY(calc(var(--gd-t) * 11deg)) rotateX(2deg) rotateZ(-1.2deg);
+  filter: drop-shadow(0 0.5em 0.7em rgba(0, 0, 0, 0.65));
+  animation: gd-drop 0.7s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
 }
-.tcg.is-active .sk-gd .gd-slab {
-  rotate: -1deg;
-  scale: 0.89;
-}
-/* le boitier d'acrylique */
-.sk-gd .gd-case {
-  position: absolute;
-  inset: 2.2% 3.5%;
-  border-radius: 1em;
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.08) 30%, rgba(255, 255, 255, 0.04) 70%, rgba(255, 255, 255, 0.2));
-  box-shadow:
-    inset 0 0 0 0.12em rgba(255, 255, 255, 0.55),
-    inset 0 0 0 0.45em rgba(220, 230, 240, 0.12),
-    inset 0.3em 0.3em 0.6em rgba(255, 255, 255, 0.18),
-    inset -0.3em -0.3em 0.6em rgba(0, 0, 0, 0.3),
-    0 0.5em 1.2em rgba(0, 0, 0, 0.6);
-  animation: gd-in 0.6s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
-}
-@keyframes gd-in {
+@keyframes gd-drop {
   from {
     opacity: 0;
-    translate: 0 1.5em;
+    translate: 0 -3em;
+    scale: 1.15;
   }
 }
-/* etiquette */
+/* acrylique : epaisseur claire sur les bords, double biseau */
+.sk-gd .gd-case {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.9em;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.5), rgba(220, 235, 250, 0.2) 30%, rgba(200, 220, 240, 0.16) 65%, rgba(255, 255, 255, 0.42));
+  box-shadow:
+    inset 0 0 0 0.09em rgba(255, 255, 255, 0.95),
+    inset 0 0 0 0.32em rgba(255, 255, 255, 0.2),
+    inset 0 0 0 0.38em rgba(255, 255, 255, 0.6),
+    inset 0.5em 0.5em 0.7em rgba(255, 255, 255, 0.3),
+    inset -0.5em -0.5em 0.7em rgba(20, 30, 50, 0.3);
+}
+/* etiquette noire et or */
 .sk-gd .gd-label {
   position: absolute;
-  left: 4.5%;
-  right: 4.5%;
-  top: 2.4%;
-  height: 17%;
+  left: 4.4%;
+  right: 4.4%;
+  top: 3%;
+  height: 16.5%;
   display: flex;
-  align-items: center;
-  gap: 0.4em;
-  padding: 0 0.55em 0 0.6em;
-  border-radius: 0.3em;
-  background: linear-gradient(180deg, #fbfbf8, #e9e8e2);
+  border-radius: 0.25em;
+  color: #ffe08a;
+  background: linear-gradient(160deg, #26221a, #0c0a06 55%, #1c1810);
   box-shadow:
-    inset 0 0 0 0.16em #c8202a,
-    inset 0 0 0 0.24em #fbfbf8,
-    0 0.08em 0.2em rgba(0, 0, 0, 0.35);
-  overflow: hidden;
+    inset 0 0 0 0.12em #d8a23a,
+    inset 0 0 0 0.2em #0c0a06,
+    inset 0 0 0 0.25em rgba(255, 224, 138, 0.55),
+    0 0.08em 0.25em rgba(0, 0, 0, 0.5);
 }
 .sk-gd .gd-l {
   flex: 1;
   min-width: 0;
-  line-height: 1.15;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 0.3em 0 0.75em;
 }
-.sk-gd .gd-set {
+.sk-gd .gd-brand {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 0.88em;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.sk-gd .gd-subs {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 0.12em 0.7em;
+  margin-top: 0.3em;
   font-family: "Sora", sans-serif;
-  font-weight: 700;
-  font-size: 0.5em;
-  color: #444;
-  text-transform: uppercase;
-}
-.sk-gd .gd-name {
-  font-family: "Sora", sans-serif;
-  font-weight: 800;
-  text-transform: uppercase;
-  color: #111;
-}
-.sk-gd .gd-no {
-  font-family: "Sora", sans-serif;
-  font-weight: 800;
-  font-size: 0.58em;
-  color: #c8202a;
-}
-.sk-gd .gd-no span {
-  color: #555;
   font-weight: 600;
+  font-size: 0.56em;
+  color: #fff6dc;
 }
-.sk-gd .gd-r {
+.sk-gd .gd-subs span {
+  display: flex;
+  justify-content: space-between;
+  animation: gd-sub 0.25s ease-out calc(0.8s + var(--i) * 0.28s) backwards;
+}
+.sk-gd .gd-subs b {
+  color: #ffd04a;
+}
+@keyframes gd-sub {
+  from {
+    opacity: 0;
+    translate: -0.5em 0;
+  }
+}
+/* la note */
+.sk-gd .gd-grade {
   flex: none;
+  width: 28%;
+  margin: 0.25em;
   display: flex;
   flex-direction: column;
   align-items: center;
-  line-height: 0.9;
+  justify-content: center;
+  line-height: 0.86;
+  border-radius: 0.1em;
+  color: #1a1004;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.9) 50%, transparent 65%) var(--gd-mx) 0 / 300% 100%, linear-gradient(180deg, #fff3bc, #ffd04a 40%, #d8921c 75%, #ffe38a);
+  animation: gd-stamp 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) 2.1s backwards;
+}
+@keyframes gd-stamp {
+  from {
+    opacity: 0;
+    scale: 3.2;
+  }
+}
+.sk-gd .gd-grade b {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 2.7em;
+  letter-spacing: -0.04em;
+}
+.sk-gd .gd-grade small {
+  margin-top: 0.3em;
   font-family: "Sora", sans-serif;
   font-weight: 800;
-  color: #111;
+  font-size: 0.52em;
+  letter-spacing: 0.1em;
 }
-.sk-gd .gd-r small {
-  font-size: 0.45em;
-  letter-spacing: 0.04em;
-}
-.sk-gd .gd-r b {
-  font-size: 1.9em;
-  color: #c8202a;
-}
-/* sceau holographique */
-.sk-gd .gd-holo {
+/* eclat quand le 10 tombe, depuis l'etiquette */
+.sk-gd .gd-burst {
   position: absolute;
-  right: 3.6em;
-  bottom: 0.45em;
-  width: 1.1em;
-  height: 1.1em;
-  border-radius: 50%;
-  background: conic-gradient(from var(--gd-a, 0deg), #ff6ad5, #ffd36a, #6affc8, #6ab8ff, #c86aff, #ff6ad5);
-  box-shadow: inset 0 0 0 0.08em rgba(255, 255, 255, 0.7);
-  animation: gd-holo 4s linear infinite;
+  inset: -10%;
+  pointer-events: none;
+  background: radial-gradient(circle at 76% 18%, #fffbe6, rgba(255, 214, 100, 0.7) 22%, transparent 62%);
+  mix-blend-mode: screen;
+  opacity: 0;
+  animation: gd-burst 9s ease-out 2.25s infinite;
 }
-@property --gd-a {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-@keyframes gd-holo {
-  to {
-    --gd-a: 360deg;
+@keyframes gd-burst {
+  0% {
+    opacity: 1;
+  }
+  9%,
+  100% {
+    opacity: 0;
   }
 }
-.sk-gd .gd-code {
+/* ── la carte rare dans son logement ── */
+.sk-gd .gd-card {
   position: absolute;
-  right: 3.6em;
-  top: 0.5em;
-  width: 2.6em;
-  height: 0.7em;
-  background: repeating-linear-gradient(90deg, #222 0 0.06em, transparent 0.06em 0.13em, #222 0.13em 0.17em, transparent 0.17em 0.26em);
-  opacity: 0.8;
-}
-/* logement de la carte */
-.sk-gd .gd-well {
-  position: absolute;
-  left: 3.3%;
-  right: 3.3%;
-  top: 21.6%;
-  bottom: 1.6%;
-  border-radius: 0.5em;
-  background: #f4f4f0;
+  left: 4.4%;
+  right: 4.4%;
+  top: 21.5%;
+  bottom: 2.6%;
+  border-radius: 0.55em;
+  overflow: hidden;
   box-shadow:
-    inset 0 0 0 0.1em rgba(255, 255, 255, 0.8),
-    0 0 0 0.12em rgba(0, 0, 0, 0.35);
+    0 0 0 0.12em rgba(255, 255, 255, 0.7),
+    0 0.1em 0.5em rgba(0, 0, 0, 0.6);
+}
+/* bord holographique : argent brosse, couleurs qui glissent avec l'angle */
+.sk-gd .gd-foil {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(60deg, rgba(255, 255, 255, 0.4) 0 0.05em, transparent 0.05em 0.28em),
+    linear-gradient(115deg, #ff9ad8, #ffe79a, #a6ffd8, #9ad0ff, #d8a6ff, #ff9ad8, #ffe79a, #a6ffd8) var(--gd-mx) 0 / 320% 100%,
+    #dfe4ee;
+}
+.sk-gd .gd-art {
+  position: absolute;
+  inset: 0.42em;
+  border-radius: 0.28em;
+  overflow: hidden;
+  box-shadow: 0 0 0 0.07em rgba(30, 20, 50, 0.75);
 }
 .sk-gd .gd-img {
-  border-radius: 0.25em;
-  box-shadow: 0 0 0 0.05em rgba(0, 0, 0, 0.4);
+  inset: 0;
 }
-/* reflet du plastique */
+.sk-gd .gd-img img {
+  filter: saturate(1.15) contrast(1.05);
+}
+/* paillete de la carte rare, sur les bords de l'image seulement */
+.sk-gd .gd-glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 120, 220, 0.55) 42%, rgba(255, 240, 140, 0.6) 49%, rgba(120, 255, 220, 0.55) 56%, transparent 68%) var(--gd-mx) 0 / 260% 100%;
+  mix-blend-mode: color-dodge;
+  mask: radial-gradient(48% 42% at 50% 42%, transparent 55%, #000);
+  opacity: 0.7;
+}
+.sk-gd .gd-txt {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2.4em 0.6em 0.4em;
+  background: linear-gradient(0deg, rgba(14, 8, 2, 0.92) 25%, rgba(14, 8, 2, 0.55) 60%, transparent);
+}
+.sk-gd .gd-name {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: #fff;
+  text-shadow: 0 0.05em 0.2em #000;
+}
+.sk-gd .gd-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.8em;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.64em;
+  color: #f2e6cc;
+}
+.sk-gd .gd-row em {
+  flex: none;
+  font-style: normal;
+  color: #ffd04a;
+}
+/* reflet du plastique, large et net */
 .sk-gd .gd-glare {
   position: absolute;
-  inset: 2.2% 3.5%;
-  border-radius: 1em;
+  inset: 0;
+  border-radius: 0.9em;
   pointer-events: none;
-  background: linear-gradient(120deg, transparent 38%, rgba(255, 255, 255, 0.32) 46%, rgba(255, 255, 255, 0.08) 50%, transparent 56%) no-repeat;
-  background-size: 300% 100%;
-  mask: linear-gradient(#000 0 0);
-  animation: gd-glare 7s ease-in-out 0.4s infinite;
-}
-@keyframes gd-glare {
-  0% {
-    background-position: 120% 0;
-  }
-  35%,
-  100% {
-    background-position: -20% 0;
-  }
-}
-.tcg.is-active .sk-gd .gd-glare {
-  animation: none;
-  background-position: calc(120% - var(--mx, 50%) * 1.4) 0;
+  background: linear-gradient(118deg, transparent 40%, rgba(255, 255, 255, 0.42) 44%, rgba(255, 255, 255, 0.12) 50%, transparent 50.5%, transparent 53%, rgba(255, 255, 255, 0.22) 53.5%, transparent 57%) calc(100% - var(--gd-mx)) 0 / 300% 100% no-repeat;
 }
 @container (max-width: 279px) {
-  .sk-gd .gd-no span,
-  .sk-gd .gd-code {
-    display: none;
-  }
-  .sk-gd .gd-sparks {
+  .sk-gd .gd-subs {
     display: none;
   }
 }
 
-.tcg[data-lite] .sk-gd :is(.gd-case, .gd-holo, .gd-glare, .gd-sparks i) {
+.tcg[data-lite] .sk-gd,
+.tcg[data-lite] .sk-gd :is(.gd-beams path, .gd-slab, .gd-subs span, .gd-grade, .gd-burst) {
   animation: none;
+}
+.tcg[data-lite] .sk-gd .gd-glitter {
+  display: none;
 }
