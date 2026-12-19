@@ -8,7 +8,7 @@ import { Succes } from "./frames/succes";
 import { Selection } from "./frames/selection";
 import { Victoire } from "./frames/victoire";
 import { Gradee } from "./frames/gradee";
-import { Ultimate } from "./frames/ultimate";
+import { Album } from "./frames/album";
 import { TableauNoir } from "./frames/tableaunoir";
 import { Fanzine } from "./frames/fanzine";
 import { Alerte } from "./frames/alerte";
@@ -90,7 +90,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 31. Echiquier : voir frames/alerte.tsx
 // ── 32. Viking : voir frames/fanzine.tsx
 // ── 33. Ruche : voir frames/tableaunoir.tsx
-// ── 34. Arabesque : voir frames/ultimate.tsx
+// ── 34. Arabesque : voir frames/album.tsx
 // ── 35. Chine : voir frames/gradee.tsx
 // ── 36. Alchimie : voir frames/victoire.tsx
 // ── 37. Gothique : voir frames/asuivre.tsx
@@ -133,7 +133,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   rpg: Alerte,
   cassette: Fanzine,
   tableau: TableauNoir,
-  metro: Ultimate,
+  metro: Album,
   encre: Gradee,
   fiche: Victoire,
   vitrail: ASuivre,

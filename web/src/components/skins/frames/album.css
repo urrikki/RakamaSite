@@ -1,0 +1,263 @@
+/* ═══════════════ Album a vignettes (semaine « metro ») : voir album.tsx ═══════════════ */
+/* Vue proche : z = 0, taille reelle. La vue lointaine recule et penche la page. */
+@property --wa-h {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 40%;
+}
+.sk.sk-wa {
+  background: radial-gradient(90% 70% at 50% 40%, #b97a45, #6d3f1e 80%);
+  color: #10224f;
+  overflow: hidden;
+  perspective: 40em;
+  --wa-h: 40%;
+  animation: wa-holo 8s ease-in-out infinite alternate;
+}
+@keyframes wa-holo {
+  from {
+    --wa-h: 0%;
+  }
+  to {
+    --wa-h: 100%;
+  }
+}
+.tcg.is-active .sk-wa {
+  animation: none;
+  --wa-h: var(--mx);
+}
+.sk-wa .wa-cam {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 45%;
+  animation: wa-cam 16s cubic-bezier(0.5, 0, 0.12, 1) infinite;
+}
+@keyframes wa-cam {
+  0%,
+  27% {
+    transform: translateZ(-34em) rotateX(34deg) rotateZ(-7deg);
+  }
+  46% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  82% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.75, 0, 0.5, 1);
+  }
+  97%,
+  100% {
+    transform: translateZ(-34em) rotateX(34deg) rotateZ(-7deg);
+  }
+}
+.sk-wa .wa-cam > * {
+  position: absolute;
+}
+/* ── la page ── */
+.sk-wa .wa-page {
+  left: -28.7em;
+  top: -32.1em;
+  width: 79.4em;
+  height: 98em;
+  border-radius: 1em;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.28) 0 22%, transparent 24%) 0 0 / 1.5em 1.5em,
+    linear-gradient(155deg, #ffd21f 0 30%, #ff9d1c 30% 33%, #1d6cf0 33% 68%, #0f4cc4 68%);
+  box-shadow: 0 2em 4em rgba(30, 10, 0, 0.7);
+}
+.sk-wa .wa-slot {
+  position: absolute;
+  width: 19.4em;
+  height: 25em;
+  display: grid;
+  place-items: center;
+  border-radius: 0.5em;
+  background: #eef2fa;
+  box-shadow:
+    inset 0 0 0 0.16em #fff,
+    inset 0 0 0 0.34em #9fb2d8,
+    0 0.1em 0.3em rgba(0, 20, 70, 0.4);
+}
+.sk-wa .wa-slot i {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-style: normal;
+  font-weight: 800;
+  font-size: 5em;
+  color: #b5c3e0;
+}
+.sk-wa .wa-mine i {
+  color: #7f97c8;
+}
+/* plaque imprimee sous la case */
+.sk-wa .wa-tag {
+  position: absolute;
+  left: 30em;
+  top: 58.45em;
+  width: 19.4em;
+  height: 3.75em;
+  display: flex;
+  overflow: hidden;
+  border-radius: 0.4em;
+  background: #fff;
+  box-shadow: 0 0.12em 0.35em rgba(0, 20, 70, 0.5);
+}
+.sk-wa .wa-tag > b {
+  flex: none;
+  min-width: 2.2em;
+  padding: 0 0.35em;
+  display: grid;
+  place-items: center;
+  background: #e8202e;
+  color: #fff;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 1.5em;
+}
+.sk-wa .wa-tag > div {
+  flex: 1;
+  min-width: 0;
+  align-self: center;
+  padding: 0 0.7em;
+}
+.sk-wa .wa-name {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.sk-wa .wa-team {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.82em;
+  color: #3f5384;
+}
+/* ── la vignette ── */
+.sk-wa .wa-sticker {
+  left: 1.3em;
+  top: 0.9em;
+  width: 19.4em;
+  height: 25em;
+  border-radius: 0.5em;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 0.08em 0.25em rgba(0, 10, 50, 0.55);
+  animation: wa-land 16s infinite;
+}
+@keyframes wa-land {
+  0%,
+  3% {
+    opacity: 0;
+    transform: translate3d(16em, -24em, 30em) rotateZ(38deg) rotateY(-50deg);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.25, 1);
+  }
+  6% {
+    opacity: 1;
+  }
+  17% {
+    opacity: 1;
+    transform: translate3d(-0.8em, -1em, 7em) rotateZ(-5deg) rotateY(12deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.6);
+  }
+  22%,
+  94% {
+    opacity: 1;
+    transform: translateZ(0.05em);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 0, 12em);
+  }
+}
+.sk-wa .wa-shadow {
+  left: 1.3em;
+  top: 0.9em;
+  width: 19.4em;
+  height: 25em;
+  border-radius: 1em;
+  background: rgba(0, 8, 40, 0.5);
+  filter: blur(0.8em);
+  opacity: 0;
+  animation: wa-shadow 16s infinite;
+}
+@keyframes wa-shadow {
+  0%,
+  6% {
+    opacity: 0;
+    transform: translate3d(5em, 4em, 0.02em);
+  }
+  17% {
+    opacity: 0.8;
+    transform: translate3d(1.4em, 2em, 0.02em);
+  }
+  22%,
+  100% {
+    opacity: 0;
+    transform: translateZ(0.02em);
+  }
+}
+/* bord holographique */
+.sk-wa .wa-foil {
+  position: absolute;
+  inset: 0.3em;
+  border-radius: 0.35em;
+  background:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.5) 0 0.07em, transparent 0.07em 0.34em),
+    linear-gradient(115deg, #ff8ed2, #ffe27a, #8dffcf, #7cc4ff, #cf97ff, #ff8ed2, #ffe27a, #8dffcf) var(--wa-h) 0 / 320% 100%;
+}
+.sk-wa .wa-sticker .wa-img {
+  inset: 0.95em !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: 0.2em;
+}
+.sk-wa .wa-img img {
+  filter: saturate(1.18) contrast(1.05);
+}
+/* paillettes et holo sur les bords de l'image, jamais sur le visage */
+.sk-wa .wa-glit {
+  position: absolute;
+  inset: 0.95em;
+  background-size: 9em 9em;
+  mix-blend-mode: soft-light;
+  mask:
+    radial-gradient(52% 44% at 50% 42%, transparent 60%, #000),
+    linear-gradient(115deg, rgba(0, 0, 0, 0.35) 30%, #000 50%, rgba(0, 0, 0, 0.35) 70%) var(--wa-h) 0 / 260% 100%;
+  mask-composite: intersect;
+}
+.sk-wa .wa-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 43%, rgba(255, 255, 255, 0.65) 49%, rgba(255, 255, 255, 0.12) 53%, transparent 56%) 130% 0 / 320% 100% no-repeat;
+  animation: wa-shine 16s ease-in-out infinite;
+}
+@keyframes wa-shine {
+  0%,
+  45% {
+    background-position: 130% 0;
+  }
+  58%,
+  100% {
+    background-position: -30% 0;
+  }
+}
+.sk-wa .wa-badge {
+  position: absolute;
+  right: 0.95em;
+  bottom: 0.95em;
+  padding: 0.25em 0.6em 0.2em;
+  border-radius: 0.5em 0 0.2em;
+  background: #ffd21f;
+  color: #10224f;
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  font-size: 0.95em;
+  line-height: 1;
+}
+
+.tcg[data-lite] .sk-wa,
+.tcg[data-lite] .sk-wa :is(.wa-cam, .wa-sticker, .wa-shadow, .wa-shine) {
+  animation: none;
+}
+.tcg[data-lite] .sk-wa .wa-slot:not(.wa-mine) {
+  display: none;
+}

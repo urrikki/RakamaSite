@@ -1,6 +1,6 @@
-import type { Card as CardT } from "../../../types";
-import { Win, fit } from "./kit";
-import "./ultimate.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit } from "../kit";
+import "./ultimate-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Carte de joueur » (id metro), version 1 du 2026-12-16.
