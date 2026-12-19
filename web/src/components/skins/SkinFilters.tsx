@@ -5,6 +5,7 @@ import { VoeuDefs } from "./frames/voeu";
 import { CelesteDefs } from "./frames/celeste";
 import { WantedDefs } from "./frames/wanted";
 import { BrasierDefs } from "./frames/brasier";
+import { RemasterDefs } from "./frames/remaster";
 import { PiscineDefs } from "./frames/piscine";
 import { MagazineDefs } from "./frames/magazine";
 import { ThermiqueDefs } from "./frames/thermique";
@@ -46,6 +47,7 @@ export function SkinFilters() {
         <CelesteDefs />
         <WantedDefs />
         <BrasierDefs />
+        <RemasterDefs />
         <PiscineDefs />
         <MagazineDefs />
         <ThermiqueDefs />

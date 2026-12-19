@@ -54,7 +54,7 @@ export const EVENTS: GameEvent[] = [
   { id: "passeport-2027", name: "Bonus de connexion", start: "2027-07-05", blurb: "Le calendrier des 7 jours de connexion : chaque jour un cadeau, cette semaine c'est le perso. Le tampon REÇU tombe sur le jour." },
   { id: "14-juillet-2027", name: "Clap", start: "2027-07-12", blurb: "Le tournage du film du perso : la claquette s'ouvre et claque devant la caméra, titre et prise écrits à la craie." },
   { id: "carte-a-jouer-2027", name: "Pick up", start: "2027-07-19", blurb: "La bannière d'invocation limitée du perso : PICK UP !, taux augmenté, bouton Invoquer ×10." },
-  { id: "radio-2027", name: "Écran titre", start: "2027-07-26", blurb: "Le perso est l'illustration de l'écran titre de son propre jeu : logo doré, emblème, PRESS START." },
+  { id: "radio-2027", name: "Remaster", start: "2027-07-26", blurb: "L'écran titre du jeu de ton perso, en pixels de 1996 à gauche et remasterisé en 2027 à droite. Le curseur balaie l'image et suit la souris." },
   { id: "graffiti-2027", name: "Continue ?", start: "2027-08-02", blurb: "Game over : le perso passe au gris, le compte à rebours descend. Une pièce au survol, et il revient en couleurs." },
   { id: "photomaton-2027", name: "Cinq étoiles", start: "2027-08-09", blurb: "Le perso est le cinq étoiles qu'on vient de tirer." },
   { id: "riso-2027", name: "Visual novel", start: "2027-08-16", blurb: "L'écran d'un visual novel : enquête, rivalité, aventure… le perso a toujours une réplique." },

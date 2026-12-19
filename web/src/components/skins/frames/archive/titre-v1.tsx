@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt, rng } from "./kit";
-import "./titre.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt, rng } from "../kit";
+import "./titre-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Ecran titre » (id radio), version 1 du 2026-12-16.
