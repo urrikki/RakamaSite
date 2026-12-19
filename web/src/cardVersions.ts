@@ -13,7 +13,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string; aNoter
   "thanksgiving-2026": { name: "Forêt d'automne", since: "2026-12-09" },
   "pixel-2026": { name: "Vaporwave", since: "2026-12-13T12:18:00", accepte: true },
   "nouvel-an-2027": { name: "Nouvel An 2027", since: "2026-12-14T10:40:00", accepte: true },
-  "epiphanie-2027": { name: "Quinte royale", since: "2026-12-16T12:42:00" },
+  "epiphanie-2027": { name: "Quinte royale", since: "2026-12-19T17:48:00", aNoter: true },
   "ticket-2027": { name: "Tome de manga", since: "2026-12-13T21:28:00" },
   "chandeleur-2027": { name: "Coup spécial", since: "2026-12-17T10:45:00" },
   "manga-2027": { name: "Film noir", since: "2026-12-10" },
