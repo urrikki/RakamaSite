@@ -46,7 +46,7 @@ export const EVENTS: GameEvent[] = [
   { id: "hublot-2027", name: "Brasier", start: "2027-05-10", blurb: "Le feu monte des bords et embrase le perso : flammes, braises, sceau de fer rougi." },
   { id: "bureau-2027", name: "Au Louvre", start: "2027-05-17", blurb: "Ton perso est accroché au Louvre : on entre dans la salle, on passe le cordon rouge, on s'arrête devant le tableau et son cartel doré, puis on recule." },
   { id: "wanted-2027", name: "Avis de recherche", start: "2027-05-24", blurb: "Sa tête est mise à prix : l'affiche WANTED est clouée au mur du saloon, la prime grimpe avec son rang." },
-  { id: "vinyle-2027", name: "Jaquette", start: "2027-05-31", blurb: "Le perso en héros de la jaquette de son jeu vidéo : bande de la console, logo en métal, autocollant collector." },
+  { id: "vinyle-2027", name: "Jaquette", start: "2027-05-31", blurb: "Ton perso a son jeu vidéo : la boîte montre son dos, tourne dans la lumière et vient vers toi, logo de métal, autocollant collector et reflet sur le plastique." },
   { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "Une carte du ciel gravée à l'or, l'anneau des signes tourne autour de lui." },
   { id: "cahier-2027", name: "Évolution", start: "2027-06-14", blurb: "L'écran d'évolution des jeux de monstres : le perso palpite en lumière bleue, éclair blanc, puis il rayonne sous sa vraie forme." },
   { id: "fete-de-la-musique-2027", name: "Puissance max", start: "2027-06-21", blurb: "Le perso libère toute sa puissance : aura dorée qui monte des bords, éclairs, cailloux qui s'envolent, onde de choc." },

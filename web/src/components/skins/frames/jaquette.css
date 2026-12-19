@@ -1,204 +1,307 @@
 /* ═══════════════ Jaquette (semaine « vinyle ») : voir jaquette.tsx ═══════════════ */
+/* boite de 18.8 x 26.6 x 2.6 em, centree ; face avant a z = 1.3em */
 .sk.sk-jv {
-  background: #0a0c18;
+  background: #070a1c;
   color: #fff;
   overflow: hidden;
+  perspective: 42em;
   --jv-blue: #1a3ad8;
+}
+/* decor : les couleurs du perso, floues, et la lumiere de la scene */
+.sk-jv .jv-bg img {
+  filter: blur(1.4em) brightness(0.6) saturate(1.7);
+  scale: 1.3;
+}
+.sk-jv .jv-rays {
+  position: absolute;
+  inset: -30%;
+  background: repeating-conic-gradient(from 0deg at 50% 46%, rgba(255, 255, 255, 0.13) 0 7deg, transparent 7deg 18deg);
+  mask: radial-gradient(closest-side, #000 20%, transparent 85%);
+  animation: jv-rays 60s linear infinite;
+}
+@keyframes jv-rays {
+  to {
+    rotate: 360deg;
+  }
+}
+.sk-jv .jv-floor {
+  position: absolute;
+  inset: 86% 8% -2%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(0, 0, 10, 0.85), transparent);
+}
+/* ── la boite ── */
+.sk-jv .jv-box {
+  position: absolute;
+  left: 1.6em;
+  top: 2.05em;
+  width: 18.8em;
+  height: 26.6em;
+  transform-style: preserve-3d;
+  animation: jv-turn 15s infinite;
+}
+@keyframes jv-turn {
+  0% {
+    transform: translateZ(-26em) rotateX(6deg) rotateY(-205deg);
+    animation-timing-function: cubic-bezier(0.3, 0.1, 0.5, 0.9);
+  }
+  11% {
+    transform: translateZ(-20em) rotateX(5deg) rotateY(-165deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.15, 1);
+  }
+  32% {
+    transform: translateZ(1.6em) rotateY(12deg);
+    animation-timing-function: ease-in-out;
+  }
+  50% {
+    transform: translateZ(1.6em) rotateY(-13deg) rotateX(1.5deg);
+    animation-timing-function: ease-in-out;
+  }
+  70% {
+    transform: translateZ(1.6em) rotateY(10deg) rotateX(-1deg);
+    animation-timing-function: ease-in-out;
+  }
+  82% {
+    transform: translateZ(1.6em) rotateY(0deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.7, 0.9);
+  }
+  100% {
+    transform: translateZ(-26em) rotateX(6deg) rotateY(155deg);
+  }
+}
+.sk-jv .jv-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  background: #0c1a6a;
+}
+.sk-jv .jv-front {
+  transform: translateZ(1.3em);
+  border-radius: 0.25em 0.45em 0.45em 0.25em;
+}
+.sk-jv .jv-back {
+  transform: rotateY(180deg) translateZ(1.3em);
+  border-radius: 0.45em 0.25em 0.25em 0.45em;
+  padding: 0 1em;
+  background: linear-gradient(160deg, #16204e, #070a1c);
+  font-family: "Sora", sans-serif;
+}
+.sk-jv .jv-left,
+.sk-jv .jv-right {
+  left: calc(50% - 1.3em);
+  right: auto;
+  width: 2.6em;
+  background: linear-gradient(90deg, #0a1556, #2a4af0 45%, #122490);
+}
+.sk-jv .jv-left {
+  transform: rotateY(-90deg) translateZ(9.4em);
+}
+.sk-jv .jv-right {
+  transform: rotateY(90deg) translateZ(9.4em);
+}
+.sk-jv .jv-left span {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(90deg);
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 1.35em;
+}
+.sk-jv .jv-top,
+.sk-jv .jv-bottom {
+  top: calc(50% - 1.3em);
+  bottom: auto;
+  height: 2.6em;
+  background: #2340c8;
+}
+.sk-jv .jv-top {
+  transform: rotateX(90deg) translateZ(13.3em);
+}
+.sk-jv .jv-bottom {
+  transform: rotateX(-90deg) translateZ(13.3em);
+}
+/* ── la jaquette ── */
+.sk-jv .jv-band {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  height: 2.3em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  background: linear-gradient(180deg, #3d5cff, var(--jv-blue) 55%, #0e2290);
+  border-bottom: 0.14em solid #fff;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 900;
+  font-size: 1em;
+}
+.sk-jv .jv-band i {
+  width: 1.15em;
+  height: 1.15em;
+  border-radius: 50%;
+  background: conic-gradient(#ff3a5a 0 25%, #ffd23a 0 50%, #3ae07a 0 75%, #3ab0ff 0);
+  box-shadow: 0 0 0 0.12em #fff;
+}
+.sk-jv .jv-front .jv-img {
+  inset: 2.4em 0 0;
+}
+.sk-jv .jv-img img {
+  filter: saturate(1.15) contrast(1.05);
 }
 .sk-jv .jv-shade {
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(0deg, rgba(4, 6, 18, 0.85) 0%, rgba(4, 6, 18, 0.35) 30%, transparent 48%);
+  inset: 55% 0 0;
+  background: linear-gradient(0deg, rgba(4, 6, 24, 0.95) 12%, rgba(4, 6, 24, 0.55) 55%, transparent);
 }
-/* bande de la console */
-.sk-jv .jv-band {
+.sk-jv .jv-title {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 9%;
+  inset: auto 0.7em 3.3em;
+  text-align: center;
+}
+.sk-jv .jv-name {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  line-height: 1.12;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #fff 8%, #dfe6ff 42%, #7f90c8 53%, #f8faff 66%, #a9b8ea 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0.04em 0 #0a1030) drop-shadow(0 0.1em 0.12em rgba(0, 0, 0, 0.9));
+}
+.sk-jv .jv-sub {
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 0.95em;
+  color: #ffd23a;
+  text-shadow: 0 0.06em 0.15em #000;
+}
+.sk-jv .jv-foot {
+  position: absolute;
+  inset: auto 0.7em 0.65em;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 4% 0 9%;
-  background: linear-gradient(180deg, #2a4af0, var(--jv-blue) 60%, #0e2290);
-  border-bottom: 0.12em solid #fff;
-  box-shadow: 0 0.1em 0.3em rgba(0, 0, 0, 0.5);
 }
-.sk-jv .jv-logo {
-  display: flex;
-  align-items: center;
-  gap: 0.3em;
-  font-family: "Orbitron", sans-serif;
-  font-weight: 900;
-  font-size: 0.72em;
-  letter-spacing: 0.06em;
-}
-.sk-jv .jv-logo i {
-  width: 0.9em;
-  height: 0.9em;
-  border-radius: 50%;
-  background: conic-gradient(#ff3a5a 0 25%, #ffd23a 0 50%, #3ae07a 0 75%, #3ab0ff 0);
-  box-shadow: 0 0 0 0.1em #fff;
-}
-.sk-jv .jv-logo b {
-  font-weight: 800;
-  margin-left: 0.25em;
-  opacity: 0.85;
-}
-.sk-jv .jv-ver {
+.sk-jv .jv-age {
+  padding: 0.2em 0.5em;
+  border-radius: 0.2em;
+  background: #fff;
+  color: #0a0c18;
   font-family: "Sora", sans-serif;
   font-weight: 800;
-  font-size: 0.5em;
-  letter-spacing: 0.1em;
-  opacity: 0.85;
+  font-size: 0.95em;
+  line-height: 1.1;
 }
-@container (max-width: 279px) {
-  .sk-jv .jv-ver {
-    display: none;
-  }
+.sk-jv .jv-age b {
+  font-size: 1.35em;
 }
-/* tranche du boitier */
-.sk-jv .jv-spine {
+.sk-jv .jv-pub {
+  padding: 0.35em 0.55em;
+  border: 0.12em solid #fff;
+  font-family: "Orbitron", sans-serif;
+  font-weight: 800;
+  font-size: 0.8em;
+}
+/* autocollant dore */
+.sk-jv .jv-sticker {
   position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 5%;
-  pointer-events: none;
-  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55), rgba(255, 255, 255, 0.18) 45%, rgba(0, 0, 0, 0.35) 60%, rgba(0, 0, 0, 0.05));
-  border-right: 0.06em solid rgba(255, 255, 255, 0.25);
+  right: 0.5em;
+  top: 2.9em;
+  width: 5em;
+  height: 5em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  rotate: 10deg;
+  border-radius: 50%;
+  color: #3a2200;
+  background: repeating-conic-gradient(#fff0b0 0 6deg, #e0a82e 12deg 18deg, #fff0b0 24deg);
+  box-shadow:
+    0 0.15em 0.4em rgba(0, 0, 0, 0.6),
+    inset 0 0 0 0.28em #c88a1c;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  line-height: 1.1;
 }
-/* reflet du plastique */
+.sk-jv .jv-sticker small {
+  font-size: 0.56em;
+}
+/* plastique : liseres et grand reflet */
 .sk-jv .jv-gloss {
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, 0.28) 46%, rgba(255, 255, 255, 0.06) 52%, transparent 58%) no-repeat;
-  background-size: 260% 100%;
-  animation: jv-gloss 7s ease-in-out 1.5s infinite;
+  border-radius: inherit;
+  box-shadow:
+    inset 0.5em 0 0.35em -0.2em rgba(255, 255, 255, 0.35),
+    inset 0 0 0 0.09em rgba(255, 255, 255, 0.55);
+  background: linear-gradient(112deg, transparent 40%, rgba(255, 255, 255, 0.42) 44%, rgba(255, 255, 255, 0.1) 51%, transparent 51.5%, transparent 54%, rgba(255, 255, 255, 0.2) 54.5%, transparent 59%) 130% 0 / 300% 100% no-repeat;
+  animation: jv-gloss 15s infinite;
 }
 @keyframes jv-gloss {
-  0% {
+  0%,
+  20% {
     background-position: 130% 0;
+    animation-timing-function: ease-out;
   }
-  45%,
+  32% {
+    background-position: 20% 0;
+    animation-timing-function: ease-in-out;
+  }
+  50% {
+    background-position: 100% 0;
+    animation-timing-function: ease-in-out;
+  }
+  72%,
   100% {
     background-position: -30% 0;
   }
 }
 .tcg.is-active .sk-jv .jv-gloss {
   animation: none;
-  background-position: calc(130% - var(--mx, 50%) * 1.6) 0;
+  background-position: calc(130% - var(--mx) * 1.6) 0;
 }
-/* logo du jeu */
-.sk-jv .jv-title {
-  position: absolute;
-  left: 7%;
-  right: 4%;
-  bottom: 15%;
-  text-align: center;
-  animation: jv-land 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) 0.3s backwards;
-}
-@keyframes jv-land {
-  from {
-    opacity: 0;
-    scale: 1.6;
-    filter: blur(0.2em);
-  }
-}
-.sk-jv .jv-name {
-  font-family: "Cinzel", serif;
-  font-weight: 900;
-  line-height: 1.1;
-  text-transform: uppercase;
-  background: linear-gradient(180deg, #ffffff 0%, #dfe6ff 40%, #8a9ac8 52%, #f4f6ff 70%, #b8c4e8 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0.04em 0 #10183a) drop-shadow(0 0 0.04em #10183a) drop-shadow(0 0.08em 0.25em rgba(0, 0, 0, 0.8));
-}
-.sk-jv .jv-sub {
-  margin-top: 0.15em;
-  font-family: "Sora", sans-serif;
-  font-weight: 800;
-  font-size: 0.72em;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+/* ── le dos ── */
+.sk-jv .jv-back > b {
+  display: block;
+  margin-top: 3em;
+  font-size: 1.3em;
+  line-height: 1.15;
   color: #ffd23a;
-  text-shadow: 0 0.06em 0.15em #000;
 }
-/* autocollant collector */
-.sk-jv .jv-sticker {
+.sk-jv .jv-back p {
+  margin: 0.7em 0;
+  font-size: 0.95em;
+  line-height: 1.35;
+}
+.sk-jv .jv-shots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4em;
+  height: 7em;
+}
+.sk-jv .jv-shots i {
+  border: 0.12em solid #fff;
+  background-size: 260% auto;
+}
+.sk-jv .jv-code {
   position: absolute;
-  right: 4%;
-  top: 12%;
-  width: 22%;
-  aspect-ratio: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  rotate: 12deg;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ff8a8a, #e81a2a 55%, #a00a18);
-  box-shadow:
-    0 0.1em 0.3em rgba(0, 0, 0, 0.5),
-    inset 0 0 0 0.12em rgba(255, 255, 255, 0.6);
-  font-family: "Sora", sans-serif;
-  font-weight: 800;
-  line-height: 1.05;
-  text-align: center;
-}
-.sk-jv .jv-sticker small {
-  font-size: 0.42em;
-}
-.sk-jv .jv-sticker b {
-  font-size: 0.5em;
-}
-.sk-jv .jv-sticker span {
-  font-size: 0.55em;
-  color: #ffe27a;
-}
-/* pied : age et editeur */
-.sk-jv .jv-foot {
-  position: absolute;
-  left: 8%;
-  right: 4%;
-  bottom: 3.5%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-}
-.sk-jv .jv-age {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 2.2em;
-  padding: 0.1em 0;
-  border-radius: 0.2em;
-  background: #fff;
-  color: #0a0c18;
-  font-family: "Sora", sans-serif;
-  font-weight: 800;
-  line-height: 1;
-}
-.sk-jv .jv-age b {
-  font-size: 1.05em;
-}
-.sk-jv .jv-age small {
-  font-size: 0.5em;
-}
-.sk-jv .jv-pub {
-  font-family: "Orbitron", sans-serif;
-  font-weight: 800;
-  font-size: 0.55em;
-  letter-spacing: 0.12em;
-  padding: 0.3em 0.5em;
-  border: 0.1em solid #fff;
+  right: 1em;
+  bottom: 1em;
+  width: 6em;
+  height: 3.4em;
+  border: 0.3em solid #fff;
+  background: repeating-linear-gradient(90deg, #000 0 0.1em, #fff 0.1em 0.24em, #000 0.24em 0.42em, #fff 0.42em 0.5em);
 }
 
-.tcg[data-lite] .sk-jv :is(.jv-gloss, .jv-title) {
+.tcg[data-lite] .sk-jv :is(.jv-rays, .jv-box, .jv-gloss) {
   animation: none;
+}
+.tcg[data-lite] .sk-jv :is(.jv-back, .jv-left, .jv-right, .jv-top, .jv-bottom) {
+  display: none;
 }
