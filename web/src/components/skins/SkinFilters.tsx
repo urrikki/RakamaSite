@@ -1,3 +1,4 @@
+import { OeufJoyauDefs } from "./frames/oeufjoyau";
 import { AscenseurDefs } from "./frames/ascenseur";
 import { ChatNuageDefs } from "./frames/chatnuage";
 import { TableauNoirDefs } from "./frames/tableaunoir";
@@ -25,7 +26,6 @@ import { LaqueDefs } from "./frames/laque";
 import { NoelDefs } from "./frames/noel";
 import { TorcheDefs } from "./frames/torche";
 import { DirectDefs } from "./frames/direct";
-import { PanierDefs } from "./frames/panier";
 import { NouvelAnDefs } from "./frames/nouvelan";
 import { KoiDefs } from "./frames/koi";
 // Filtres SVG partages par les skins de cartes (rendus une seule fois dans la page).
@@ -37,6 +37,7 @@ export function SkinFilters() {
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
       <defs>
+        <OeufJoyauDefs />
         <AscenseurDefs />
         <VaporwaveDefs />
         <RarityDefs />
@@ -66,7 +67,6 @@ export function SkinFilters() {
         <NoelDefs />
         <TorcheDefs />
         <DirectDefs />
-        <PanierDefs />
 
         {/* Kintsugi : or a 4 arrets des fissures */}
         <linearGradient id="sk-kin-gold" x1="0" y1="0" x2="1" y2="1">

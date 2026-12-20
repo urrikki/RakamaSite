@@ -1,0 +1,342 @@
+/* ═══════════════ Paques : l'oeuf joyau (semaine « paques ») : voir oeufjoyau.tsx ═══════════════ */
+.sk.sk-oz {
+  background:
+    radial-gradient(80% 60% at 50% 46%, #2b5f8e, transparent 78%),
+    repeating-linear-gradient(96deg, rgba(255, 255, 255, 0.05) 0 0.5em, rgba(0, 0, 10, 0.16) 1.6em 2.3em, rgba(255, 255, 255, 0.05) 3.2em),
+    linear-gradient(180deg, #10284c, #0a1632);
+  color: #fff;
+  overflow: hidden;
+  perspective: 40em;
+  perspective-origin: 50% 50%;
+  transition: perspective-origin 0.35s ease-out;
+}
+.tcg.is-active .sk-oz {
+  perspective-origin: calc(50% + (var(--mx) - 50%) * 0.55) calc(50% + (var(--my) - 50%) * 0.16);
+}
+.sk-oz .oz-img img {
+  transition:
+    scale 0.35s ease-out,
+    translate 0.35s ease-out;
+}
+.tcg.is-active .sk-oz .oz-img img {
+  scale: 1.06;
+  translate: calc((var(--mx) - 50%) * -0.04) calc((var(--my) - 50%) * -0.04);
+}
+.sk-oz .oz-cam {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: oz-cam 16s infinite;
+}
+@keyframes oz-cam {
+  0%,
+  30% {
+    transform: translate3d(0, -0.8em, -24em);
+    animation-timing-function: linear(0, 0.0004, 0.0028, 0.0089, 0.02, 0.037, 0.0604, 0.0903, 0.1266, 0.1689, 0.2163, 0.2682, 0.3236, 0.3813, 0.4404, 0.4998, 0.5585, 0.6156, 0.6703, 0.7219, 0.7699, 0.8136, 0.8529, 0.8873, 0.9169, 0.9416, 0.9614, 0.9765, 0.9874, 0.9944, 0.9983, 0.9998, 1);
+  }
+  52%,
+  84% {
+    transform: none;
+    animation-timing-function: linear(0, 0.0002, 0.0017, 0.0056, 0.0126, 0.0235, 0.0386, 0.0584, 0.0831, 0.1127, 0.1471, 0.1864, 0.2301, 0.2781, 0.3297, 0.3844, 0.4415, 0.5002, 0.5596, 0.6187, 0.6764, 0.7318, 0.7837, 0.8311, 0.8734, 0.9097, 0.9396, 0.963, 0.98, 0.9911, 0.9972, 0.9996, 1);
+  }
+  96%,
+  100% {
+    transform: translate3d(0, -0.8em, -24em);
+  }
+}
+.sk-oz .oz-cam > * {
+  position: absolute;
+}
+.sk-oz .oz-beams {
+  left: -29em;
+  top: -35em;
+  width: 80em;
+  height: 101.8em;
+  opacity: 0.32;
+  transform: translateZ(-6em);
+  mask: radial-gradient(closest-side, #000 25%, transparent 92%);
+}
+.sk-oz .oz-beams path {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  animation: oz-spin 70s linear infinite;
+}
+@keyframes oz-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.sk-oz .oz-foot {
+  left: 1em;
+  top: 26.6em;
+  width: 20em;
+  height: 10.9em;
+  transform: translateZ(-0.4em);
+  animation: oz-foot 16s infinite;
+}
+/* ── l'interieur, puis le perso dans la forme de l'oeuf ── */
+.sk-oz .oz-in {
+  left: 0;
+  top: 0.4em;
+  width: 22em;
+  height: 29em;
+  transform: translateZ(-0.2em);
+  animation: oz-in 16s infinite;
+}
+.sk-oz .oz-art {
+  inset: 0;
+  animation: oz-art 16s infinite;
+}
+/* l'oeuf grandit tout entier pendant qu'on entre : son bord d'or sort de la
+   carte en gardant sa forme, et l'image remplit
+   la carte, bordee d'or et de perles dans les coins */
+@keyframes oz-art {
+  0%,
+  46% {
+    clip-path: inset(1.5em 2.5em 2.2em round 50% 50% 50% 50% / 57% 57% 43% 43%);
+    animation-timing-function: ease-in-out;
+  }
+  54%,
+  80% {
+    clip-path: inset(-1.2em 0.8em -0.5em round 50% 50% 50% 50% / 57% 57% 43% 43%);
+    animation-timing-function: ease-in-out;
+  }
+  87%,
+  100% {
+    clip-path: inset(1.5em 2.5em 2.2em round 50% 50% 50% 50% / 57% 57% 43% 43%);
+  }
+}
+@keyframes oz-in {
+  0%,
+  46% {
+    scale: 1;
+    animation-timing-function: ease-in-out;
+  }
+  54%,
+  80% {
+    scale: 1.2;
+    animation-timing-function: ease-in-out;
+  }
+  87%,
+  100% {
+    scale: 1;
+  }
+}
+@keyframes oz-foot {
+  0%,
+  46% {
+    translate: 0 0;
+    animation-timing-function: ease-in-out;
+  }
+  54%,
+  80% {
+    translate: 0 2.9em;
+    animation-timing-function: ease-in-out;
+  }
+  87%,
+  100% {
+    translate: 0 0;
+  }
+}
+.sk-oz .oz-img img {
+  filter: saturate(1.12) contrast(1.04);
+}
+.sk-oz .oz-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, rgba(8, 22, 52, 0.96) 14%, rgba(8, 22, 52, 0.66) 25%, transparent 40%);
+  box-shadow: inset 0 0 1.6em rgba(255, 205, 100, 0.5);
+}
+.sk-oz .oz-txt {
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  bottom: 7.5%;
+  text-align: center;
+  animation: oz-txt 16s infinite;
+}
+/* ferme, l'oeuf couperait les lettres : le nom n'arrive qu'une fois entre */
+@keyframes oz-txt {
+  0%,
+  50% {
+    opacity: 0;
+    translate: 0 0.8em;
+  }
+  56%,
+  79% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  82%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+}
+.sk-oz .oz-name {
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  font-style: italic;
+  line-height: 1.16;
+  color: #ffe6a0;
+  text-shadow:
+    0 0.05em 0 #7a4a0e,
+    0 0.1em 0.3em #06122c;
+}
+.sk-oz .oz-info {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.98em;
+}
+.sk-oz .oz-num {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 0.85em;
+  color: #ffe6a0;
+}
+/* ── les deux coques, sur charnieres ── */
+.sk-oz .oz-shell {
+  top: 0.4em;
+  width: 11em;
+  height: 29em;
+}
+.sk-oz .oz-shell svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.sk-oz .oz-sl {
+  left: 0;
+  transform-origin: 14% 50%;
+  transform: translateZ(0.5em) rotateY(-128deg);
+  animation: oz-sl 16s infinite;
+}
+.sk-oz .oz-sr {
+  left: 11em;
+  transform-origin: 86% 50%;
+  transform: translateZ(0.5em) rotateY(128deg);
+  animation: oz-sr 16s infinite;
+}
+.sk-oz .oz-sr svg {
+  scale: -1 1;
+}
+@keyframes oz-sl {
+  0%,
+  17% {
+    transform: translateZ(0.5em) rotateY(0deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  33%,
+  46% {
+    transform: translateZ(0.5em) rotateY(-128deg);
+    animation-timing-function: ease-in-out;
+  }
+  54%,
+  80% {
+    transform: translate3d(-2.4em, 0, 0.5em) rotateY(-128deg);
+    animation-timing-function: ease-in-out;
+  }
+  87%,
+  92% {
+    transform: translateZ(0.5em) rotateY(-128deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  99%,
+  100% {
+    transform: translateZ(0.5em) rotateY(0deg);
+  }
+}
+@keyframes oz-sr {
+  0%,
+  17% {
+    transform: translateZ(0.5em) rotateY(0deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+  33%,
+  46% {
+    transform: translateZ(0.5em) rotateY(128deg);
+    animation-timing-function: ease-in-out;
+  }
+  54%,
+  80% {
+    transform: translate3d(2.4em, 0, 0.5em) rotateY(128deg);
+    animation-timing-function: ease-in-out;
+  }
+  87%,
+  92% {
+    transform: translateZ(0.5em) rotateY(128deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  99%,
+  100% {
+    transform: translateZ(0.5em) rotateY(0deg);
+  }
+}
+.sk-oz .oz-crown {
+  left: 8em;
+  top: -3.5em;
+  width: 6em;
+  height: 4.4em;
+  overflow: visible;
+  transform: translateZ(0.6em);
+  animation: oz-crown 16s infinite;
+}
+@keyframes oz-crown {
+  0%,
+  46%,
+  87%,
+  100% {
+    transform: translateZ(0.6em);
+    animation-timing-function: ease-in-out;
+  }
+  54%,
+  80% {
+    transform: translate3d(0, -2.9em, 0.6em);
+    animation-timing-function: ease-in-out;
+  }
+}
+/* la lumiere sort de l'oeuf quand il s'ouvre */
+.sk-oz .oz-flare {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  background: radial-gradient(50% 42% at 50% 47%, #fff8dc, rgba(255, 205, 90, 0.65) 40%, transparent);
+  opacity: 0;
+  animation: oz-flare 16s infinite;
+}
+@keyframes oz-flare {
+  0%,
+  17% {
+    opacity: 0;
+  }
+  24% {
+    opacity: 0.95;
+  }
+  38%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.tcg[data-lite] .sk-oz :is(.oz-cam, .oz-beams path, .oz-art, .oz-in, .oz-foot, .oz-crown, .oz-txt, .oz-shell, .oz-flare) {
+  animation: none;
+}
+/* en grille : le plan tenu, fige, dans son bord de perles */
+.tcg[data-lite] .sk-oz .oz-cam {
+  transform-style: flat;
+}
+.tcg[data-lite] .sk-oz .oz-cam > * {
+  transform: none;
+}
+.tcg[data-lite] .sk-oz .oz-art {
+  clip-path: inset(-1.2em 0.8em -0.5em round 50% 50% 50% 50% / 57% 57% 43% 43%);
+}
+.tcg[data-lite] .sk-oz .oz-in {
+  scale: 1.2;
+}
+.tcg[data-lite] .sk-oz :is(.oz-foot, .oz-shell, .oz-crown) {
+  display: none;
+}
