@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactElement } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Stops, Win, fit, rankTxt, rng } from "./kit";
-import "./brasier.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Stops, Win, fit, rankTxt, rng } from "../kit";
+import "./brasier-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Brasier » (id hublot), version 1 du 2026-12-16.

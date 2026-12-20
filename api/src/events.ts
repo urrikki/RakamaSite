@@ -43,7 +43,7 @@ export const EVENTS: GameEvent[] = [
   { id: "journal-2027", name: "Une de magazine", start: "2027-04-19", blurb: "Le perso fait la couverture d’un magazine d’anime : titre, dossier spécial, gros titre, pastille collector et code-barres." },
   { id: "kintsugi-2027", name: "Élections", start: "2027-04-26", blurb: "Ton perso se présente : affiche de campagne sérigraphiée en quatre encres, slogan du jour, estimation de 20 h et victoire dès le premier tour." },
   { id: "comics-2027", name: "Comics", start: "2027-05-03", blurb: "Le perso en couverture de comics : titre géant en relief, lignes d'action, trame de points, accroche « Le grand retour ! »." },
-  { id: "hublot-2027", name: "Brasier", start: "2027-05-10", blurb: "Le feu monte des bords et embrase le perso : flammes, braises, sceau de fer rougi." },
+  { id: "hublot-2027", name: "Ascenseur", start: "2027-05-10", blurb: "Un palace des années 20 : l'aiguille monte jusqu'à l'étage du jour, les portes dorées s'ouvrent, et on entre." },
   { id: "bureau-2027", name: "Au Louvre", start: "2027-05-17", blurb: "Ton perso est accroché au Louvre : on entre dans la salle, on passe le cordon rouge, on s'arrête devant le tableau et son cartel doré, puis on recule." },
   { id: "wanted-2027", name: "Avis de recherche", start: "2027-05-24", blurb: "Sa tête est mise à prix : l'affiche WANTED est clouée au mur du saloon, la prime grimpe avec son rang." },
   { id: "vinyle-2027", name: "Jaquette", start: "2027-05-31", blurb: "Ton perso a son jeu vidéo : la boîte montre son dos, tourne dans la lumière et vient vers toi, logo de métal, autocollant collector et reflet sur le plastique." },

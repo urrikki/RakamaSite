@@ -1,0 +1,311 @@
+/* ═══════════════ Ascenseur (semaine « hublot ») : voir ascenseur.tsx ═══════════════ */
+.sk.sk-as {
+  background: #0a1512;
+  color: #fff;
+  overflow: hidden;
+  perspective: 40em;
+  perspective-origin: 50% 50%;
+  transition: perspective-origin 0.35s ease-out;
+}
+.tcg.is-active .sk-as {
+  perspective-origin: calc(50% + (var(--mx) - 50%) * 0.55) calc(50% + (var(--my) - 50%) * 0.16);
+}
+.sk-as .as-img img {
+  transition:
+    scale 0.35s ease-out,
+    translate 0.35s ease-out;
+}
+.tcg.is-active .sk-as .as-img img {
+  scale: 1.06;
+  translate: calc((var(--mx) - 50%) * -0.04) calc((var(--my) - 50%) * -0.04);
+}
+.sk-as .as-cam {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: as-cam 16s infinite;
+}
+@keyframes as-cam {
+  0%,
+  31% {
+    transform: translate3d(0, 3.4em, -36em);
+    animation-timing-function: linear(0, 0.0004, 0.0028, 0.009, 0.0203, 0.0376, 0.0613, 0.0916, 0.1283, 0.171, 0.2189, 0.2712, 0.3269, 0.385, 0.4443, 0.5037, 0.5624, 0.6194, 0.6739, 0.7252, 0.7728, 0.8161, 0.855, 0.889, 0.9182, 0.9425, 0.962, 0.9769, 0.9876, 0.9945, 0.9983, 0.9998, 1);
+  }
+  53%,
+  82% {
+    transform: translate3d(0, 0.4em, -6em);
+    animation-timing-function: linear(0, 0.0002, 0.0017, 0.0055, 0.0124, 0.0231, 0.038, 0.0575, 0.0818, 0.111, 0.145, 0.1839, 0.2272, 0.2748, 0.3261, 0.3806, 0.4376, 0.4963, 0.5557, 0.615, 0.6731, 0.7288, 0.7811, 0.829, 0.8717, 0.9084, 0.9387, 0.9624, 0.9797, 0.991, 0.9972, 0.9996, 1);
+  }
+  95%,
+  100% {
+    transform: translate3d(0, 3.4em, -36em);
+  }
+}
+.sk-as .as-cam > * {
+  position: absolute;
+}
+/* ── dans la cabine ── */
+.sk-as .as-cab {
+  inset: 0;
+}
+.sk-as .as-img img {
+  filter: saturate(1.1) contrast(1.04);
+}
+.sk-as .as-shade {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, rgba(5, 20, 15, 0.95) 8%, rgba(5, 20, 15, 0.62) 20%, transparent 36%),
+    linear-gradient(180deg, rgba(255, 226, 160, 0.4), transparent 14%);
+}
+.sk-as .as-txt {
+  position: absolute;
+  left: 5%;
+  right: 4%;
+  bottom: 3.4%;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+}
+.sk-as .as-txt > div {
+  min-width: 0;
+}
+.sk-as .as-btn {
+  flex: none;
+  width: 2.1em;
+  height: 2.1em;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #5a2c00;
+  background: radial-gradient(circle at 45% 40%, #fffbe0, #ffc94a 62%, #e8931a);
+  border: 0.14em solid #e9c571;
+  box-shadow:
+    0 0 0 0.1em #4a2c08,
+    0 0 0.7em #ffb52e;
+  font-family: "Limelight", serif;
+  font-size: 1.7em;
+  line-height: 1;
+}
+.sk-as .as-name {
+  font-family: "Limelight", serif;
+  line-height: 1.12;
+  color: #ffe9ae;
+  text-shadow: 0 0.06em 0.2em #000;
+}
+.sk-as .as-info {
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  font-size: 1.02em;
+  padding-top: 0.2em;
+  color: #fff;
+}
+.sk-as .as-side {
+  top: 0;
+  height: 30.7em;
+  width: 8em;
+  background: repeating-linear-gradient(90deg, #3b1d0c 0 1.8em, #5d3217 1.9em 2em, #3b1d0c 2.1em);
+}
+.sk-as .as-sl {
+  left: 0;
+  transform-origin: 0 50%;
+  transform: rotateY(-90deg);
+}
+.sk-as .as-sr {
+  right: 0;
+  transform-origin: 100% 50%;
+  transform: rotateY(90deg);
+}
+/* ── les portes coulissent derriere le mur ── */
+.sk-as .as-door {
+  top: 2em;
+  left: 1em;
+  width: 10.02em;
+  height: 28.7em;
+}
+.sk-as .as-dl {
+  transform: translate3d(-10em, 0, 7.5em);
+  animation: as-dl 16s infinite;
+}
+.sk-as .as-dr {
+  left: 10.98em;
+  transform: translate3d(10em, 0, 7.5em) scaleX(-1);
+  animation: as-dr 16s infinite;
+}
+@keyframes as-dl {
+  0%,
+  24% {
+    transform: translate3d(0, 0, 7.5em);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.25, 1);
+  }
+  36%,
+  91% {
+    transform: translate3d(-10em, 0, 7.5em);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  98%,
+  100% {
+    transform: translate3d(0, 0, 7.5em);
+  }
+}
+@keyframes as-dr {
+  0%,
+  24% {
+    transform: translate3d(0, 0, 7.5em) scaleX(-1);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.25, 1);
+  }
+  36%,
+  91% {
+    transform: translate3d(10em, 0, 7.5em) scaleX(-1);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+  }
+  98%,
+  100% {
+    transform: translate3d(0, 0, 7.5em) scaleX(-1);
+  }
+}
+/* ── le mur de marbre vert ── */
+.sk-as .as-wall {
+  transform: translateZ(8em);
+  background-color: #17493b;
+  background-image:
+    linear-gradient(103deg, transparent 46%, rgba(190, 235, 215, 0.16) 47%, transparent 48.6%),
+    linear-gradient(71deg, transparent 62%, rgba(190, 235, 215, 0.13) 62.6%, transparent 64%),
+    linear-gradient(128deg, transparent 28%, rgba(4, 20, 15, 0.5) 30%, transparent 36%),
+    linear-gradient(90deg, transparent 97.5%, #d9b05a 97.5%),
+    radial-gradient(circle at 30% 30%, #226350, #0f3429 70%);
+  background-size: 9em 14em;
+}
+.sk-as .as-wt {
+  left: -24em;
+  top: -20em;
+  width: 70em;
+  height: 22.05em;
+}
+.sk-as .as-wl {
+  left: -24em;
+  top: 2em;
+  width: 25em;
+  height: 28.7em;
+}
+.sk-as .as-wr {
+  left: 21em;
+  top: 2em;
+  width: 25em;
+  height: 28.7em;
+}
+.sk-as .as-jamb {
+  left: -1.5em;
+  top: -0.3em;
+  width: 25em;
+  height: 31em;
+  transform: translateZ(8.3em);
+}
+/* cadran */
+.sk-as .as-dial {
+  left: 2.5em;
+  top: -11em;
+  width: 17em;
+  height: 9.52em;
+  overflow: visible;
+  transform: translateZ(8.4em);
+}
+.sk-as .as-dial text {
+  font-family: "Limelight", serif;
+  font-size: 24px;
+  fill: #2c1a06;
+}
+.sk-as .as-dial .as-on {
+  fill: #d3121f;
+  animation: as-on 16s infinite;
+}
+@keyframes as-on {
+  0%,
+  22% {
+    fill: #2c1a06;
+  }
+  24%,
+  94% {
+    fill: #d3121f;
+  }
+}
+.sk-as .as-needle {
+  transform-box: view-box;
+  transform-origin: 100px 100px;
+  transform: rotate(var(--to));
+  animation: as-needle 16s infinite;
+}
+@keyframes as-needle {
+  0%,
+  2% {
+    transform: rotate(-84deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1.15);
+  }
+  22%,
+  93% {
+    transform: rotate(var(--to));
+  }
+  100% {
+    transform: rotate(-84deg);
+  }
+}
+/* tapis rouge, et la lumiere de la cabine qui s'etale dessus */
+.sk-as .as-floor {
+  left: -24em;
+  top: 30.7em;
+  width: 70em;
+  height: 60em;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  background:
+    repeating-linear-gradient(45deg, transparent 0 1.6em, rgba(244, 205, 120, 0.4) 1.6em 1.75em) 50% 0 / 28em 100% no-repeat,
+    repeating-linear-gradient(-45deg, transparent 0 1.6em, rgba(244, 205, 120, 0.4) 1.6em 1.75em) 50% 0 / 28em 100% no-repeat,
+    linear-gradient(90deg, transparent 28.4%, #d9b05a 28.6% 29.4%, #7d0f18 29.6% 70.4%, #d9b05a 70.6% 71.4%, transparent 71.6%),
+    repeating-conic-gradient(#e9e2cf 0 25%, #1c2b26 0 50%) 0 0 / 6em 6em;
+}
+.sk-as .as-floor i {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(18em 26em at 50% 4em, rgba(255, 232, 170, 0.75), transparent);
+  animation: as-spill 16s infinite;
+}
+@keyframes as-spill {
+  0%,
+  25%,
+  97%,
+  100% {
+    opacity: 0.1;
+  }
+  36%,
+  91% {
+    opacity: 1;
+  }
+}
+/* appliques : eventail de verre eclaire */
+.sk-as .as-lamp {
+  top: 6em;
+  width: 4.4em;
+  height: 7em;
+  transform: translateZ(8.4em);
+  clip-path: polygon(50% 100%, 0 18%, 16% 5%, 33% 1%, 50% 0, 67% 1%, 84% 5%, 100% 18%);
+  background:
+    repeating-conic-gradient(from -32deg at 50% 100%, rgba(150, 90, 20, 0.75) 0 1deg, transparent 1deg 8deg),
+    radial-gradient(circle at 50% 70%, #fffdf0, #ffdf94 60%, #e0a040);
+}
+.sk-as .as-ll {
+  left: -7.5em;
+}
+.sk-as .as-lr {
+  left: 25.1em;
+}
+
+.tcg[data-lite] .sk-as :is(.as-cam, .as-door, .as-needle, .as-on, .as-floor i) {
+  animation: none;
+}
+/* en grille : le plan tenu, fige, avec l'encadrement */
+.tcg[data-lite] .sk-as .as-cam {
+  transform: translate3d(0, 0.4em, -6em);
+}
+.tcg[data-lite] .sk-as :is(.as-door, .as-dial, .as-lamp, .as-wall) {
+  display: none;
+}

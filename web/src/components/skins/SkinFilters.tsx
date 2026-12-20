@@ -1,10 +1,10 @@
+import { AscenseurDefs } from "./frames/ascenseur";
 import { ChatNuageDefs } from "./frames/chatnuage";
 import { TableauNoirDefs } from "./frames/tableaunoir";
 import { FanzineDefs } from "./frames/fanzine";
 import { VoeuDefs } from "./frames/voeu";
 import { CelesteDefs } from "./frames/celeste";
 import { WantedDefs } from "./frames/wanted";
-import { BrasierDefs } from "./frames/brasier";
 import { CahierVacDefs } from "./frames/cahiervac";
 import { ReliefDefs } from "./frames/relief";
 import { LouvreDefs } from "./frames/louvre";
@@ -38,6 +38,7 @@ export function SkinFilters() {
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
       <defs>
+        <AscenseurDefs />
         <VaporwaveDefs />
         <RarityDefs />
         <AutomneDefs />
@@ -49,7 +50,6 @@ export function SkinFilters() {
         <VoeuDefs />
         <CelesteDefs />
         <WantedDefs />
-        <BrasierDefs />
         <CahierVacDefs />
         <ReliefDefs />
         <LouvreDefs />
