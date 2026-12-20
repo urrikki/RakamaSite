@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import "./ascenseur.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import "./ascenseur-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Ascenseur » (id hublot, mi-mai), version 1 du 2026-12-20.

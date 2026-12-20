@@ -1,0 +1,458 @@
+/* ═══════════════ Pâques, le lapin en chocolat (semaine « paques ») : voir lapinchoco.tsx ═══════════════ */
+/* Boucle de 17 s : 0-20 % course, 20-26 % le lapin bondit hors de l'ecran, 22-34 % la camera
+   se baisse, 34-40 % le papier se dechire, 40-90 % on regarde, 90-100 % la camera se releve. */
+.sk.sk-gx {
+  background: #4d8a12;
+  color: #ffe9c6;
+  overflow: hidden;
+  perspective: 40em;
+  perspective-origin: 50% 45.6%;
+  transition: perspective-origin 0.35s ease-out;
+  --or: #f4c14e;
+}
+.tcg.is-active .sk-gx {
+  perspective-origin: calc(50% + (var(--mx) - 50%) * 0.5) calc(45.6% + (var(--my) - 50%) * 0.2);
+}
+.sk-gx :is(.gx-pre, .gx-sol, .gx-loin, .gx-rang, .gx-bond, .gx-saut, .gx-lapin, .gx-ombre, .gx-lueur, .gx-plaque, .gx-alu, .gx-brille, .gx-herbe, .gx-bout) {
+  position: absolute;
+}
+
+/* ── la prairie ── */
+.sk-gx .gx-champ {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.sk-gx .gx-pre {
+  inset: 0;
+  perspective: 40em;
+  perspective-origin: inherit;
+  animation: gx-pre 17s infinite;
+}
+@keyframes gx-pre {
+  0%,
+  21% {
+    transform: none;
+    visibility: visible;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.75, 0.5);
+  }
+  30% {
+    transform: translateY(-52em);
+    visibility: visible;
+  }
+  30.1%,
+  91% {
+    transform: translateY(-52em);
+    visibility: hidden;
+    animation-timing-function: cubic-bezier(0.25, 0.5, 0.3, 1);
+  }
+  91.1% {
+    visibility: visible;
+  }
+  97.5%,
+  100% {
+    transform: none;
+    visibility: visible;
+  }
+}
+.sk-gx .gx-loin {
+  left: -7em;
+  top: -7.6em;
+  width: 36em;
+  height: 66em;
+  background:
+    url("../../../assets/cartes/choco-pre.webp") 0 0 / 36em 36em no-repeat,
+    linear-gradient(180deg, transparent 34em, #77ad1c 36em, #3e7410 46em, #2c5a0c);
+}
+/* rangees d'herbe et de fleurs qui viennent vers nous */
+.sk-gx .gx-rang {
+  left: -35em;
+  top: 21em;
+  width: 92em;
+  height: 7em;
+  background: url("../../../assets/cartes/choco-herbe.webp") var(--x) 100% / 56em 7em repeat-x;
+  -webkit-mask: linear-gradient(0deg, transparent, #000 34%);
+  mask: linear-gradient(0deg, transparent, #000 34%);
+  animation: gx-rang 3.4s linear calc(var(--k) * -3.4s) infinite;
+}
+@keyframes gx-rang {
+  0% {
+    transform: translateZ(-112em);
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateZ(27em);
+    opacity: 1;
+  }
+}
+/* le lapin, vu de dos : planche de 12 poses, un bond toutes les 0,68 s */
+.sk-gx .gx-bond {
+  left: -0.5em;
+  top: 9.4em;
+  width: 23em;
+  height: 23em;
+  transform: translateZ(-21em);
+  animation: gx-bond 17s infinite;
+}
+@keyframes gx-bond {
+  0%,
+  20% {
+    transform: translateZ(-21em);
+    animation-timing-function: cubic-bezier(0.3, 0.1, 0.5, 0.85);
+  }
+  24.6% {
+    transform: translate3d(1em, -44em, -8em);
+  }
+  24.7%,
+  95.4% {
+    transform: translate3d(-1em, -46em, -8em);
+    animation-timing-function: cubic-bezier(0.5, 0.2, 0.75, 0.7);
+  }
+  99.2%,
+  100% {
+    transform: translateZ(-21em);
+  }
+}
+.sk-gx .gx-saut {
+  inset: 0;
+  animation: gx-saut 0.68s linear infinite;
+}
+@keyframes gx-saut {
+  0%,
+  66%,
+  100% {
+    transform: none;
+  }
+  8% {
+    transform: translateY(-0.7em);
+  }
+  17% {
+    transform: translateY(-2.9em);
+  }
+  25% {
+    transform: translateY(-4.3em);
+  }
+  34% {
+    transform: translateY(-5em);
+  }
+  42% {
+    transform: translateY(-4.8em);
+  }
+  50% {
+    transform: translateY(-3.9em);
+  }
+  58% {
+    transform: translateY(-2.2em);
+  }
+}
+.sk-gx .gx-lapin {
+  inset: 0;
+  overflow: hidden;
+}
+.sk-gx .gx-lapin::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1200%;
+  background: url("../../../assets/cartes/choco-lapin.webp") 0 0 / 100% 100% no-repeat;
+  animation: gx-poses 0.68s steps(12) infinite;
+}
+@keyframes gx-poses {
+  to {
+    transform: translateX(-100%);
+  }
+}
+.sk-gx .gx-ombre {
+  left: 4.6em;
+  top: 18.6em;
+  width: 13em;
+  height: 3.2em;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(12, 34, 0, 0.62), transparent);
+  animation: gx-ombre 0.68s ease-in-out infinite;
+}
+@keyframes gx-ombre {
+  34% {
+    transform: scale(0.62);
+    opacity: 0.55;
+  }
+}
+
+/* ── la tablette dans l'herbe, vue de dessus ── */
+.sk-gx .gx-sol {
+  left: 0;
+  top: 0;
+  width: 22em;
+  height: 30.7em;
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  animation: gx-sol 17s infinite;
+}
+/* 0-21 % : deja a sa place mais invisible, pour que le navigateur la prepare (sinon une saccade a l'arrivee) */
+@keyframes gx-sol {
+  0%,
+  21.4% {
+    transform: none;
+    opacity: 0.004;
+  }
+  21.5% {
+    transform: translate3d(0, 60em, -26em) rotateX(74deg);
+    opacity: 1;
+    animation-timing-function: cubic-bezier(0.35, 0.4, 0.3, 1);
+  }
+  31% {
+    transform: translate3d(0, 0, -17em) rotateX(0deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.25, 1);
+  }
+  37%,
+  89.5% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.55);
+  }
+  96% {
+    transform: translate3d(0, 60em, -26em) rotateX(74deg);
+    opacity: 1;
+  }
+  96.1%,
+  100% {
+    transform: none;
+    opacity: 0.004;
+  }
+}
+/* le perso en chocolat moule : 1 unite de rendu = 14,6em */
+.sk-gx .gx-choc {
+  left: 2.1em !important;
+  top: 2.25em !important;
+  width: 17.8em !important;
+  height: 26.2em !important;
+  background: #4a2412;
+}
+.sk-gx .gx-choc img {
+  filter: url(#gx-choco);
+}
+@container (max-width: 279px) {
+  .sk-gx .gx-choc img {
+    filter: url(#gx-choco-s);
+  }
+}
+/* brillant du chocolat : une lumiere douce qui passe, et qui suit la souris */
+.sk-gx .gx-lueur {
+  left: 2.1em;
+  top: 2.25em;
+  width: 17.8em;
+  height: 26.2em;
+  border-radius: 1.1em;
+  overflow: hidden;
+}
+.sk-gx .gx-lueur::before {
+  content: "";
+  position: absolute;
+  inset: 0 -40%;
+  background: linear-gradient(112deg, transparent 38%, rgba(255, 232, 205, 0.3) 49%, rgba(255, 232, 205, 0.05) 56%, transparent 61%);
+  transform: translateX(-110%);
+  animation: gx-lueur 17s ease-in-out infinite;
+}
+@keyframes gx-lueur {
+  0%,
+  45% {
+    transform: translateX(-110%);
+  }
+  68%,
+  100% {
+    transform: translateX(110%);
+  }
+}
+.sk-gx .gx-plaque {
+  left: 3.1em;
+  top: 21.7em;
+  width: 15.8em;
+  height: 5em;
+  padding: 0 1.2em 0.1em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.14;
+  background: url("../../../assets/cartes/choco-plaque.webp") 50% 50% / 103.5% 106% no-repeat;
+  filter: drop-shadow(0 0.25em 0.3em rgba(20, 6, 0, 0.75));
+}
+.sk-gx .gx-plaque > * {
+  max-width: 100%;
+}
+.sk-gx .gx-plaque b {
+  padding: 0 0.1em;
+  font-family: "Shrikhand", cursive;
+  font-weight: 400;
+  color: #ffe9c4;
+  text-shadow:
+    0 0.03em 0 #d8a468,
+    0 0.07em 0 #8c5628,
+    0 0.12em 0.12em #180600;
+}
+.sk-gx .gx-plaque :is(span, small) {
+  font-family: "Fredoka", sans-serif;
+  font-weight: 600;
+  text-shadow: 0 0.08em 0.1em #180600;
+}
+.sk-gx .gx-plaque span {
+  font-size: 1em;
+}
+.sk-gx .gx-plaque small {
+  font-size: 0.86em;
+  color: var(--or);
+}
+/* le papier d'alu ouvert, ses reflets, puis l'herbe par-dessus les bords */
+.sk-gx .gx-alu,
+.sk-gx .gx-brille {
+  left: 50%;
+  top: 50%;
+  width: 20.93em;
+  height: 29.2em;
+  margin: -14.6em 0 0 -10.465em;
+  background: url("../../../assets/cartes/choco-alu.webp") 0 0 / 100% 100%;
+}
+.sk-gx .gx-alu {
+  filter: drop-shadow(0 0.2em 0.25em rgba(24, 8, 0, 0.8));
+}
+.sk-gx .gx-brille {
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 250, 225, 0.85) 49%, transparent 58%) calc(130% - var(--mx, 50%) * 0.6) 0 / 260% 100% no-repeat;
+  -webkit-mask: url("../../../assets/cartes/choco-alu.webp") 0 0 / 100% 100%;
+  mask: url("../../../assets/cartes/choco-alu.webp") 0 0 / 100% 100%;
+  mix-blend-mode: soft-light;
+}
+.sk-gx .gx-herbe {
+  left: 50%;
+  top: 50%;
+  width: 44.4em;
+  height: 55.5em;
+  margin: -27.75em 0 0 -22.2em;
+  background: url("../../../assets/cartes/choco-sol.webp") 0 0 / 100% 100%;
+  -webkit-mask: linear-gradient(180deg, transparent 2%, #000 22%);
+  mask: linear-gradient(180deg, transparent 2%, #000 22%);
+}
+/* le papier ferme, en trois morceaux qui s'arrachent */
+.sk-gx .gx-bout {
+  left: 50%;
+  top: 50%;
+  width: 20.93em;
+  height: 29.2em;
+  margin: -14.6em 0 0 -10.465em;
+  background: url("../../../assets/cartes/choco-ferme.webp") 0 0 / 100% 100%;
+  animation: gx-arrache 17s infinite;
+}
+.sk-gx .gx-g {
+  --tx: -26em;
+  --ty: -7em;
+  --r: -48deg;
+  --ry: -70deg;
+  --o: 0% 30%;
+  --d: 0%;
+  clip-path: polygon(-2% -2%, 50% -2%, 47.4% -0.4%, 47.2% 3%, 46.5% 4.6%, 44.9% 8%, 46.5% 10.3%, 48.8% 13.5%, 47% 15.7%, 46.1% 17.1%, 46.5% 19.6%, 48.8% 22.7%, 49.5% 25.6%, 49.9% 27.4%, 49.7% 29.3%, 47.7% 31.7%, 48.5% 34.3%, 51% 37.4%, 48.4% 39.1%, 51% 42.4%, 51.1% 44.6%, 52.4% 47.1%, 52.9% 49.9%, 53% 51.9%, 55% 54.9%, 54.2% 56.8%, 52.3% 58.7%, 52.6% 64%, 50% 63.2%, 47.7% 61.2%, 44.7% 61.4%, 41.3% 63.1%, 37% 63%, 35.1% 62.4%, 30.6% 63.7%, 29.3% 64.4%, 25.9% 64.6%, 21.6% 63.7%, 19.1% 65.5%, 16% 65.2%, 13.5% 64%, 10% 62.9%, 7.5% 61.1%, 4.8% 62.1%, 0.7% 62.9%, -2% 63%);
+}
+.sk-gx .gx-d {
+  --tx: 26em;
+  --ty: -5em;
+  --r: 44deg;
+  --ry: 70deg;
+  --o: 100% 30%;
+  animation-name: gx-arrache2;
+  clip-path: polygon(102% -2%, 50% -2%, 47.4% -0.4%, 47.2% 3%, 46.5% 4.6%, 44.9% 8%, 46.5% 10.3%, 48.8% 13.5%, 47% 15.7%, 46.1% 17.1%, 46.5% 19.6%, 48.8% 22.7%, 49.5% 25.6%, 49.9% 27.4%, 49.7% 29.3%, 47.7% 31.7%, 48.5% 34.3%, 51% 37.4%, 48.4% 39.1%, 51% 42.4%, 51.1% 44.6%, 52.4% 47.1%, 52.9% 49.9%, 53% 51.9%, 55% 54.9%, 54.2% 56.8%, 52.3% 58.7%, 52.6% 64%, 53.5% 64.7%, 56% 66.2%, 58.2% 65.1%, 62.9% 63.2%, 65.2% 63.5%, 68% 63.3%, 71.5% 62.2%, 75% 61.8%, 76.7% 62.4%, 79.8% 62.6%, 84.2% 62.5%, 86.6% 61.9%, 89.1% 63.8%, 92.8% 64.6%, 95.6% 63.8%, 99.8% 64.3%, 102% 63.8%);
+}
+.sk-gx .gx-b {
+  --tx: 3em;
+  --ty: 27em;
+  --r: 26deg;
+  --ry: 40deg;
+  --o: 50% 100%;
+  animation-name: gx-arrache3;
+  clip-path: polygon(-2% 63%, 0.7% 62.9%, 4.8% 62.1%, 7.5% 61.1%, 10% 62.9%, 13.5% 64%, 16% 65.2%, 19.1% 65.5%, 21.6% 63.7%, 25.9% 64.6%, 29.3% 64.4%, 30.6% 63.7%, 35.1% 62.4%, 37% 63%, 41.3% 63.1%, 44.7% 61.4%, 47.7% 61.2%, 50% 63.2%, 52.6% 64%, 53.5% 64.7%, 56% 66.2%, 58.2% 65.1%, 62.9% 63.2%, 65.2% 63.5%, 68% 63.3%, 71.5% 62.2%, 75% 61.8%, 76.7% 62.4%, 79.8% 62.6%, 84.2% 62.5%, 86.6% 61.9%, 89.1% 63.8%, 92.8% 64.6%, 95.6% 63.8%, 99.8% 64.3%, 102% 63.8%, 102% 102%, -2% 102%);
+}
+.sk-gx .gx-bout {
+  transform-origin: var(--o);
+}
+@keyframes gx-arrache {
+  0%,
+  35% {
+    transform: none;
+    visibility: visible;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  40% {
+    transform: translate3d(var(--tx), var(--ty), 9em) rotate(var(--r)) rotateY(var(--ry));
+    visibility: visible;
+  }
+  40.1%,
+  97% {
+    transform: translate3d(var(--tx), var(--ty), 9em) rotate(var(--r)) rotateY(var(--ry));
+    visibility: hidden;
+  }
+  97.1%,
+  100% {
+    transform: none;
+    visibility: visible;
+  }
+}
+@keyframes gx-arrache2 {
+  0%,
+  36.6% {
+    transform: none;
+    visibility: visible;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  41.6% {
+    transform: translate3d(var(--tx), var(--ty), 9em) rotate(var(--r)) rotateY(var(--ry));
+    visibility: visible;
+  }
+  41.7%,
+  97% {
+    transform: translate3d(var(--tx), var(--ty), 9em) rotate(var(--r)) rotateY(var(--ry));
+    visibility: hidden;
+  }
+  97.1%,
+  100% {
+    transform: none;
+    visibility: visible;
+  }
+}
+@keyframes gx-arrache3 {
+  0%,
+  38.4% {
+    transform: none;
+    visibility: visible;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
+  }
+  43% {
+    transform: translate3d(var(--tx), var(--ty), 9em) rotate(var(--r)) rotateY(var(--ry));
+    visibility: visible;
+  }
+  43.1%,
+  97% {
+    transform: translate3d(var(--tx), var(--ty), 9em) rotate(var(--r)) rotateY(var(--ry));
+    visibility: hidden;
+  }
+  97.1%,
+  100% {
+    transform: none;
+    visibility: visible;
+  }
+}
+
+/* grilles et mouvement reduit : la tablette ouverte, sans la prairie */
+.tcg[data-lite] .sk-gx .gx-sol {
+  animation: none;
+}
+.tcg[data-lite] .sk-gx :is(.gx-pre, .gx-bout, .gx-brille, .gx-lueur) {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-gx .gx-sol {
+    animation: none;
+  }
+  .sk-gx :is(.gx-pre, .gx-bout, .gx-lueur) {
+    display: none;
+  }
+}

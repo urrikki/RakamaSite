@@ -4,7 +4,7 @@ import { HOLIDAY_SKINS } from "./holidays";
 import { Vaporwave } from "./frames/vaporwave";
 import { Ko } from "./frames/ko";
 import { Shikishi } from "./frames/shikishi";
-import { MetroQuai } from "./frames/metroquai";
+import { Torii } from "./frames/torii";
 import { Selection } from "./frames/selection";
 import { Victoire } from "./frames/victoire";
 import { Gradee } from "./frames/gradee";
@@ -15,7 +15,7 @@ import { Alerte } from "./frames/alerte";
 import { VisualNovel } from "./frames/visualnovel";
 import { Voeu } from "./frames/voeu";
 import { Continuer } from "./frames/continuer";
-import { Shibuya } from "./frames/shibuya";
+import { Osaka } from "./frames/osaka";
 import { Pickup } from "./frames/pickup";
 import { CahierVac } from "./frames/cahiervac";
 import { Relief } from "./frames/relief";
@@ -23,7 +23,7 @@ import { Evolution } from "./frames/evolution";
 import { Jaquette } from "./frames/jaquette";
 import { Wanted } from "./frames/wanted";
 import { Louvre } from "./frames/louvre";
-import { Ascenseur } from "./frames/ascenseur";
+import { Palace } from "./frames/palace";
 import { Comics } from "./frames/comics";
 import { Election } from "./frames/election";
 import { Magazine } from "./frames/magazine";
@@ -74,7 +74,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 15. Enluminure : voir frames/magazine.tsx
 // ── 16. Joaillerie : voir frames/election.tsx
 // ── 17. Jukebox : voir frames/comics.tsx
-// ── 18. Nacre : voir frames/ascenseur.tsx
+// ── 18. Nacre : voir frames/palace.tsx
 // ── 19. Robot : voir frames/louvre.tsx
 // ── 20. Sablier : voir frames/wanted.tsx
 // ── 21. Montgolfiere : voir frames/jaquette.tsx
@@ -83,7 +83,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 24. Tempete : voir frames/relief.tsx
 // ── 25. Station : voir frames/cahiervac.tsx
 // ── 26. Casino : voir frames/pickup.tsx
-// ── 27. Horlogerie : voir frames/shibuya.tsx
+// ── 27. Horlogerie : voir frames/osaka.tsx
 // ── 28. Forge : voir frames/continuer.tsx
 // ── 29. Miroir : voir frames/voeu.tsx
 // ── 30. Byzance : voir frames/visualnovel.tsx
@@ -96,7 +96,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 37. Gothique : voir frames/asuivre.tsx
 // ── 38. Aurore : voir frames/selection.tsx
 // ── 39. Mignon : voir frames/chatnuage.tsx
-// ── 40. Venise : voir frames/metroquai.tsx
+// ── 40. Venise : voir frames/torii.tsx
 // ── 41. Azteque : voir frames/shikishi.tsx
 // ── 42. Orient : voir frames/ko.tsx
 export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
@@ -117,7 +117,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   journal: Magazine,
   kintsugi: Election,
   comics: Comics,
-  hublot: Ascenseur,
+  hublot: Palace,
   bureau: Louvre,
   wanted: Wanted,
   vinyle: Jaquette,
@@ -126,7 +126,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   synthwave: Relief,
   passeport: CahierVac,
   "carte-a-jouer": Pickup,
-  radio: Shibuya,
+  radio: Osaka,
   graffiti: Continuer,
   photomaton: Voeu,
   riso: VisualNovel,
@@ -139,7 +139,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   vitrail: ASuivre,
   azulejo: Selection,
   origami: ChatNuage,
-  billet: MetroQuai,
+  billet: Torii,
   broderie: Shikishi,
   "annees-folles": Ko,
   // Fetes populaires (voir holidays.tsx)

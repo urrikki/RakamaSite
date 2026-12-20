@@ -1,6 +1,6 @@
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import "./metroquai.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import "./metroquai-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Quai de métro » (id billet, debut novembre), version 1 du

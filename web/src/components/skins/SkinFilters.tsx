@@ -1,5 +1,5 @@
-import { OeufJoyauDefs } from "./frames/oeufjoyau";
-import { AscenseurDefs } from "./frames/ascenseur";
+import { OsakaDefs } from "./frames/osaka";
+import { LapinChocoDefs } from "./frames/lapinchoco";
 import { ChatNuageDefs } from "./frames/chatnuage";
 import { TableauNoirDefs } from "./frames/tableaunoir";
 import { FanzineDefs } from "./frames/fanzine";
@@ -37,8 +37,8 @@ export function SkinFilters() {
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
       <defs>
-        <OeufJoyauDefs />
-        <AscenseurDefs />
+        <OsakaDefs />
+        <LapinChocoDefs />
         <VaporwaveDefs />
         <RarityDefs />
         <AutomneDefs />

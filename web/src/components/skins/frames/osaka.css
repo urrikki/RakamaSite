@@ -1,0 +1,222 @@
+/* ═══════════════ Osaka, la nuit (semaine « radio ») : voir osaka.tsx ═══════════════ */
+/* Rendu du mur : 60 x 39,6 em, coin haut gauche en (-19em, -13,65em). Enseigne du perso :
+   x 2,1 a 19,9em, y 1,15 a 20,65em. Panneau du nom : y 21,4 a 24,8em. Ligne d'eau : 25,9em. */
+.sk.sk-xv {
+  background: linear-gradient(180deg, #0a0620 0%, #2a0f4a 24%, #5a1a5c 40%, #060414 62%);
+  color: #fff;
+  overflow: hidden;
+  perspective: 40em;
+  perspective-origin: 50% 50%;
+  transition: perspective-origin 0.35s ease-out;
+}
+.tcg.is-active .sk-xv {
+  perspective-origin: calc(50% + (var(--mx) - 50%) * 0.5) calc(50% + (var(--my) - 50%) * 0.16);
+}
+.sk-xv .xv-cam {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(-2em);
+  animation: xv-cam 16s infinite;
+}
+.sk-xv .xv-cam > *,
+.sk-xv :is(.xv-mur, .xv-ecran, .xv-noir, .xv-nom) {
+  position: absolute;
+}
+.sk-xv .xv-face {
+  inset: 0;
+}
+.sk-xv .xv-mur {
+  left: -19em;
+  top: -13.65em;
+  width: 60em;
+  height: 39.6em;
+  background: url("../../../assets/cartes/osaka-mur.webp") 0 0 / 100% 100%;
+}
+.sk-xv .xv-ecran {
+  left: 1.9em;
+  top: 0.95em;
+  width: 18.2em;
+  height: 19.9em;
+  border-radius: 0.4em;
+  overflow: hidden;
+  background: #05030c;
+}
+.sk-xv .xv-img img {
+  transition: transform 0.35s ease-out;
+}
+.tcg.is-active:not([data-framed]) .sk-xv .xv-img img {
+  transform: scale(1.05) translate(calc((50% - var(--mx)) * 0.04), calc((50% - var(--my)) * 0.03));
+}
+/* enseigne eteinte, puis elle clignote et s'allume */
+.sk-xv .xv-noir {
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, rgba(150, 120, 220, 0.16) 0 0.06em, transparent 0.06em 1.82em),
+    repeating-linear-gradient(180deg, rgba(150, 120, 220, 0.16) 0 0.06em, transparent 0.06em 1.82em),
+    linear-gradient(160deg, #15102a, #07050f);
+  opacity: 0;
+  animation: xv-noir 16s infinite;
+}
+@keyframes xv-noir {
+  0%,
+  9% {
+    opacity: 1;
+  }
+  9.3%,
+  9.9% {
+    opacity: 0.35;
+  }
+  10.2%,
+  12% {
+    opacity: 0.95;
+  }
+  12.3%,
+  12.8% {
+    opacity: 0.2;
+  }
+  13.1%,
+  14.2% {
+    opacity: 0.8;
+  }
+  14.6%,
+  96% {
+    opacity: 0;
+  }
+  97%,
+  100% {
+    opacity: 1;
+  }
+}
+/* le nom en tube de neon */
+.sk-xv .xv-nom {
+  left: 2em;
+  top: 21.3em;
+  width: 18em;
+  height: 3.2em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.04;
+  animation: xv-nom 16s infinite;
+}
+.sk-xv .xv-nom b {
+  max-width: 100%;
+  padding: 0 0.3em;
+  font-family: "Tilt Neon", sans-serif;
+  font-weight: 400;
+  color: #fff;
+  text-shadow:
+    0 0 0.08em #ff9ccf,
+    0 0 0.28em #ff2e93,
+    0 0 0.6em #ff0f7f;
+}
+.sk-xv .xv-nom span {
+  display: flex;
+  max-width: 100%;
+  gap: 0.75em;
+  align-items: baseline;
+  font: 500 0.92em/1.05 "Fredoka", sans-serif;
+  color: #d9f6ff;
+}
+.sk-xv .xv-nom :is(em, i) {
+  font-style: normal;
+}
+.sk-xv .xv-nom em {
+  flex: none;
+  color: #ffd84a;
+}
+.sk-xv .xv-nom i {
+  min-width: 0;
+}
+@keyframes xv-nom {
+  0%,
+  15.5% {
+    opacity: 0;
+  }
+  15.8%,
+  16.4% {
+    opacity: 0.9;
+  }
+  16.7%,
+  17.6% {
+    opacity: 0.15;
+  }
+  18%,
+  96% {
+    opacity: 1;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+/* ── le canal : la meme scene retournee sous la ligne d'eau, ondulee ── */
+.sk-xv .xv-reflet {
+  left: -19em;
+  top: 25.9em;
+  width: 60em;
+  height: 30em;
+  overflow: hidden;
+  background: #060414;
+}
+.sk-xv .xv-reflet > div {
+  position: absolute;
+  left: 19em;
+  top: -25.9em;
+  width: 22em;
+  height: 30.7em;
+  transform: scaleY(-1);
+  transform-origin: 50% 25.9em;
+  filter: url(#xv-onde) brightness(0.86) saturate(1.15);
+}
+.sk-xv .xv-eau {
+  left: -19em;
+  top: 25.9em;
+  width: 60em;
+  height: 76em;
+  transform-origin: 50% 0;
+  transform: translateZ(0.1em) rotateX(90deg);
+  background:
+    linear-gradient(180deg, rgba(4, 3, 16, 0.5), transparent 5em),
+    url("../../../assets/cartes/osaka-eau.webp") 0 0 / 15em 15em;
+  opacity: 0.3;
+  animation: xv-eau 9s linear infinite;
+}
+@keyframes xv-eau {
+  to {
+    background-position:
+      0 0,
+      15em 15em;
+  }
+}
+/* lampions au premier plan, qu'on depasse en avancant */
+.sk-xv .xv-lampion {
+  top: -6.5em;
+  width: 9em;
+  height: 12em;
+}
+.sk-xv .xv-lampion i {
+  position: absolute;
+  inset: 0;
+  background: url("../../../assets/cartes/osaka-lampion.webp") 0 0 / 100% 100%;
+  transform-origin: 50% 0;
+  animation: xv-balance 3.2s ease-in-out var(--d) infinite alternate;
+}
+@keyframes xv-balance {
+  from {
+    transform: rotate(-4deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+
+/* grilles et mouvement reduit : l'enseigne allumee, vue de pres */
+.tcg[data-lite] .sk-xv :is(.xv-cam, .xv-noir, .xv-nom, .xv-eau) {
+  animation: none;
+}
+.tcg[data-lite] .sk-xv :is(.xv-lampion, .xv-eau) {
+  display: none;
+}

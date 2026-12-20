@@ -1,6 +1,6 @@
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import "./oeufjoyau.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import "./oeufjoyau-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Pâques » (id paques, fete imposee), direction neuve du

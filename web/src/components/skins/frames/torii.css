@@ -1,0 +1,182 @@
+/* ═══════════════ Les mille torii (semaine « billet ») : voir torii.tsx ═══════════════ */
+/* Rendu d'une porte : 32 x 34,4 em, centre a 1em sous le centre de la carte.
+   Entre les piliers : x 2 a 20em. Sous la traverse : y 6,8em. Sol a y = 30,7em. */
+.sk.sk-rr {
+  background: #24455e;
+  color: #1d0f08;
+  overflow: hidden;
+  perspective: 40em;
+  perspective-origin: 50% 50%;
+  transition: perspective-origin 0.35s ease-out;
+}
+.tcg.is-active .sk-rr {
+  perspective-origin: calc(50% + (var(--mx) - 50%) * 0.45) calc(50% + (var(--my) - 50%) * 0.16);
+}
+.sk-rr .rr-foret {
+  position: absolute;
+  left: -2em;
+  top: -5em;
+  width: 26em;
+  height: 37em;
+  background: url("../../../assets/cartes/torii-foret.webp") 50% 100% / cover;
+}
+.sk-rr .rr-cam {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: rr-cam 16s infinite;
+}
+.sk-rr .rr-cam > * {
+  position: absolute;
+}
+.sk-rr .rr-porte {
+  left: -5em;
+  top: -0.85em;
+  width: 32em;
+  height: 34.4em;
+  background: url("../../../assets/cartes/torii-porte.webp") 0 0 / 100% 100%;
+}
+.sk-rr .rr-fin {
+  background-image: url("../../../assets/cartes/torii-fin.webp");
+}
+/* l'allee de dalles : des bords de mousse sombre */
+.sk-rr .rr-sol {
+  left: -14em;
+  top: 30.7em;
+  width: 50em;
+  height: 170em;
+  transform-origin: 50% 0;
+  transform: translateZ(-4em) rotateX(90deg);
+  background:
+    linear-gradient(180deg, rgba(150, 215, 240, 0.5), transparent 30em),
+    radial-gradient(12em 40em at 50% 2em, rgba(255, 205, 120, 0.75), transparent),
+    linear-gradient(90deg, #0b1f1a 20%, rgba(11, 31, 26, 0) 33% 67%, #0b1f1a 80%),
+    linear-gradient(rgba(8, 22, 34, 0.42), rgba(8, 22, 34, 0.42)),
+    url("../../../assets/cartes/torii-dalles.webp") 50% 0 / 11em 11em;
+}
+.sk-rr .rr-brume {
+  left: -30em;
+  top: -20em;
+  width: 82em;
+  height: 70em;
+  background: linear-gradient(180deg, rgba(90, 150, 185, 0.04), rgba(120, 185, 215, 0.1) 60%, rgba(140, 200, 225, 0.2));
+}
+/* ── l'esprit sous la derniere porte ── */
+.sk-rr .rr-esprit {
+  left: 1.6em;
+  top: 5.6em;
+  width: 18.8em;
+  height: 25.3em;
+  transform: translateZ(-0.6em);
+  overflow: hidden;
+}
+.sk-rr .rr-img img {
+  transition: transform 0.35s ease-out;
+}
+.tcg.is-active:not([data-framed]) .sk-rr .rr-img img {
+  transform: scale(1.05) translate(calc((50% - var(--mx)) * 0.04), calc((50% - var(--my)) * 0.03));
+}
+.sk-rr .rr-bord,
+.sk-rr .rr-lueur {
+  position: absolute;
+  inset: 0;
+}
+.sk-rr .rr-bord {
+  box-shadow:
+    inset 1em 0 1.1em -0.6em rgba(20, 4, 0, 0.75),
+    inset -1em 0 1.1em -0.6em rgba(20, 4, 0, 0.75),
+    inset 0 1.4em 1.2em -0.5em rgba(20, 4, 0, 0.7);
+}
+.sk-rr .rr-lueur {
+  background: radial-gradient(70% 62% at 50% 52%, #fffbe6, #ffe2a0 45%, #ffb85a 80%, #ff9540);
+  animation: rr-lueur 16s ease-in-out infinite;
+}
+@keyframes rr-lueur {
+  0%,
+  20% {
+    opacity: 1;
+  }
+  37%,
+  86% {
+    opacity: 0;
+  }
+  95%,
+  100% {
+    opacity: 1;
+  }
+}
+/* ── la plaquette votive ── */
+.sk-rr .rr-ema {
+  left: 2.7em;
+  top: 23.15em;
+  width: 16.6em;
+  height: 7.5em;
+  padding: 2.36em 1.3em 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  line-height: 1.12;
+  background: url("../../../assets/cartes/torii-ema.webp") 0 0 / 100% 100%;
+  filter: drop-shadow(0 0.3em 0.35em rgba(20, 4, 0, 0.7));
+  transform: translateZ(0.4em);
+  transform-origin: 50% 0;
+}
+.sk-rr .rr-ema > * {
+  max-width: 100%;
+}
+.sk-rr .rr-ema b {
+  font-family: "Shippori Mincho", serif;
+  font-weight: 800;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  color: #1a0b05;
+}
+.sk-rr .rr-ema span {
+  font: 700 1.02em/1.16 "Shippori Mincho", serif;
+  color: #2c140a;
+}
+.sk-rr .rr-ema small {
+  font: 800 0.92em/1.2 "Shippori Mincho", serif;
+  color: #a3140c;
+}
+/* feux follets, dans l'air entre nous et la porte */
+.sk-rr .rr-feu {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 1.5em;
+  height: 1.5em;
+  scale: var(--s);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff 0 10%, #ffe6a3 18%, rgba(255, 170, 60, 0.5) 34%, transparent 68%);
+  animation: rr-feu 8s ease-in-out var(--d) infinite;
+}
+@keyframes rr-feu {
+  0%,
+  100% {
+    transform: translate(0, 2em);
+    opacity: 0;
+  }
+  30%,
+  70% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(0.9em, -2.4em);
+  }
+}
+
+/* grilles et mouvement reduit : devant la derniere porte */
+.tcg[data-lite] .sk-rr :is(.rr-cam, .rr-lueur, .rr-feu) {
+  animation: none;
+}
+.tcg[data-lite] .sk-rr :is(.rr-sol, .rr-brume, .rr-lueur, .rr-feu, .rr-porte:not(.rr-fin)) {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sk-rr .rr-lueur {
+    display: none;
+  }
+}

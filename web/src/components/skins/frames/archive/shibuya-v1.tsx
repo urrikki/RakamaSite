@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt, rng } from "./kit";
-import "./shibuya.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt, rng } from "../kit";
+import "./shibuya-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Shibuya » (id radio, fin juillet), version 1 du 2026-12-20.
