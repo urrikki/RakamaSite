@@ -1,6 +1,6 @@
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import "./succes.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import "./succes-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Succes debloque » (id billet), version 1 du 2026-12-16.

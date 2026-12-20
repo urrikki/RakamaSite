@@ -1,0 +1,371 @@
+/* ═══════════════ Quai de metro (semaine « billet ») : voir metroquai.tsx ═══════════════ */
+.sk.sk-mq {
+  background: #14161a;
+  color: #fff;
+  overflow: hidden;
+  perspective: 40em;
+  perspective-origin: 50% 50%;
+  transition: perspective-origin 0.35s ease-out;
+}
+.tcg.is-active .sk-mq {
+  perspective-origin: calc(50% + (var(--mx) - 50%) * 0.55) calc(50% + (var(--my) - 50%) * 0.16);
+}
+.sk-mq .mq-img img {
+  transition:
+    scale 0.35s ease-out,
+    translate 0.35s ease-out;
+}
+.tcg.is-active .sk-mq .mq-img img {
+  scale: 1.06;
+  translate: calc((var(--mx) - 50%) * -0.04) calc((var(--my) - 50%) * -0.04);
+}
+.sk-mq .mq-cam {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: mq-cam 16s infinite;
+}
+@keyframes mq-cam {
+  0%,
+  20% {
+    transform: translate3d(0, -1em, -46em);
+    animation-timing-function: linear(0, 0.0004, 0.0029, 0.0093, 0.0209, 0.0386, 0.0629, 0.0939, 0.1315, 0.175, 0.2238, 0.277, 0.3334, 0.3919, 0.4516, 0.5112, 0.5699, 0.6266, 0.6807, 0.7314, 0.7783, 0.8209, 0.8589, 0.8922, 0.9206, 0.9442, 0.9632, 0.9776, 0.988, 0.9947, 0.9983, 0.9998, 1);
+  }
+  44%,
+  76% {
+    transform: translate3d(0, 0.35em, -9em);
+    animation-timing-function: linear(0, 0.0002, 0.0017, 0.0053, 0.012, 0.0224, 0.0368, 0.0558, 0.0794, 0.1078, 0.1411, 0.1791, 0.2217, 0.2686, 0.3193, 0.3734, 0.4301, 0.4888, 0.5484, 0.6081, 0.6666, 0.723, 0.7762, 0.825, 0.8685, 0.9061, 0.9371, 0.9614, 0.9791, 0.9907, 0.9971, 0.9996, 1);
+  }
+  92%,
+  100% {
+    transform: translate3d(0, -1em, -46em);
+  }
+}
+.sk-mq .mq-cam > * {
+  position: absolute;
+}
+/* ── le mur d'en face : carreaux blancs biseautes ── */
+.sk-mq .mq-wall {
+  left: -35em;
+  top: -5em;
+  width: 92em;
+  height: 43em;
+  background:
+    radial-gradient(34em 30em at 50% 52%, rgba(255, 250, 230, 0.35), transparent 75%),
+    linear-gradient(180deg, rgba(30, 40, 46, 0.55), transparent 30% 60%, rgba(20, 24, 28, 0.75) 96%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0 8%, transparent 9% 84%, rgba(96, 110, 112, 0.6) 85%) 0 0 / 2.6em 1.3em,
+    linear-gradient(90deg, rgba(120, 134, 134, 0.75) 0 3%, rgba(255, 255, 255, 0.9) 4% 8%, transparent 9% 91%, rgba(110, 124, 124, 0.6) 93%) 0 0 / 2.6em 1.3em,
+    #dfe5e0;
+}
+/* voute en trois pans qui se redressent au-dessus de nous, avec ses tubes */
+.sk-mq .mq-v {
+  left: -35em;
+  width: 92em;
+  transform-origin: 50% 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0 8%, transparent 9% 84%, rgba(96, 110, 112, 0.6) 85%) 0 0 / 2.6em 1.3em,
+    linear-gradient(90deg, rgba(120, 134, 134, 0.7) 0 3%, transparent 9% 91%, rgba(110, 124, 124, 0.6) 93%) 0 0 / 2.6em 1.3em,
+    #d3dad4;
+}
+.sk-mq .mq-v1 {
+  top: -5em;
+  height: 8.1em;
+  transform: rotateX(130deg);
+}
+.sk-mq .mq-v2 {
+  top: -10.14em;
+  height: 10.1em;
+  transform: translateZ(6.13em) rotateX(108deg);
+}
+.sk-mq .mq-v2::after {
+  content: "";
+  position: absolute;
+  inset: 3.4em 0 4em;
+  background: linear-gradient(90deg, #fffef0 0 13em, #5b6468 13.1em 13.9em, #fffef0 14em) 0 0 / 14em 100%;
+  box-shadow: 0 0 2.6em 1.6em rgba(255, 253, 225, 0.9);
+}
+.sk-mq .mq-v3 {
+  top: -13.2em;
+  height: 40em;
+  transform: translateZ(15.63em) rotateX(93deg);
+}
+/* le quai d'en face et ses sieges */
+.sk-mq .mq-across {
+  left: -35em;
+  top: 33.4em;
+  width: 92em;
+  height: 6em;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  background: linear-gradient(180deg, #4b5054, #7c8286 70%, #e2b51f 71% 88%, #f5f2e8 89%);
+}
+.sk-mq .mq-seats {
+  top: 26.6em;
+  width: 9.6em;
+  height: 6.8em;
+  transform: translateZ(1.5em);
+}
+.sk-mq .mq-sa {
+  left: -14.2em;
+}
+.sk-mq .mq-sb {
+  left: 26.6em;
+}
+/* panneaux suspendus */
+.sk-mq .mq-exit,
+.sk-mq .mq-next {
+  top: -8.6em;
+  height: 4.2em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  font-family: "Josefin Sans", sans-serif;
+  border-radius: 0.3em;
+  transform: translateZ(10em);
+}
+.sk-mq .mq-exit::before,
+.sk-mq .mq-next::before {
+  content: "";
+  position: absolute;
+  inset: -7em 16% 100%;
+  border: solid #3b4246;
+  border-width: 0 0.3em;
+}
+.sk-mq .mq-exit {
+  left: -9.4em;
+  width: 13em;
+  background: #0f49a8;
+  box-shadow: inset 0 0 0 0.25em #fff;
+}
+.sk-mq .mq-exit b,
+.sk-mq .mq-exit i {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 2.5em;
+  line-height: 1;
+  padding-top: 0.14em;
+}
+.sk-mq .mq-next {
+  left: 18.4em;
+  width: 13em;
+  background: #15181b;
+  box-shadow: inset 0 0 0 0.25em #5b6468;
+}
+.sk-mq .mq-next span {
+  width: 1.5em;
+  height: 1.5em;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 1.9em;
+}
+.sk-mq .mq-next b {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 1.8em;
+  color: #ffb52e;
+}
+/* ── l'affiche, dans son cadre de ceramique ── */
+.sk-mq .mq-poster {
+  left: -0.6em;
+  top: -1.2em;
+  width: 23.2em;
+  height: 32.4em;
+}
+.sk-mq .mq-img img {
+  filter: saturate(1.14) contrast(1.05);
+}
+/* papier colle : le joint des deux les et quelques plis, tres discrets */
+.sk-mq .mq-paper {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(97deg, transparent 18%, rgba(255, 255, 255, 0.12) 19%, transparent 21% 77%, rgba(255, 255, 255, 0.1) 78%, transparent 80%);
+}
+.sk-mq .mq-frame {
+  left: -3.4em;
+  top: -4em;
+  width: 28.8em;
+  height: 38em;
+  filter: drop-shadow(0 0.5em 0.5em rgba(0, 0, 0, 0.5));
+}
+/* ── la plaque emaillee : le nom de la station ── */
+.sk-mq .mq-sign {
+  left: 0.2em;
+  top: 24em;
+  width: 21.6em;
+  height: 6.3em;
+  padding: 0 0.9em;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.25em;
+  border-radius: 0.3em;
+  background: linear-gradient(165deg, #1b55b8, #0a3a8c 55%, #062a6b);
+  box-shadow:
+    inset 0 0 0 0.16em #0a3a8c,
+    inset 0 0 0 0.3em #fff,
+    inset 0 1.2em 1.2em -0.9em rgba(255, 255, 255, 0.5),
+    0 0.3em 0.7em rgba(0, 0, 0, 0.6);
+  transform: translateZ(1.2em);
+}
+.sk-mq .mq-sign b {
+  font-family: "Josefin Sans", sans-serif;
+  font-weight: 600;
+  line-height: 1.1;
+  text-align: center;
+}
+.sk-mq .mq-sign > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  min-width: 0;
+}
+.sk-mq .mq-sign span {
+  flex: none;
+  width: 1.6em;
+  height: 1.6em;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 1.2em;
+  line-height: 1;
+}
+.sk-mq .mq-sign em {
+  min-width: 0;
+  font-family: "Sora", sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 1.1em;
+}
+/* ── voies en contrebas ── */
+.sk-mq .mq-pit {
+  left: -35em;
+  top: 38em;
+  width: 92em;
+  height: 18em;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  background:
+    linear-gradient(180deg, transparent 4em, #b9c0c4 4.1em 4.6em, #4a4f52 4.7em 5em, transparent 5.1em 11.5em, #b9c0c4 11.6em 12.1em, #4a4f52 12.2em 12.5em, transparent 12.6em),
+    repeating-linear-gradient(90deg, #3a2c20 0 1.6em, #191613 1.7em 4em);
+}
+/* ── le quai : nez blanc, bande a plots, bitume ── */
+.sk-mq .mq-edge {
+  left: -35em;
+  top: 32em;
+  width: 92em;
+  height: 6em;
+  transform: translateZ(18em);
+  background: linear-gradient(180deg, #f5f2e8 0 12%, #55585b 13%, #1c1e20);
+}
+.sk-mq .mq-quay {
+  left: -35em;
+  top: 32em;
+  width: 92em;
+  height: 70em;
+  transform-origin: 50% 0;
+  transform: translateZ(18em) rotateX(90deg);
+  background:
+    linear-gradient(180deg, #f5f2e8 0 1.3em, transparent 1.3em),
+    radial-gradient(circle, #fff6c8 0 26%, #e2b51f 30% 100%) 0 2.4em / 0.95em 0.95em repeat-x,
+    radial-gradient(circle, #fff6c8 0 26%, #e2b51f 30% 100%) 0 3.35em / 0.95em 0.95em repeat-x,
+    radial-gradient(circle, #fff6c8 0 26%, #e2b51f 30% 100%) 0 4.3em / 0.95em 0.95em repeat-x,
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(0, 0, 0, 0.55) 40em),
+    radial-gradient(circle at 30% 40%, #7d8286 0 8%, transparent 9%) 0 0 / 1.1em 1.1em,
+    #565b60;
+}
+/* ── la rame ── */
+.sk-mq .mq-train {
+  left: 0;
+  top: -5em;
+  width: 270em;
+  height: 41em;
+  display: flex;
+  transform: translate3d(90em, 0, 12em);
+  animation: mq-train 16s linear infinite;
+}
+/* une voiture : caisse blanche, bande verte, vitres eclairees, portes vertes */
+.sk-mq .mq-train i {
+  position: relative;
+  flex: 1;
+  border-radius: 2.4em 2.4em 1em 1em;
+  margin-right: 0.5em;
+  background:
+    linear-gradient(90deg, #2c3336 0 0.5em, #fff0c0 0.6em 6.4em, #2c3336 6.5em 6.9em, #fff0c0 7em 12.8em, #2c3336 12.9em 13.4em, transparent 13.4em 15.6em, #123f31 15.7em, #fff0c0 16.2em 18em, #123f31 18.1em 18.5em, #fff0c0 18.6em 20.4em, #123f31 20.9em, transparent 21em) 1em 7.5em / 22em 13em repeat-x,
+    linear-gradient(90deg, transparent 14.9em, #17624a 15em 18.2em, #0c3527 18.2em 18.4em, #17624a 18.4em 21.6em, transparent 21.7em) 1em 5em / 22em 32em repeat-x,
+    linear-gradient(180deg, #8d979a 0 2em, #eef3f1 2.4em 23em, #1f9c72 23.2em 28em, #eef3f1 28.2em 35em, #3b4144 35.4em);
+  box-shadow: inset 0 0 2em rgba(0, 0, 0, 0.3);
+}
+.sk-mq .mq-train u {
+  position: absolute;
+  inset: 7.5em 0 auto 1em;
+  height: 13em;
+  background-size: 22em 13em;
+  background-repeat: repeat-x;
+}
+/* deja la au debut de la boucle, partie a 11 %, la suivante arrive a 90 % */
+@keyframes mq-train {
+  0% {
+    transform: translate3d(-130em, 0, 12em);
+    animation-timing-function: cubic-bezier(0.3, 0.25, 0.8, 1);
+  }
+  11% {
+    transform: translate3d(70em, 0, 12em);
+    animation-timing-function: step-end;
+  }
+  11.1%,
+  90% {
+    transform: translate3d(-330em, 0, 12em);
+    animation-timing-function: cubic-bezier(0.2, 0, 0.7, 0.75);
+  }
+  100% {
+    transform: translate3d(-130em, 0, 12em);
+  }
+}
+/* les vitres eclairees balaient la station */
+.sk-mq .mq-flash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgba(255, 244, 205, 0.22) 0 3em, transparent 5em 8em) 0 0 / 200% 100%;
+  opacity: 0;
+  animation: mq-flash 16s linear infinite;
+}
+@keyframes mq-flash {
+  0% {
+    opacity: 0.9;
+    background-position: 0 0;
+  }
+  10% {
+    opacity: 0.9;
+    background-position: 900% 0;
+  }
+  13%,
+  90% {
+    opacity: 0;
+    background-position: 0 0;
+  }
+  94%,
+  100% {
+    opacity: 0.9;
+    background-position: 600% 0;
+  }
+}
+
+.tcg[data-lite] .sk-mq :is(.mq-cam, .mq-train, .mq-flash) {
+  animation: none;
+}
+/* en grille : le plan tenu, fige, avec son cadre */
+.tcg[data-lite] .sk-mq .mq-cam {
+  transform: scale(0.816) translateY(0.35em);
+  transform-style: flat;
+}
+.tcg[data-lite] .sk-mq :is(.mq-wall, .mq-v, .mq-across, .mq-seats, .mq-exit, .mq-next, .mq-pit, .mq-edge, .mq-quay, .mq-train, .mq-flash) {
+  display: none;
+}

@@ -4,7 +4,7 @@ import { HOLIDAY_SKINS } from "./holidays";
 import { Vaporwave } from "./frames/vaporwave";
 import { Ko } from "./frames/ko";
 import { Shikishi } from "./frames/shikishi";
-import { Succes } from "./frames/succes";
+import { MetroQuai } from "./frames/metroquai";
 import { Selection } from "./frames/selection";
 import { Victoire } from "./frames/victoire";
 import { Gradee } from "./frames/gradee";
@@ -96,7 +96,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 37. Gothique : voir frames/asuivre.tsx
 // ── 38. Aurore : voir frames/selection.tsx
 // ── 39. Mignon : voir frames/chatnuage.tsx
-// ── 40. Venise : voir frames/succes.tsx
+// ── 40. Venise : voir frames/metroquai.tsx
 // ── 41. Azteque : voir frames/shikishi.tsx
 // ── 42. Orient : voir frames/ko.tsx
 export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
@@ -139,7 +139,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   vitrail: ASuivre,
   azulejo: Selection,
   origami: ChatNuage,
-  billet: Succes,
+  billet: MetroQuai,
   broderie: Shikishi,
   "annees-folles": Ko,
   // Fetes populaires (voir holidays.tsx)
