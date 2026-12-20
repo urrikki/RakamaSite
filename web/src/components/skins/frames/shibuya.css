@@ -1,0 +1,309 @@
+/* ═══════════════ Shibuya (semaine « radio ») : voir shibuya.tsx ═══════════════ */
+.sk.sk-zs {
+  background: linear-gradient(180deg, #120a35, #4a1d6e 45%, #a03a86 62%, #120a24 63%);
+  color: #fff;
+  overflow: hidden;
+  perspective: 40em;
+  perspective-origin: 50% 50%;
+  transition: perspective-origin 0.35s ease-out;
+}
+.tcg.is-active .sk-zs {
+  perspective-origin: calc(50% + (var(--mx) - 50%) * 0.55) calc(50% + (var(--my) - 50%) * 0.16);
+}
+.sk-zs .zs-img img {
+  transition:
+    scale 0.35s ease-out,
+    translate 0.35s ease-out;
+}
+.tcg.is-active .sk-zs .zs-img img {
+  scale: 1.06;
+  translate: calc((var(--mx) - 50%) * -0.04) calc((var(--my) - 50%) * -0.04);
+}
+.sk-zs .zs-cam {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: zs-cam 16s infinite;
+}
+@keyframes zs-cam {
+  0%,
+  17% {
+    transform: translate3d(0, 2em, -56em);
+    animation-timing-function: linear(0, 0.0004, 0.0032, 0.0101, 0.0228, 0.042, 0.0683, 0.1017, 0.142, 0.1884, 0.24, 0.2957, 0.3543, 0.4145, 0.4752, 0.5352, 0.5936, 0.6494, 0.702, 0.7508, 0.7954, 0.8356, 0.8711, 0.9019, 0.928, 0.9496, 0.9668, 0.9799, 0.9892, 0.9952, 0.9985, 0.9998, 1);
+  }
+  45%,
+  79% {
+    transform: translate3d(0, 0em, -5em);
+    animation-timing-function: linear(0, 0.0002, 0.0015, 0.0048, 0.0108, 0.0201, 0.0332, 0.0504, 0.072, 0.0981, 0.1289, 0.1644, 0.2046, 0.2492, 0.298, 0.3506, 0.4064, 0.4648, 0.5248, 0.5855, 0.6457, 0.7043, 0.76, 0.8116, 0.858, 0.8983, 0.9317, 0.958, 0.9772, 0.9899, 0.9968, 0.9996, 1);
+  }
+  99%,
+  100% {
+    transform: translate3d(0, 2em, -56em);
+  }
+}
+.sk-zs .zs-cam > * {
+  position: absolute;
+}
+/* ── l'immeuble du fond et son ecran ── */
+.sk-zs .zs-tower {
+  left: -9em;
+  top: -16em;
+  width: 40em;
+  height: 55em;
+  background:
+    linear-gradient(0deg, rgba(5, 3, 15, 0.5), transparent),
+    var(--w) 0 0 / 20em 18em,
+    #14123a;
+  transform: translateZ(-1em);
+  box-shadow: inset 0 0 6em #05030f;
+}
+.sk-zs .zs-screen {
+  left: -0.5em;
+  top: -0.7em;
+  width: 23em;
+  height: 32.1em;
+  background: #05030f;
+  box-shadow:
+    0 0 0 0.45em #07060f,
+    0 0 0 0.7em #ff7ae0,
+    0 0 0.9em 0.8em #ff3fc0,
+    0 0 0 1.15em #07060f,
+    0 0 0 1.3em #57e6ff,
+    0 0 9em 2em rgba(255, 170, 240, 0.65);
+}
+.sk-zs .zs-img {
+  animation: zs-on 16s infinite;
+}
+/* l'ecran s'allume : un eclair, puis l'image */
+@keyframes zs-on {
+  0%,
+  9% {
+    opacity: 0;
+  }
+  9.6% {
+    opacity: 1;
+    filter: brightness(3.4);
+  }
+  10.4% {
+    opacity: 0.2;
+    filter: brightness(1);
+  }
+  11% {
+    opacity: 1;
+    filter: brightness(2.2);
+  }
+  14%,
+  99.9% {
+    opacity: 1;
+    filter: none;
+  }
+}
+.sk-zs .zs-img img {
+  filter: saturate(1.2) contrast(1.06) brightness(1.04);
+}
+/* trame de diodes, tres fine */
+.sk-zs .zs-led {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(5, 3, 15, 0.2) 0 0.12em, transparent 0.12em 0.5em);
+  opacity: 0;
+  animation: zs-led 16s infinite;
+}
+/* la trame ne se voit que de loin, jamais sur le visage en grand */
+@keyframes zs-led {
+  0%,
+  22% {
+    opacity: 1;
+  }
+  34%,
+  88% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.sk-zs .zs-ident {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #12061f;
+  background: linear-gradient(135deg, #ffe23a, #ff5aa8);
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+  font-size: 5.4em;
+  opacity: 0;
+  animation: zs-ident 16s steps(1) infinite;
+}
+@keyframes zs-ident {
+  0% {
+    opacity: 1;
+  }
+  9%,
+  100% {
+    opacity: 0;
+  }
+}
+/* bandeau d'information de l'ecran */
+.sk-zs .zs-tick {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6.8em;
+  padding: 0.95em 1.1em 0 1.4em;
+  background: linear-gradient(90deg, #e4002f, #c40062);
+  border-top: 0.22em solid #fff;
+}
+.sk-zs .zs-live {
+  position: absolute;
+  left: 1.5em;
+  top: -1.3em;
+  display: flex;
+  font-family: "Sora", sans-serif;
+  font-weight: 800;
+  font-size: 0.9em;
+  line-height: 1;
+}
+.sk-zs .zs-live > * {
+  padding: 0.42em 0.6em;
+}
+.sk-zs .zs-live b {
+  font-weight: 800;
+  background: #fff;
+  color: #c4002c;
+}
+.sk-zs .zs-live span {
+  background: #12061f;
+}
+.sk-zs .zs-name {
+  font-family: "Bricolage Grotesque", sans-serif;
+  font-weight: 800;
+  line-height: 1.14;
+}
+.sk-zs .zs-info {
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+  font-size: 1em;
+  color: #ffe9f2;
+}
+/* ── les deux facades ── */
+.sk-zs .zs-side {
+  top: -30em;
+  width: 80em;
+  height: 69em;
+  background:
+    linear-gradient(0deg, rgba(255, 120, 200, 0.45), transparent 30%),
+    repeating-linear-gradient(90deg, #07051a 0 0.5em, transparent 0.5em 20em),
+    var(--w) 0 0 / 20em 20em,
+    #1a1644;
+}
+.sk-zs .zs-l {
+  left: -9em;
+  transform-origin: 0 50%;
+  transform: rotateY(-90deg);
+}
+.sk-zs .zs-r {
+  right: -9em;
+  transform-origin: 100% 50%;
+  transform: rotateY(90deg);
+}
+.sk-zs .zs-side b {
+  position: absolute;
+  padding: 1em 0.7em;
+  color: #fff;
+  background: color-mix(in srgb, var(--n) 55%, #12061f);
+  border: 0.3em solid var(--n);
+  border-radius: 0.5em;
+  box-shadow: 0 0 3em var(--n);
+  animation: zs-neon 7s infinite;
+}
+.sk-zs .zs-side span {
+  display: block;
+  writing-mode: vertical-rl;
+  font-family: "Noto Sans JP", sans-serif;
+  font-weight: 900;
+  font-size: 4.6em;
+  line-height: 1;
+}
+@keyframes zs-neon {
+  0%,
+  46%,
+  49%,
+  100% {
+    opacity: 1;
+  }
+  47%,
+  48% {
+    opacity: 0.45;
+  }
+}
+/* ── la rue mouillee ── */
+.sk-zs .zs-street {
+  left: -9em;
+  top: 39em;
+  width: 40em;
+  height: 80em;
+  transform-origin: 50% 0;
+  transform: rotateX(90deg);
+  background:
+    linear-gradient(180deg, rgba(255, 150, 225, 0.55), rgba(120, 60, 190, 0.2) 40%, rgba(5, 3, 20, 0.5)),
+    repeating-linear-gradient(90deg, rgba(255, 246, 255, 0.85) 0 2.6em, transparent 2.6em 5em) 0 22em / 100% 15em no-repeat,
+    #15122e;
+}
+/* reflet de l'ecran, tremble */
+.sk-zs .zs-street i {
+  position: absolute;
+  inset: 0 22% 40%;
+  background: repeating-linear-gradient(180deg, rgba(255, 235, 250, 0.6) 0 0.5em, rgba(255, 130, 210, 0.15) 1.4em 2.1em);
+  mask:
+    linear-gradient(90deg, transparent, #000 30% 70%, transparent),
+    linear-gradient(180deg, #000, transparent);
+  mask-composite: intersect;
+  filter: blur(0.4em);
+}
+.sk-zs .zs-crowd {
+  left: -13.7em;
+  top: 20em;
+  width: 49.4em;
+  height: 20em;
+  overflow: visible;
+  transform: translateZ(38em);
+}
+/* pluie fine, au loin seulement */
+.sk-zs .zs-rain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(98deg, transparent 0 1.9em, rgba(220, 215, 255, 0.22) 1.9em 1.95em),
+    repeating-linear-gradient(98deg, transparent 0 1.1em, rgba(220, 215, 255, 0.12) 1.1em 1.14em);
+  mask: repeating-linear-gradient(0deg, #000 0 1.4em, transparent 2em 3.4em);
+  animation: zs-rain 16s infinite;
+}
+@keyframes zs-rain {
+  0%,
+  20% {
+    opacity: 1;
+  }
+  40%,
+  82% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.tcg[data-lite] .sk-zs :is(.zs-cam, .zs-led, .zs-img, .zs-ident, .zs-rain, .zs-side b) {
+  animation: none;
+}
+/* en grille : le plan tenu, fige, avec l'ecran */
+.tcg[data-lite] .sk-zs .zs-cam {
+  transform: scale(0.889);
+  transform-style: flat;
+}
+.tcg[data-lite] .sk-zs :is(.zs-side, .zs-street, .zs-crowd, .zs-tower, .zs-rain, .zs-led) {
+  display: none;
+}

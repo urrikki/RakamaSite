@@ -8,7 +8,6 @@ import { WantedDefs } from "./frames/wanted";
 import { CahierVacDefs } from "./frames/cahiervac";
 import { ReliefDefs } from "./frames/relief";
 import { LouvreDefs } from "./frames/louvre";
-import { RemasterDefs } from "./frames/remaster";
 import { ElectionDefs } from "./frames/election";
 import { MagazineDefs } from "./frames/magazine";
 import { ThermiqueDefs } from "./frames/thermique";
@@ -53,7 +52,6 @@ export function SkinFilters() {
         <CahierVacDefs />
         <ReliefDefs />
         <LouvreDefs />
-        <RemasterDefs />
         <ElectionDefs />
         <MagazineDefs />
         <ThermiqueDefs />

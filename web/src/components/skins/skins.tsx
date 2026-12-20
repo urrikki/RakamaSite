@@ -15,7 +15,7 @@ import { Alerte } from "./frames/alerte";
 import { VisualNovel } from "./frames/visualnovel";
 import { Voeu } from "./frames/voeu";
 import { Continuer } from "./frames/continuer";
-import { Remaster } from "./frames/remaster";
+import { Shibuya } from "./frames/shibuya";
 import { Pickup } from "./frames/pickup";
 import { CahierVac } from "./frames/cahiervac";
 import { Relief } from "./frames/relief";
@@ -83,7 +83,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 24. Tempete : voir frames/relief.tsx
 // ── 25. Station : voir frames/cahiervac.tsx
 // ── 26. Casino : voir frames/pickup.tsx
-// ── 27. Horlogerie : voir frames/remaster.tsx
+// ── 27. Horlogerie : voir frames/shibuya.tsx
 // ── 28. Forge : voir frames/continuer.tsx
 // ── 29. Miroir : voir frames/voeu.tsx
 // ── 30. Byzance : voir frames/visualnovel.tsx
@@ -126,7 +126,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   synthwave: Relief,
   passeport: CahierVac,
   "carte-a-jouer": Pickup,
-  radio: Remaster,
+  radio: Shibuya,
   graffiti: Continuer,
   photomaton: Voeu,
   riso: VisualNovel,

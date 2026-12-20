@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, rankTxt, rng } from "./kit";
-import "./remaster.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, rankTxt, rng } from "../kit";
+import "./remaster-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Remaster » (id radio), version 1 du 2026-12-19.
