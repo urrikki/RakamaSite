@@ -53,7 +53,7 @@ export const EVENTS: GameEvent[] = [
   { id: "synthwave-2027", name: "Séance en relief", start: "2027-06-28", blurb: "Ton perso sort de l'écran : image dédoublée rouge et cyan, les lunettes de carton descendent, tout devient net et avance vers toi." },
   { id: "passeport-2027", name: "Tanabata", start: "2027-07-05", blurb: "La nuit du 7 juillet, un vœu accroché au bambou se retourne dans le vent." },
   { id: "14-juillet-2027", name: "Les méduses", start: "2027-07-12", blurb: "Dans le noir de l'aquarium, une méduse passe et éclaire un visage." },
-  { id: "carte-a-jouer-2027", name: "Pick up", start: "2027-07-19", blurb: "La bannière d'invocation limitée du perso : PICK UP !, taux augmenté, bouton Invoquer ×10." },
+  { id: "carte-a-jouer-2027", name: "Machine à pinces", start: "2027-07-19", blurb: "La pince descend dans les peluches et remonte la boîte jusqu'à la vitre." },
   { id: "radio-2027", name: "Osaka la nuit", start: "2027-07-26", blurb: "Les néons du canal s'allument un à un, et la plus grande enseigne, c'est ton perso." },
   { id: "graffiti-2027", name: "Continue ?", start: "2027-08-02", blurb: "Game over : le perso passe au gris, le compte à rebours descend. Une pièce au survol, et il revient en couleurs." },
   { id: "photomaton-2027", name: "Cinq étoiles", start: "2027-08-09", blurb: "Le perso est le cinq étoiles qu'on vient de tirer." },

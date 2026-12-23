@@ -38,7 +38,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string; aNoter
   "synthwave-2027": { name: "Séance en relief", since: "2026-12-19T12:21:00" },
   "passeport-2027": { name: "Tanabata", since: "2026-12-23T13:00:00", aNoter: true },
   "14-juillet-2027": { name: "Les méduses", since: "2026-12-23T13:00:00", aNoter: true },
-  "carte-a-jouer-2027": { name: "Pick up", since: "2026-12-16T11:55:00" },
+  "carte-a-jouer-2027": { name: "Machine à pinces", since: "2026-12-23T13:00:00", aNoter: true },
   "radio-2027": { name: "Osaka la nuit", since: "2026-12-20T20:17:00", aNoter: true },
   "graffiti-2027": { name: "Continue ?", since: "2026-12-16T11:48:00" },
   "photomaton-2027": { name: "Cinq étoiles", since: "2026-12-13T20:48:00" },
