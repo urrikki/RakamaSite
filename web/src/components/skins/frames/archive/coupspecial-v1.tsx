@@ -1,6 +1,6 @@
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt, rng } from "./kit";
-import "./coupspecial.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt, rng } from "../kit";
+import "./coupspecial-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Coup spécial » (id chandeleur), version 1 du 2026-12-17.

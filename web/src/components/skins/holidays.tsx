@@ -3,10 +3,10 @@ import type { Card as CardT } from "../../types";
 import { Quinte } from "./frames/quinte";
 import { Noel } from "./frames/noel";
 import { Torche } from "./frames/torche";
-import { CoupSpecial } from "./frames/coupspecial";
+import { Gashapon } from "./frames/gashapon";
 import { Automne } from "./frames/automne";
-import { Puissance } from "./frames/puissance";
-import { Clap } from "./frames/clap";
+import { Carpes } from "./frames/carpes";
+import { Meduses } from "./frames/meduses";
 import { NouvelAn } from "./frames/nouvelan";
 import { Koi } from "./frames/koi";
 import { LapinChoco } from "./frames/lapinchoco";
@@ -24,10 +24,10 @@ export const HOLIDAY_SKINS: Record<string, (p: P) => ReactElement> = {
   noel: Noel,
   "nouvel-an": NouvelAn,
   epiphanie: Quinte,
-  chandeleur: CoupSpecial,
+  chandeleur: Gashapon,
   "saint-valentin": Koi,
   paques: LapinChoco,
-  "fete-de-la-musique": Puissance,
-  "14-juillet": Clap,
+  "fete-de-la-musique": Carpes,
+  "14-juillet": Meduses,
   halloween: Torche,
 };

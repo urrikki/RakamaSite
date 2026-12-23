@@ -2,12 +2,12 @@ import type { ReactElement } from "react";
 import type { Card as CardT } from "../../types";
 import { HOLIDAY_SKINS } from "./holidays";
 import { Vaporwave } from "./frames/vaporwave";
-import { Ko } from "./frames/ko";
-import { Shikishi } from "./frames/shikishi";
+import { Dominos } from "./frames/dominos";
+import { Rideau } from "./frames/rideau";
 import { Torii } from "./frames/torii";
-import { Selection } from "./frames/selection";
-import { Victoire } from "./frames/victoire";
-import { Gradee } from "./frames/gradee";
+import { Coffre } from "./frames/coffre";
+import { Cube } from "./frames/cube";
+import { Enquete } from "./frames/enquete";
 import { Album } from "./frames/album";
 import { TableauNoir } from "./frames/tableaunoir";
 import { Fanzine } from "./frames/fanzine";
@@ -16,8 +16,8 @@ import { VisualNovel } from "./frames/visualnovel";
 import { Voeu } from "./frames/voeu";
 import { Continuer } from "./frames/continuer";
 import { Osaka } from "./frames/osaka";
-import { Pickup } from "./frames/pickup";
-import { CahierVac } from "./frames/cahiervac";
+import { Pinces } from "./frames/pinces";
+import { Tanabata } from "./frames/tanabata";
 import { Relief } from "./frames/relief";
 import { Evolution } from "./frames/evolution";
 import { Jaquette } from "./frames/jaquette";
@@ -32,7 +32,7 @@ import { Puzzle } from "./frames/puzzle";
 import { Arene } from "./frames/arene";
 import { Serre } from "./frames/serre";
 import { Poste } from "./frames/poste";
-import { Profil } from "./frames/profil";
+import { Popup } from "./frames/popup";
 import { Riso } from "./frames/riso";
 import { FilmNoir } from "./frames/filmnoir";
 import { Tome } from "./frames/tome";
@@ -65,7 +65,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 6. Neon : voir NeonVille (import plus haut)
 // ── 7. Film noir : voir frames/filmnoir.tsx
 // ── 8. Risographie : voir frames/riso.tsx
-// ── 9. ArtNouveau : voir frames/profil.tsx
+// ── 9. ArtNouveau : voir frames/popup.tsx
 // ── 10. Steampunk : voir frames/poste.tsx
 // ── 11. Serre : voir frames/serre.tsx
 // ── 12. Arene : voir frames/arene.tsx
@@ -81,8 +81,8 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 22. Celeste : voir Celeste (import plus haut)
 // ── 23. Egypte : voir frames/evolution.tsx
 // ── 24. Tempete : voir frames/relief.tsx
-// ── 25. Station : voir frames/cahiervac.tsx
-// ── 26. Casino : voir frames/pickup.tsx
+// ── 25. Station : voir frames/tanabata.tsx
+// ── 26. Casino : voir frames/pinces.tsx
 // ── 27. Horlogerie : voir frames/osaka.tsx
 // ── 28. Forge : voir frames/continuer.tsx
 // ── 29. Miroir : voir frames/voeu.tsx
@@ -91,14 +91,14 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 32. Viking : voir frames/fanzine.tsx
 // ── 33. Ruche : voir frames/tableaunoir.tsx
 // ── 34. Arabesque : voir frames/album.tsx
-// ── 35. Chine : voir frames/gradee.tsx
-// ── 36. Alchimie : voir frames/victoire.tsx
+// ── 35. Chine : voir frames/enquete.tsx
+// ── 36. Alchimie : voir frames/cube.tsx
 // ── 37. Gothique : voir frames/asuivre.tsx
-// ── 38. Aurore : voir frames/selection.tsx
+// ── 38. Aurore : voir frames/coffre.tsx
 // ── 39. Mignon : voir frames/chatnuage.tsx
 // ── 40. Venise : voir frames/torii.tsx
-// ── 41. Azteque : voir frames/shikishi.tsx
-// ── 42. Orient : voir frames/ko.tsx
+// ── 41. Azteque : voir frames/rideau.tsx
+// ── 42. Orient : voir frames/dominos.tsx
 export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   polaroid: Instax,
   givre: Glace,
@@ -108,7 +108,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   neon: Direct,
   manga: FilmNoir,
   pellicule: Riso,
-  tarot: Profil,
+  tarot: Popup,
   blueprint: Poste,
   aquarelle: Serre,
   versus: Arene,
@@ -124,8 +124,8 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   atlas: Celeste,
   cahier: Evolution,
   synthwave: Relief,
-  passeport: CahierVac,
-  "carte-a-jouer": Pickup,
+  passeport: Tanabata,
+  "carte-a-jouer": Pinces,
   radio: Osaka,
   graffiti: Continuer,
   photomaton: Voeu,
@@ -134,14 +134,14 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   cassette: Fanzine,
   tableau: TableauNoir,
   metro: Album,
-  encre: Gradee,
-  fiche: Victoire,
+  encre: Enquete,
+  fiche: Cube,
   vitrail: ASuivre,
-  azulejo: Selection,
+  azulejo: Coffre,
   origami: ChatNuage,
   billet: Torii,
-  broderie: Shikishi,
-  "annees-folles": Ko,
+  broderie: Rideau,
+  "annees-folles": Dominos,
   // Fetes populaires (voir holidays.tsx)
   ...HOLIDAY_SKINS,
 };

@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt, rng } from "./kit";
-import "./pickup.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt, rng } from "../kit";
+import "./pickup-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Pick up » (id carte-a-jouer), version 1 du 2026-12-16.

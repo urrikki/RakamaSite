@@ -1,0 +1,241 @@
+/* ═══════════════ Tanabata (semaine « passeport ») : voir tanabata.tsx ═══════════════ */
+.sk.sk-vj {
+  background: #0a0f33;
+  color: #ffe2a0;
+  overflow: hidden;
+  perspective: 40em;
+  perspective-origin: 50% 50%;
+  transition: perspective-origin 0.35s ease-out;
+}
+.tcg.is-active .sk-vj {
+  perspective-origin: calc(50% + (var(--mx) - 50%) * 0.7) calc(50% + (var(--my) - 50%) * 0.25);
+}
+.sk-vj i {
+  font-style: normal;
+}
+.sk-vj .vj-ciel {
+  position: absolute;
+  inset: -2em;
+  background: url("../../../assets/cartes/tanabata-ciel.webp") 50% 50% / cover;
+  animation: vj-ciel 17s ease-in-out infinite;
+}
+@keyframes vj-ciel {
+  0%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+/* etoile filante */
+.sk-vj .vj-file {
+  position: absolute;
+  left: 20em;
+  top: 1em;
+  width: 9em;
+  height: 0.16em;
+  border-radius: 1em;
+  background: linear-gradient(90deg, #fff, rgba(190, 215, 255, 0.6) 20%, transparent);
+  transform: rotate(-38deg);
+  opacity: 0;
+  animation: vj-file 17s infinite;
+}
+@keyframes vj-file {
+  0%,
+  3% {
+    opacity: 0;
+    transform: rotate(-38deg) translateX(0);
+  }
+  4% {
+    opacity: 1;
+  }
+  9%,
+  100% {
+    opacity: 0;
+    transform: rotate(-38deg) translateX(-26em);
+  }
+}
+.sk-vj .vj-cam {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: vj-cam 17s infinite;
+}
+.sk-vj .vj-cam > * {
+  position: absolute;
+}
+.sk-vj .vj-bambou {
+  left: -8.6em;
+  top: -4.4em;
+  width: 24em;
+  height: 13.7em;
+  transform-origin: 0 20%;
+  transform: translateZ(2em) rotate(-19deg);
+  background: url("../../../assets/cartes/tanabata-bambou.webp") 0 0 / 100% 100%;
+  animation: vj-branche 6s ease-in-out infinite alternate;
+}
+@keyframes vj-branche {
+  from {
+    transform: translateZ(2em) rotate(-16deg);
+  }
+  to {
+    transform: translateZ(2em) rotate(-12deg);
+  }
+}
+.sk-vj .vj-droite {
+  left: 7.4em;
+  top: -5.6em;
+  transform-origin: 100% 20%;
+  transform: translateZ(2.6em) scaleX(-1) rotate(-21deg);
+  animation-name: vj-branche2;
+  animation-duration: 7s;
+}
+@keyframes vj-branche2 {
+  from {
+    transform: translateZ(2.6em) scaleX(-1) rotate(-16deg);
+  }
+  to {
+    transform: translateZ(2.6em) scaleX(-1) rotate(-24deg);
+  }
+}
+.sk-vj .vj-loin {
+  left: -26em;
+  top: -17em;
+  width: 78em;
+  height: 44.5em;
+  transform: translateZ(-7em) rotate(2deg);
+  animation: none;
+}
+/* les papiers des autres voeux */
+.sk-vj .vj-voeu {
+  width: 3.41em;
+  height: 12.8em;
+  transform-origin: 50% 0;
+  transform: translateZ(var(--z)) rotate(3deg);
+  background: url("../../../assets/cartes/tanabata-voeux.webp") 0 0 / 500% 100%;
+  animation: vj-vent 4.2s ease-in-out infinite alternate;
+}
+@keyframes vj-vent {
+  from {
+    transform: translateZ(var(--z)) rotate(-5deg) rotateY(-32deg);
+  }
+  to {
+    transform: translateZ(var(--z)) rotate(6deg) rotateY(28deg);
+  }
+}
+/* le grand papier : il tourne au vent et se presente */
+.sk-vj .vj-papier {
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% -3em;
+  animation: vj-papier 17s infinite;
+}
+@keyframes vj-papier {
+  0% {
+    transform: rotateY(-186deg) rotateZ(-3deg);
+    animation-timing-function: ease-in-out;
+  }
+  9% {
+    transform: rotateY(-168deg) rotateZ(3deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  29% {
+    transform: rotateY(14deg) rotateZ(-1.5deg);
+    animation-timing-function: ease-in-out;
+  }
+  38%,
+  86% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  97%,
+  100% {
+    transform: rotateY(174deg) rotateZ(-3deg);
+  }
+}
+.sk-vj :is(.vj-dos, .vj-devant) {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.sk-vj .vj-dos {
+  display: grid;
+  place-items: center;
+  transform: rotateY(180deg);
+  font: 800 13em/1 "Shippori Mincho", serif;
+  color: #ffcf72;
+  background: #10175a url("../../../assets/cartes/tanabata-bande.webp") 50% 50% / auto 100%;
+  text-shadow: 0 0 0.12em #0a0f3d;
+  box-shadow: inset 0 0 0 0.04em #e8b85a;
+}
+.sk-vj .vj-img img {
+  transition: transform 0.35s ease-out;
+}
+.tcg.is-active:not([data-framed]) .sk-vj .vj-img img {
+  transform: scale(1.05) translate(calc((50% - var(--mx)) * 0.04), calc((50% - var(--my)) * 0.03));
+}
+/* la nuit et la Voie lactee sur le papier */
+.sk-vj .vj-nuit {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(14, 18, 80, 0.62), transparent 9em),
+    radial-gradient(14em 19em at 50% 44%, transparent 60%, rgba(16, 20, 92, 0.6));
+}
+.sk-vj .vj-nom {
+  position: absolute;
+  left: 0.9em;
+  right: 0.9em;
+  bottom: 0.7em;
+  height: 6.9em;
+  padding: 0 1.4em;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.12;
+  background: url("../../../assets/cartes/tanabata-bande.webp") 0 0 / 100% 100%;
+  filter: drop-shadow(0 0.25em 0.4em rgba(2, 4, 30, 0.7));
+}
+.sk-vj .vj-nom > * {
+  max-width: 100%;
+}
+.sk-vj .vj-nom b {
+  font-family: "Shippori Mincho", serif;
+  font-weight: 800;
+  color: #fff3cf;
+  padding-bottom: 0.06em;
+}
+.sk-vj .vj-nom span {
+  font: 700 1.05em/1.25 "Shippori Mincho", serif;
+  color: #ffd98c;
+}
+.sk-vj .vj-nom small {
+  display: flex;
+  gap: 0.9em;
+  align-items: center;
+  font: 800 1.02em/1.25 "Shippori Mincho", serif;
+  color: #fff;
+}
+.sk-vj .vj-nom small i {
+  display: flex;
+  gap: 0.18em;
+}
+.sk-vj .vj-nom u {
+  text-decoration: none;
+  color: rgba(150, 170, 255, 0.4);
+}
+.sk-vj .vj-nom u[data-on] {
+  color: #ffd45e;
+  text-shadow: 0 0 0.4em #ffb52e;
+}
+
+/* grilles : le papier de face */
+.tcg[data-lite] .sk-vj * {
+  animation: none;
+}
+.tcg[data-lite] .sk-vj :is(.vj-loin, .vj-file, .vj-dos) {
+  display: none;
+}

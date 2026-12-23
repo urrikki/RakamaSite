@@ -1,0 +1,220 @@
+/* ═══════════════ Coffre-fort (semaine « azulejo ») : voir coffre.tsx ═══════════════ */
+.sk.sk-ox {
+  background: #1a2230;
+  color: #3d2204;
+  overflow: hidden;
+  perspective: 40em;
+  perspective-origin: 50% 50%;
+  transition: perspective-origin 0.35s ease-out;
+}
+.tcg.is-active .sk-ox {
+  perspective-origin: calc(50% + (var(--mx) - 50%) * 0.35) calc(50% + (var(--my) - 50%) * 0.15);
+}
+.sk-ox .ox-cam {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(18.4em);
+  animation: ox-cam 17s infinite;
+}
+.sk-ox .ox-cam > * {
+  position: absolute;
+}
+.sk-ox .ox-or {
+  left: -14em;
+  top: -10em;
+  width: 50em;
+  height: 51em;
+  transform: translateZ(-24em);
+  background:
+    radial-gradient(20em 22em at 50% 50%, rgba(255, 236, 160, 0.55), transparent 70%, rgba(60, 24, 0, 0.7)),
+    url("../../../assets/cartes/coffre-or.webp") 50% 0 / 12em 10.56em;
+}
+.sk-ox .ox-piece {
+  inset: 0;
+  transform: translateZ(-18.4em);
+  box-shadow: 0 0 2.5em rgba(70, 28, 0, 0.8);
+}
+.sk-ox .ox-dore {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(17em 22em at 50% 42%, transparent 60%, rgba(255, 170, 30, 0.42)),
+    linear-gradient(0deg, rgba(80, 34, 0, 0.7), transparent 9.5em);
+}
+.sk-ox .ox-lingot {
+  position: absolute;
+  left: 0.9em;
+  right: 0.9em;
+  bottom: 0.8em;
+  height: 6.7em;
+  padding: 0 1.7em 0.45em;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+  background: url("../../../assets/cartes/coffre-lingot.webp") 0 0 / 100% 100%;
+  filter: drop-shadow(0 0.35em 0.5em rgba(40, 14, 0, 0.75));
+  text-shadow: 0 0.06em 0 rgba(255, 244, 190, 0.85);
+}
+.sk-ox .ox-lingot > * {
+  max-width: 100%;
+}
+.sk-ox .ox-lingot b {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  padding-bottom: 0.04em;
+}
+.sk-ox .ox-lingot span,
+.sk-ox .ox-lingot small {
+  font: 700 1.03em/1.22 "Cinzel", serif;
+}
+/* trois lingots derriere celui du nom */
+.sk-ox .ox-pile {
+  position: absolute;
+  bottom: 6.5em;
+  width: 7.1em;
+  height: 2.5em;
+  background: url("../../../assets/cartes/coffre-lingot.webp") 0 0 / 100% 100%;
+  filter: brightness(0.86) drop-shadow(0 0.25em 0.4em rgba(40, 14, 0, 0.7));
+}
+/* la lumiere qui deborde par la porte */
+.sk-ox .ox-lueur {
+  left: 1em;
+  top: 5.35em;
+  width: 20em;
+  height: 20em;
+  border-radius: 50%;
+  transform: translateZ(-1em);
+  background: radial-gradient(circle, rgba(255, 246, 200, 0.95), rgba(255, 190, 60, 0.75) 60%, rgba(255, 150, 20, 0.4));
+  opacity: 0;
+  animation: ox-lueur 17s infinite;
+}
+@keyframes ox-lueur {
+  0%,
+  17% {
+    opacity: 1;
+  }
+  31% {
+    opacity: 0.15;
+  }
+  36%,
+  88% {
+    opacity: 0;
+  }
+  95%,
+  100% {
+    opacity: 1;
+  }
+}
+.sk-ox .ox-paroi {
+  left: -11em;
+  top: -15.35em;
+  width: 44em;
+  height: 61.4em;
+  background: url("../../../assets/cartes/coffre-paroi.webp") 0 0 / 100% 100%;
+}
+.sk-ox .ox-porte {
+  left: 0.75em;
+  top: 5.1em;
+  width: 20.5em;
+  height: 20.5em;
+  transform-style: preserve-3d;
+  transform-origin: -0.4em 50%;
+  animation: ox-porte 17s infinite;
+}
+@keyframes ox-porte {
+  0%,
+  17% {
+    visibility: visible;
+    transform: translateZ(0.6em);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.35, 1);
+  }
+  32% {
+    visibility: visible;
+    transform: translateZ(0.6em) rotateY(-128deg);
+  }
+  41%,
+  86% {
+    visibility: hidden;
+    transform: translateZ(0.6em) rotateY(-128deg);
+  }
+  88% {
+    visibility: visible;
+    transform: translateZ(0.6em) rotateY(-128deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  98%,
+  100% {
+    visibility: visible;
+    transform: translateZ(0.6em);
+  }
+}
+.sk-ox .ox-porte > i {
+  position: absolute;
+  inset: 0;
+}
+.sk-ox .ox-tranche {
+  border-radius: 50%;
+  inset: 0.2em !important;
+  background: linear-gradient(180deg, #a9b3c2, #59626f 40%, #2b323d);
+}
+.sk-ox .ox-dos {
+  transform: translateZ(-2.3em);
+  background: url("../../../assets/cartes/coffre-porte.webp") 0 0 / 100% 100%;
+}
+.sk-ox .ox-face {
+  background: url("../../../assets/cartes/coffre-porte.webp") 0 0 / 100% 100%;
+}
+.sk-ox .ox-volant {
+  inset: 4.6em !important;
+  background: url("../../../assets/cartes/coffre-volant.webp") 0 0 / 100% 100%;
+  filter: drop-shadow(0 0.45em 0.35em rgba(0, 4, 14, 0.7));
+  animation: ox-volant 17s infinite;
+}
+@keyframes ox-volant {
+  0%,
+  2% {
+    transform: translateZ(1.6em) rotate(0);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+  8% {
+    transform: translateZ(1.6em) rotate(150deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.2, 1);
+  }
+  16.5%,
+  100% {
+    transform: translateZ(1.6em) rotate(-432deg);
+  }
+}
+/* la bouffee d'or a l'ouverture */
+.sk-ox .ox-eclat {
+  position: absolute;
+  inset: -4em;
+  background: radial-gradient(circle at 50% 50%, rgba(255, 240, 180, 0.95), rgba(255, 180, 50, 0.5) 40%, transparent 72%);
+  opacity: 0;
+  animation: ox-eclat 17s infinite;
+}
+@keyframes ox-eclat {
+  0%,
+  18% {
+    opacity: 0;
+  }
+  29% {
+    opacity: 0.75;
+  }
+  42%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* grilles : dans la salle des coffres */
+.tcg[data-lite] .sk-ox * {
+  animation: none;
+}
+.tcg[data-lite] .sk-ox :is(.ox-or, .ox-porte, .ox-lueur, .ox-eclat) {
+  display: none;
+}

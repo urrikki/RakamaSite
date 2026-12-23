@@ -1,3 +1,4 @@
+import { CarpesDefs } from "./frames/carpes";
 import { OsakaDefs } from "./frames/osaka";
 import { LapinChocoDefs } from "./frames/lapinchoco";
 import { ChatNuageDefs } from "./frames/chatnuage";
@@ -6,7 +7,6 @@ import { FanzineDefs } from "./frames/fanzine";
 import { VoeuDefs } from "./frames/voeu";
 import { CelesteDefs } from "./frames/celeste";
 import { WantedDefs } from "./frames/wanted";
-import { CahierVacDefs } from "./frames/cahiervac";
 import { ReliefDefs } from "./frames/relief";
 import { LouvreDefs } from "./frames/louvre";
 import { ElectionDefs } from "./frames/election";
@@ -37,6 +37,7 @@ export function SkinFilters() {
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
       <defs>
+        <CarpesDefs />
         <OsakaDefs />
         <LapinChocoDefs />
         <VaporwaveDefs />
@@ -50,7 +51,6 @@ export function SkinFilters() {
         <VoeuDefs />
         <CelesteDefs />
         <WantedDefs />
-        <CahierVacDefs />
         <ReliefDefs />
         <LouvreDefs />
         <ElectionDefs />

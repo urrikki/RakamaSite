@@ -29,7 +29,7 @@ export const EVENTS: GameEvent[] = [
   { id: "estampe-2027", name: "Laque japonaise", start: "2027-01-11", blurb: "Un kakemono de soie suspendu sur un mur de laque noire, entre deux branches de cerisier en maki-e qui perdent leurs pétales." },
   { id: "ticket-2027", name: "Tome de manga", start: "2027-01-18", blurb: "Le perso est en couverture d'un tome de manga." },
   { id: "neon-2027", name: "Flash info", start: "2027-01-25", blurb: "Édition spéciale : il fait l'ouverture du journal, en direct." },
-  { id: "chandeleur-2027", name: "Coup spécial", start: "2027-02-01", blurb: "Le plan d'anime juste avant l'attaque ultime : une bande tranche l'écran et montre le regard du perso en très gros plan, lignes de concentration, nom crié au pinceau." },
+  { id: "chandeleur-2027", name: "Gashapon", start: "2027-02-01", blurb: "Tourne la poignée : la capsule tombe, tremble, et s'ouvre." },
   { id: "saint-valentin-2027", name: "Saint-Valentin", start: "2027-02-08", blurb: "Sur une appli de rencontre : un profil à liker, et des cœurs qui s'envolent du bouton." },
   { id: "manga-2027", name: "Film noir", start: "2027-02-15", blurb: "Une nuit de pluie en noir et blanc : les stores barrent le perso de lumière, la fumée monte, le titre s'affiche." },
   { id: "pellicule-2027", name: "Risographie", start: "2027-02-22", blurb: "Une affiche imprimée en deux encres, orange et bleu : des formes découpées tout autour, et le bleu qui se décale quand le tambour patine." },

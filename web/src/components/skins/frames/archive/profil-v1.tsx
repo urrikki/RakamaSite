@@ -1,6 +1,6 @@
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt, rng } from "./kit";
-import "./profil.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt, rng } from "../kit";
+import "./profil-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Profil » (id tarot), version 1 du 2026-12-16.

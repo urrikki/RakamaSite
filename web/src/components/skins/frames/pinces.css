@@ -1,0 +1,244 @@
+/* ═══════════════ Machine a pinces (semaine « carte-a-jouer ») : voir pinces.tsx ═══════════════ */
+.sk.sk-pj {
+  background: #b32a5b;
+  color: #fff;
+  overflow: hidden;
+  perspective: 40em;
+  perspective-origin: 50% 50%;
+  transition: perspective-origin 0.35s ease-out;
+}
+.tcg.is-active .sk-pj {
+  perspective-origin: calc(50% + (var(--mx) - 50%) * 0.7) calc(50% + (var(--my) - 50%) * 0.25);
+}
+.sk-pj .pj-cam {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: pj-cam 17s infinite;
+}
+.sk-pj .pj-cam > * {
+  position: absolute;
+}
+.sk-pj .pj-mur {
+  left: -30em;
+  top: -34em;
+  width: 82em;
+  height: 100em;
+  transform: translateZ(-12em);
+  background:
+    radial-gradient(36em 40em at 50% 45%, rgba(255, 235, 245, 0.35), transparent 60%, rgba(90, 0, 50, 0.55)),
+    url("../../../assets/cartes/pince-mur.webp") 50% 0 / 25.1em 35.2em;
+}
+.sk-pj .pj-peluche {
+  background: url("../../../assets/cartes/pince-peluche.webp") 0 0 / 400% 100%;
+}
+/* la boite et la pince bougent ensemble ; la pince descend seule d'abord */
+.sk-pj .pj-prise {
+  inset: 0;
+  transform-origin: 50% -20em;
+  animation: pj-prise 17s infinite;
+}
+@keyframes pj-prise {
+  0%,
+  21% {
+    transform: translateY(23em) rotate(7deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  31% {
+    transform: translateY(-1em) rotate(-2.6deg);
+    animation-timing-function: ease-in-out;
+  }
+  36% {
+    transform: rotate(1.6deg);
+    animation-timing-function: ease-in-out;
+  }
+  42%,
+  88% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.6, 0, 1, 0.7);
+  }
+  92% {
+    transform: translateY(25em) rotate(9deg);
+    animation-timing-function: ease-out;
+  }
+  94%,
+  100% {
+    transform: translateY(23em) rotate(7deg);
+  }
+}
+.sk-pj .pj-boite {
+  position: absolute;
+  inset: 0;
+}
+.sk-pj .pj-img img {
+  transition: transform 0.35s ease-out;
+}
+.tcg.is-active:not([data-framed]) .sk-pj .pj-img img {
+  transform: scale(1.05) translate(calc((50% - var(--mx)) * 0.04), calc((50% - var(--my)) * 0.03));
+}
+/* la fenetre de plastique de la boite */
+.sk-pj .pj-plastique {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(118deg, transparent 12%, rgba(255, 255, 255, 0.26) 17%, rgba(255, 255, 255, 0.05) 24%, transparent 25%, transparent 78%, rgba(255, 255, 255, 0.14) 82%, transparent 88%),
+    linear-gradient(0deg, rgba(120, 0, 60, 0.55), transparent 10em);
+  box-shadow:
+    inset 0 0 0 0.32em #ff4d8d,
+    inset 0 0 0 0.42em rgba(255, 255, 255, 0.75),
+    inset 0 0 1.4em rgba(120, 0, 60, 0.45);
+}
+.sk-pj .pj-nom {
+  position: absolute;
+  left: 2.3em;
+  right: 2.3em;
+  bottom: 4.3em;
+  padding: 0.35em 0.9em 0.45em;
+  border-radius: 0.7em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.12;
+  color: #d3114f;
+  background: linear-gradient(180deg, #fff, #ffe9f1);
+  box-shadow:
+    0 0 0 0.16em #ff4d8d,
+    0 0.3em 0.7em rgba(100, 0, 50, 0.5);
+}
+.sk-pj .pj-nom b {
+  max-width: 100%;
+  padding: 0 0.1em;
+  font-family: "RocknRoll One", sans-serif;
+  font-weight: 400;
+}
+.sk-pj .pj-nom span {
+  display: flex;
+  max-width: 100%;
+  gap: 0.7em;
+  font: 700 1.05em/1.2 "Fredoka", sans-serif;
+  color: #5a1836;
+}
+.sk-pj .pj-nom em {
+  flex: none;
+  font-style: normal;
+  color: #ff4d8d;
+}
+.sk-pj .pj-nom u {
+  min-width: 0;
+  text-decoration: none;
+}
+/* la pince : deux images, ouverte et fermee */
+.sk-pj .pj-pince {
+  left: -2.4em;
+  top: -20.5em;
+  width: 27em;
+  height: 29.4em;
+  transform: translateZ(1.5em);
+  transform-origin: 50% 0;
+  animation: pj-pince 17s infinite;
+}
+@keyframes pj-pince {
+  0% {
+    transform: translate3d(-13em, -8em, 1.5em) rotate(2deg);
+    animation-timing-function: ease-in-out;
+  }
+  8% {
+    transform: translate3d(0, -8em, 1.5em) rotate(-2deg);
+    animation-timing-function: ease-in-out;
+  }
+  10% {
+    transform: translate3d(0, -8em, 1.5em) rotate(0deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  17%,
+  21% {
+    transform: translate3d(0, 23em, 1.5em);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  31% {
+    transform: translate3d(0, -1em, 1.5em) rotate(-2.6deg);
+    animation-timing-function: ease-in-out;
+  }
+  36% {
+    transform: translate3d(0, 0, 1.5em) rotate(1.6deg);
+    animation-timing-function: ease-in-out;
+  }
+  42%,
+  89% {
+    transform: translateZ(1.5em);
+    animation-timing-function: ease-in-out;
+  }
+  100% {
+    transform: translate3d(-13em, -8em, 1.5em) rotate(2deg);
+  }
+}
+.sk-pj .pj-pince i {
+  position: absolute;
+  inset: 0;
+  background: url("../../../assets/cartes/pince-bras.webp") 100% 0 / 200% 100%;
+  animation: pj-serre 17s steps(1) infinite;
+}
+.sk-pj .pj-pince i:first-child {
+  background-position-x: 0;
+  animation-name: pj-ouvre;
+}
+@keyframes pj-serre {
+  0% {
+    opacity: 0;
+  }
+  19.5% {
+    opacity: 1;
+  }
+  87.6%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes pj-ouvre {
+  0% {
+    opacity: 1;
+  }
+  19.5% {
+    opacity: 0;
+  }
+  87.6%,
+  100% {
+    opacity: 1;
+  }
+}
+.sk-pj .pj-vitre {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 8%, rgba(255, 255, 255, 0.16) 14%, transparent 15%, transparent 20%, rgba(255, 255, 255, 0.1) 21%, transparent 29%);
+  transform: translateX(calc((var(--mx, 50%) - 50%) * 0.4));
+}
+.sk-pj .pj-credits {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.75em;
+  display: flex;
+  justify-content: center;
+  gap: 0.6em;
+}
+.sk-pj .pj-credits u {
+  width: 0.72em;
+  height: 0.72em;
+  border-radius: 50%;
+  background: #5c1034;
+  box-shadow: inset 0 0 0 0.1em rgba(255, 255, 255, 0.5);
+}
+.sk-pj .pj-credits u[data-on] {
+  background: #fff;
+  box-shadow:
+    0 0 0.5em 0.12em #ff7fb0,
+    inset 0 0 0 0.08em #ff4d8d;
+}
+
+/* grilles : la boite contre la vitre */
+.tcg[data-lite] .sk-pj * {
+  animation: none;
+}
+.tcg[data-lite] .sk-pj .pj-pince i:first-child {
+  display: none;
+}

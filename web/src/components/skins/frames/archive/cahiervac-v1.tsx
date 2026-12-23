@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt, rng } from "./kit";
-import "./cahiervac.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt, rng } from "../kit";
+import "./cahiervac-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Cahier de vacances » (id passeport, debut juillet), version 1

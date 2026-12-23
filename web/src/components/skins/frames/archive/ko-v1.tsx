@@ -1,6 +1,6 @@
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import "./ko.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import "./ko-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « K.O. » (id annees-folles), version 1 du 2026-12-16.

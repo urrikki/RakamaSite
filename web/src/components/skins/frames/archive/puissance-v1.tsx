@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import type { Card as CardT } from "../../../types";
-import { Layer, Win, fit, rankTxt, rng } from "./kit";
-import "./puissance.css";
+import type { Card as CardT } from "../../../../types";
+import { Layer, Win, fit, rankTxt, rng } from "../kit";
+import "./puissance-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Puissance max » (id fete-de-la-musique), version 1 du

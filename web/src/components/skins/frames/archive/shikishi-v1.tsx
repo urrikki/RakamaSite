@@ -1,6 +1,6 @@
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import "./shikishi.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import "./shikishi-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Dedicace » (id broderie), version 1 du 2026-12-16.

@@ -1,6 +1,6 @@
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import "./clap.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import "./clap-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Clap » (id 14-juillet), version 1 du 2026-12-16.

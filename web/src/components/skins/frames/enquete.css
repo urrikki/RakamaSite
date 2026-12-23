@@ -1,0 +1,283 @@
+/* ═══════════════ Tableau d'enquete (semaine « encre ») : voir enquete.tsx ═══════════════ */
+.sk.sk-hj {
+  background: #1c0d05;
+  color: #1c1410;
+  overflow: hidden;
+  perspective: 40em;
+  perspective-origin: 50% 50%;
+}
+.sk-hj .hj-cam {
+  position: absolute;
+  inset: 0;
+  animation: hj-cam 18s infinite;
+}
+.sk-hj .hj-cam > * {
+  position: absolute;
+}
+.sk-hj .hj-liege {
+  left: -48em;
+  top: -36em;
+  width: 118em;
+  height: 104em;
+  background: url("../../../assets/cartes/enquete-liege.webp") 0 0 / 17em 17em;
+  box-shadow: inset 0 0 0 1.6em #2a1206;
+}
+/* agrandissements en noir et blanc */
+.sk-hj .hj-indice {
+  overflow: hidden;
+  background: #222;
+  box-shadow: 0.35em 0.6em 1em rgba(20, 6, 0, 0.75);
+}
+.sk-hj .hj-indice img {
+  position: absolute;
+  max-width: none;
+  object-fit: cover;
+  transform: none !important;
+  filter: grayscale(1) contrast(1.35) sepia(0.18);
+}
+.sk-hj .hj-indice span {
+  position: absolute;
+  right: 0.5em;
+  bottom: 0.35em;
+  padding: 0 0.3em;
+  font: 700 1.9em/1.15 "Caveat", cursive;
+  color: #fff;
+  background: rgba(180, 10, 14, 0.88);
+}
+.sk-hj .hj-note {
+  width: 13em;
+  height: 9em;
+  padding: 1.6em 0.6em 0;
+  box-sizing: border-box;
+  text-align: center;
+  font: 400 1.35em/1.25 "Special Elite", monospace;
+  background: linear-gradient(170deg, #f7edcf, #e2d0a1);
+  box-shadow: 0.3em 0.5em 0.9em rgba(20, 6, 0, 0.7);
+}
+.sk-hj .hj-note b {
+  display: block;
+  font-size: 1.7em;
+  color: #a80d12;
+}
+.sk-hj .hj-bas {
+  height: 5em;
+  padding-top: 1.4em;
+  font: 700 2.2em/1.1 "Caveat", cursive;
+}
+/* la photo : pas de cadre blanc, un tirage plein bord un peu releve */
+.sk-hj .hj-photo {
+  left: 0.75em;
+  top: 0.85em;
+  width: 20.5em;
+  height: 28.9em;
+  box-shadow: 0.4em 0.7em 1.2em rgba(15, 4, 0, 0.85);
+}
+.sk-hj .hj-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(140deg, rgba(255, 236, 200, 0.2), transparent 40%, rgba(40, 14, 0, 0.35));
+  box-shadow: inset 0 0 0 0.09em rgba(255, 255, 255, 0.35);
+}
+.sk-hj .hj-img img {
+  transition: transform 0.35s ease-out;
+}
+/* la feuille au point d'interrogation, qui se decroche */
+.sk-hj .hj-feuille {
+  left: 0;
+  top: -0.2em;
+  width: 22em;
+  height: 30.9em;
+  display: grid;
+  place-items: center;
+  background: url("../../../assets/cartes/enquete-feuille.webp") 50% 50% / 104% 103%;
+  filter: drop-shadow(0.4em 0.7em 0.7em rgba(15, 4, 0, 0.7));
+  transform-origin: 50% 4%;
+  opacity: 0;
+  animation: hj-feuille 18s infinite;
+}
+.sk-hj .hj-feuille b {
+  font: 400 17em/1 "Permanent Marker", cursive;
+  color: #a80d12;
+}
+@keyframes hj-feuille {
+  0%,
+  32% {
+    opacity: 1;
+    transform: rotate(-1.5deg);
+    animation-timing-function: ease-in;
+  }
+  33.5% {
+    opacity: 1;
+    transform: rotate(7deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+  39% {
+    opacity: 1;
+    transform: translate(9em, 62em) rotate(48deg);
+  }
+  39.1%,
+  96% {
+    opacity: 0;
+    transform: rotate(-1.5deg);
+  }
+  98%,
+  100% {
+    opacity: 1;
+    transform: rotate(-1.5deg);
+  }
+}
+.sk-hj .hj-etiquette {
+  left: 1.7em;
+  top: 23em;
+  width: 17.6em;
+  padding: 0.6em 0.9em 0.45em;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  rotate: -2deg;
+  line-height: 1.12;
+  background: linear-gradient(172deg, #fbf3da, #e9d9ae);
+  box-shadow: 0.2em 0.35em 0.7em rgba(15, 4, 0, 0.75);
+  animation: hj-pose 18s infinite;
+}
+@keyframes hj-pose {
+  0%,
+  42% {
+    opacity: 0;
+    transform: scale(1.5) rotate(6deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  44%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+.sk-hj .hj-etiquette > * {
+  max-width: 100%;
+}
+.sk-hj .hj-etiquette b {
+  font-family: "Special Elite", monospace;
+  font-weight: 400;
+  padding-top: 0.08em;
+}
+.sk-hj .hj-etiquette span,
+.sk-hj .hj-etiquette small {
+  font: 400 1.05em/1.3 "Special Elite", monospace;
+}
+.sk-hj .hj-etiquette small {
+  color: #a80d12;
+}
+/* le fil rouge : torsade et ombre */
+.sk-hj .hj-fils {
+  left: -40em;
+  top: -30em;
+  width: 102em;
+  height: 90em;
+  fill: none;
+  stroke-linejoin: round;
+}
+.sk-hj .hj-f0 {
+  stroke: rgba(15, 4, 0, 0.5);
+  stroke-width: 0.36;
+  transform: translate(0.25px, 0.45px);
+}
+.sk-hj .hj-f1 {
+  stroke: #8d0a10;
+  stroke-width: 0.32;
+}
+.sk-hj .hj-f2 {
+  stroke: #f0383c;
+  stroke-width: 0.2;
+  stroke-dasharray: 0.22 0.16;
+}
+.sk-hj .hj-punaise {
+  width: 2.6em;
+  height: 2.6em;
+  background: url("../../../assets/cartes/enquete-punaise.webp") 0 0 / 100% 100%;
+  filter: drop-shadow(0.25em 0.4em 0.2em rgba(15, 4, 0, 0.6));
+}
+.sk-hj .hj-tampon {
+  padding: 0.1em 0.4em 0;
+  border: 0.14em solid #c40f16;
+  border-radius: 0.2em;
+  font: 400 1.75em/1.25 "Special Elite", monospace;
+  left: 5.9em;
+  top: 11em;
+  text-transform: uppercase;
+  color: #c40f16;
+  background: rgba(255, 246, 226, 0.82);
+  rotate: -11deg;
+  animation: hj-tampon 18s infinite;
+}
+@keyframes hj-tampon {
+  0%,
+  47% {
+    opacity: 0;
+    transform: scale(3);
+    animation-timing-function: cubic-bezier(0.6, 0, 1, 0.6);
+  }
+  48.5%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+.sk-hj .hj-loupe {
+  left: 23em;
+  top: 27em;
+  width: 17em;
+  height: 17em;
+  rotate: 20deg;
+  background: url("../../../assets/cartes/enquete-loupe.webp") 0 0 / 100% 100%;
+  filter: drop-shadow(0.5em 0.8em 0.6em rgba(15, 4, 0, 0.65));
+}
+/* la lampe : un rond chaud dans la nuit, il s'ouvre devant le suspect et suit la souris */
+.sk-hj .hj-lampe {
+  position: absolute;
+  left: -19em;
+  top: -14.65em;
+  width: 60em;
+  height: 60em;
+  background: radial-gradient(circle, rgba(255, 214, 140, 0.13) 0, transparent 17%, rgba(14, 5, 1, 0.5) 27%, rgba(10, 3, 0, 0.93) 42%);
+  translate: calc((var(--mx, 50%) - 50%) * 0.12) calc((var(--my, 50%) - 50%) * 0.12);
+  animation: hj-lampe 18s infinite;
+}
+@keyframes hj-lampe {
+  0%,
+  30% {
+    transform: none;
+    animation-timing-function: ease-in-out;
+  }
+  42%,
+  86% {
+    transform: scale(1.9);
+    animation-timing-function: ease-in-out;
+  }
+  97%,
+  100% {
+    transform: none;
+  }
+}
+
+/* grilles : le suspect est identifie */
+.tcg[data-lite] .sk-hj * {
+  animation: none;
+}
+.tcg[data-lite] .sk-hj :is(.hj-indice, .hj-note, .hj-loupe) {
+  display: none;
+}
+.tcg[data-lite] .sk-hj .hj-lampe {
+  transform: scale(1.9);
+}

@@ -1,0 +1,297 @@
+/* ═══════════════ Livre pop-up (semaine « tarot ») : voir popup.tsx ═══════════════ */
+.sk.sk-lj {
+  background: radial-gradient(circle at 50% 35%, #5a3418, #1c0d06 75%);
+  color: #14264d;
+  overflow: hidden;
+  perspective: 40em;
+  perspective-origin: 50% 50%;
+  transition: perspective-origin 0.35s ease-out;
+}
+.tcg.is-active .sk-lj {
+  perspective-origin: calc(50% + (var(--mx) - 50%) * 0.9) calc(50% + (var(--my) - 50%) * 0.35);
+}
+.sk-lj .lj-cam {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: lj-cam 16s infinite;
+}
+.sk-lj .lj-cam > * {
+  position: absolute;
+}
+.sk-lj .lj-table {
+  left: -30em;
+  top: 30.9em;
+  width: 82em;
+  height: 60em;
+  transform-origin: 50% 0;
+  transform: translateZ(-26em) rotateX(90deg);
+  background:
+    radial-gradient(40em 30em at 50% 45%, rgba(255, 190, 110, 0.35), rgba(20, 6, 2, 0.75)),
+    url("../../../assets/cartes/domino-sol.webp") 0 0 / 15em 15em;
+}
+.sk-lj .lj-page {
+  background: #f4e9d2;
+}
+/* grain du papier et ombres des plans qui se deplient */
+.sk-lj .lj-ombre {
+  inset: 0;
+  transform: translateZ(0.05em);
+  background:
+    linear-gradient(180deg, rgba(8, 16, 46, 0.5), transparent 5.5em),
+    linear-gradient(90deg, rgba(8, 16, 46, 0.42), transparent 5em),
+    linear-gradient(0deg, rgba(8, 16, 46, 0.75), transparent 11em);
+  animation: lj-plie 16s infinite;
+}
+@keyframes lj-plie {
+  0%,
+  22% {
+    opacity: 0;
+  }
+  32%,
+  84% {
+    opacity: 1;
+  }
+  89%,
+  100% {
+    opacity: 0;
+  }
+}
+.sk-lj .lj-sapins {
+  left: -1.5em;
+  top: 7.6em;
+  width: 25em;
+  height: 34.9em;
+  transform-origin: 50% 23.3em;
+  transform: translateZ(3em);
+  background: url("../../../assets/cartes/popup-sapins.webp") 0 0 / 100% 100%;
+  animation: lj-leve 16s infinite;
+}
+@keyframes lj-leve {
+  0%,
+  16% {
+    opacity: 0;
+    transform: translateZ(3em) rotateX(-90deg);
+  }
+  19% {
+    opacity: 1;
+    transform: translateZ(3em) rotateX(-90deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  27% {
+    transform: translateZ(3em) rotateX(9deg);
+    animation-timing-function: ease-in-out;
+  }
+  29.5% {
+    transform: translateZ(3em) rotateX(-4deg);
+  }
+  32%,
+  83% {
+    transform: translateZ(3em) rotateX(0deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.7, 1);
+  }
+  88% {
+    opacity: 1;
+    transform: translateZ(3em) rotateX(-90deg);
+  }
+  90%,
+  100% {
+    opacity: 0;
+    transform: translateZ(3em) rotateX(-90deg);
+  }
+}
+.sk-lj .lj-arbre {
+  left: -10.4em;
+  top: -1.4em;
+  width: 22em;
+  height: 30.7em;
+  transform-origin: 28% 100%;
+  transform: translateZ(1.6em);
+  background: url("../../../assets/cartes/popup-arbre.webp") 0 0 / 100% 100%;
+  animation: lj-arbre 16s infinite;
+}
+@keyframes lj-arbre {
+  0%,
+  21.9% {
+    opacity: 0;
+    transform: translateZ(1.6em) rotateY(-90deg);
+  }
+  22% {
+    opacity: 1;
+    transform: translateZ(1.6em) rotateY(-90deg);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+  }
+  31% {
+    transform: translateZ(1.6em) rotateY(10deg);
+    animation-timing-function: ease-in-out;
+  }
+  34%,
+  83% {
+    transform: translateZ(1.6em) rotateY(0deg);
+    animation-timing-function: ease-in;
+  }
+  87% {
+    opacity: 1;
+    transform: translateZ(1.6em) rotateY(-90deg);
+  }
+  87.1%,
+  100% {
+    opacity: 0;
+    transform: translateZ(1.6em) rotateY(-90deg);
+  }
+}
+.sk-lj .lj-nuages {
+  left: -1em;
+  top: -12.7em;
+  width: 24em;
+  height: 33.5em;
+  transform: translateZ(3.6em);
+  background: url("../../../assets/cartes/popup-nuages.webp") 0 0 / 100% 100%;
+  animation: lj-nuages 16s infinite;
+}
+@keyframes lj-nuages {
+  0%,
+  22% {
+    transform: translate3d(0, -14em, 3.6em);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1.15);
+  }
+  33% {
+    transform: translate3d(0, 0, 3.6em) rotateZ(0.6deg);
+    animation-timing-function: ease-in-out;
+  }
+  50% {
+    transform: translate3d(0.2em, 0, 3.6em) rotateZ(-0.7deg);
+    animation-timing-function: ease-in-out;
+  }
+  67% {
+    transform: translate3d(-0.2em, 0, 3.6em) rotateZ(0.7deg);
+    animation-timing-function: ease-in-out;
+  }
+  83% {
+    transform: translate3d(0, 0, 3.6em);
+    animation-timing-function: ease-in;
+  }
+  88%,
+  100% {
+    transform: translate3d(0, -14em, 3.6em);
+  }
+}
+.sk-lj .lj-ruban {
+  left: 1.8em;
+  top: 21.3em;
+  width: 18.4em;
+  height: 5.6em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35em 1.6em 0.6em;
+  box-sizing: border-box;
+  line-height: 1.02;
+  transform: translateZ(4.4em);
+  transform-origin: 50% 100%;
+  background: url("../../../assets/cartes/popup-ruban.webp") 0 0 / 100% 100%;
+  filter: drop-shadow(0 0.35em 0.35em rgba(4, 10, 34, 0.6));
+  animation: lj-ruban 16s infinite;
+}
+@keyframes lj-ruban {
+  0%,
+  26% {
+    opacity: 0;
+    transform: translateZ(4.4em) rotateX(-90deg) scaleX(0.3);
+  }
+  28% {
+    opacity: 1;
+    transform: translateZ(4.4em) rotateX(-90deg) scaleX(0.3);
+    animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1.2);
+  }
+  35%,
+  82% {
+    opacity: 1;
+    transform: translateZ(4.4em);
+    animation-timing-function: ease-in;
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translateZ(4.4em) rotateX(-90deg) scaleX(0.3);
+  }
+}
+.sk-lj .lj-ruban > * {
+  max-width: 100%;
+}
+.sk-lj .lj-ruban b {
+  font-family: "IM Fell English SC", serif;
+  font-weight: 400;
+  padding: 0 0.1em 0.08em;
+  color: #14264d;
+}
+.sk-lj .lj-ruban span {
+  font: italic 400 1.05em/1.15 "IM Fell English", serif;
+  color: #6b4212;
+}
+.sk-lj .lj-bas {
+  left: 0;
+  right: 0;
+  top: 24.4em;
+  text-align: center;
+  font: 400 1.12em/1.2 "IM Fell English SC", serif;
+  letter-spacing: 0.04em;
+  color: #ffdf95;
+  text-shadow: 0 0.05em 0.25em #050d28;
+  transform: translateZ(4.3em) scale(0.92);
+  animation: lj-plie 16s infinite;
+}
+/* la couverture */
+.sk-lj .lj-couverture {
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 0 50%;
+  transform: translateZ(5.4em) rotateY(-178deg);
+  animation: lj-ouvre 16s infinite;
+}
+@keyframes lj-ouvre {
+  0%,
+  8% {
+    transform: translateZ(5.4em) rotateY(0deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  25%,
+  85% {
+    transform: translateZ(5.4em) rotateY(-178deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.4, 1);
+  }
+  95%,
+  100% {
+    transform: translateZ(5.4em) rotateY(0deg);
+  }
+}
+.sk-lj .lj-couverture i {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  border-radius: 0.3em;
+  background: url("../../../assets/cartes/popup-livre.webp") 0 0 / 100% 100%;
+}
+.sk-lj .lj-couverture i + i {
+  transform: rotateY(180deg);
+  background: linear-gradient(90deg, #d9c7a0, #f6ecd6 14%, #efe1c2);
+}
+.sk-lj .lj-lampe {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(12em 12em at var(--mx, 50%) var(--my, 50%), rgba(255, 226, 160, 0.28), transparent 70%);
+}
+.tcg.is-active .sk-lj .lj-lampe {
+  opacity: 1;
+}
+
+/* grilles : le livre ouvert */
+.tcg[data-lite] .sk-lj * {
+  animation: none;
+}
+.tcg[data-lite] .sk-lj :is(.lj-couverture, .lj-table, .lj-lampe) {
+  display: none;
+}

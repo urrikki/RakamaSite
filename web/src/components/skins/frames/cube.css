@@ -1,0 +1,248 @@
+/* ═══════════════ Casse-tete (semaine « fiche ») : voir cube.tsx ═══════════════ */
+/* Le cube fait 20,7 x 27,6 em ; sa face avant est a z = 0 en vue tenue. */
+.sk.sk-zj {
+  background: radial-gradient(circle at 50% 38%, #2c3f78, #0b1130 78%);
+  color: #fff;
+  overflow: hidden;
+  perspective: 40em;
+  perspective-origin: 50% 50%;
+}
+.sk-zj .zj-cam {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: 50% 14.1em -10.35em;
+  animation: zj-cam 16s infinite;
+}
+.sk-zj .zj-cube {
+  position: absolute;
+  left: 0.65em;
+  top: 0.3em;
+  width: 20.7em;
+  height: 27.6em;
+  transform-style: preserve-3d;
+  transform: translateZ(-10.35em);
+  transition: transform 0.35s ease-out;
+}
+/* decor : lumieres floues des six couleurs, table claire */
+.sk-zj .zj-fond {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(4em 4em at 12% 16%, rgba(255, 212, 0, 0.5) 70%, transparent 74%),
+    radial-gradient(5.5em 5.5em at 88% 10%, rgba(216, 15, 30, 0.42) 70%, transparent 74%),
+    radial-gradient(3em 3em at 60% 6%, rgba(255, 122, 0, 0.5) 70%, transparent 76%),
+    radial-gradient(4.5em 4.5em at 34% 7%, rgba(10, 95, 214, 0.55) 70%, transparent 74%),
+    radial-gradient(3.4em 3.4em at 96% 32%, rgba(12, 154, 69, 0.45) 70%, transparent 75%),
+    radial-gradient(3em 3em at 3% 40%, rgba(255, 255, 255, 0.25) 70%, transparent 76%),
+    linear-gradient(180deg, transparent 62%, rgba(150, 178, 255, 0.55) 62.4%, rgba(40, 58, 128, 0.8) 80%, #0b1130);
+}
+.sk-zj .zj-ombre {
+  position: absolute;
+  left: -5em;
+  top: 28.6em;
+  width: 32em;
+  height: 32em;
+  transform-origin: 50% 0;
+  transform: translateZ(5.7em) rotateX(90deg);
+  background: radial-gradient(circle, rgba(3, 5, 22, 0.85) 30%, transparent 68%);
+}
+.sk-zj .zj-etage {
+  position: relative;
+  height: 6.9em;
+  transform-style: preserve-3d;
+  animation: 16s infinite;
+}
+.sk-zj .zj-face,
+.sk-zj .zj-bout {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 20.7em;
+  height: 6.9em;
+  backface-visibility: hidden;
+}
+.sk-zj .zj-bout {
+  height: 20.7em;
+  background: #0b0b0d;
+  border-radius: 0.9em;
+}
+.sk-zj .zj-case {
+  position: absolute;
+  width: 6.92em;
+  height: 6.92em;
+  overflow: hidden;
+  border-radius: 0.9em;
+}
+.sk-zj .zj-case::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../../../assets/cartes/cube.webp") var(--n) 0 / 700% 100%;
+}
+.sk-zj .zj-case img {
+  position: absolute;
+  width: 20.7em;
+  height: 28.9em;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 18%;
+}
+.sk-zj .zj-nom {
+  position: absolute;
+  left: 1em;
+  right: 1em;
+  bottom: 0.9em;
+  padding: 0.45em 0.9em 0.55em;
+  border-radius: 0.8em;
+  line-height: 1.12;
+  background: linear-gradient(170deg, #2b2b31, #0d0d10 45%, #050506);
+  box-shadow:
+    inset 0 0.09em 0 rgba(255, 255, 255, 0.4),
+    0 0.3em 0.8em rgba(0, 0, 0, 0.6);
+  animation: zj-nom 16s infinite;
+}
+/* resolu : les joints se ferment devant le visage, un reflet traverse les douze pastilles */
+.sk-zj .zj-plein {
+  isolation: isolate;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  animation: zj-plein 16s infinite;
+}
+@keyframes zj-plein {
+  0%,
+  44% {
+    opacity: 0;
+    transform: scale(0.941);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(0.941);
+    animation-timing-function: ease-in-out;
+  }
+  49%,
+  81% {
+    opacity: 1;
+    transform: none;
+  }
+  84% {
+    opacity: 1;
+    transform: scale(0.941);
+  }
+  85%,
+  100% {
+    opacity: 0;
+    transform: scale(0.941);
+  }
+}
+.sk-zj .zj-plein > i {
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 0.28em #0c0c0f;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.34) 0 0.07em, rgba(255, 255, 255, 0.28) 0.07em 0.13em, transparent 0.13em 7.333em),
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0 0.07em, rgba(255, 255, 255, 0.28) 0.07em 0.13em, transparent 0.13em 7.333em);
+}
+/* loin du visage, le plastique noir reste visible entre les pastilles */
+.sk-zj .zj-plein::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../../../assets/cartes/cube-joint.webp") 0 0 / 7.333em 7.675em;
+  -webkit-mask-image: radial-gradient(8.6em 11em at 50% 42%, transparent 82%, #000);
+  mask-image: radial-gradient(8.6em 11em at 50% 42%, transparent 82%, #000);
+}
+.sk-zj .zj-plein::before {
+  z-index: 1;
+}
+.sk-zj .zj-plein::after {
+  content: "";
+  position: absolute;
+  left: -30em;
+  top: 0;
+  width: 16em;
+  height: 100%;
+  background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.75) 50%, transparent);
+  animation: zj-reflet 16s infinite;
+}
+@keyframes zj-reflet {
+  0%,
+  46% {
+    transform: none;
+    animation-timing-function: ease-in-out;
+  }
+  55%,
+  100% {
+    transform: translateX(58em);
+  }
+}
+.sk-zj .zj-img img {
+  transition: transform 0.35s ease-out;
+}
+.tcg.is-active:not([data-framed]) .sk-zj .zj-img img {
+  transform: scale(1.05) translate(calc((50% - var(--mx)) * 0.04), calc((50% - var(--my)) * 0.03));
+}
+@keyframes zj-nom {
+  0%,
+  45% {
+    opacity: 0;
+    transform: translateY(6em);
+    animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1);
+  }
+  50%,
+  82% {
+    opacity: 1;
+    transform: none;
+  }
+  85%,
+  100% {
+    opacity: 0;
+    transform: translateY(6em);
+  }
+}
+.sk-zj .zj-nom b {
+  font-family: "RocknRoll One", sans-serif;
+  font-weight: 400;
+}
+.sk-zj .zj-nom span {
+  display: flex;
+  gap: 0.6em;
+  align-items: center;
+  font: 700 1.05em/1.2 "Fredoka", sans-serif;
+  color: #c9d6ff;
+}
+.sk-zj .zj-nom :is(em, i, u) {
+  font-style: normal;
+  text-decoration: none;
+}
+.sk-zj .zj-nom em {
+  flex: none;
+  color: #ffd400;
+}
+.sk-zj .zj-nom u {
+  min-width: 0;
+}
+.sk-zj .zj-nom i {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.4em;
+}
+.sk-zj .zj-nom s {
+  width: 2.42em;
+  height: 2.42em;
+  border-radius: 0.32em;
+  background: url("../../../assets/cartes/cube.webp") 0 0 / 700% 100%;
+  filter: brightness(0.22) saturate(0.5);
+}
+.sk-zj .zj-nom s[data-on] {
+  filter: none;
+}
+
+/* grilles : le cube est resolu */
+.tcg[data-lite] .sk-zj * {
+  animation: none !important;
+}
+.tcg[data-lite] .sk-zj :is(.zj-cam, .zj-fond) {
+  display: none;
+}

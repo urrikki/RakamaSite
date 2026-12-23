@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import type { Card as CardT } from "../../../types";
-import { fit, rankTxt, rng, Win } from "./kit";
-import "./victoire.css";
+import type { Card as CardT } from "../../../../types";
+import { fit, rankTxt, rng, Win } from "../kit";
+import "./victoire-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Victoire » (id fiche), version 1 du 2026-12-16.

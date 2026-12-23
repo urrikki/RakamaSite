@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import "./selection.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import "./selection-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Selection » (id azulejo), version 1 du 2026-12-16.

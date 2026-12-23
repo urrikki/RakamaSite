@@ -1,0 +1,265 @@
+/* ═══════════════ Chute de dominos (semaine « annees-folles ») : voir dominos.tsx ═══════════════ */
+.sk.sk-fu {
+  background: #120604;
+  color: #f7e2b4;
+  overflow: hidden;
+  perspective: 40em;
+  perspective-origin: 50% 50%;
+}
+.sk-fu .fu-cam {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  animation: fu-cam 16s infinite;
+}
+@keyframes fu-cam {
+  0%,
+  5% {
+    transform: translate3d(-0.5em, 1.5em, -3em) rotateX(62deg) rotateZ(-14deg);
+    animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1);
+  }
+  27% {
+    transform: translate3d(0, 0, -1em) rotateX(0deg) rotateZ(0deg);
+    animation-timing-function: ease-out;
+  }
+  32%,
+  86% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.6, 0, 0.4, 1);
+  }
+  99%,
+  100% {
+    transform: translate3d(-0.5em, 1.5em, -3em) rotateX(62deg) rotateZ(-14deg);
+  }
+}
+.sk-fu .fu-sol {
+  position: absolute;
+  left: -34em;
+  top: -52em;
+  width: 90em;
+  height: 100em;
+  transform: translateZ(-0.62em);
+  background:
+    radial-gradient(38em 44em at 50% 64%, rgba(255, 190, 110, 0.16), transparent 45%, rgba(8, 2, 1, 0.94) 100%),
+    url("../../../assets/cartes/domino-sol.webp") 0 0 / 17em 17em;
+}
+/* sous les pieces couchees : les joints gardent la couleur de l'image */
+.sk-fu .fu-plein {
+  transform: translateZ(-0.06em);
+  opacity: 0;
+  animation: fu-plein 16s steps(1) infinite;
+}
+@keyframes fu-plein {
+  0% {
+    opacity: 0;
+  }
+  27% {
+    opacity: 1;
+  }
+  83%,
+  100% {
+    opacity: 0;
+  }
+}
+.sk-fu .fu-piece {
+  position: absolute;
+  width: 2.76em;
+  height: 5.13em;
+  transform-style: preserve-3d;
+  transform-origin: 50% 0;
+  animation: fu-chute 16s var(--d) infinite backwards;
+}
+@keyframes fu-chute {
+  0%,
+  6% {
+    transform: translateZ(-0.55em) rotateX(90deg);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.95, 0.6);
+  }
+  9.4% {
+    transform: rotateX(0deg);
+    animation-timing-function: ease-out;
+  }
+  10.1% {
+    transform: rotateX(5deg);
+    animation-timing-function: ease-in;
+  }
+  10.9%,
+  84% {
+    transform: rotateX(0deg);
+    animation-timing-function: cubic-bezier(0.4, 0, 0.3, 1);
+  }
+  88%,
+  100% {
+    transform: translateZ(-0.55em) rotateX(90deg);
+  }
+}
+.sk-fu .fu-piece > * {
+  position: absolute;
+  backface-visibility: hidden;
+}
+.sk-fu .fu-face {
+  inset: 0;
+  overflow: hidden;
+}
+.sk-fu .fu-face img {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: 22em;
+  height: 30.7em;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 18%;
+}
+/* le biseau de chaque piece : une arete claire en haut a gauche, une sombre en bas a droite */
+.sk-fu .fu-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow:
+    inset 0.05em 0.05em 0.03em rgba(255, 255, 255, 0.3),
+    inset -0.05em -0.05em 0.03em rgba(0, 0, 0, 0.3);
+}
+.sk-fu .fu-dos {
+  inset: 0;
+  transform: translateZ(-0.55em) rotateX(180deg);
+  background: url("../../../assets/cartes/domino.webp") calc(var(--n) / 6 * 100%) 0 / 700% 100%;
+}
+.sk-fu .fu-tranche {
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: 0.55em;
+  transform-origin: 50% 0;
+  transform: rotateX(-90deg);
+  background: linear-gradient(180deg, #fff6e2, #e3d3b0);
+  border-radius: 0.12em;
+}
+/* quelques dominos de trop, qui tombent au bord */
+.sk-fu .fu-reste {
+  position: absolute;
+  width: 2.9em;
+  height: 5.2em;
+  transform: translateZ(0.3em);
+  background: url("../../../assets/cartes/domino.webp") calc(var(--n) / 6 * 100%) 0 / 700% 100%;
+  filter: drop-shadow(0.15em 0.4em 0.3em rgba(0, 0, 0, 0.6));
+  animation: fu-reste 16s infinite backwards;
+}
+@keyframes fu-reste {
+  0%,
+  24% {
+    opacity: 0;
+    transform: translateZ(9em) rotate(80deg);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  25% {
+    opacity: 1;
+  }
+  28% {
+    opacity: 1;
+    transform: translateZ(0.3em) rotate(-6deg);
+  }
+  29.5%,
+  82% {
+    opacity: 1;
+    transform: translateZ(0.3em);
+  }
+  85%,
+  100% {
+    opacity: 0;
+    transform: translateZ(9em) rotate(-60deg);
+  }
+}
+/* ── le dernier domino, en laque : le nom ── */
+.sk-fu .fu-nom {
+  position: absolute;
+  left: 1.1em;
+  top: 25em;
+  width: 19.8em;
+  height: 4.6em;
+  display: flex;
+  align-items: center;
+  transform: translateZ(0.5em);
+  transform-origin: 50% 0;
+  background: url("../../../assets/cartes/domino-nom.webp") 0 0 / 100% 100%;
+  filter: drop-shadow(0 0.35em 0.4em rgba(0, 0, 0, 0.75));
+  animation: fu-nom 16s infinite;
+}
+@keyframes fu-nom {
+  0%,
+  19% {
+    transform: translate3d(0, 34em, 0.5em);
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.25, 1);
+  }
+  27%,
+  84% {
+    transform: translateZ(0.5em);
+    animation-timing-function: ease-in;
+  }
+  89%,
+  100% {
+    transform: translate3d(0, 34em, 0.5em);
+  }
+}
+.sk-fu .fu-nom svg {
+  flex: none;
+  width: 2.7em;
+  height: 2.7em;
+  margin: 0 0.75em 0 0.62em;
+  fill: #ffd98a;
+  filter: drop-shadow(0 0 0.16em rgba(255, 190, 80, 0.7));
+}
+.sk-fu .fu-nom > div {
+  flex: 1;
+  min-width: 0;
+  padding-right: 0.9em;
+  line-height: 1.12;
+}
+.sk-fu .fu-nom b {
+  font-family: "Playfair Display", serif;
+  font-weight: 900;
+  color: #ffe6a8;
+}
+.sk-fu .fu-nom span {
+  display: flex;
+  gap: 0.7em;
+  align-items: baseline;
+  font: 700 0.98em/1.25 "Playfair Display", serif;
+  color: #e9d3a4;
+}
+.sk-fu .fu-nom i {
+  min-width: 0;
+  font-style: normal;
+}
+.sk-fu .fu-nom em {
+  flex: none;
+  margin-left: auto;
+  font-style: normal;
+  color: #ffc65a;
+}
+/* la lampe basse : un voile chaud qui suit la souris */
+.sk-fu .fu-lampe {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(13em 13em at var(--mx, 50%) var(--my, 50%), rgba(255, 225, 170, 0.26), transparent 70%);
+}
+.tcg.is-active .sk-fu .fu-lampe {
+  opacity: 1;
+}
+
+/* grilles : la vague est passee */
+.tcg[data-lite] .sk-fu :is(.fu-cam, .fu-nom) {
+  animation: none;
+}
+.tcg[data-lite] .sk-fu :is(.fu-piece, .fu-sol, .fu-lampe) {
+  display: none;
+}
+.tcg[data-lite] .sk-fu .fu-plein {
+  opacity: 1;
+  animation: none;
+}
+.tcg[data-lite] .sk-fu .fu-reste {
+  animation: none;
+}
