@@ -33,7 +33,7 @@ export const EVENTS: GameEvent[] = [
   { id: "saint-valentin-2027", name: "Saint-Valentin", start: "2027-02-08", blurb: "Sur une appli de rencontre : un profil à liker, et des cœurs qui s'envolent du bouton." },
   { id: "manga-2027", name: "Film noir", start: "2027-02-15", blurb: "Une nuit de pluie en noir et blanc : les stores barrent le perso de lumière, la fumée monte, le titre s'affiche." },
   { id: "pellicule-2027", name: "Risographie", start: "2027-02-22", blurb: "Une affiche imprimée en deux encres, orange et bleu : des formes découpées tout autour, et le bleu qui se décale quand le tambour patine." },
-  { id: "tarot-2027", name: "Profil", start: "2027-03-01", blurb: "La page de profil du perso, comme dans un guide officiel : numéro, hexagone des paramètres, œuvre et rang." },
+  { id: "tarot-2027", name: "Livre pop-up", start: "2027-03-01", blurb: "Un vieux livre d'images s'ouvre et son décor de papier se déplie." },
   { id: "blueprint-2027", name: "Timbre-poste", start: "2027-03-08", blurb: "Il a son timbre. Tiens-le devant la lampe pour voir le filigrane." },
   { id: "aquarelle-2027", name: "Serre botanique", start: "2027-03-15", blurb: "Une serre tropicale au petit matin : la verrière de fer, des massifs fleuris dans les coins, et son nom sur la vitre du bas." },
   { id: "paques-2027", name: "Pâques", start: "2027-03-22", blurb: "Suis le lapin dans la prairie : il a caché une tablette dorée dans l'herbe, et ton perso est en chocolat." },
