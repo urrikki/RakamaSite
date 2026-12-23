@@ -50,7 +50,7 @@ export const CARD_VERSIONS: Record<string, { name: string; since: string; aNoter
   "encre-2027": { name: "Tableau d'enquête", since: "2026-12-23T13:00:00", aNoter: true },
   "fiche-2027": { name: "Casse-tête", since: "2026-12-23T13:01:00", aNoter: true },
   "vitrail-2027": { name: "À suivre", since: "2026-12-17T10:34:00" },
-  "azulejo-2027": { name: "Sélection", since: "2026-12-16T11:52:00" },
+  "azulejo-2027": { name: "Coffre-fort", since: "2026-12-23T13:01:00", aNoter: true },
   "origami-2027": { name: "Mignon", since: "2026-12-14T10:55:00" },
   "halloween-2027": { name: "Halloween", since: "2026-12-12" },
   "billet-2027": { name: "Les mille torii", since: "2026-12-20T20:16:00", aNoter: true },

@@ -65,7 +65,7 @@ export const EVENTS: GameEvent[] = [
   { id: "encre-2027", name: "Tableau d'enquête", start: "2027-09-20", blurb: "Une lampe suit le fil rouge d'indice en indice, jusqu'au suspect." },
   { id: "fiche-2027", name: "Casse-tête", start: "2027-09-27", blurb: "Clic, clic, clic : le dernier tour remet l'image en place." },
   { id: "vitrail-2027", name: "À suivre", start: "2027-10-04", blurb: "La fin d'un épisode : l'image se fige d'un coup de zoom penché, vire au sépia, et la flèche À SUIVRE glisse en bas." },
-  { id: "azulejo-2027", name: "Sélection", start: "2027-10-11", blurb: "L'écran de choix du combattant : le curseur 1P s'arrête sur le perso, son nom glisse, PRÊT ! au survol." },
+  { id: "azulejo-2027", name: "Coffre-fort", start: "2027-10-11", blurb: "Le volant tourne, la porte d'acier pivote : la pièce la plus précieuse est au fond." },
   { id: "origami-2027", name: "Mignon", start: "2027-10-18", blurb: "Un chat-nuage tout doux porte son nom. Cette semaine, que des persos féminins.", only: "female" },
   { id: "halloween-2027", name: "Halloween", start: "2027-10-25", blurb: "Tout est dans le noir : ta souris est la lampe torche. Dans l’ombre, des yeux te regardent, et la pile va lâcher." },
   { id: "billet-2027", name: "Les mille torii", start: "2027-11-01", blurb: "Une allée de portes rouges dans la brume, et quelqu'un t'attend sous la dernière." },
