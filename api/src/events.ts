@@ -70,7 +70,7 @@ export const EVENTS: GameEvent[] = [
   { id: "halloween-2027", name: "Halloween", start: "2027-10-25", blurb: "Tout est dans le noir : ta souris est la lampe torche. Dans l’ombre, des yeux te regardent, et la pile va lâcher." },
   { id: "billet-2027", name: "Les mille torii", start: "2027-11-01", blurb: "Une allée de portes rouges dans la brume, et quelqu'un t'attend sous la dernière." },
   { id: "broderie-2027", name: "Lever de rideau", start: "2027-11-08", blurb: "Trois coups, le velours s'ouvre : en scène." },
-  { id: "annees-folles-2027", name: "K.O.", start: "2027-11-15", blurb: "La fin d'un round de jeu de combat : la barre adverse tombe à zéro, éclair, secousse, et K.O. claque à l'écran." },
+  { id: "annees-folles-2027", name: "Chute de dominos", start: "2027-11-15", blurb: "Un domino tombe, tous suivent, et l'image apparaît." },
 ];
 
 const DAY_MS = 24 * 3600 * 1000;
