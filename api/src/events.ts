@@ -69,7 +69,7 @@ export const EVENTS: GameEvent[] = [
   { id: "origami-2027", name: "Mignon", start: "2027-10-18", blurb: "Un chat-nuage tout doux porte son nom. Cette semaine, que des persos féminins.", only: "female" },
   { id: "halloween-2027", name: "Halloween", start: "2027-10-25", blurb: "Tout est dans le noir : ta souris est la lampe torche. Dans l’ombre, des yeux te regardent, et la pile va lâcher." },
   { id: "billet-2027", name: "Les mille torii", start: "2027-11-01", blurb: "Une allée de portes rouges dans la brume, et quelqu'un t'attend sous la dernière." },
-  { id: "broderie-2027", name: "Dédicace", start: "2027-11-08", blurb: "Le shikishi dédicacé du perso : liseré d'or pailleté, grande signature au feutre or, sceau rouge de l'auteur." },
+  { id: "broderie-2027", name: "Lever de rideau", start: "2027-11-08", blurb: "Trois coups, le velours s'ouvre : en scène." },
   { id: "annees-folles-2027", name: "K.O.", start: "2027-11-15", blurb: "La fin d'un round de jeu de combat : la barre adverse tombe à zéro, éclair, secousse, et K.O. claque à l'écran." },
 ];
 
