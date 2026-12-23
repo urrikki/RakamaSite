@@ -52,7 +52,7 @@ export const EVENTS: GameEvent[] = [
   { id: "fete-de-la-musique-2027", name: "Bassin aux carpes", start: "2027-06-21", blurb: "Une goutte tombe, l'eau se calme, et un reflet apparaît entre les carpes." },
   { id: "synthwave-2027", name: "Séance en relief", start: "2027-06-28", blurb: "Ton perso sort de l'écran : image dédoublée rouge et cyan, les lunettes de carton descendent, tout devient net et avance vers toi." },
   { id: "passeport-2027", name: "Tanabata", start: "2027-07-05", blurb: "La nuit du 7 juillet, un vœu accroché au bambou se retourne dans le vent." },
-  { id: "14-juillet-2027", name: "Clap", start: "2027-07-12", blurb: "Le tournage du film du perso : la claquette s'ouvre et claque devant la caméra, titre et prise écrits à la craie." },
+  { id: "14-juillet-2027", name: "Les méduses", start: "2027-07-12", blurb: "Dans le noir de l'aquarium, une méduse passe et éclaire un visage." },
   { id: "carte-a-jouer-2027", name: "Pick up", start: "2027-07-19", blurb: "La bannière d'invocation limitée du perso : PICK UP !, taux augmenté, bouton Invoquer ×10." },
   { id: "radio-2027", name: "Osaka la nuit", start: "2027-07-26", blurb: "Les néons du canal s'allument un à un, et la plus grande enseigne, c'est ton perso." },
   { id: "graffiti-2027", name: "Continue ?", start: "2027-08-02", blurb: "Game over : le perso passe au gris, le compte à rebours descend. Une pièce au survol, et il revient en couleurs." },
