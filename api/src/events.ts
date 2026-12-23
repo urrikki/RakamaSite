@@ -49,7 +49,7 @@ export const EVENTS: GameEvent[] = [
   { id: "vinyle-2027", name: "Jaquette", start: "2027-05-31", blurb: "Ton perso a son jeu vidéo : la boîte montre son dos, tourne dans la lumière et vient vers toi, logo de métal, autocollant collector et reflet sur le plastique." },
   { id: "atlas-2027", name: "Céleste", start: "2027-06-07", blurb: "Une carte du ciel gravée à l'or, l'anneau des signes tourne autour de lui." },
   { id: "cahier-2027", name: "Évolution", start: "2027-06-14", blurb: "L'écran d'évolution des jeux de monstres : le perso palpite en lumière bleue, éclair blanc, puis il rayonne sous sa vraie forme." },
-  { id: "fete-de-la-musique-2027", name: "Puissance max", start: "2027-06-21", blurb: "Le perso libère toute sa puissance : aura dorée qui monte des bords, éclairs, cailloux qui s'envolent, onde de choc." },
+  { id: "fete-de-la-musique-2027", name: "Bassin aux carpes", start: "2027-06-21", blurb: "Une goutte tombe, l'eau se calme, et un reflet apparaît entre les carpes." },
   { id: "synthwave-2027", name: "Séance en relief", start: "2027-06-28", blurb: "Ton perso sort de l'écran : image dédoublée rouge et cyan, les lunettes de carton descendent, tout devient net et avance vers toi." },
   { id: "passeport-2027", name: "Cahier de vacances", start: "2027-07-05", blurb: "Exercice du jour : colorie ton perso. Le crayon lui rend ses couleurs hachure après hachure, et la maîtresse met la note. La souris avance le coloriage." },
   { id: "14-juillet-2027", name: "Clap", start: "2027-07-12", blurb: "Le tournage du film du perso : la claquette s'ouvre et claque devant la caméra, titre et prise écrits à la craie." },
