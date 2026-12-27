@@ -32,7 +32,7 @@ import { Puzzle } from "./frames/puzzle";
 import { Arene } from "./frames/arene";
 import { Serre } from "./frames/serre";
 import { Poste } from "./frames/poste";
-import { Popup } from "./frames/popup";
+import { Papillons } from "./frames/papillons";
 import { Riso } from "./frames/riso";
 import { FilmNoir } from "./frames/filmnoir";
 import { Tome } from "./frames/tome";
@@ -65,7 +65,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 6. Neon : voir NeonVille (import plus haut)
 // ── 7. Film noir : voir frames/filmnoir.tsx
 // ── 8. Risographie : voir frames/riso.tsx
-// ── 9. ArtNouveau : voir frames/popup.tsx
+// ── 9. ArtNouveau : voir frames/papillons.tsx
 // ── 10. Steampunk : voir frames/poste.tsx
 // ── 11. Serre : voir frames/serre.tsx
 // ── 12. Arene : voir frames/arene.tsx
@@ -108,7 +108,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   neon: Direct,
   manga: FilmNoir,
   pellicule: Riso,
-  tarot: Popup,
+  tarot: Papillons,
   blueprint: Poste,
   aquarelle: Serre,
   versus: Arene,

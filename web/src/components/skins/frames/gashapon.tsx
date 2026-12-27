@@ -11,8 +11,10 @@ import "./gashapon.css";
 // Planche de tendance : rouge et jaune des machines, plastique brillant,
 // capsules deux tons, poignee chromee, 1回, autocollants, piece, bac, secousse,
 // eclat, confettis, lettres rondes.
-// Le nom est moule sur la moitie basse de la capsule, qui reste sous le perso ;
-// la moitie transparente reste au-dessus. La couleur change avec le jour.
+// 2026-12-27 (4/2, « l'animation est cool, la carte est moche ») : la carte arretee
+// n'etait qu'un bout de plastique rose. Elle devient l'affiche collee sur le
+// distributeur : titre, prix, nom enorme, serie de sept capsules (jour = la
+// capsule obtenue, les suivantes sont encore des silhouettes).
 // Machine, poignee, capsule et moities : vrais rendus 3D (gacha-*.webp).
 // Boucle de 16 s.
 // ─────────────────────────────────────────────────────────────
@@ -36,27 +38,36 @@ export function Gashapon({ card, day, seed }: P) {
         <Win x={0} y={0} w={220} h={307} className="zq-img">
           <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
         </Win>
-        <i className="zq-lueur" />
+        <i className="zq-rayons" />
       </div>
       <i className="zq-verre" />
-      <div className="zq-coque">
-        <i />
-        <div>
-          <b className="fr-line" style={{ fontSize: fit(card.name, 2.1, 11, 1.1) }}>
-            {card.name}
-          </b>
-          <span>
-            <em>{rankTxt(card.rank)}</em>
-            <u className="fr-line">{card.anime || "—"}</u>
-            <em>{day}/7</em>
-          </span>
-        </div>
+      <i className="zq-coque" />
+      <div className="zq-haut">
+        <b>ラカマ★ガチャ</b>
+        <span>全7種</span>
       </div>
-      <i className="zq-petite" style={{ left: "-2.3em", top: "24.4em", rotate: "-28deg", backgroundPositionX: `${((day + 1) % 5) * 25}%` }} />
-      <i className="zq-petite" style={{ left: "17.9em", top: "25.2em", rotate: "34deg", backgroundPositionX: `${((day + 1) % 5) * 25}%` }} />
-      {Array.from({ length: 30 }, (_, i) => (
-        <i key={i} className="zq-pose" style={{ left: `${(i * 6.13 + seed) % 21.4}em`, top: `${21 + Math.abs(((i * 6.13 + seed) % 21.4) - 10.7) * 0.13 + ((i * 1.37) % 3)}em`, rotate: `${(i * 71) % 180}deg`, background: CONFETTIS[(i % 2) * 4], animationDelay: `${(i % 6) * 0.07}s` }} />
-      ))}
+      <i className="zq-bas" />
+      <div className="zq-prix">
+        <b>1回</b>
+        <span>8時間</span>
+      </div>
+      <div className="zq-titre">
+        <b data-n={card.name} style={{ fontSize: fit(card.name, 3.4, 10.5, 1.35) }}>
+          <span>{card.name}</span>
+        </b>
+      </div>
+      <div className="zq-serie">
+        {Array.from({ length: 7 }, (_, k) => (
+          <i key={k} data-on={k + 1 < day ? "" : undefined} data-la={k + 1 === day ? "" : undefined}>
+            <i style={{ backgroundPositionX: k + 1 === day ? "75%" : "0%" }} />
+            <u>{k + 1}</u>
+          </i>
+        ))}
+      </div>
+      <div className="zq-pied">
+        <em>{rankTxt(card.rank)}</em>
+        <span className="fr-line">{card.anime || "—"}</span>
+      </div>
       <i className="zq-capsule" />
       <i className="zq-eclat" />
       {Array.from({ length: 16 }, (_, i) => {

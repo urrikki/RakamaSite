@@ -195,13 +195,6 @@
 .tcg.is-active:not([data-framed]) .sk-zq .zq-img img {
   transform: scale(1.05) translate(calc((50% - var(--mx)) * 0.04), calc((50% - var(--my)) * 0.03));
 }
-.sk-zq .zq-lueur {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(14em 5em at 50% 78%, rgba(255, 255, 255, 0.35), transparent),
-    radial-gradient(16em 20em at 50% 45%, transparent 62%, rgba(255, 120, 170, 0.35));
-}
 /* les deux moities */
 .sk-zq .zq-verre {
   position: absolute;
@@ -224,10 +217,10 @@
     transform: translateY(13.6em) scale(0.63);
     animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1.1);
   }
-  37%,
-  87.5% {
+  38%,
+  86.5% {
     opacity: 1;
-    transform: none;
+    transform: translateY(-9em) rotate(-16deg);
     animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
   }
   91% {
@@ -247,12 +240,7 @@
   width: 24em;
   height: 14.4em;
   animation: zq-coque 16s infinite;
-}
-.sk-zq .zq-coque > i {
-  position: absolute;
-  inset: 0;
   background: url("../../../assets/cartes/gacha-coque.webp") var(--t) 0 / 500% 100%;
-  filter: drop-shadow(0 -0.25em 0.5em rgba(60, 0, 30, 0.45));
 }
 @keyframes zq-coque {
   0%,
@@ -265,10 +253,10 @@
     transform: translateY(-9.9em) scale(0.63);
     animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1.1);
   }
-  37%,
-  87.5% {
+  38%,
+  86.5% {
     opacity: 1;
-    transform: none;
+    transform: translateY(14em) rotate(14deg);
     animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
   }
   91% {
@@ -279,99 +267,6 @@
   100% {
     opacity: 0;
     transform: translateY(-9.9em) scale(0.63);
-  }
-}
-.sk-zq .zq-coque > div {
-  position: absolute;
-  left: 3em;
-  right: 3em;
-  top: 4.2em;
-  padding: 0.35em 0.7em 0.5em;
-  border-radius: 1.1em;
-  background: linear-gradient(180deg, #b3165c, #860c42);
-  box-shadow:
-    0 0 0 0.22em #fff,
-    inset 0 0 0 0.16em #b3165c,
-    inset 0 0 0 0.24em rgba(255, 255, 255, 0.55),
-    0 0.4em 0.5em 0.1em rgba(70, 0, 40, 0.5);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  line-height: 1.15;
-}
-.sk-zq .zq-coque b {
-  max-width: 100%;
-  padding: 0 0.15em;
-  font-family: "RocknRoll One", sans-serif;
-  font-weight: 400;
-  color: #fff;
-  text-shadow:
-    0 0.06em 0 rgba(90, 0, 50, 0.75),
-    0 0.1em 0.3em rgba(90, 0, 50, 0.55);
-}
-.sk-zq .zq-coque span {
-  display: flex;
-  max-width: 100%;
-  gap: 0.8em;
-  align-items: baseline;
-  margin-top: 0.2em;
-  font: 700 1.05em/1.2 "Fredoka", sans-serif;
-  color: #fff;
-  text-shadow: 0 0.06em 0.2em rgba(70, 0, 40, 0.9);
-}
-.sk-zq .zq-coque u {
-  min-width: 0;
-  text-decoration: none;
-}
-.sk-zq .zq-coque em {
-  flex: none;
-  font-style: normal;
-  color: #fff3a6;
-}
-/* deux capsules au premier plan, et les confettis retombes */
-.sk-zq .zq-petite {
-  position: absolute;
-  width: 6.4em;
-  height: 6.4em;
-  background: url("../../../assets/cartes/gacha-capsule.webp") 0 0 / 500% 100%;
-  filter: drop-shadow(0 0.3em 0.4em rgba(70, 0, 40, 0.55));
-  animation: zq-arrive 16s infinite backwards;
-}
-.sk-zq .zq-pose {
-  position: absolute;
-  width: 0.7em;
-  height: 0.38em;
-  border-radius: 0.1em;
-  box-shadow: 0 0.1em 0.15em rgba(70, 0, 40, 0.5);
-  animation: zq-arrive 16s infinite backwards;
-}
-@keyframes zq-arrive {
-  0%,
-  35% {
-    opacity: 0;
-    transform: translateY(-9em) rotate(-200deg);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.6);
-  }
-  36% {
-    opacity: 1;
-  }
-  40% {
-    opacity: 1;
-    transform: none;
-    animation-timing-function: ease-out;
-  }
-  41% {
-    transform: translateY(-0.4em);
-  }
-  42%,
-  86% {
-    opacity: 1;
-    transform: none;
-  }
-  88%,
-  100% {
-    opacity: 0;
-    transform: translateY(4em);
   }
 }
 /* l'ouverture */
@@ -436,10 +331,231 @@
   }
 }
 
-/* grilles : capsule ouverte */
+/* ── l'affiche du distributeur : c'est elle qui reste ── */
+.sk-zq .zq-rayons {
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(from 4deg at 50% 46%, rgba(255, 222, 40, 0.95) 0 6deg, rgba(240, 34, 18, 0.92) 6deg 12deg);
+  mask: radial-gradient(13em 15.5em at 50% 46%, transparent 82%, #000 112%);
+}
+.sk-zq :is(.zq-haut, .zq-bas, .zq-prix, .zq-titre, .zq-serie, .zq-pied) {
+  position: absolute;
+  will-change: scale, opacity;
+  animation: zq-claque 16s infinite backwards;
+}
+@keyframes zq-claque {
+  0%,
+  35.5% {
+    opacity: 0;
+    scale: 2.1;
+  }
+  36% {
+    opacity: 1;
+    scale: 2.1;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  38% {
+    scale: 0.94;
+    animation-timing-function: ease-out;
+  }
+  39.4%,
+  85% {
+    opacity: 1;
+    scale: 1;
+    animation-timing-function: ease-in;
+  }
+  87%,
+  100% {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+.sk-zq .zq-haut {
+  left: -0.4em;
+  right: -0.4em;
+  top: -0.3em;
+  height: 3.6em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.2em 0.7em 1.4em;
+  background: linear-gradient(180deg, #f52a1e, #d3140a);
+  clip-path: polygon(0 0, 100% 0, 100% 76%, 0 100%);
+}
+.sk-zq .zq-haut b {
+  font: 400 2.1em/1 "RocknRoll One", sans-serif;
+  color: #ffe52e;
+  rotate: -2.4deg;
+  text-shadow: 0.05em 0.07em 0 #7a0014;
+}
+.sk-zq .zq-haut span {
+  padding: 0.15em 0.45em;
+  border-radius: 1em;
+  background: #fff;
+  color: #d3140a;
+  font: 400 1.15em/1.15 "RocknRoll One", sans-serif;
+  translate: 0 -0.35em;
+}
+.sk-zq .zq-bas {
+  left: -0.4em;
+  right: -0.4em;
+  bottom: -0.4em;
+  height: 8.7em;
+  clip-path: polygon(0 16%, 100% 0, 100% 100%, 0 100%);
+  background: #e01a0c;
+}
+.sk-zq .zq-bas::before,
+.sk-zq .zq-bas::after {
+  content: "";
+  position: absolute;
+  inset: 0.55em 0 0;
+  clip-path: polygon(0 16%, 100% 0, 100% 100%, 0 100%);
+  background: #fff;
+}
+.sk-zq .zq-bas::after {
+  top: 0.9em;
+  background: radial-gradient(circle, rgba(255, 130, 0, 0.32) 0 0.16em, transparent 0.2em) 0 0 / 0.72em 0.72em, linear-gradient(180deg, #ffe838, #ffbe17);
+}
+.sk-zq .zq-prix {
+  left: 16.9em;
+  top: 16.2em;
+  width: 4.9em;
+  height: 4.9em;
+  font-size: 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  rotate: 11deg;
+  color: #fff;
+  background: #d3140a;
+  clip-path: polygon(50% 0, 58% 11%, 69% 4%, 73% 17%, 86% 14%, 85% 28%, 98% 31%, 90% 42%, 100% 50%, 90% 58%, 98% 69%, 85% 72%, 86% 86%, 73% 83%, 69% 96%, 58% 89%, 50% 100%, 42% 89%, 31% 96%, 27% 83%, 14% 86%, 15% 72%, 2% 69%, 10% 58%, 0 50%, 10% 42%, 2% 31%, 15% 28%, 14% 14%, 27% 17%, 31% 4%, 42% 11%);
+  animation-delay: 0.3s;
+}
+.sk-zq .zq-prix b {
+  font: 400 1.5em/1 "RocknRoll One", sans-serif;
+  color: #ffe52e;
+}
+.sk-zq .zq-prix span {
+  font: 400 0.95em/1.2 "RocknRoll One", sans-serif;
+}
+.sk-zq .zq-titre {
+  left: 0;
+  right: 0;
+  top: 25em;
+  height: 0;
+  animation-delay: 0.15s;
+}
+.sk-zq .zq-titre b {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  text-align: center;
+  white-space: nowrap;
+  rotate: -4deg;
+  font: 400 1em/1 "RocknRoll One", sans-serif;
+  color: #fff;
+  isolation: isolate;
+}
+.sk-zq .zq-titre span {
+  background: linear-gradient(180deg, #ff5a1f 8%, #ec1c0c 52%, #b21006);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.sk-zq .zq-titre b::before,
+.sk-zq .zq-titre b::after {
+  content: attr(data-n);
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  -webkit-text-fill-color: #fff;
+  -webkit-text-stroke: 0.16em #fff;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+}
+.sk-zq .zq-titre b::before {
+  z-index: -2;
+  -webkit-text-stroke: 0.36em #14104a;
+  -webkit-text-fill-color: #14104a;
+  translate: 0.03em 0.06em;
+}
+.sk-zq .zq-serie {
+  left: 0.7em;
+  right: 0.7em;
+  bottom: 2.25em;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  animation-delay: 0.42s;
+}
+.sk-zq .zq-serie > i {
+  position: relative;
+  width: 2.5em;
+  height: 2.5em;
+}
+.sk-zq .zq-serie i > i {
+  position: absolute;
+  inset: 0;
+  background: url("../../../assets/cartes/gacha-capsule.webp") 0 0 / 500% 100%;
+  filter: brightness(0) opacity(0.35);
+}
+.sk-zq .zq-serie > :is([data-on], [data-la]) > i {
+  filter: hue-rotate(14deg) saturate(1.15);
+}
+.sk-zq .zq-serie > [data-la] {
+  width: 3.9em;
+  height: 3.9em;
+  background: repeating-conic-gradient(#fff 0 12deg, #ff2b3d 12deg 24deg);
+  border-radius: 50%;
+}
+/* capsule du jour : la doree */
+.sk-zq .zq-serie > [data-la] > i {
+  filter: none;
+  inset: 0.35em;
+}
+.sk-zq .zq-serie u {
+  position: absolute;
+  right: -0.25em;
+  bottom: -0.2em;
+  min-width: 1.25em;
+  text-align: center;
+  border-radius: 1em;
+  background: #14104a;
+  color: #fff;
+  text-decoration: none;
+  font: 700 0.9em/1.3 "Fredoka", sans-serif;
+}
+.sk-zq .zq-pied {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.95em;
+  padding: 0 1em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+  background: #d3140a;
+  font: 700 1em/1 "Fredoka", sans-serif;
+  color: #fff;
+}
+.sk-zq .zq-pied em {
+  flex: none;
+  font-style: normal;
+  color: #ffe52e;
+  font-size: 1.15em;
+}
+.sk-zq .zq-pied span {
+  min-width: 0;
+  font-size: 1.1em;
+  line-height: 1.3;
+}
+
+/* grilles : l'affiche */
 .tcg[data-lite] .sk-zq * {
   animation: none;
 }
-.tcg[data-lite] .sk-zq :is(.zq-rue, .zq-ombre, .zq-capsule, .zq-eclat, .zq-conf) {
+.tcg[data-lite] .sk-zq :is(.zq-rue, .zq-ombre, .zq-capsule, .zq-eclat, .zq-conf, .zq-verre, .zq-coque) {
   display: none;
 }

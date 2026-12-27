@@ -1,7 +1,7 @@
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import { zoom } from "./scene";
-import "./popup.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import { zoom } from "../scene";
+import "./popup-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Livre pop-up » (id tarot), 2026-12-23. Remplace Profil (ecran).
