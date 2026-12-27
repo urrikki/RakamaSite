@@ -1,3 +1,4 @@
+import { TournesolsDefs } from "./frames/tournesols";
 import { CarpesDefs } from "./frames/carpes";
 import { OsakaDefs } from "./frames/osaka";
 import { LapinChocoDefs } from "./frames/lapinchoco";
@@ -37,6 +38,7 @@ export function SkinFilters() {
   return (
     <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden focusable="false">
       <defs>
+        <TournesolsDefs />
         <CarpesDefs />
         <OsakaDefs />
         <LapinChocoDefs />

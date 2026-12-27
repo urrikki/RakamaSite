@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import type { Card as CardT } from "../../../types";
 import { Win, fit, rankTxt } from "./kit";
 import { doux, courbe } from "./scene";
@@ -13,8 +12,10 @@ import "./enquete.css";
 // c'est lui.
 // Planche de tendance : liege, punaises rouges, fil rouge, agrandissements en
 // noir et blanc, papier plie, machine a ecrire, tampon, loupe, lampe de bureau,
-// marqueur, date, numero de dossier.
-// Les indices sont des agrandissements du perso lui-meme (oeil, bouche, main).
+// marqueur, plan de ville, empreintes, coupure de journal, date, numero de dossier.
+// 2026-12-27 (3/3) : les indices etaient des morceaux de l'image, « derangeant ».
+// Ce sont maintenant de vrais papiers : plan de ville, fiche d'empreintes,
+// coupure de journal, photo de traces de pas (enquete-indices.webp).
 // Rang = numero du dossier, jour = jour d'enquete.
 // Liege, punaise, feuille et loupe : vrais rendus 3D (enquete-*.webp).
 // Boucle de 18 s.
@@ -34,16 +35,16 @@ const CAMERA = `
   99%, 100% { transform: ${pas(-22, -6, 4)}; }
 }`;
 
-/** agrandissements : x, y, largeur, hauteur, angle, zoom, point vise dans l'image */
-const INDICES: [number, number, number, number, number, number, number, number][] = [
-  [-31, -14, 18, 13, -4, 3.4, 36, 34],
-  [-26, 17, 17, 14, 5, 3, 55, 58],
-  [27, -10, 16, 19, 4, 2.4, 66, 26],
-  [28, 20, 17, 13, -5, 3.2, 40, 74],
+/** papiers : centre x, y, angle, nom ; dans l'ordre de la planche (plan, empreintes, journal, traces de pas) */
+const INDICES: [number, number, number, string?][] = [
+  [-22, -7.5, -4, "indice A"],
+  [-17.5, 24, 5, "indice B"],
+  [31, -0.5, 4],
+  [33, 25.5, -5],
 ];
 /** le fil : ce qui part vers le bas passe derriere la photo, le visage reste libre */
-const DESSOUS = "M-22 -13 L-18 18 L11 1.2 L36 21 M-18 18 L10 39 L36 21";
-const DESSUS = "M-22 -13 L11 1.2 L35 -9";
+const DESSOUS = "M-22 -13 L-18 18 L11 1.2 L32 20 M-18 18 L10 39 L32 20";
+const DESSUS = "M-22 -13 L11 1.2 L31 -9";
 
 function Fil({ d }: { d: string }) {
   return (
@@ -56,19 +57,17 @@ function Fil({ d }: { d: string }) {
 }
 
 export function Enquete({ card, day }: P) {
-  const src = card.image;
   return (
     <div className="sk sk-hj">
       <style>{CAMERA}</style>
       <div className="hj-cam">
         <i className="hj-liege" />
-        {INDICES.map(([x, y, w, h, a, z, px, py], i) => (
-          <div key={i} className="hj-indice" style={{ left: `${x}em`, top: `${y}em`, width: `${w}em`, height: `${h}em`, rotate: `${a}deg` } as CSSProperties}>
-            <img src={src} alt="" loading="lazy" decoding="async" draggable={false} style={{ width: `${w * z * 0.62}em`, height: `${w * z * 0.62 * 1.42}em`, left: `${w / 2 - (w * z * 0.62 * px) / 100}em`, top: `${h / 2 - (w * z * 0.62 * 1.42 * py) / 100}em` }} />
-            <span>{["indice A", "indice B", "vu ici ?", "à vérifier"][i]}</span>
+        {INDICES.map(([x, y, a, nom], i) => (
+          <div key={i} className="hj-indice" style={{ left: `${x - 10}em`, top: `${y - 10}em`, rotate: `${a}deg`, backgroundPositionX: `${(i / 3) * 100}%` }}>
+            {nom && <span>{nom}</span>}
           </div>
         ))}
-        <div className="hj-note" style={{ left: "-13em", top: "-16em", rotate: "3deg" }}>
+        <div className="hj-note" style={{ left: "-10.5em", top: "-19em", rotate: "3deg" }}>
           Dossier
           <b>{rankTxt(card.rank)}</b>
           {day === 1 ? "1er jour" : `${day}e jour`} d'enquête
@@ -79,7 +78,7 @@ export function Enquete({ card, day }: P) {
         <Fil d={DESSOUS} />
         <div className="hj-photo">
           <Win x={0} y={0} w={220} h={307} className="hj-img">
-            <img src={src} alt="" loading="lazy" decoding="async" draggable={false} />
+            <img src={card.image} alt="" loading="lazy" decoding="async" draggable={false} />
           </Win>
         </div>
         <div className="hj-feuille">
@@ -99,10 +98,10 @@ export function Enquete({ card, day }: P) {
           [-22, -13],
           [-18, 18],
           [11, 1.2],
-          [35, -9],
-          [36, 21],
+          [31, -9],
+          [32, 20],
           [10, 39],
-          [-6, -15],
+          [-3.5, -18],
         ].map(([x, y], i) => (
           <i key={i} className="hj-punaise" style={{ left: `${x - 1.15}em`, top: `${y - 1.5}em` }} />
         ))}

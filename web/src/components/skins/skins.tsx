@@ -16,7 +16,7 @@ import { VisualNovel } from "./frames/visualnovel";
 import { Voeu } from "./frames/voeu";
 import { Continuer } from "./frames/continuer";
 import { Osaka } from "./frames/osaka";
-import { Pinces } from "./frames/pinces";
+import { Tournesols } from "./frames/tournesols";
 import { Tanabata } from "./frames/tanabata";
 import { Relief } from "./frames/relief";
 import { Evolution } from "./frames/evolution";
@@ -82,7 +82,7 @@ export type SkinProps = { card: CardT; day: number; seed: number };
 // ── 23. Egypte : voir frames/evolution.tsx
 // ── 24. Tempete : voir frames/relief.tsx
 // ── 25. Station : voir frames/tanabata.tsx
-// ── 26. Casino : voir frames/pinces.tsx
+// ── 26. Casino : voir frames/tournesols.tsx
 // ── 27. Horlogerie : voir frames/osaka.tsx
 // ── 28. Forge : voir frames/continuer.tsx
 // ── 29. Miroir : voir frames/voeu.tsx
@@ -125,7 +125,7 @@ export const SKINS: Record<string, (p: SkinProps) => ReactElement> = {
   cahier: Evolution,
   synthwave: Relief,
   passeport: Tanabata,
-  "carte-a-jouer": Pinces,
+  "carte-a-jouer": Tournesols,
   radio: Osaka,
   graffiti: Continuer,
   photomaton: Voeu,

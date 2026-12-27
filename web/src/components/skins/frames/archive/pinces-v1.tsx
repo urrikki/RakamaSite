@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
-import type { Card as CardT } from "../../../types";
-import { Win, fit, rankTxt } from "./kit";
-import { zoom } from "./scene";
-import "./pinces.css";
+import type { Card as CardT } from "../../../../types";
+import { Win, fit, rankTxt } from "../kit";
+import { zoom } from "../scene";
+import "./pinces-v1.css";
 
 // ─────────────────────────────────────────────────────────────
 // Semaine « Machine à pinces » (id carte-a-jouer), 2026-12-23. Remplace Pick up

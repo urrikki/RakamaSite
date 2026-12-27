@@ -22,6 +22,38 @@ type P = { card: CardT; day: number; seed: number };
 
 const ROWS = 13;
 
+// La course : les rangees d'herbe avancent, ralentissent quand le lapin saute, restent
+// immobiles pendant que la camera se baisse, puis repartent. Une seule vitesse pour toute la
+// prairie, calculee ici (un defilement sans fin glissait encore pendant le mouvement de camera).
+const V = 0.4;
+/** chemin parcouru en rangees-tours, a l'instant t (s) : 3,4 s de course, 1,2 s de frein */
+const course = (t: number) => {
+  if (t < 3.4) return V * t;
+  if (t < 4.6) return V * 3.4 + V * (t - 3.4) - (V * (t - 3.4) ** 2) / 2.4;
+  if (t < 15.4) return V * 4;
+  if (t < 16.6) return V * 4 + (V * (t - 15.4) ** 2) / 2.4;
+  return V * 4.6 + V * (t - 16.6);
+};
+const TEMPS = [0, 0.4, 1, 1.7, 2.4, 3, 3.4, 3.7, 4, 4.3, 4.6, 15.4, 15.7, 16, 16.3, 16.6, 16.8, 17];
+const cle = (t: number, f: number) => `${((t / 17) * 100).toFixed(3)}% { transform: translateZ(${(-112 + 139 * f).toFixed(2)}em); opacity: ${Math.min(1, f / 0.14).toFixed(3)}; }`;
+const RANGEES = Array.from({ length: ROWS }, (_, i) => {
+  const l: string[] = [];
+  TEMPS.forEach((t, n) => {
+    const a = course(t) + i / ROWS;
+    if (n) {
+      const t0 = TEMPS[n - 1];
+      const a0 = course(t0) + i / ROWS;
+      const tour = Math.floor(a);
+      if (Math.floor(a0) < tour && a > tour) {
+        const u = t0 + ((t - t0) * (tour - a0)) / (a - a0);
+        l.push(cle(u - 0.001, 1), cle(u, 0));
+      }
+    }
+    l.push(cle(t, a - Math.floor(a)));
+  });
+  return `@keyframes gx-r${i} { ${l.join(" ")} }`;
+}).join("\n");
+
 /** k : finesse du relief, plus petite sur les petites cartes */
 const Choco = ({ id, k }: { id: string; k: number }) => (
     <filter id={id} colorInterpolationFilters="sRGB" x="0" y="0" width="1" height="1">
@@ -48,6 +80,7 @@ const Choco = ({ id, k }: { id: string; k: number }) => (
 export function LapinChocoDefs() {
   return (
     <>
+      <style>{RANGEES}</style>
       <Choco id="gx-choco" k={1} />
       <Choco id="gx-choco-s" k={0.55} />
     </>
@@ -61,10 +94,10 @@ export function LapinChoco({ card, day }: P) {
         <i className="gx-loin" />
         <div className="gx-champ">
         {Array.from({ length: ROWS }, (_, i) => (
-          <i key={i} className="gx-rang" style={{ "--k": i / ROWS, "--x": `${(i * 23) % 56}em` } as CSSProperties} />
+          <i key={i} className="gx-rang" style={{ animationName: `gx-r${i}`, "--x": `${(i * 23) % 56}em` } as CSSProperties} />
         ))}
+        <i className="gx-ombre" />
         <div className="gx-bond">
-          <i className="gx-ombre" />
           <div className="gx-saut">
             <i className="gx-lapin" />
           </div>
